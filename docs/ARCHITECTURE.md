@@ -372,11 +372,11 @@ graphics that would overlap are never on air together.
 |---|---|
 | `bug` | Scorebug, Score to Break, Halftime Adjustments; for wrestling, Bout Scorebug and its Score to Break |
 | `lower` | Player, staff, team, and talent lower thirds, Starting Five, Player To Watch, Player Of The Game, Matchup Locator lower third, Burning Question, Scorebug Slider; for wrestling, Bout Matchup, Wrestler Lower Third, Bout Result |
-| `card` | Matchup Locator, Halftime Statistics, Conference Standings, Press Conference, Halftime Slate, Bars Slate; for wrestling, Dual Scorecard |
+| `card` | Matchup Locator, Halftime Statistics, Conference Standings, Press Conference, Halftime Slate, Bars Slate; for wrestling, Probable Lineups and Dual Scorecard |
 
 An entry can name layers it covers in `clears`. The double and triple talent lower thirds clear `bug`, because they
 overlap the scorebug. Press Conference clears `bug`, and the Halftime Slate and Bars Slate clear `bug` and `lower`, because they fill
-the frame. The Bout Matchup clears `bug`, and the Dual Scorecard clears `bug` and `lower`. Take, air, and toggle share one placement rule. Putting a graphic on air takes off the layers
+the frame. The Bout Matchup clears `bug`, and Probable Lineups and the Dual Scorecard clear `bug` and `lower`. Take, air, and toggle share one placement rule. Putting a graphic on air takes off the layers
 it covers, and putting a graphic on a covered layer takes off the graphic that covers it. A take whose preview holds
 both puts only the covering graphic on air, so the two are never on air together.
 

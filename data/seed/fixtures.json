@@ -148,7 +148,9 @@
       { "id": "basketball-v2/halftime-adjustments", "sponsorId": "rothman-orthopaedics" },
       { "id": "basketball-v2/burning-question", "sponsorId": "steamfitters-local-420" },
       { "id": "basketball-v2/player-of-the-game", "sponsorId": "steamfitters-local-420" },
-      { "id": "basketball-v2/player-to-watch", "sponsorId": "belfor" }
+      { "id": "basketball-v2/player-to-watch", "sponsorId": "belfor" },
+      { "id": "wrestling-v2/probable-lineups", "sponsorId": "independence-blue-cross" },
+      { "id": "wrestling-v2/dual-scorecard", "sponsorId": "drexel-physical-therapy" }
     ],
     "venue": [
       { "id": "daskalakis-athletic-center", "name": "Daskalakis Athletic Center", "city": "Philadelphia", "state": "PA" }

@@ -21,7 +21,8 @@ the 2nd period for the scorebug, and for the rest the break after Drexel's 8-5 d
 | `wrestling-v2/bout-matchup` | `bout_matchup.rml` | 59 | lower, clears bug | `weight` (`current` by default), `title` (`Up next`) |
 | `wrestling-v2/wrestler-lower-third` | `wrestler_lower_third.rml` | 60 | lower | `player`, `line` (`season` or `none`) |
 | `wrestling-v2/bout-result` | `bout_result.rml` | 61 | lower | `weight` (`current` by default) |
-| `wrestling-v2/dual-scorecard` | `dual_scorecard.rml` | 62 | card, clears bug and lower | `view`: `auto`, `lineup`, `live`, `final` |
+| `wrestling-v2/probable-lineups` | `dual_scorecard.rml` | 62 | card, clears bug and lower | none |
+| `wrestling-v2/dual-scorecard` | `dual_scorecard.rml` | 62 | card, clears bug and lower | `view`: `auto`, `live`, `final` |
 
 A `weight` of `current` is the bout the bug shows: the one on the mat, or the start weight's before the first.
 
@@ -38,8 +39,12 @@ A `weight` of `current` is the bout the bug shows: the one on the mat, or the st
   `WRESTLER_SEASON_STATS` (`13-2 · 4 FALLS · 2 TECH FALLS · 3 MAJORS`, only the stats that hold).
 - **Bout result.** The winner, the result split into its type and detail (`DEC`, `8-5`), the team points, the
   loser, and the dual score after that bout. It refuses to bind until an operator confirms the result.
-- **Dual scorecard.** Ten rows in weight order with the start weight marked. `auto` shows the probable lineups
-  before the first bout, the results so far and the bout on the mat during the dual, and the final after it.
+- **Probable lineups and dual scorecard.** Two graphics on one scene, because a sponsor presents a graphic and
+  each has its own: Independence Blue Cross the lineups, Drexel Physical Therapy the scorecard. Both show ten
+  rows in weight order with the start weight marked. The lineups show each wrestler's record. The scorecard's
+  `auto` shows the results so far and the bout on the mat, and the final once the dual is over.
+- **Sponsor strip.** A sponsor's wordmark for dark glass (`logoOnDark`) draws on the strip itself. A full-colour
+  logo (`logoOnLight`) draws on a white chip. With no sponsor the strip is bare.
 
 The basketball entries that read no basketball state (the slates, talent, staff and team lower thirds, the
 matchup locators, Burning Question, Coming Up Next) have `sport: null`, so a dual's show offers

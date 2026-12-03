@@ -70,6 +70,7 @@ test('every graphic’s params fit the generic form, with a picker for each id',
     'wrestling-v2/bout-matchup': [],
     'wrestling-v2/wrestler-lower-third': ['player: player'],
     'wrestling-v2/bout-result': [],
+    'wrestling-v2/probable-lineups': [],
     'wrestling-v2/dual-scorecard': [],
   });
 });

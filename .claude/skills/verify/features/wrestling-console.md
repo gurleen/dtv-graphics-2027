@@ -11,7 +11,7 @@ When the active game is a wrestling dual, the Scorebug nav item opens the wrestl
 - `bands` swaps the red and green bands (`redSide`).
 - `riding` sets who is on top (`top`) and shows the leader and margin, ticking while the clock runs, with `+1` once the margin reaches a minute.
 - `result` confirms the proposal from the aired score, a fall at the elapsed match time (editable), forfeit, injury default or disqualification for either side; Undo sends `result null`.
-- `cues` airs the bout scorebug (the free-panel ref, so it agrees with the Show page's button), the bout matchup and bout result for the bout on the mat, each wrestler's lower third, and the dual scorecard.
+- `cues` airs the bout scorebug (the free-panel ref, so it agrees with the Show page's button), the bout matchup and bout result for the bout on the mat, each wrestler's lower third, the probable lineups, and the dual scorecard.
 - `scorebar` is the Show page's dual score bar.
 
 ## How to get to it (user POV)

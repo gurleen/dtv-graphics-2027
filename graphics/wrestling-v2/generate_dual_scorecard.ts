@@ -149,8 +149,10 @@ const CHIP_HEIGHT = STRIP_HEIGHT - 2 * CHIP_INSET;
 const CHIP_X = 476;
 const SPONSOR_LABEL_WIDTH = 200;
 const SPONSOR_LABEL_X = CHIP_X - 20 - SPONSOR_LABEL_WIDTH;
-// The trimmed Drexel Physical Therapy export is 1600 x 447; 28 units tall on the chip.
-const SPONSOR_SCALE = 28 / 447;
+// A sponsor logo is contained in this box, centred on the chip. Sponsor exports are 1600 wide:
+// Drexel Physical Therapy (1600 x 447) draws 107 x 30 and Independence Blue Cross (1600 x 204) 180 x 23.
+const SPONSOR_BOX_WIDTH = 180;
+const SPONSOR_BOX_HEIGHT = 30;
 const SPONSOR_SLIDE = STRIP_HEIGHT + GAP;
 const MASK_WIDTH = CARD_WIDTH + 16;
 const SWEEP_START = -150;
@@ -199,6 +201,10 @@ const SPONSOR_LABEL_STYLE = id(402);
 const SPONSOR_LABEL_REVEAL = id(403);
 const SPONSOR_CHIP = id(404);
 const SPONSOR_LOGO = id(405);
+const SPONSOR_FRAME = id(406);
+const SPONSOR_FRAME_STYLE = id(407);
+const SPONSOR_CHIP_BODY = id(408);
+const SPONSOR_PRESENCE = id(409);
 const AWAY_EDGE = id(500);
 const AWAY_EDGE_LIGHT = id(501);
 const HOME_EDGE = id(502);
@@ -235,7 +241,7 @@ const P = {
   awaySchool: 1011, awayMascot: 1012, awayScore: 1013, awayRecord: 1014, awayConferenceRecord: 1015,
   homeSchool: 1016, homeMascot: 1017, homeScore: 1018, homeRecord: 1019, homeConferenceRecord: 1020,
   awayLogo: 1021, homeLogo: 1022, awayPrimaryColor: 1023, homePrimaryColor: 1024,
-  awaySecondaryColor: 1025, homeSecondaryColor: 1026, sponsorLogo: 1027,
+  awaySecondaryColor: 1025, homeSecondaryColor: 1026, sponsorLogo: 1027, showSponsor: 1028, sponsorChip: 1029,
   row: (index: number) => {
     const base = 1100 + index * 20;
     return {
@@ -511,17 +517,26 @@ const boutRow = (r: Row) => `<Node name="${r.name}" id="${r.node}" x="0" y="${ro
   </Node>
 </Node>`;
 
+const PINNED = 'positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points"';
+
+// A full-colour logo sits on the white chip (`sponsorChip`). A white wordmark made for dark glass
+// sits on the strip itself, with no chip. With no sponsor (`showSponsor` false) the strip is bare.
 const sponsorStrip = `<Node name="Sponsor Strip" id="${SPONSOR_STRIP}" x="0" y="${STRIP_Y}">
   <Node name="Sponsor Sliding Content" id="${SPONSOR_CONTENT}" x="0" y="0">
     <ClippingShape name="Sponsor Slide Clip" sourceId="${SPONSOR_MASK}"/>
-    ${single({ name: 'Sponsor Label', x: SPONSOR_LABEL_X, y: 38, width: SPONSOR_LABEL_WIDTH, font: FONT_REGULAR, size: 22, spacing: 3, color: 'A6FFFFFF', styleId: SPONSOR_LABEL_STYLE, value: 'PRESENTED BY', reveal: SPONSOR_LABEL_REVEAL, align: 'right' })}
+    ${gated('Sponsor Presence', SPONSOR_PRESENCE, P.showSponsor, TO_NUMBER, `${single({ name: 'Sponsor Label', x: SPONSOR_LABEL_X, y: 38, width: SPONSOR_LABEL_WIDTH, font: FONT_REGULAR, size: 22, spacing: 3, color: 'A6FFFFFF', styleId: SPONSOR_LABEL_STYLE, value: 'PRESENTED BY', reveal: SPONSOR_LABEL_REVEAL, align: 'right' })}
     <Node name="Sponsor Chip" id="${SPONSOR_CHIP}" x="${CHIP_X}" y="${CHIP_INSET}">
-      <Image name="Sponsor Logo" id="${SPONSOR_LOGO}" x="${CHIP_WIDTH / 2}" y="${CHIP_HEIGHT / 2}" scaleX="${SPONSOR_SCALE}" scaleY="${SPONSOR_SCALE}" assetId="${SPONSOR_ASSET}">${bound(P.sponsorLogo, IMAGE)}</Image>
-      <Shape name="Sponsor Chip Body" x="0" y="0">
+      <Node name="Sponsor Logo Box" x="${(CHIP_WIDTH - SPONSOR_BOX_WIDTH) / 2}" y="${(CHIP_HEIGHT - SPONSOR_BOX_HEIGHT) / 2}">
+        <LayoutComponent name="Sponsor Logo Frame" id="${SPONSOR_FRAME}" width="${SPONSOR_BOX_WIDTH}" height="${SPONSOR_BOX_HEIGHT}" styleId="${SPONSOR_FRAME_STYLE}">
+          <LayoutComponentStyle name="Sponsor Logo Frame Style" id="${SPONSOR_FRAME_STYLE}" ${PINNED}/>
+          <Image name="Sponsor Logo" id="${SPONSOR_LOGO}" fit="contain" alignmentX="0" alignmentY="0" assetId="${SPONSOR_ASSET}">${bound(P.sponsorLogo, IMAGE)}</Image>
+        </LayoutComponent>
+      </Node>
+      ${gated('Sponsor Chip Body', SPONSOR_CHIP_BODY, P.sponsorChip, TO_NUMBER, `<Shape name="Sponsor Chip Fill" x="0" y="0">
         ${rectangle(CHIP_WIDTH, CHIP_HEIGHT, CHIP_RADII)}
         <Fill><LinearGradient startX="0" startY="0" endX="0" endY="${CHIP_HEIGHT}"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFE9ECF0" position="1"/></LinearGradient></Fill>
-      </Shape>
-    </Node>
+      </Shape>`, true)}
+    </Node>`, true)}
   </Node>
 </Node>`;
 
@@ -752,6 +767,8 @@ const viewModelProperties = [
     color(`${t.side}SecondaryColor`, t.property.secondary),
   ]),
   image('sponsorLogo', P.sponsorLogo),
+  boolean('showSponsor', P.showSponsor),
+  boolean('sponsorChip', P.sponsorChip),
   ...ROWS.flatMap((r) => {
     const row = `row${r.index + 1}`;
     return [
@@ -786,6 +803,8 @@ const viewModelDefaults = [
     colorValue(t.property.secondary, t.data.secondary),
   ]),
   imageValue(P.sponsorLogo, SPONSOR_ASSET),
+  booleanValue(P.showSponsor, true),
+  booleanValue(P.sponsorChip, true),
   ...ROWS.flatMap((r) => [
     stringValue(r.property.weight, r.state.weight),
     ...(['away', 'home'] as const).flatMap((s) => [

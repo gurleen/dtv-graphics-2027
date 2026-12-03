@@ -1148,17 +1148,26 @@
   <Node name="Sponsor Strip" id="62:400" x="0" y="704">
   <Node name="Sponsor Sliding Content" id="62:401" x="0" y="0">
     <ClippingShape name="Sponsor Slide Clip" sourceId="62:620"/>
-    <Text name="Sponsor Label" x="256" y="38" originValue="baseline" wrapValue="noWrap" width="200" height="26" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <Node name="Sponsor Presence" id="62:409" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1028" propertyKey="18" converterId="62:962"/>
+  <Text name="Sponsor Label" x="256" y="38" originValue="baseline" wrapValue="noWrap" width="200" height="26" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
     <TextStylePaint id="62:402" fontAssetId="62:901" fontSize="22" letterSpacing="3"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Sponsor Label Run 1" styleId="62:402" text="PRESENTED BY"></TextValueRun>
     <TextModifierGroup name="Sponsor Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Sponsor Label Reveal" id="62:403" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Node name="Sponsor Chip" id="62:404" x="476" y="10">
-      <Image name="Sponsor Logo" id="62:405" x="100" y="20" scaleX="0.06263982102908278" scaleY="0.06263982102908278" assetId="62:912"><DataBindContext sourcePathIds="62:1000-62:1027" propertyKey="206"/></Image>
-      <Shape name="Sponsor Chip Body" x="0" y="0">
+      <Node name="Sponsor Logo Box" x="10" y="5">
+        <LayoutComponent name="Sponsor Logo Frame" id="62:406" width="180" height="30" styleId="62:407">
+          <LayoutComponentStyle name="Sponsor Logo Frame Style" id="62:407" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points"/>
+          <Image name="Sponsor Logo" id="62:405" fit="contain" alignmentX="0" alignmentY="0" assetId="62:912"><DataBindContext sourcePathIds="62:1000-62:1027" propertyKey="206"/></Image>
+        </LayoutComponent>
+      </Node>
+      <Node name="Sponsor Chip Body" id="62:408" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1029" propertyKey="18" converterId="62:962"/>
+  <Shape name="Sponsor Chip Fill" x="0" y="0">
         <Rectangle width="200" height="40" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="4" cornerRadiusTR="4" cornerRadiusBL="4" cornerRadiusBR="4"/>
         <Fill><LinearGradient startX="0" startY="0" endX="0" endY="40"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFE9ECF0" position="1"/></LinearGradient></Fill>
       </Shape>
+</Node>
     </Node>
+</Node>
   </Node>
 </Node>
   <Shape name="Table Weight Band" x="426" y="62">
@@ -4540,6 +4549,8 @@
 <ViewModelPropertyColor name="homePrimaryColor" id="62:1024" componentProps="1"/>
 <ViewModelPropertyColor name="homeSecondaryColor" id="62:1026" componentProps="1"/>
 <ViewModelPropertyAssetImage name="sponsorLogo" id="62:1027" componentProps="1"/>
+<ViewModelPropertyBoolean name="showSponsor" id="62:1028" componentProps="1"/>
+<ViewModelPropertyBoolean name="sponsorChip" id="62:1029" componentProps="1"/>
 <ViewModelPropertyString name="row1Weight" id="62:1100" componentProps="1"/>
 <ViewModelPropertyString name="row1AwayName" id="62:1103" componentProps="1"/>
 <ViewModelPropertyString name="row1AwayRank" id="62:1104" componentProps="1"/>
@@ -4691,6 +4702,8 @@
 <ViewModelInstanceColor viewModelPropertyId="62:1024" propertyValue="FF07294D"/>
 <ViewModelInstanceColor viewModelPropertyId="62:1026" propertyValue="FFFFC600"/>
 <ViewModelInstanceAssetImage viewModelPropertyId="62:1027" propertyValue="62:912"/>
+<ViewModelInstanceBoolean viewModelPropertyId="62:1028" propertyValue="true"/>
+<ViewModelInstanceBoolean viewModelPropertyId="62:1029" propertyValue="true"/>
 <ViewModelInstanceString viewModelPropertyId="62:1100" propertyValue="125"/>
 <ViewModelInstanceString viewModelPropertyId="62:1103" propertyValue="DELA CRUZ"/>
 <ViewModelInstanceString viewModelPropertyId="62:1104" propertyValue=""/>

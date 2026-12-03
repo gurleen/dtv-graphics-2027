@@ -718,6 +718,7 @@ const SCOREBUG: CueRef = { kind: 'free', graphic: 'wrestling-v2/bout-scorebug' }
 const MATCHUP = 'wrestling-v2/bout-matchup';
 const WRESTLER = 'wrestling-v2/wrestler-lower-third';
 const RESULT = 'wrestling-v2/bout-result';
+const LINEUPS = 'wrestling-v2/probable-lineups';
 const SCORECARD = 'wrestling-v2/dual-scorecard';
 
 /** The bound values a cue row shows, joined in order and skipping the empty ones. */
@@ -749,6 +750,7 @@ function Cues({ dual, view }: { readonly dual: Dual; readonly view: ShowView }) 
         ) : null,
       )}
       <WrestlingCue dual={dual} view={view} name="Bout result" cueRef={direct(RESULT, { weight: 'current' })} text={joined((v) => `${v.firstName} ${v.lastName}`, (v) => `${v.resultType} ${v.resultDetail}`, 'teamPoints')} />
+      <WrestlingCue dual={dual} view={view} name="Probable lineups" layer="card" cueRef={direct(LINEUPS, {})} text={joined('title', (v) => `${v.awaySchool} v ${v.homeSchool}`)} />
       <WrestlingCue dual={dual} view={view} name="Dual scorecard" layer="card" cueRef={direct(SCORECARD, {})} text={joined('title', (v) => `${v.awayScore}-${v.homeScore}`)} />
     </div>
   );
