@@ -9,7 +9,7 @@ export const matchupLocatorLowerThird = defineGraphic({
   params: z.object({}),
 })({
   name: 'Matchup Locator Lower Third',
-  sport: 'basketball',
+  sport: null,
   layer: 'lower',
   demo: {},
   site: 'full-frame',

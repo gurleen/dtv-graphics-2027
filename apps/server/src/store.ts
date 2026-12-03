@@ -13,9 +13,9 @@ import {
   backup, type CommitResult, commitEdits, commitLive, commitShowState, type Db, loadJournal, loadLive, loadShowState, loadSnapshot, type SkippedFields,
 } from '@dtv/db';
 import {
-  checkEdits, type EditBatch, type EpochMs, type GameApplyInput, type GameId, type GameLive, type HomeGames, indexWorld, parseRosterCsv, planRoster,
+  applyLive, checkEdits, type EditBatch, type EpochMs, type GameApplyInput, type GameId, type GameLive, type HomeGames, indexWorld, nextLiveChange, parseRosterCsv, planRoster,
   type PlayerId, playerOutsideGame, type ProgramCode, PROGRAMS, type Revision, type RosterError, type RosterPlan, sameJson, SchoolId, type SdvLoadReport,
-  type SeasonId, SPORT_MODULES, sportsdataverseEdits, type TeamId, VenueId, type World, type WorldSnapshot,
+  type SeasonId, sportsdataverseEdits, type TeamId, VenueId, type World, type WorldSnapshot,
 } from '@dtv/domain';
 import { fetchSportsdataverse, type SdvFetcher } from '@dtv/sportsdataverse';
 import {
@@ -139,7 +139,7 @@ export function createStore(options: {
     cancelTimer?.();
     cancelTimer = null;
     const now = clock.now();
-    const changes = [...lives.values()].flatMap((live) => SPORT_MODULES[live.sport].nextChange(live, now) ?? []);
+    const changes = [...lives.values()].flatMap((live) => nextLiveChange(live, now) ?? []);
     if (showsTimeOfDay()) changes.push((Math.floor(now / 1000) + 1) * 1000);
     if (!changes.length) return;
     cancelTimer = clock.at(Math.min(...changes), () => {
@@ -237,18 +237,15 @@ export function createStore(options: {
     applyGame(actor, input) {
       const game = world.get('game', input.gameId);
       if (!game || PROGRAMS[game.program].sport !== input.sport) return { ok: false, reason: 'no-game' };
-      const sport = SPORT_MODULES[input.sport];
       const now = clock.now();
       const before = lives.get(game.id);
       if (!before) return { ok: false, reason: 'no-game' };
       const outsider = playerOutsideGame(world, game, input);
       if (outsider) return { ok: false, reason: 'not-in-game', player: outsider };
-      let live = before;
-      for (const command of input.commands) {
-        const result = sport.apply(live, command, { source: input.source, now });
-        if (!result.ok) return { ok: false, reason: 'not-authority', group: result.group };
-        live = result.live;
-      }
+      const result = applyLive(before, input, now);
+      if (!result) return { ok: false, reason: 'no-game' };
+      if (!result.ok) return { ok: false, reason: 'not-authority', group: result.group };
+      const { live } = result;
       if (sameJson(live, before)) return { ok: true, revision: liveRevision, live };
       liveRevision = commitLive(db, { actor, at: now, live, payload: input });
       lives.set(game.id, live);

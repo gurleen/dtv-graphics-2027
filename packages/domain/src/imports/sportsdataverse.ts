@@ -14,7 +14,7 @@ import { type ImportEdit, importPut } from '../edits';
 import { ClassYear, type EntityKind, type Game, Player, School, Season, Team, TeamSeason } from '../entities';
 import { type ConferenceId, idFor, type SchoolId, SeasonId, slugify, type TeamId, type VenueId } from '../ids';
 import { type Revision, Url } from '../primitives';
-import type { ProgramCode } from '../programs';
+import { isProgramOf, PROGRAMS, type ProgramCode, type ProgramOf } from '../programs';
 import type { BasketballTeamSeasonStats } from '../sports/basketball';
 import type { World } from '../world';
 import { FALLBACK_PRIMARY, FALLBACK_SECONDARY, toColor } from './espn';
@@ -28,8 +28,11 @@ const stat = z.number().nullable().transform((value) => value ?? 0);
 const text = z.string().nullable();
 
 /** The program's name in ESPN's release paths. */
-const ESPN_LEAGUE: { readonly [P in ProgramCode]: string } = { mbb: 'mens', wbb: 'womens' };
-const espn = (g: ProgramCode, dataset: string) => `espn_${ESPN_LEAGUE[g]}_college_basketball_${dataset}`;
+const ESPN_LEAGUE: { readonly [P in ProgramOf<'basketball'>]: string } = { mbb: 'mens', wbb: 'womens' };
+const espn = (g: ProgramCode, dataset: string) => {
+  if (!isProgramOf(g, 'basketball')) throw new Error(`sportsdataverse publishes no ${PROGRAMS[g].name} files`);
+  return `espn_${ESPN_LEAGUE[g]}_college_basketball_${dataset}`;
+};
 
 const rosterRow = z.object({
   athlete_id: id,

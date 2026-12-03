@@ -25,7 +25,7 @@ import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 const ROOT = resolve(import.meta.dir, "..");
-const CONCURRENCY = 6;
+const CONCURRENCY = Number(process.env.RENDER_CONCURRENCY) || 6;
 const ATTEMPTS = 3;
 
 const { values, positionals } = parseArgs({

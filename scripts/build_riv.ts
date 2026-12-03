@@ -1,5 +1,5 @@
 /**
- * Builds one signed .riv per basketball-v2 scene, for the renderer to load.
+ * Builds one signed .riv per scene of every graphics package, for the renderer to load.
  *
  *   bun run riv:build                          every scene, into build/riv/<scene-stem>.riv
  *   bun scripts/build_riv.ts basketball_scorebug player_lower_third   only these
@@ -11,10 +11,11 @@
  */
 
 import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dir, '..');
-const SCENE_DIR = join(ROOT, 'graphics/basketball-v2');
+/** The packages whose scenes the renderer plays. A stem is unique across them, as `build/riv/<stem>.riv` holds them all. */
+const PACKAGES = ['graphics/basketball-v2', 'graphics/wrestling-v2'];
 const STAGING = join(ROOT, 'build/riv-src');
 const OUT = join(ROOT, 'build/riv');
 
@@ -39,16 +40,22 @@ async function run(command: readonly string[]): Promise<void> {
 
 const stemOf = (file: string) => file.replace(/\.rml$/, '');
 
-const scenes = await Promise.all(
-  (await readdir(SCENE_DIR))
-    .filter((entry) => entry.endsWith('.rml'))
-    .sort()
-    .map(async (file) => {
-      const artboard = /<Artboard name="([^"]+)"/.exec(await Bun.file(join(SCENE_DIR, file)).text())?.[1];
-      if (!artboard) throw new Error(`${file} has no <Artboard name="...">`);
-      return { file, artboard };
-    }),
-);
+const scenes = (
+  await Promise.all(
+    PACKAGES.map(async (dir) =>
+      Promise.all(
+        (await readdir(join(ROOT, dir)))
+          .filter((entry) => entry.endsWith('.rml'))
+          .sort()
+          .map(async (file) => {
+            const artboard = /<Artboard name="([^"]+)"/.exec(await Bun.file(join(ROOT, dir, file)).text())?.[1];
+            if (!artboard) throw new Error(`${dir}/${file} has no <Artboard name="...">`);
+            return { dir, file, artboard };
+          }),
+      ),
+    ),
+  )
+).flat();
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter((stem) => !scenes.some((scene) => stemOf(scene.file) === stem));
 if (unknown.length) {
@@ -63,17 +70,21 @@ const rootConfig = await Bun.file(join(ROOT, 'rive.yaml')).text();
 const pushBinding = rootConfig.match(/^push:\n(?:[ \t]+.*\n?)*/m)?.[0] ?? '';
 if (!pushBinding) console.warn('rive.yaml has no `push:` binding; every .riv will be watermarked.');
 
-const scripts = (await readdir(SCENE_DIR)).filter((entry) => entry.endsWith('.luau') && !entry.endsWith('.test.luau'));
-
 await mkdir(OUT, { recursive: true });
 for (const scene of selected) {
   const stem = stemOf(scene.file);
   const stage = join(STAGING, stem);
   await rm(stage, { recursive: true, force: true });
-  const stagedScenes = join(stage, 'graphics/basketball-v2');
-  await mkdir(stagedScenes, { recursive: true });
-  // Every scene script goes along: a scene names the ones it uses, and an unused one only has to build.
-  for (const file of [scene.file, ...scripts]) await cp(join(SCENE_DIR, file), join(stagedScenes, file));
+  // A scene names its scripts by their path in the repository, so each is staged at that path. Every script of
+  // the scene's package goes along, as an unused one only has to build, and so does one it names from another
+  // package (a wrestling scene uses basketball's record separator).
+  const source = await Bun.file(join(ROOT, scene.dir, scene.file)).text();
+  const own = (await readdir(join(ROOT, scene.dir))).filter((entry) => entry.endsWith('.luau') && !entry.endsWith('.test.luau')).map((entry) => join(scene.dir, entry));
+  const named = [...source.matchAll(/<ScriptAsset [^>]*file="([^"]+)"/g)].map((match) => match[1]!);
+  for (const file of new Set([join(scene.dir, scene.file), ...own, ...named])) {
+    await mkdir(join(stage, dirname(file)), { recursive: true });
+    await cp(join(ROOT, file), join(stage, file));
+  }
   await cp(join(ROOT, 'assets'), join(stage, 'assets'), { recursive: true });
   await writeFile(join(stage, 'rive.yaml'), `name: ${stem}\nmain: ${scene.artboard}\n${pushBinding}`);
 

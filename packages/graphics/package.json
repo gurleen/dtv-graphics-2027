@@ -9,6 +9,10 @@
     "@dtv/basketball-v2": "workspace:*",
     "@dtv/domain": "workspace:*",
     "@dtv/playout": "workspace:*",
+    "@dtv/wrestling-v2": "workspace:*",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@dtv/db": "workspace:*"
   }
 }

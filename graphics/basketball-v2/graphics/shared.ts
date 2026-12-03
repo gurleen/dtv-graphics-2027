@@ -1,6 +1,6 @@
 /** What several basketball binds read the same way. Each throws a message an operator can act on. */
 
-import { basketball, type GameView, headshotUrl, type Player, PlayerId, resolveTeam, type Staff, type StaffId, type TeamId, type TeamView, type WinLoss, type World } from '@dtv/domain';
+import { basketball, type GameView, headshotUrl, isProgramOf, type Player, PlayerId, type ProgramOf, resolveTeam, type Staff, type StaffId, type TeamId, type TeamView, type WinLoss, type World } from '@dtv/domain';
 import { FALLBACK_IMAGES, type ShowContext } from '@dtv/playout';
 import { z } from 'zod';
 
@@ -11,6 +11,12 @@ export const fail = (message: string): never => {
 };
 
 export const requireGame = (context: ShowContext): GameView => context.game ?? fail('The active show has no game');
+
+/** The active game, when it is a basketball game: its program keys the basketball rules. */
+export const requireBasketballGame = (context: ShowContext): GameView & { readonly program: ProgramOf<'basketball'> } => {
+  const game = requireGame(context);
+  return isProgramOf(game.program, 'basketball') ? { ...game, program: game.program } : fail('The active game is not basketball');
+};
 
 export const requireBasketball = (context: ShowContext): basketball.BasketballLive =>
   context.live?.sport === 'basketball' ? context.live : fail('The game has no live basketball state');

@@ -40,7 +40,7 @@ await s.run(async () => {
   s.check((await s.world()).entities.player.some((player: { id: string; jersey: string }) => player.id === BENCH && player.jersey === '3'), 'precondition: Drexel has a non-starter, #3 Bench');
 
   const alex = await s.operator('alex');
-  const activate = alex.getByRole('button', { name: 'Activate' }).first();
+  const activate = alex.locator('.show-list li', { hasText: 'Saint Joseph' }).getByRole('button', { name: 'Activate' });
   const grid = alex.getByRole('grid', { name: 'Rundown cues' });
   const rows = grid.getByRole('row');
   await Promise.race([activate.waitFor(), rows.first().waitFor()]);

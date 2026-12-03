@@ -75,12 +75,25 @@
       },
       "devDependencies": {
         "@dtv/db": "workspace:*",
+        "@dtv/wrestling-v2": "workspace:*",
         "playwright": "1.64.1",
       },
     },
     "graphics/basketball-v2": {
       "name": "@dtv/basketball-v2",
       "dependencies": {
+        "@dtv/domain": "workspace:*",
+        "@dtv/playout": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@dtv/db": "workspace:*",
+      },
+    },
+    "graphics/wrestling-v2": {
+      "name": "@dtv/wrestling-v2",
+      "dependencies": {
+        "@dtv/basketball-v2": "workspace:*",
         "@dtv/domain": "workspace:*",
         "@dtv/playout": "workspace:*",
         "zod": "^4.6.7",
@@ -118,7 +131,11 @@
         "@dtv/basketball-v2": "workspace:*",
         "@dtv/domain": "workspace:*",
         "@dtv/playout": "workspace:*",
+        "@dtv/wrestling-v2": "workspace:*",
         "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@dtv/db": "workspace:*",
       },
     },
     "packages/live-allsport": {
@@ -206,6 +223,8 @@
     "@dtv/site": ["@dtv/site@workspace:apps/site"],
 
     "@dtv/sportsdataverse": ["@dtv/sportsdataverse@workspace:packages/sportsdataverse"],
+
+    "@dtv/wrestling-v2": ["@dtv/wrestling-v2@workspace:graphics/wrestling-v2"],
 
     "@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 

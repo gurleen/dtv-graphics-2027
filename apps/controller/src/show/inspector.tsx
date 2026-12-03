@@ -4,8 +4,8 @@
  * draft until Save, which writes the rundown on the revision the draft began from.
  */
 
-import { type Cue, type GameLive, GraphicId, type Revision, sameJson, type Show, showOf, type World } from '@dtv/domain';
-import { type AnyGraphic, bindValues, blankParams, boundProps, checkCue, type CueView, entryOf, type Overrides, paramForm, showContext } from '@dtv/playout';
+import { type Cue, type GameLive, GraphicId, PROGRAMS, type Revision, sameJson, type Show, showOf, type World } from '@dtv/domain';
+import { type AnyGraphic, bindValues, blankParams, boundProps, checkCue, type CueView, entryOf, graphicsFor, type Overrides, paramForm, showContext } from '@dtv/playout';
 import { useEffect, useMemo, useState } from 'react';
 import { Button, Dialog, Heading, Input, Label, ListBox, ListBoxItem, Modal, ModalOverlay, Popover, Select, SelectValue, TextField } from 'react-aria-components';
 import { useController } from '../app/context';
@@ -162,7 +162,9 @@ export function Inspector(props: { readonly cue: CueView | undefined; readonly l
 export function AddCueDialog(props: { readonly at: number; readonly live: GameLive | null; readonly onClose: (added: Cue | null) => void }) {
   const { world, registry, show: view } = useController();
   const edits = useRundownEdits();
-  const entries = useMemo(() => Object.values(registry).sort((a, b) => a.name.localeCompare(b.name)), [registry]);
+  const game = view?.game && world ? world.get('game', view.game.id) : undefined;
+  const sport = game ? PROGRAMS[game.program].sport : undefined;
+  const entries = useMemo(() => graphicsFor(registry, sport).sort((a, b) => a.name.localeCompare(b.name)), [registry, sport]);
   const [graphic, setGraphic] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>({ params: {}, overrides: {}, note: '' });
   const entry = graphic ? entryOf(registry, graphic) : undefined;

@@ -1,0 +1,56 @@
+# Wrestling v2
+
+`@dtv/wrestling-v2`: the graphics for an NCAA wrestling dual meet. It is built the way
+[basketball v2](../basketball-v2/README.md) is: each scene is generated from a `generate_<scene>.ts` beside it,
+`bun run codegen` writes `scenes.gen.ts`, and each graphic has one registry entry in `graphics/`. Read
+[`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) for what wrestling adds to basketball's design system, and
+`docs/ARCHITECTURE.md` for how a scene reaches air.
+
+The test data is Lehigh at Drexel, Drexel at home. The seed (`data/seed/fixtures.json`) holds that dual with ten
+placeholder wrestlers a side and the lineup from 133. It starts before the first bout, so the golden test and the
+stakeholder site play it on with `demoDual` (`demo.ts`) to the moment the scenes' Default instances show: 157 in
+the 2nd period for the scorebug, and for the rest the break after Drexel's 8-5 decision at 157, with Lehigh up
+10-6.
+
+## Graphics
+
+| Entry | Scene | Namespace | Layer | Params |
+|---|---|---|---|---|
+| `wrestling-v2/bout-scorebug` | `bout_scorebug.rml` | 58 | bug, free panel 1 | none |
+| `wrestling-v2/score-to-break` | basketball-v2's `score_to_break.rml` | 46 | bug, free panel 2 | `side` |
+| `wrestling-v2/bout-matchup` | `bout_matchup.rml` | 59 | lower, clears bug | `weight` (`current` by default), `title` (`Up next`) |
+| `wrestling-v2/wrestler-lower-third` | `wrestler_lower_third.rml` | 60 | lower | `player`, `line` (`season` or `none`) |
+| `wrestling-v2/bout-result` | `bout_result.rml` | 61 | lower | `weight` (`current` by default) |
+| `wrestling-v2/dual-scorecard` | `dual_scorecard.rml` | 62 | card, clears bug and lower | `view`: `auto`, `lineup`, `live`, `final` |
+
+A `weight` of `current` is the bout the bug shows: the one on the mat, or the start weight's before the first.
+
+- **Bout scorebug.** The bout on the mat in three stages. Up next: the label `UP NEXT`, the weight in the centre
+  and empty score cells. Live: `157 LBS · 2ND`, the clock, riding time on the leader's band colour (outlined as
+  `RT +1` from a minute's advantage), stall pips, and a call (`TAKEDOWN +3`) on the row for about 2.2 s once it
+  airs. Final: the result code in the centre, `157 LBS · FINAL`, and the loser's row dimmed. Scores are the
+  aired score: in call mode a gain waits off air until the operator names it or its hold runs out.
+- **Score to Break.** Basketball's scene with the dual score and `wrestling.statusLine` (`After 149`,
+  `157 2nd`, `Final`).
+- **Bout matchup.** Both wrestlers at a weight with rank (blank when unranked), record, class year and school,
+  and the dual score before that bout. It spans the action-safe width, so it takes the scorebug off air.
+- **Wrestler lower third.** One wrestler: weight class, rank, class year and the season line built from
+  `WRESTLER_SEASON_STATS` (`13-2 · 4 FALLS · 2 TECH FALLS · 3 MAJORS`, only the stats that hold).
+- **Bout result.** The winner, the result split into its type and detail (`DEC`, `8-5`), the team points, the
+  loser, and the dual score after that bout. It refuses to bind until an operator confirms the result.
+- **Dual scorecard.** Ten rows in weight order with the start weight marked. `auto` shows the probable lineups
+  before the first bout, the results so far and the bout on the mat during the dual, and the final after it.
+
+The basketball entries that read no basketball state (the slates, talent, staff and team lower thirds, the
+matchup locators, Burning Question, Coming Up Next) have `sport: null`, so a dual's show offers
+them too.
+
+## Building and shipping
+
+```sh
+bun graphics/wrestling-v2/generate_bout_scorebug.ts    # rewrite one scene from its generator
+rive . --verify
+bun run codegen                                         # scenes.gen.ts for both packages
+bun test graphics/wrestling-v2                          # the golden test
+bun run riv:build                                       # signed build/riv/<scene>.riv for every package
+```

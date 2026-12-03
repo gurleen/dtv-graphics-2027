@@ -5,7 +5,7 @@
  * per-graphic code.
  */
 
-import type { EpochMs, GameLive, GameView, Show, Sponsor, Sport, Talent, Url, World } from '@dtv/domain';
+import { type EpochMs, type GameLive, type GameView, PROGRAMS, type Show, type Sponsor, type Sport, type Talent, type Url, type World } from '@dtv/domain';
 import type { z } from 'zod';
 import type { AnimationName, Bound, FlatName, InternalNumberProp, SceneFacts } from './scene';
 
@@ -57,6 +57,7 @@ export interface MotionMediaOverlay<Still extends string, P extends z.ZodType> {
 export interface GraphicEntry<I extends string, F extends SceneFacts, P extends z.ZodType> {
   readonly id: I;
   readonly name: string;
+  /** The sport whose games offer it, or null for a graphic any game can play: a slate, the talent, a team. */
   readonly sport: Sport | null;
   readonly scene: F;
   readonly layer: LayerId;
@@ -108,3 +109,12 @@ export type Registry = Readonly<Record<string, AnyGraphic>>;
 
 /** Look entries up here, never by indexing: an id from outside such as `constructor` must miss, not find Object.prototype's. */
 export const entryOf = (registry: Registry, id: string): AnyGraphic | undefined => (Object.hasOwn(registry, id) ? registry[id] : undefined);
+
+/** The sport of the show's game, or undefined when no game is active. */
+export const sportOf = (context: Pick<ShowContext, 'game'>): Sport | undefined => (context.game ? PROGRAMS[context.game.program].sport : undefined);
+
+/** Whether a show for a game of `sport` offers a graphic: its own sport's and those for any sport. With no game, every one. */
+export const offers = (entry: Pick<AnyGraphic, 'sport'>, sport: Sport | undefined): boolean => sport === undefined || entry.sport === null || entry.sport === sport;
+
+/** The graphics a show for a game of `sport` offers, in registry order: what a picker lists. */
+export const graphicsFor = (registry: Registry, sport: Sport | undefined): AnyGraphic[] => Object.values(registry).filter((entry) => offers(entry, sport));

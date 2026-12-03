@@ -2,7 +2,7 @@ import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { requireBasketball, requireGame } from './shared';
+import { requireBasketball, requireBasketballGame } from './shared';
 
 const { bugPeriod, formatGameClock, formatShotClock, remainingAt, shotClockAt } = basketball;
 
@@ -19,7 +19,7 @@ export const scorebug = defineGraphic({
   free: () => ({}),
   label: () => 'Scorebug',
   bind(_params, context) {
-    const { sides, program } = requireGame(context);
+    const { sides, program } = requireBasketballGame(context);
     const live = requireBasketball(context);
     const shot = shotClockAt(live, context.now);
     const { away, home } = sides;

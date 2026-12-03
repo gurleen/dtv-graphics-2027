@@ -65,6 +65,12 @@ test('every graphic’s params fit the generic form, with a picker for each id',
     'basketball-v2/talent-lower-third-single': ['talents: talent x1'],
     'basketball-v2/talent-lower-third-triple': ['talents: talent x3'],
     'basketball-v2/team-lower-third': ['team: team'],
+    'wrestling-v2/bout-scorebug': [],
+    'wrestling-v2/score-to-break': [],
+    'wrestling-v2/bout-matchup': [],
+    'wrestling-v2/wrestler-lower-third': ['player: player'],
+    'wrestling-v2/bout-result': [],
+    'wrestling-v2/dual-scorecard': [],
   });
 });
 

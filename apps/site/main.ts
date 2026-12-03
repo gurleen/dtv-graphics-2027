@@ -11,7 +11,7 @@ import { GRAPHICS } from '@dtv/graphics';
 import { type AnyGraphic, createLocalShow, type LocalShow } from '@dtv/playout';
 import { createRenderer } from '@dtv/renderer';
 import { mountForm } from './form';
-import type { SiteWorld } from './world';
+import { type SiteWorld, siteSportOf } from './world';
 
 const element = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -30,7 +30,7 @@ const scorebugInput = element<HTMLInputElement>('scorebug');
 const backdrop = element<HTMLSelectElement>('backdrop');
 
 const world = (await (await fetch('/world.json')).json()) as SiteWorld;
-const rundown = world.snapshot.entities.show.find((show) => show.id === world.gameId)!.rundown;
+const gameOf = (entry: AnyGraphic) => world.games[siteSportOf(entry)];
 
 const SECTIONS = [
   { site: 'scorebug', title: 'Scorebug' },
@@ -39,8 +39,12 @@ const SECTIONS = [
 ] as const;
 
 const entries = SECTIONS.flatMap(({ site }) => Object.values(GRAPHICS).filter((entry) => entry.site === site).sort((a, b) => a.name.localeCompare(b.name)));
-const scorebugEntry = Object.values(GRAPHICS).find((entry) => entry.site === 'scorebug');
-const cueOf = (entry: AnyGraphic) => rundown.find((cue) => cue.graphic === entry.id)!;
+/** The scorebug a graphic beside the scorebug is shown with: the one of its demo game's sport. */
+const scorebugOf = (entry: AnyGraphic) => Object.values(GRAPHICS).find((each) => each.site === 'scorebug' && siteSportOf(each) === siteSportOf(entry));
+const cueOf = (entry: AnyGraphic) => {
+  const { gameId } = gameOf(entry);
+  return world.snapshot.entities.show.find((show) => show.id === gameId)!.rundown.find((cue) => cue.graphic === entry.id)!;
+};
 
 /** The sponsors that present a graphic here, with the graphics each presents. */
 const sponsors = world.snapshot.entities.sponsor.flatMap((sponsor) => {
@@ -137,7 +141,7 @@ const air = (show: LocalShow, entry: AnyGraphic) => show.command({ type: 'air', 
 
 const select = (entry: AnyGraphic) => {
   selection?.dispose();
-  const show = createLocalShow({ registry: GRAPHICS, ...world });
+  const show = createLocalShow({ registry: GRAPHICS, snapshot: world.snapshot, ...gameOf(entry), now: world.now });
   const renderer = createRenderer({
     host: stage,
     registry: GRAPHICS,
@@ -179,9 +183,9 @@ const select = (entry: AnyGraphic) => {
   }
   status.textContent = '';
   formError.textContent = '';
-  const beside = entry.site === 'with-scorebug' && scorebugEntry !== undefined;
-  scorebugToggle.hidden = !beside;
-  if (beside && scorebugInput.checked) air(show, scorebugEntry);
+  const scorebugEntry = entry.site === 'with-scorebug' ? scorebugOf(entry) : undefined;
+  scorebugToggle.hidden = !scorebugEntry;
+  if (scorebugEntry && scorebugInput.checked) air(show, scorebugEntry);
   air(show, entry);
   renderControls();
 };
@@ -202,7 +206,7 @@ const idFromHash = (hash: string) => {
 
 const routeFromHash = () => {
   const id = idFromHash(location.hash);
-  const entry = entries.find((candidate) => candidate.id === id) ?? scorebugEntry ?? entries[0];
+  const entry = entries.find((candidate) => candidate.id === id) ?? entries.find((candidate) => candidate.site === 'scorebug') ?? entries[0];
   if (entry && location.hash !== `#${entry.id}` && id === entry.id) history.replaceState(null, '', `#${entry.id}`);
   if (!entry) status.textContent = 'No graphics have been built.';
   else if (entry !== selection?.entry) select(entry);
@@ -226,6 +230,7 @@ backdrop.onchange = () => {
   stage.dataset.backdrop = backdrop.value;
 };
 scorebugInput.onchange = () => {
+  const scorebugEntry = selection && selection.entry.site === 'with-scorebug' ? scorebugOf(selection.entry) : undefined;
   if (!selection || !scorebugEntry) return;
   const { show } = selection;
   if (scorebugInput.checked) return void air(show, scorebugEntry);

@@ -23,7 +23,7 @@ const s = await session('rail-plays');
 await s.run(async () => {
   const alex = await s.operator('alex');
   const rundown = alex.getByRole('grid', { name: 'Rundown cues' }).getByRole('row');
-  const activate = alex.getByRole('button', { name: 'Activate' }).first();
+  const activate = alex.locator('.show-list li', { hasText: 'Saint Joseph' }).getByRole('button', { name: 'Activate' });
   await Promise.race([activate.waitFor(), rundown.first().waitFor()]);
   if (await activate.isVisible()) await activate.click();
   await rundown.first().waitFor();

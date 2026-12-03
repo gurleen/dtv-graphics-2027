@@ -5,11 +5,12 @@
  * feed's own period returns. Everything else a live data feed changes.
  */
 
-import { basketball, type GameView, type Side } from '@dtv/domain';
+import { basketball, type GameView, isProgramOf, type Side } from '@dtv/domain';
 import { useEffect, useState } from 'react';
 import { Button, ListBox, ListBoxItem, Popover, Select, SelectValue } from 'react-aria-components';
 import { reasonOf, useCommands } from '../app/commands';
 import { useController } from '../app/context';
+import { WrestlingScoreBar } from '../wrestling/scorebar';
 
 /** The time now, every tenth of a second while `ticking`. */
 function useNow(ticking: boolean): number {
@@ -129,6 +130,7 @@ function PeriodSelect(props: { readonly game: GameView; readonly live: basketbal
 export function ScoreBar(props: { readonly game: GameView | undefined; readonly live: basketball.BasketballLive | null }) {
   const { game, live } = props;
   const now = useNow(!!live && (live.clock.running || !!live.shotClock?.running));
+  if (game && isProgramOf(game.program, 'wrestling')) return <WrestlingScoreBar game={game} />;
   if (!game || !live) {
     return <footer className="scorebar empty">Waiting for the game…</footer>;
   }

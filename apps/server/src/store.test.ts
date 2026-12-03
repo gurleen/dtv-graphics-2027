@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { type Db, loadLive, migrate, openDb, seed } from '@dtv/db';
-import { type basketball, CueId, type EditBatch, GameApplyInput, GameId, GraphicId, PlayerId, Revision, type SdvRow, type SdvSources, SeasonId, SourceId, TeamId } from '@dtv/domain';
+import { type basketball, CueId, type EditBatch, GameApplyInput, GameId, type GameLive, GraphicId, PlayerId, Revision, type SdvRow, type SdvSources, SeasonId, SourceId, TeamId, wrestling } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import { CommandId, OperatorId, type OutputFrame, type Registry, type ShowCommand } from '@dtv/playout';
 import type { SdvFetcher } from '@dtv/sportsdataverse';
@@ -360,6 +360,82 @@ describe('live', () => {
     await flush();
     await stream.stop();
     expect(stream.values.map((live) => live.sport === 'basketball' && live.score.home)).toEqual([72, 74]);
+  });
+});
+
+describe('a wrestling dual', () => {
+  const DUAL = GameId.parse('2026-27/2026-12-05/lehigh-wr.at.drexel-wr');
+  const KESSLER = PlayerId.parse('lehigh-wr@2026-27/kessler-cole');
+  const ALLSPORT = SourceId.parse('allsport');
+  const dual = (source: string, ...commands: wrestling.WrestlingCommand[]) => GameApplyInput.parse({ sport: 'wrestling', gameId: DUAL, source, commands });
+  const asDual = (live: GameLive | undefined) => (live?.sport === 'wrestling' ? live : undefined) ?? (() => { throw new Error('no wrestling live state'); })();
+  /** The 157 bout on the mat, the score handed to AllSport, in the seed's call mode. */
+  const onTheMat = (store: Store) => {
+    const result = store.applyGame('alex', dual('operator', { type: 'current', weight: '157' }, { type: 'authority', group: 'score', source: ALLSPORT }));
+    if (!result.ok) throw new Error(result.reason);
+  };
+
+  test('the seed gives the dual its lineup from 133, and its wrestlers their weight, rank and season', () => {
+    const store = open();
+    const live = asDual(loadLive(db).get(DUAL));
+    expect(live.startWeight).toBe('133');
+    expect(live.bouts['157']).toMatchObject({ away: KESSLER, home: 'drexel-wr@2026-27/brooks-devin' });
+    expect(store.world().get('player', KESSLER)).toMatchObject({ weightClass: '157', rank: 4, jersey: '' });
+    expect(store.world().get('playerStats', KESSLER)?.stats).toMatchObject({ sport: 'wrestling', wins: 16, losses: 1 });
+  });
+
+  test('a feed score in call mode is held; a call airs it and the state survives a restart', () => {
+    const store = open();
+    onTheMat(store);
+    expect(store.applyGame('allsport', dual('allsport', { type: 'score', side: 'away', value: 3 }))).toMatchObject({ ok: true });
+    const held = asDual(loadLive(db).get(DUAL));
+    expect(wrestling.airedScore(held, '157', clock.now())).toEqual({ away: 0, home: 0 });
+    expect(store.applyGame('alex', dual('allsport', { type: 'release', side: 'away', at: clock.now(), call: 'takedown' }))).toEqual({ ok: false, reason: 'not-authority', group: 'operator' });
+    store.applyGame('alex', dual('operator', { type: 'release', side: 'away', at: clock.now(), call: 'takedown' }));
+    store.close();
+    const after = asDual(loadLive(db).get(DUAL));
+    expect(wrestling.airedScore(after, '157', clock.now())).toEqual({ away: 3, home: 0 });
+    expect(after.lastAired).toMatchObject({ side: 'away', points: 3, call: 'takedown' });
+  });
+
+  test('a held change airs by itself when its hold runs out: the store wakes then, after a restart too', () => {
+    const store = open();
+    onTheMat(store);
+    const at = clock.now();
+    store.applyGame('allsport', dual('allsport', { type: 'score', side: 'home', value: 2 }));
+    store.close();
+    const reopened = open();
+    expect(clock.fireNext()).toBe(true);
+    expect(clock.now()).toBe(at + wrestling.DEFAULT_HOLD_MS);
+    const live = asDual(loadLive(db).get(DUAL));
+    expect(wrestling.airedScore(live, '157', clock.now())).toEqual({ away: 0, home: 2 });
+    expect(wrestling.lastAiredAt(live, clock.now())).toMatchObject({ side: 'home', points: 2, call: null, at: at + wrestling.DEFAULT_HOLD_MS });
+    reopened.close();
+  });
+
+  test('a result is confirmed by the operator and counts toward the dual score; a lineup outside the teams is NOT_IN_GAME', () => {
+    const store = open();
+    const result: wrestling.Result = { type: 'decision', winner: 'away', score: { away: 8, home: 5 } };
+    expect(store.applyGame('alex', dual('operator', { type: 'result', weight: '157', result }))).toMatchObject({ ok: true });
+    expect(wrestling.dualScore(asDual(loadLive(db).get(DUAL)))).toEqual({ away: 3, home: 0 });
+    const shooter = PlayerId.parse('drexel-mbb@2026-27/reed-josh');
+    expect(store.applyGame('alex', dual('operator', { type: 'lineup', weight: '157', side: 'home', player: shooter }))).toEqual({ ok: false, reason: 'not-in-game', player: shooter });
+    expect(store.applyGame('alex', dual('operator', { type: 'lineup', weight: '157', side: 'home', player: KESSLER }))).toEqual({ ok: false, reason: 'not-in-game', player: KESSLER });
+  });
+
+  test('basketball commands for the dual are NO_GAME', () => {
+    const store = open();
+    expect(store.applyGame('alex', { ...game('operator', { type: 'score', side: 'home', value: 1 }), gameId: DUAL })).toEqual({ ok: false, reason: 'no-game' });
+  });
+
+  test('an operator-typed rank is a manual edit: it locks, and the seed run again leaves it', async () => {
+    const store = open();
+    const kessler = store.world().get('player', KESSLER)!;
+    expect(store.applyEdits('alex', { origin: 'manual', basis: store.world().revision, edits: [{ op: 'put', kind: 'player', value: { ...kessler, rank: 2 } }] })).toMatchObject({ ok: true });
+    expect(store.world().locked('player', KESSLER)).toContain('rank');
+    store.close();
+    await seed(db, { dir: SEED, at: 1 });
+    expect(open().world().get('player', KESSLER)?.rank).toBe(2);
   });
 });
 

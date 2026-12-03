@@ -5,7 +5,7 @@
  */
 
 import { connect, FEED_EVENTS, untilAnswered, watch } from '@dtv/api';
-import { basketball, GameId, indexWorld, PROGRAMS, resolveGame, SIDES, SourceId, type World } from '@dtv/domain';
+import { basketball, GameId, indexWorld, isProgramOf, PROGRAMS, resolveGame, SIDES, SourceId, type World } from '@dtv/domain';
 import { readFile } from 'node:fs/promises';
 import { unwatchFile, watchFile } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -57,7 +57,7 @@ await firstWorld.promise;
 
 const view = resolveGame(world!, gameId);
 if (!view) fail(`game ${gameId} is not in the server's data`);
-if (PROGRAMS[view.program].sport !== 'basketball') fail(`game ${gameId} is ${PROGRAMS[view.program].sport}, not basketball`);
+const program = isProgramOf(view.program, 'basketball') ? view.program : fail(`game ${gameId} is ${PROGRAMS[view.program].sport}, not basketball`);
 
 /** Hands the groups to `to`; with `from`, only the groups `from` still holds. */
 const hand = (to: SourceId, from?: SourceId) =>
@@ -118,7 +118,7 @@ async function pushOnce() {
     away: new Map(world.roster(game.awayTeamId, game.seasonId).map((player) => [player.jersey, player.id])),
     home: new Map(world.roster(game.homeTeamId, game.seasonId).map((player) => [player.jersey, player.id])),
   };
-  const { commands, unmatched } = commandsFor(parsed, rosters, view!.program);
+  const { commands, unmatched } = commandsFor(parsed, rosters, program);
   for (const player of unmatched.filter((name) => !reported.has(name))) {
     reported.add(player);
     log(`not on the roster, skipped: ${player}`);

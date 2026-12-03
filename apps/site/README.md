@@ -29,7 +29,7 @@ deliberately.
 
 ```
 index.html, app.js, style.css   the viewer
-world.json                      the World snapshot, the demo game's live state, and a show with one cue per graphic
+world.json                      the World snapshot and a demo game per sport, each with its live state and a show with one cue per graphic it plays
 riv/<scene>.riv                 the signed scenes
 assets/images/                  the images graphics bind and the sponsors' logos
 assets/remote/                  team logos fetched from images.dragonstv.io at build time

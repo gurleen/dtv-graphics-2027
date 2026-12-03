@@ -4,7 +4,7 @@
  */
 
 import { type GameId, GraphicId, matchupLabel, type Revision, sameJson } from '@dtv/domain';
-import { entryOf, type LayerId, type Registry, type ShowContext } from './graphic';
+import { entryOf, graphicsFor, type LayerId, type Registry, type ShowContext, sportOf } from './graphic';
 import { bindValues } from './project';
 import { type Bus, type CueRef, type OperatorId, previewOf, resolveCue, type ShowState, type SlotId } from './show';
 
@@ -69,7 +69,7 @@ export function viewShow(input: {
     }
   };
 
-  const free = Object.values(registry).flatMap((entry) => {
+  const free = graphicsFor(registry, sportOf(context)).flatMap((entry) => {
     if (!entry.free || entry.free(context) === null) return [];
     const graphic = GraphicId.parse(entry.id);
     return [view({ kind: 'free', graphic }, { graphic, label: entry.name })];

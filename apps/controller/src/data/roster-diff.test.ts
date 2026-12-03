@@ -6,7 +6,7 @@ const team = TeamId.parse('drexel-mbb');
 const season = SeasonId.parse('2026-27');
 
 const player = (slug: string, jersey: string, firstName: string, lastName: string, extra: object = {}) =>
-  ({ id: `drexel-mbb@2026-27/${slug}`, teamId: team, seasonId: season, firstName, lastName, jersey, position: 'G', classYear: null, redshirt: false, hometown: null, headshot: null, motionHeadshot: null, sourceKey: null, ...extra }) as EntityOf<'player'>;
+  ({ id: `drexel-mbb@2026-27/${slug}`, teamId: team, seasonId: season, firstName, lastName, jersey, position: 'G', classYear: null, redshirt: false, hometown: null, headshot: null, motionHeadshot: null, sourceKey: null, weightClass: null, rank: null, ...extra }) as EntityOf<'player'>;
 
 const snapshot = emptySnapshot();
 const world = indexWorld({

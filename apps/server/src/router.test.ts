@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { type Connection, connect, first } from '@dtv/api';
 import { type Db, migrate, openDb, seed } from '@dtv/db';
-import { GameId } from '@dtv/domain';
+import { GameId, SourceId } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import { OperatorId, type Registry } from '@dtv/playout';
 import { createFeedSupervisor } from './feed-supervisor';
@@ -109,4 +109,14 @@ test('the AllSport feed lists ports, refuses a missing device or game, and a dif
   const restarted = await api.tools.allsport.start({ port, game, score: false });
   expect(restarted).toMatchObject({ state: 'running', score: false });
   expect(await api.tools.allsport.stop()).toMatchObject({ state: 'stopped', port, game, score: false });
+});
+
+test('a wrestling dual takes wrestling commands over the socket; a call that does not parse or names the wrong sport is refused', async () => {
+  const { api } = client;
+  const gameId = GameId.parse('2026-27/2026-12-05/lehigh-wr.at.drexel-wr');
+  const source = SourceId.parse('operator');
+  const { live } = await api.game.apply({ sport: 'wrestling', gameId, source, commands: [{ type: 'current', weight: '157' }, { type: 'scoringMode', mode: 'direct' }, { type: 'score', side: 'home', value: 2 }] });
+  expect(live.sport === 'wrestling' && live.bouts['157'].score).toEqual({ away: 0, home: 2 });
+  await expect(api.game.apply({ sport: 'wrestling', gameId, source, commands: [{ type: 'current', weight: '156' as never }] })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+  await expect(api.game.apply({ sport: 'basketball', gameId, source, commands: [{ type: 'score', side: 'home', value: 2 }] })).rejects.toMatchObject({ code: 'NO_GAME' });
 });

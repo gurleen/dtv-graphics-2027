@@ -12,6 +12,32 @@
     "school": [
       { "id": "saint-josephs", "abbreviation": "SJU" }
     ],
+    "team": [
+      {"id": "drexel-wr", "schoolId": "drexel", "program": "wr"},
+      {"id": "lehigh-wr", "schoolId": "lehigh", "program": "wr"}
+    ],
+    "player": [
+      {"id": "lehigh-wr@2026-27/dela-cruz-mateo", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Mateo", "lastName": "Dela Cruz", "jersey": "", "weightClass": "125", "rank": null, "sourceKey": "placeholder:lehigh-wr@2026-27/dela-cruz-mateo"},
+      {"id": "drexel-wr@2026-27/okafor-chidi", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Chidi", "lastName": "Okafor", "jersey": "", "weightClass": "125", "rank": 18, "sourceKey": "placeholder:drexel-wr@2026-27/okafor-chidi"},
+      {"id": "lehigh-wr@2026-27/brandt-luke", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Luke", "lastName": "Brandt", "jersey": "", "weightClass": "133", "rank": 9, "sourceKey": "placeholder:lehigh-wr@2026-27/brandt-luke"},
+      {"id": "drexel-wr@2026-27/whitlock-owen", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Owen", "lastName": "Whitlock", "jersey": "", "weightClass": "133", "rank": null, "sourceKey": "placeholder:drexel-wr@2026-27/whitlock-owen"},
+      {"id": "lehigh-wr@2026-27/maddox-jace", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Jace", "lastName": "Maddox", "jersey": "", "weightClass": "141", "rank": null, "sourceKey": "placeholder:lehigh-wr@2026-27/maddox-jace"},
+      {"id": "drexel-wr@2026-27/rivera-nico", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Nico", "lastName": "Rivera", "jersey": "", "weightClass": "141", "rank": 22, "sourceKey": "placeholder:drexel-wr@2026-27/rivera-nico"},
+      {"id": "lehigh-wr@2026-27/pruitt-caleb", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Caleb", "lastName": "Pruitt", "jersey": "", "weightClass": "149", "rank": null, "sourceKey": "placeholder:lehigh-wr@2026-27/pruitt-caleb"},
+      {"id": "drexel-wr@2026-27/hartman-ryan", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Ryan", "lastName": "Hartman", "jersey": "", "weightClass": "149", "rank": null, "sourceKey": "placeholder:drexel-wr@2026-27/hartman-ryan"},
+      {"id": "lehigh-wr@2026-27/kessler-cole", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Cole", "lastName": "Kessler", "jersey": "", "weightClass": "157", "rank": 4, "sourceKey": "placeholder:lehigh-wr@2026-27/kessler-cole"},
+      {"id": "drexel-wr@2026-27/brooks-devin", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Devin", "lastName": "Brooks", "jersey": "", "weightClass": "157", "rank": 11, "sourceKey": "placeholder:drexel-wr@2026-27/brooks-devin"},
+      {"id": "lehigh-wr@2026-27/voss-erik", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Erik", "lastName": "Voss", "jersey": "", "weightClass": "165", "rank": null, "sourceKey": "placeholder:lehigh-wr@2026-27/voss-erik"},
+      {"id": "drexel-wr@2026-27/santoro-marco", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Marco", "lastName": "Santoro", "jersey": "", "weightClass": "165", "rank": null, "sourceKey": "placeholder:drexel-wr@2026-27/santoro-marco"},
+      {"id": "lehigh-wr@2026-27/halloran-sean", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Sean", "lastName": "Halloran", "jersey": "", "weightClass": "174", "rank": 14, "sourceKey": "placeholder:lehigh-wr@2026-27/halloran-sean"},
+      {"id": "drexel-wr@2026-27/adeyemi-tobi", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Tobi", "lastName": "Adeyemi", "jersey": "", "weightClass": "174", "rank": null, "sourceKey": "placeholder:drexel-wr@2026-27/adeyemi-tobi"},
+      {"id": "lehigh-wr@2026-27/lindqvist-anders", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Anders", "lastName": "Lindqvist", "jersey": "", "weightClass": "184", "rank": null, "sourceKey": "placeholder:lehigh-wr@2026-27/lindqvist-anders"},
+      {"id": "drexel-wr@2026-27/grant-isaiah", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Isaiah", "lastName": "Grant", "jersey": "", "weightClass": "184", "rank": 7, "sourceKey": "placeholder:drexel-wr@2026-27/grant-isaiah"},
+      {"id": "lehigh-wr@2026-27/colburn-wyatt", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Wyatt", "lastName": "Colburn", "jersey": "", "weightClass": "197", "rank": null, "sourceKey": "placeholder:lehigh-wr@2026-27/colburn-wyatt"},
+      {"id": "drexel-wr@2026-27/feld-eli", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Eli", "lastName": "Feld", "jersey": "", "weightClass": "197", "rank": null, "sourceKey": "placeholder:drexel-wr@2026-27/feld-eli"},
+      {"id": "lehigh-wr@2026-27/dombrowski-adam", "teamId": "lehigh-wr", "seasonId": "2026-27", "firstName": "Adam", "lastName": "Dombrowski", "jersey": "", "weightClass": "285", "rank": 20, "sourceKey": "placeholder:lehigh-wr@2026-27/dombrowski-adam"},
+      {"id": "drexel-wr@2026-27/marsh-trey", "teamId": "drexel-wr", "seasonId": "2026-27", "firstName": "Trey", "lastName": "Marsh", "jersey": "", "weightClass": "285", "rank": null, "sourceKey": "placeholder:drexel-wr@2026-27/marsh-trey"}
+    ],
     "teamSeason": [
       {
         "id": "drexel-mbb@2026-27",
@@ -34,13 +60,35 @@
       { "id": "hampton-mbb@2025-26", "teamId": "hampton-mbb", "seasonId": "2025-26", "conferenceId": "caa", "rank": 10, "conference": { "wins": 7, "losses": 11 }, "overall": { "wins": 13, "losses": 19 }, "streak": "L2" },
       { "id": "elon-mbb@2025-26", "teamId": "elon-mbb", "seasonId": "2025-26", "conferenceId": "caa", "rank": 11, "conference": { "wins": 6, "losses": 12 }, "overall": { "wins": 14, "losses": 18 }, "streak": "L5" },
       { "id": "north-carolina-a-t-mbb@2025-26", "teamId": "north-carolina-a-t-mbb", "seasonId": "2025-26", "conferenceId": "caa", "rank": 12, "conference": { "wins": 4, "losses": 14 }, "overall": { "wins": 11, "losses": 19 }, "streak": "L4" },
-      { "id": "northeastern-mbb@2025-26", "teamId": "northeastern-mbb", "seasonId": "2025-26", "conferenceId": "caa", "rank": 13, "conference": { "wins": 2, "losses": 16 }, "overall": { "wins": 7, "losses": 24 }, "streak": "L1" }
+      { "id": "northeastern-mbb@2025-26", "teamId": "northeastern-mbb", "seasonId": "2025-26", "conferenceId": "caa", "rank": 13, "conference": { "wins": 2, "losses": 16 }, "overall": { "wins": 7, "losses": 24 }, "streak": "L1" },
+      {"id": "drexel-wr@2026-27", "teamId": "drexel-wr", "seasonId": "2026-27", "conferenceId": "eiwa", "overall": {"wins": 4, "losses": 3}, "conference": {"wins": 1, "losses": 1}},
+      {"id": "lehigh-wr@2026-27", "teamId": "lehigh-wr", "seasonId": "2026-27", "conferenceId": "eiwa", "overall": {"wins": 6, "losses": 1}, "conference": {"wins": 2, "losses": 0}}
     ],
     "playerStats": [
       {
         "id": "drexel-mbb@2026-27/reed-josh",
         "stats": { "sport": "basketball", "gp": 20, "totals": { "pts": 368, "reb": 144, "ast": 62, "fgm": 132, "fga": 274 } }
-      }
+      },
+      {"id": "lehigh-wr@2026-27/dela-cruz-mateo", "stats": {"sport": "wrestling", "wins": 9, "losses": 4, "falls": 2, "techFalls": 0, "majors": 1}},
+      {"id": "drexel-wr@2026-27/okafor-chidi", "stats": {"sport": "wrestling", "wins": 12, "losses": 3, "falls": 3, "techFalls": 1, "majors": 2}},
+      {"id": "lehigh-wr@2026-27/brandt-luke", "stats": {"sport": "wrestling", "wins": 14, "losses": 2, "falls": 4, "techFalls": 2, "majors": 3}},
+      {"id": "drexel-wr@2026-27/whitlock-owen", "stats": {"sport": "wrestling", "wins": 8, "losses": 6, "falls": 1, "techFalls": 0, "majors": 1}},
+      {"id": "lehigh-wr@2026-27/maddox-jace", "stats": {"sport": "wrestling", "wins": 10, "losses": 5, "falls": 2, "techFalls": 1, "majors": 2}},
+      {"id": "drexel-wr@2026-27/rivera-nico", "stats": {"sport": "wrestling", "wins": 11, "losses": 4, "falls": 3, "techFalls": 1, "majors": 1}},
+      {"id": "lehigh-wr@2026-27/pruitt-caleb", "stats": {"sport": "wrestling", "wins": 7, "losses": 7, "falls": 1, "techFalls": 0, "majors": 1}},
+      {"id": "drexel-wr@2026-27/hartman-ryan", "stats": {"sport": "wrestling", "wins": 9, "losses": 5, "falls": 2, "techFalls": 0, "majors": 2}},
+      {"id": "lehigh-wr@2026-27/kessler-cole", "stats": {"sport": "wrestling", "wins": 16, "losses": 1, "falls": 6, "techFalls": 3, "majors": 4}},
+      {"id": "drexel-wr@2026-27/brooks-devin", "stats": {"sport": "wrestling", "wins": 13, "losses": 2, "falls": 4, "techFalls": 2, "majors": 3}},
+      {"id": "lehigh-wr@2026-27/voss-erik", "stats": {"sport": "wrestling", "wins": 8, "losses": 5, "falls": 1, "techFalls": 1, "majors": 1}},
+      {"id": "drexel-wr@2026-27/santoro-marco", "stats": {"sport": "wrestling", "wins": 10, "losses": 4, "falls": 3, "techFalls": 0, "majors": 2}},
+      {"id": "lehigh-wr@2026-27/halloran-sean", "stats": {"sport": "wrestling", "wins": 12, "losses": 3, "falls": 4, "techFalls": 1, "majors": 3}},
+      {"id": "drexel-wr@2026-27/adeyemi-tobi", "stats": {"sport": "wrestling", "wins": 9, "losses": 6, "falls": 2, "techFalls": 1, "majors": 1}},
+      {"id": "lehigh-wr@2026-27/lindqvist-anders", "stats": {"sport": "wrestling", "wins": 6, "losses": 8, "falls": 1, "techFalls": 0, "majors": 0}},
+      {"id": "drexel-wr@2026-27/grant-isaiah", "stats": {"sport": "wrestling", "wins": 15, "losses": 1, "falls": 7, "techFalls": 2, "majors": 3}},
+      {"id": "lehigh-wr@2026-27/colburn-wyatt", "stats": {"sport": "wrestling", "wins": 9, "losses": 5, "falls": 3, "techFalls": 0, "majors": 1}},
+      {"id": "drexel-wr@2026-27/feld-eli", "stats": {"sport": "wrestling", "wins": 7, "losses": 6, "falls": 1, "techFalls": 1, "majors": 0}},
+      {"id": "lehigh-wr@2026-27/dombrowski-adam", "stats": {"sport": "wrestling", "wins": 11, "losses": 3, "falls": 5, "techFalls": 0, "majors": 2}},
+      {"id": "drexel-wr@2026-27/marsh-trey", "stats": {"sport": "wrestling", "wins": 10, "losses": 5, "falls": 4, "techFalls": 0, "majors": 1}}
     ],
     "staff": [
       { "id": "drexel-mbb@2026-27/spiker-zach", "teamId": "drexel-mbb", "seasonId": "2026-27", "firstName": "Zach", "lastName": "Spiker", "title": "Head Coach", "detail": "11th season" },
@@ -116,7 +164,8 @@
         "startsAt": "2026-11-08T19:00:00-05:00",
         "conferenceGame": false,
         "title": "College Basketball"
-      }
+      },
+      {"id": "2026-27/2026-12-05/lehigh-wr.at.drexel-wr", "seasonId": "2026-27", "program": "wr", "awayTeamId": "lehigh-wr", "homeTeamId": "drexel-wr", "venueId": "daskalakis-athletic-center", "startsAt": "2026-12-05T19:00:00-05:00", "conferenceGame": true, "title": "College Wrestling"}
     ],
     "show": [
       {
@@ -212,6 +261,7 @@
         "drexel-mbb@2026-27/reed-josh": { "pts": 18, "reb": 7, "ast": 4, "tpm": 3, "tpa": 5 }
       },
       "authority": { "clock": "operator", "score": "operator", "stats": "operator" }
-    }
+    },
+    {"sport": "wrestling", "gameId": "2026-27/2026-12-05/lehigh-wr.at.drexel-wr", "phase": "pregame", "startWeight": "133", "current": null, "bouts": {"125": {"away": "lehigh-wr@2026-27/dela-cruz-mateo", "home": "drexel-wr@2026-27/okafor-chidi", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "133": {"away": "lehigh-wr@2026-27/brandt-luke", "home": "drexel-wr@2026-27/whitlock-owen", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "141": {"away": "lehigh-wr@2026-27/maddox-jace", "home": "drexel-wr@2026-27/rivera-nico", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "149": {"away": "lehigh-wr@2026-27/pruitt-caleb", "home": "drexel-wr@2026-27/hartman-ryan", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "157": {"away": "lehigh-wr@2026-27/kessler-cole", "home": "drexel-wr@2026-27/brooks-devin", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "165": {"away": "lehigh-wr@2026-27/voss-erik", "home": "drexel-wr@2026-27/santoro-marco", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "174": {"away": "lehigh-wr@2026-27/halloran-sean", "home": "drexel-wr@2026-27/adeyemi-tobi", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "184": {"away": "lehigh-wr@2026-27/lindqvist-anders", "home": "drexel-wr@2026-27/grant-isaiah", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "197": {"away": "lehigh-wr@2026-27/colburn-wyatt", "home": "drexel-wr@2026-27/feld-eli", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "285": {"away": "lehigh-wr@2026-27/dombrowski-adam", "home": "drexel-wr@2026-27/marsh-trey", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}}, "period": 1, "clock": {"running": false, "remainingMs": 180000}, "redSide": "away", "scoring": {"mode": "call", "holdMs": 5000}, "deductions": {"away": 0, "home": 0}, "lastAired": null, "authority": {"clock": "operator", "score": "operator", "riding": "operator"}}
   ]
 }

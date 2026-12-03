@@ -1,0 +1,438 @@
+/* The wrestling console: the lineup, the bout on the mat and the monitor rail, side by side. */
+
+.wrestling-page {
+  display: grid;
+  grid-template-columns: minmax(400px, 1fr) minmax(0, 1.15fr) var(--rail);
+  grid-template-areas: 'lineup bout rail';
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-4);
+}
+
+.wrestling-page .panel {
+  overflow: auto;
+}
+
+.wrestling-page .lineup-column {
+  grid-area: lineup;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.wrestling-page .lineup {
+  flex: none;
+}
+
+.wrestling-page .graphics {
+  flex: 1;
+  min-height: 0;
+}
+
+.wrestling-page .bout {
+  grid-area: bout;
+}
+
+.wrestling-page .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.wrestling-page .row.rule,
+.wrestling-page .lineup-foot {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.wrestling-page .spacer {
+  flex: 1;
+}
+
+.wrestling-page .inline-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.wrestling-page .inline-select .select-button {
+  min-width: 72px;
+  color: var(--text);
+}
+
+.wrestling-page .inline-select .select-button.short {
+  min-width: 56px;
+}
+
+.wrestling-page .tag.holder {
+  background: var(--panel-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.wrestling-page .tag.point {
+  background: var(--pvw);
+}
+
+/* Segmented toggles */
+
+.segmented {
+  display: inline-flex;
+}
+
+.segment {
+  height: var(--row);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--border-strong);
+  background: var(--panel-raised);
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.segment + .segment {
+  border-left: 0;
+}
+
+.segment:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.segment:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.segment[data-selected] {
+  background: var(--selected);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--focus);
+}
+
+.segment[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.segment[data-focus-visible] {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* Lineup */
+
+.lineup-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lineup-head,
+.lineup-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 34px minmax(0, 1fr) 34px 64px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.lineup-head {
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.lineup-head .head-weight {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.lineup-head .result,
+.lineup-row .result {
+  text-align: right;
+}
+
+.lineup-row {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--panel-raised);
+}
+
+.lineup-row[data-free] {
+  cursor: pointer;
+}
+
+.lineup-row[data-free]:hover {
+  border-color: var(--border-strong);
+}
+
+.lineup-row[data-current] {
+  border-color: var(--pvw);
+}
+
+.lineup-row[data-done] {
+  opacity: 0.6;
+}
+
+.lineup-row .result {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.weight-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: inherit;
+}
+
+.weight-button .ord {
+  width: 2ch;
+  color: var(--text-faint);
+  text-align: right;
+}
+
+.weight-button .wt {
+  font-weight: 600;
+}
+
+.weight-button[data-focus-visible] {
+  outline: 2px solid var(--focus);
+}
+
+.picker-button {
+  width: 100%;
+  height: 24px;
+  padding: 0 var(--space-3);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.picker-button[data-hovered],
+.picker-button[data-focus-visible] {
+  border-color: var(--border-strong);
+  background: var(--bg);
+}
+
+.rank-field input {
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+
+.rank-field input[data-focused] {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+}
+
+.rank-field[data-disabled] input {
+  opacity: 0.4;
+}
+
+.lineup-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.wrestling-page .remove {
+  margin: 0;
+  color: var(--remove);
+  font-size: var(--text-sm);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pips {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-right: var(--space-2);
+}
+
+.pips i {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-strong);
+}
+
+.pips i[data-on] {
+  background: var(--warn);
+}
+
+/* The bout */
+
+.bout .panel-header h2 {
+  margin: 0;
+}
+
+.bout-clock {
+  font-size: var(--text-lg);
+  color: var(--text);
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.side-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--band);
+  border-radius: var(--radius);
+  background: var(--panel-raised);
+}
+
+.side-card .who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+
+.side-card .tag.band {
+  background: var(--band);
+  color: #fff;
+}
+
+.side-card .num {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.side-card .num b {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.held-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--warn) 10%, var(--panel));
+}
+
+.held-card:not([data-first]) {
+  border-style: dashed;
+}
+
+.held-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.held-head b {
+  color: var(--warn);
+}
+
+.hold-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.hold-bar i {
+  display: block;
+  height: 100%;
+  background: var(--warn);
+  transition: width 100ms linear;
+}
+
+.result-row b {
+  font-family: var(--mono);
+}
+
+.fall-dialog {
+  padding: var(--space-4);
+  outline: none;
+}
+
+.fall-dialog .row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.time-field input {
+  width: 7ch;
+  font-family: var(--mono);
+}
+
+/* The rail's cues take its free height and scroll. */
+
+.wrestling-page .rail-cues {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  overflow: auto;
+}
+
+/* The show page's score bar for a dual */
+
+.scorebar .bout-score b {
+  font-size: var(--text-lg);
+}
+
+.scorebar .tag.held-count {
+  background: var(--panel-raised);
+  color: var(--text-muted);
+}
+
+.scorebar .tag.held-count[data-on] {
+  background: var(--warn);
+  color: var(--bg);
+}
+
+.wrestling-page .rail-cues .quick-row {
+  padding: var(--space-2) var(--space-4);
+}
+
+.wrestling-page .rail-cues .quick-value {
+  font-size: var(--text-sm);
+}

@@ -1,7 +1,7 @@
 import { SQLiteError } from 'bun:sqlite';
 import {
   type EditBatch, emptySnapshot, ENTITIES, type EntityKind, type EntityOf, type Game, GameLive, type GameId, Lock,
-  mergePut, parseEntity, PROGRAMS, Revision, SPORT_MODULES, type Writer, type WorldSnapshot,
+  initialLive, mergePut, parseEntity, Revision, type Writer, type WorldSnapshot,
 } from '@dtv/domain';
 import type { Db } from './db';
 
@@ -124,7 +124,7 @@ function deletedSince(db: Db, input: { readonly basis: number; readonly seq: num
 
 /** Every game has live state: the transaction that inserts a game inserts its sport's `initial` too. */
 function insertInitialLive(db: Db, game: Game, seq: number) {
-  const live = SPORT_MODULES[PROGRAMS[game.program].sport].initial(game.id, game.program);
+  const live = initialLive(game.id, game.program);
   db.sqlite.run('INSERT INTO live (game_id, doc, seq) VALUES (?, ?, ?) ON CONFLICT (game_id) DO NOTHING', [game.id, JSON.stringify(live), seq]);
 }
 

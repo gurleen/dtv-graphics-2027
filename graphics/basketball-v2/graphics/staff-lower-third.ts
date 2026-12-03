@@ -10,7 +10,7 @@ export const staffLowerThird = defineGraphic({
   params: z.object({ staff: StaffId }),
 })({
   name: 'Staff Lower Third',
-  sport: 'basketball',
+  sport: null,
   layer: 'lower',
   demo: { staff: 'drexel-mbb@2026-27/spiker-zach' },
   site: 'with-scorebug',

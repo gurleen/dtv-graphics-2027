@@ -26,7 +26,7 @@ await s.run(async () => {
   const alex = await s.operator('alex');
   // The six cues are the last rows of a 27-row rundown; at 900 high the last two sit below the grid's fold and a click does not select them.
   await alex.setViewportSize({ width: 1440, height: 1200 });
-  const activate = alex.getByRole('button', { name: 'Activate' }).first();
+  const activate = alex.locator('.show-list li', { hasText: 'Saint Joseph' }).getByRole('button', { name: 'Activate' });
   const rows = alex.getByRole('grid', { name: 'Rundown cues' }).getByRole('row');
   await Promise.race([activate.waitFor(), rows.first().waitFor()]);
   if (await activate.isVisible()) await activate.click();

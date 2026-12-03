@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// Renders the settled on-air frame of every basketball-v2 scene and compares two
+// Renders the settled on-air frame of every scene in every graphics package and compares two
 // such captures, so a change to the repo can prove it left every pixel alone.
 //
 //   bun scripts/baseline.ts capture <outDir>      one <scene-file-stem>.png per scene
@@ -13,7 +13,7 @@ import { mkdir, readdir } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dir, "..");
-const SCENES_DIR = join(ROOT, "graphics/basketball-v2");
+const PACKAGES = ["graphics/basketball-v2", "graphics/wrestling-v2"];
 const CONCURRENCY = 4;
 const ATTEMPTS = 3;
 const ADVANCE = 180;
@@ -38,14 +38,16 @@ async function renderScene(artboard: string, outFile: string): Promise<string | 
 async function capture(outDir: string) {
   const out = resolve(outDir);
   await mkdir(out, { recursive: true });
-  const scenes = (await readdir(SCENES_DIR)).filter((f) => f.endsWith(".rml")).sort();
+  const scenes = (
+    await Promise.all(PACKAGES.map(async (dir) => (await readdir(join(ROOT, dir))).filter((f) => f.endsWith(".rml")).sort().map((f) => join(dir, f))))
+  ).flat();
   const queue = [...scenes];
   const failures: string[] = [];
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async () => {
       for (let scene = queue.shift(); scene !== undefined; scene = queue.shift()) {
         const stem = basename(scene, ".rml");
-        const text = await Bun.file(join(SCENES_DIR, scene)).text();
+        const text = await Bun.file(join(ROOT, scene)).text();
         const artboard = /<Artboard name="([^"]+)"/.exec(text)?.[1];
         if (!artboard) {
           failures.push(`${scene}: no <Artboard name="..."> found`);

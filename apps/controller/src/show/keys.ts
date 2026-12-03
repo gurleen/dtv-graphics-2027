@@ -63,7 +63,8 @@ export function keyAction(event: Pick<KeyboardEvent, 'code' | 'shiftKey'>): KeyA
 const TEXT_ENTRY = 'input:not([type="checkbox"]):not([type="radio"]):not([type="button"]), textarea, [contenteditable="true"]';
 const OVERLAY = '[role="dialog"], [role="listbox"], [role="menu"], .drag';
 
-const ignored = (target: EventTarget | null) => target instanceof Element && (target.matches(TEXT_ENTRY) || target.closest(OVERLAY) !== null);
+/** True while focus is in a text field, a dialog or an open list, where a page's keys must do nothing. */
+export const ignored = (target: EventTarget | null) => target instanceof Element && (target.matches(TEXT_ENTRY) || target.closest(OVERLAY) !== null);
 
 /** Runs `run` for each mapped key press, and `clearAllUp` when Clear All's keys are let go. */
 export function useKeys(handlers: { readonly run: (action: KeyAction) => void; readonly clearAllUp: () => void; readonly paused: boolean }) {

@@ -14,7 +14,7 @@ export const teamLowerThird = defineGraphic({
   params: z.object({ team: TeamId, body: Body.default({ kind: 'stats' }) }),
 })({
   name: 'Team Lower Third',
-  sport: 'basketball',
+  sport: null,
   layer: 'lower',
   demo: { team: 'drexel-mbb' },
   site: 'full-frame',

@@ -219,7 +219,7 @@ describe('integrity', () => {
 
 describe('live and show state', () => {
   const gameId = GameId.parse('2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb');
-  const live = { ...basketball.initialBasketball(gameId, 'mbb'), score: { away: 68, home: 72 } };
+  const live: basketball.BasketballLive = { ...basketball.initialBasketball(gameId, 'mbb'), score: { away: 68, home: 72 } };
 
   beforeEach(() => {
     const sjuMbb = Team.parse({ id: 'saint-josephs-mbb', schoolId: 'saint-josephs', program: 'mbb' });
@@ -238,7 +238,7 @@ describe('live and show state', () => {
     const first = commitLive(db, { actor: 'operator', at: 1, live, payload: { commands: [] } });
     commitLive(db, { actor: 'operator', at: 2, live: { ...live, score: { away: 68, home: 74 } }, payload: {} });
     expect(first).toBeGreaterThan(before);
-    expect(loadLive(db).get(gameId)?.score).toEqual({ away: 68, home: 74 });
+    expect((loadLive(db).get(gameId) as basketball.BasketballLive | undefined)?.score).toEqual({ away: 68, home: 74 });
     expect(revision()).toBe(before);
   });
 

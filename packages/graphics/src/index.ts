@@ -1,11 +1,12 @@
 /** Every graphic the system can play, from every sport package. Servers and pages import the list from here. */
 
 import { BASKETBALL_V2 } from '@dtv/basketball-v2';
+import { WRESTLING_V2 } from '@dtv/wrestling-v2';
 import { Cue } from '@dtv/domain';
 import { checkCue, type Overrides, type Registry } from '@dtv/playout';
 import type { z } from 'zod';
 
-export const GRAPHICS = { ...BASKETBALL_V2 } as const satisfies Registry;
+export const GRAPHICS = { ...BASKETBALL_V2, ...WRESTLING_V2 } as const satisfies Registry;
 
 export type GraphicKey = keyof typeof GRAPHICS;
 export type ParamsOf<K extends GraphicKey> = z.input<(typeof GRAPHICS)[K]['params']>;

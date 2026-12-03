@@ -6,7 +6,7 @@ This directory is the maintained list of what operators, OBS and stakeholders ca
 
 - The prerequisites in [../SKILL.md](../SKILL.md) are met: `bun install` is done, `rive whoami` names an account, and `bun run riv:build` has run since the last `.rml` change.
 - An instance runs from `.claude/skills/verify/scripts/dtv.sh up --port=8998` (or `8999`), and `dtv.sh doctor` passes.
-- The seed has one game, `Saint Joseph's at Drexel` (`2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb`). Its show, keyed by the same id, has 15 rundown cues and three crew members (Rob Brooks, Mike Tuberosa, Tessa Peloso). No game is active until someone presses `Activate`.
+- The seed has two games: basketball's `Saint Joseph's at Drexel` (`2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb`) and the wrestling dual `Lehigh at Drexel` (`2026-27/2026-12-05/lehigh-wr.at.drexel-wr`), which the picker lists first. The basketball game's show, keyed by the same id, has 15 rundown cues and three crew members (Rob Brooks, Mike Tuberosa, Tessa Peloso). No game is active until someone presses `Activate`.
 - Drexel is the home team for every default test.
 
 ## Driving conventions
@@ -38,5 +38,6 @@ Each feature file starts with an H1 and a paragraph on what the user sees. Then 
 - [Server restart recovery](./restart-recovery.md) covers the Reconnecting badge, program and show surviving a restart, and pages that do not reload.
 - [Frame comparison](./frame-comparison.md) covers every graphic on `/renderer` against the phase 0 captures.
 - [Score and clock](./score-and-clock.md) covers the score bar and its period dropdown, driving the game over `game.apply`, the shot clock at the buzzer, and the scripted tip-off-to-final game.
+- [Wrestling console](./wrestling-console.md) covers the dual's Scorebug page (lineup, start weight, ranks, call and direct scoring, keys, bands, riding time, results, next bout, its cue rows) and the Show page's dual score bar.
 - [Tools page](./tools.md) covers the StatCrew and AllSport tabs: starting and stopping a feed, its log, and the authority handback.
 - [Stakeholder site](./site.md) covers the static preview site built from the same renderer.

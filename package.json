@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "check": "tsc -p . && tsc -p tsconfig.browser.json && bun scripts/check_deps.ts && bun run codegen --check && bun test",
-    "codegen": "bun packages/playout/scripts/scene-codegen.ts graphics/basketball-v2",
+    "codegen": "bun packages/playout/scripts/scene-codegen.ts graphics/basketball-v2 graphics/wrestling-v2",
     "dev": "bun --watch apps/server/src/main.ts",
     "start": "bun apps/server/src/main.ts",
     "db:migrate": "bun packages/db/scripts/db.ts migrate",

@@ -1,0 +1,17 @@
+{
+  "name": "@dtv/wrestling-v2",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@dtv/basketball-v2": "workspace:*",
+    "@dtv/domain": "workspace:*",
+    "@dtv/playout": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@dtv/db": "workspace:*"
+  }
+}

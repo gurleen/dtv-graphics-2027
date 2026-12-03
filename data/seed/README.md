@@ -46,6 +46,7 @@ The values come from the generators and hand-written scenes in `graphics/basketb
 | The five sponsors and the graphics they present | Every scene that shows a sponsor |
 | Daskalakis Athletic Center, Philadelphia, PA | `matchup_locator.rml` |
 | The live state: 68-72, 13:59 in the 2nd half, shot clock 24, timeouts 3 and 4, home bonus and possession, both starting fives, both teams' halftime shooting, rebounds, assists and turnovers, Reed's line tonight | `basketball_scorebug.rml`, `generate_starting_five_lower_third.ts`, `halftime_statistics.rml`, `player_lower_third.rml` |
+| The Lehigh at Drexel wrestling dual (`lehigh-wr`, `drexel-wr`, both EIWA), its ten-weight lineup starting at 133, and twenty wrestlers with weight classes, ranks, records and season falls, tech falls and majors. Invented placeholders: names and ranks from the approved wireframe's `BOUTS`, the rest made up. Each wrestler's `sourceKey` starts `placeholder:` so a real roster import never matches one. | wrestling-v2 wireframe (`page.src.html`) |
 
 The games played (20) come from Drexel's 14-6 record, because the scenes give only averages. The date and time of the demo game are placeholders.
 

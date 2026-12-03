@@ -1,8 +1,8 @@
-import { basketball, Side, TalentId } from '@dtv/domain';
+import { basketball, isProgramOf, Side, TalentId } from '@dtv/domain';
 import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { fail, fullName, requireBasketball, requireGame } from './shared';
+import { fail, fullName, requireBasketball, requireBasketballGame, requireGame } from './shared';
 
 const InsightKind = z.enum(Object.keys(basketball.INSIGHTS) as [basketball.InsightKind, ...basketball.InsightKind[]]).meta({ labels: basketball.INSIGHTS });
 
@@ -34,7 +34,7 @@ function lineText(line: Line, context: BindContext): { title: string; subtitle: 
     case 'commentators':
       return { title: 'Commentators', subtitle: commentators(line.talents, context) };
     case 'insights': {
-      const { program, sides } = requireGame(context);
+      const { program, sides } = requireBasketballGame(context);
       const live = requireBasketball(context);
       const team = sides[line.side].school.shortName;
       if (live.shots.length === 0) fail('The game has no play by play yet');
@@ -76,7 +76,7 @@ export const scorebugSlider = defineGraphic({
   // An insights cue keeps the kinds that held and the shots there were when it was cued, so on air its times count up
   // and stop at the basket that ends them, and the line never gains or loses an insight.
   pin(params, context) {
-    if (params.kind !== 'insights' || context.live?.sport !== 'basketball' || !context.game) return params;
+    if (params.kind !== 'insights' || context.live?.sport !== 'basketball' || !context.game || !isProgramOf(context.game.program, 'basketball')) return params;
     const holding = basketball.insights(context.game.program, context.live, params.side, context.now).map((insight) => insight.kind);
     return { ...params, asOf: context.live.shots.length, insights: params.insights.length ? params.insights : holding };
   },

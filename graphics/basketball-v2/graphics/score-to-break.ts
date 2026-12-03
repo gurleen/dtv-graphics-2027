@@ -2,7 +2,7 @@ import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { requireBasketball, requireGame } from './shared';
+import { requireBasketball, requireBasketballGame } from './shared';
 
 export const scoreToBreak = defineGraphic({
   id: 'basketball-v2/score-to-break',
@@ -17,7 +17,7 @@ export const scoreToBreak = defineGraphic({
   free: () => ({ side: 'left' }),
   label: (params) => `Score to break · ${params.side}`,
   bind(params, context) {
-    const { sides, program } = requireGame(context);
+    const { sides, program } = requireBasketballGame(context);
     const live = requireBasketball(context);
     const { away, home } = sides;
     return {

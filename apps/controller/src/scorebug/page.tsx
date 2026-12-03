@@ -4,17 +4,16 @@
  * shows the text it would put on air, so the operator never airs a line unread.
  */
 
-import { basketball, type GameId, type GameView, type Player, type PlayerId, resolveGame, sameJson, SIDES, type Side, type World } from '@dtv/domain';
-import { bindValues, type CueRef, resolveCue, type ShowView, showContext } from '@dtv/playout';
+import { basketball, type GameId, type GameView, isProgramOf, type Player, type PlayerId, resolveGame, SIDES, type Side, type World } from '@dtv/domain';
+import type { ShowView } from '@dtv/playout';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Input, Label, TextField, ToggleButton, ToggleButtonGroup } from 'react-aria-components';
-import { useCommands } from '../app/commands';
 import { useController } from '../app/context';
 import { useStream } from '../app/streams';
-import { useShowActions } from '../show/actions';
 import { useGame } from '../show/game';
-import { Monitor } from '../show/monitor';
 import '../show/show.css';
+import { WrestlingConsole } from '../wrestling/page';
+import { CueRow, direct, Rail, useBound } from './cues';
 import { scorerFromLines, scorerFromPlays } from './scorer';
 import './scorebug.css';
 
@@ -22,24 +21,6 @@ const { PLAYER_GAME_STATS, PLAYER_SEASON_STATS, relevantStats } = basketball;
 
 const SLIDER = 'basketball-v2/scorebug-slider';
 const LOWER_THIRD = 'basketball-v2/player-lower-third';
-
-const direct = (graphic: string, params: Record<string, unknown>) => ({ kind: 'direct', graphic, params }) as CueRef;
-
-type Bound = { readonly ok: true; readonly values: Readonly<Record<string, unknown>> } | { readonly ok: false; readonly error: string };
-
-/** What a cue would put on air right now, or why it cannot air. */
-function useBound(ref: CueRef, live: basketball.BasketballLive | null): Bound {
-  const { world, registry, show: view } = useController();
-  if (!world || !view?.game) return { ok: false, error: 'No active game' };
-  const context = showContext({ world, gameId: view.game.id, live: (game) => (live?.gameId === game ? live : undefined), now: Date.now() });
-  const cue = resolveCue(registry, ref, context);
-  if (!cue.ok) return cue;
-  try {
-    return { ok: true, values: bindValues(cue.entry, { graphic: cue.graphic, params: cue.params, step: 0, overrides: {} }, context) };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : String(error) };
-  }
-}
 
 export function ScorebugPage() {
   const { show: view } = useController();
@@ -52,45 +33,12 @@ function Console(props: { readonly view: ShowView; readonly game: GameId }) {
   const { world } = useController();
   const live = useGame(props.game);
   const game = world ? resolveGame(world, props.game) : undefined;
+  if (game && isProgramOf(game.program, 'wrestling')) return <WrestlingConsole view={props.view} game={game} />;
   return (
     <div className="scorebug-page show-portal">
       <Sliders view={props.view} live={live} game={game} />
       {world && game ? <LowerThird view={props.view} live={live} game={game} world={world} /> : <section className="panel" />}
       <Rail view={props.view} />
-    </div>
-  );
-}
-
-/** Air or preview one direct cue, with what it would show and whether it is on program. */
-function CueRow(props: { readonly view: ShowView; readonly name: string; readonly cueRef: CueRef; readonly bound: Bound; readonly text: (values: Readonly<Record<string, unknown>>) => string }) {
-  const { operator } = useController();
-  const { send, pending } = useCommands();
-  const { view, cueRef, bound } = props;
-  const onAir = sameJson(view.program.lower?.origin, cueRef);
-  const inPreview = sameJson(view.preview.lower?.origin, cueRef);
-  const airing = pending.some((command) => command.type === 'air' && sameJson(command.ref, cueRef));
-  return (
-    <div className="quick-row" data-pgm={onAir || undefined} data-pvw={inPreview || undefined}>
-      <div className="quick-text">
-        <span className="quick-name">
-          {props.name}
-          {onAir && <span className="tag pgm">PGM</span>}
-          {inPreview && <span className="tag pvw">PVW</span>}
-        </span>
-        {bound.ok ? <span className="quick-value">{props.text(bound.values)}</span> : <span className="cue-error">{bound.error}</span>}
-      </div>
-      <Button className="button small" isDisabled={!bound.ok} onPress={() => void send({ type: 'cue', operator, ref: cueRef })}>
-        Preview
-      </Button>
-      {onAir ? (
-        <Button className="button small danger" onPress={() => void send({ type: 'clear', layer: 'lower', slot: view.program.lower!.id })}>
-          Off air
-        </Button>
-      ) : (
-        <Button className="button small primary" isDisabled={!bound.ok} isPending={airing} onPress={() => void send({ type: 'air', operator, ref: cueRef })}>
-          Air
-        </Button>
-      )}
     </div>
   );
 }
@@ -293,46 +241,5 @@ function Roster(props: {
         );
       })}
     </div>
-  );
-}
-
-function Rail(props: { readonly view: ShowView }) {
-  const { operator } = useController();
-  const { problem, dismiss, pending } = useCommands();
-  const actions = useShowActions(undefined)!;
-  const { view } = props;
-  const previewEmpty = Object.keys(view.preview).length === 0;
-  return (
-    <aside className="rail" aria-label="Monitors">
-      <div className="rail-head">
-        My preview <span className="tag pvw">PVW</span>
-      </div>
-      <Monitor name="preview" bus={{ kind: 'preview', operator }} className="pvw" />
-      <div className="take-row">
-        <Button className="button take" isDisabled={previewEmpty} isPending={pending.some((command) => command.type === 'take')} onPress={actions.take}>
-          Take
-        </Button>
-        <Button className="button" isDisabled={previewEmpty} onPress={actions.clearPreview}>
-          Clear PVW
-        </Button>
-        <Button className="button danger" isDisabled={!view.program.lower} onPress={() => actions.clearLayer('lower')}>
-          Clear lower
-        </Button>
-      </div>
-      <div className="problem-slot">
-        {problem && (
-          <div className="problem-strip" role="alert" key={problem.at}>
-            <span>{problem.message}</span>
-            <Button className="button small" aria-label="Dismiss" onPress={dismiss}>
-              ✕
-            </Button>
-          </div>
-        )}
-      </div>
-      <div className="rail-head">
-        Program <span className="tag pgm">PGM</span>
-      </div>
-      <Monitor name="program" bus={{ kind: 'program' }} className="pgm" />
-    </aside>
   );
 }

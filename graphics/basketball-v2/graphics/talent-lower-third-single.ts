@@ -8,7 +8,7 @@ export const talentLowerThirdSingle = defineGraphic({
   params: talentParams(1),
 })({
   name: 'Talent Lower Third (Single)',
-  sport: 'basketball',
+  sport: null,
   layer: 'lower',
   demo: { talents: ['rob-brooks'] },
   site: 'with-scorebug',

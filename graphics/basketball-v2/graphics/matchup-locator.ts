@@ -9,7 +9,7 @@ export const matchupLocator = defineGraphic({
   params: z.object({}),
 })({
   name: 'Matchup Locator',
-  sport: 'basketball',
+  sport: null,
   layer: 'card',
   demo: {},
   site: 'full-frame',

@@ -15,7 +15,7 @@ import {
 } from './ids';
 import { Color, Url, WinLoss } from './primitives';
 import { ProgramCode } from './programs';
-import { basketball } from './sports';
+import { basketball, wrestling } from './sports';
 
 export const Conference = z.object({
   id: ConferenceId,
@@ -87,8 +87,8 @@ export const Player = z.object({
   /** Empty when the source names only the family name, as the starting five does. */
   firstName: z.string(),
   lastName: z.string().min(1),
-  /** A string: `0` and `00` are different jerseys. */
-  jersey: z.string().regex(/^\d{1,2}$/),
+  /** A string: `0` and `00` are different jerseys. Empty in a sport without numbers, such as wrestling. */
+  jersey: z.string().regex(/^(\d{1,2})?$/).default(''),
   /** The program's code (`G`, `F`, `C`, `G/F`); the sport module spells it out. */
   position: z.string().default(''),
   classYear: ClassYear.nullable().default(null),
@@ -99,12 +99,19 @@ export const Player = z.object({
   motionHeadshot: Url.nullable().default(null),
   /** The importer's key for this row (a Sidearm roster URL, say), so a re-import updates it. */
   sourceKey: z.string().nullable().default(null),
+  /** A wrestler's weight class; tonight's lineup can still put them at another. Null outside wrestling. */
+  weightClass: wrestling.Weight.nullable().default(null),
+  /** A wrestler's national rank, typed by an operator (no poll is imported). Null when unranked. */
+  rank: z.number().int().min(1).max(99).nullable().default(null),
+}).superRefine((player, context) => {
+  // Only a wrestler goes without a jersey.
+  if (player.jersey === '' && player.weightClass === null) context.addIssue({ code: 'custom', path: ['jersey'], message: 'one or two digits' });
 });
 
 /** One row per player-season (a Player is already one roster spot in one season). */
 export const PlayerSeasonStats = z.object({
   id: PlayerId,
-  stats: z.discriminatedUnion('sport', [basketball.BasketballPlayerSeasonStats]),
+  stats: z.discriminatedUnion('sport', [basketball.BasketballPlayerSeasonStats, wrestling.WrestlingPlayerSeasonStats]),
 });
 
 export const Staff = z.object({

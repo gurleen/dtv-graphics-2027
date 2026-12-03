@@ -13,7 +13,7 @@ export const comingUpNext = defineGraphic({
   params: z.object({ title: z.string().min(1).default('Coming up next') }),
 })({
   name: 'Coming Up Next',
-  sport: 'basketball',
+  sport: null,
   layer: 'lower',
   clears: ['bug'],
   demo: {},

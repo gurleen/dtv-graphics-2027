@@ -29,7 +29,7 @@ export const barsSlate = defineGraphic({
   }),
 })({
   name: 'Bars Slate',
-  sport: 'basketball',
+  sport: null,
   layer: 'card',
   clears: ['bug', 'lower'],
   demo: {},

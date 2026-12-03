@@ -10,7 +10,7 @@ export const burningQuestion = defineGraphic({
   params: z.object({ question: z.string().min(1), answer: z.string().min(1), team: TeamId }),
 })({
   name: 'Burning Question',
-  sport: 'basketball',
+  sport: null,
   layer: 'lower',
   demo: {
     question: "What Drexel women's basketball player scored her 1000th point in the 2013 WNIT championship game?",

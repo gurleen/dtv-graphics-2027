@@ -366,7 +366,7 @@ These keep a second take identical to the first:
 ## Identifiers
 
 All `.rml` files in the repository compile as one document, so every `id` is
-global. Each scene owns one namespace `NN:` and uses the same local numbers
+global, across packages: the wrestling-v2 scenes take their namespaces from this table too. Each scene owns one namespace `NN:` and uses the same local numbers
 for the same roles.
 
 | Id | Role |
@@ -418,7 +418,12 @@ Namespaces in use:
 | 55 | Big 5 Stakes lower third | 32600 |
 | 56 | Big 5 Champions lower third | 33800 |
 | 57 | Coming Up Next lower third | 35000 |
-| **58** | **Next free** | **36200** |
+| 58 | Wrestling Bout Scorebug (`graphics/wrestling-v2`) | 36200 |
+| 59 | Wrestling Bout Matchup | 37400 |
+| 60 | Wrestling Wrestler Lower Third | 38600 |
+| 61 | Wrestling Bout Result | 39800 |
+| 62 | Wrestling Dual Scorecard | 41000 |
+| **63** | **Next free** | **42200** |
 
 Artboards sit at x 0 and step 1200 in y. Update this table when you take a
 namespace.

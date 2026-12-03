@@ -37,7 +37,8 @@ const settled = (page: Page) =>
   );
 
 const shoot = (page: Page, name: string) => page.screenshot({ path: join(out, `${name}.png`) });
-const nameOf = (id: string) => id.replace(/^[^/]+\//, '');
+/** `basketball-v2-scorebug`: the package stays in the name, as two packages each have a Score to Break. */
+const nameOf = (id: string) => id.replace('/', '-');
 
 const browser = await chromium.launch();
 try {

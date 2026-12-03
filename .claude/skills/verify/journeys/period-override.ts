@@ -17,7 +17,7 @@ const s = await session('period-override');
 
 await s.run(async () => {
   const alex = await s.operator('alex');
-  const activate = alex.getByRole('button', { name: 'Activate' }).first();
+  const activate = alex.locator('.show-list li', { hasText: 'Saint Joseph' }).getByRole('button', { name: 'Activate' });
   const bar = alex.locator('footer.scorebar[aria-label="Game"]');
   await Promise.race([activate.waitFor(), bar.waitFor()]);
   if (await activate.isVisible()) await activate.click();

@@ -7,18 +7,27 @@
 import { z } from 'zod';
 import { GameId, type PlayerId, SourceId } from '../ids';
 import type { EpochMs, Side } from '../primitives';
-import type { ProgramOf, Sport } from '../programs';
+import { isProgramOf, type ProgramCode, type ProgramOf, type Sport } from '../programs';
 import * as basketball from './basketball';
+import type { ApplyResult } from './shared';
+import * as wrestling from './wrestling';
+
+type NamedPlayer = { readonly player: PlayerId; readonly side: Side | null };
 
 interface SportModule<Live, Command, Program> {
   readonly live: z.ZodType<Live>;
   readonly command: z.ZodType<Command>;
   readonly initial: (gameId: GameId, program: Program) => Live;
-  readonly apply: (live: Live, command: Command, context: { source: SourceId; now: EpochMs }) => basketball.ApplyResult<Live>;
+  readonly apply: (live: Live, command: Command, context: { source: SourceId; now: EpochMs }) => ApplyResult<Live>;
   /** The earliest moment any displayed value derived from `live` changes on its own. */
   readonly nextChange: (live: Live, now: EpochMs) => EpochMs | null;
   /** The players a command names, each with the side it puts them on, or null for either team. */
-  readonly players: (command: Command) => readonly { readonly player: PlayerId; readonly side: Side | null }[];
+  readonly players: (command: Command) => readonly NamedPlayer[];
+}
+
+interface SportTypes {
+  basketball: { live: basketball.BasketballLive; command: basketball.BasketballCommand };
+  wrestling: { live: wrestling.WrestlingLive; command: wrestling.WrestlingCommand };
 }
 
 const earliest = (times: readonly (EpochMs | null)[]): EpochMs | null => {
@@ -43,12 +52,20 @@ export const SPORT_MODULES = {
       return [];
     },
   },
+  wrestling: {
+    live: wrestling.WrestlingLive,
+    command: wrestling.WrestlingCommand,
+    initial: wrestling.initialWrestling,
+    apply: wrestling.applyWrestling,
+    nextChange: wrestling.nextChange,
+    players: (command) => (command.type === 'lineup' && command.player ? [{ player: command.player, side: command.side }] : []),
+  },
 } as const satisfies {
-  [S in Sport]: SportModule<basketball.BasketballLive, basketball.BasketballCommand, ProgramOf<S>>;
+  [S in Sport]: SportModule<SportTypes[S]['live'], SportTypes[S]['command'], ProgramOf<S>>;
 };
 
 /** Live state of any game, discriminated by `sport`. Stored per game, apart from the game's schedule data. */
-export const GameLive = z.discriminatedUnion('sport', [basketball.BasketballLive]);
+export const GameLive = z.discriminatedUnion('sport', [basketball.BasketballLive, wrestling.WrestlingLive]);
 export type GameLive = z.infer<typeof GameLive>;
 
 /**
@@ -62,7 +79,49 @@ export const GameApplyInput = z.discriminatedUnion('sport', [
     source: SourceId,
     commands: z.array(basketball.BasketballCommand).min(1),
   }),
+  z.object({
+    sport: z.literal('wrestling'),
+    gameId: GameId,
+    source: SourceId,
+    commands: z.array(wrestling.WrestlingCommand).min(1),
+  }),
 ]);
 export type GameApplyInput = z.infer<typeof GameApplyInput>;
 
-export { basketball };
+/** A new game's live state, from its program's sport. */
+export function initialLive(gameId: GameId, program: ProgramCode): GameLive {
+  if (isProgramOf(program, 'basketball')) return SPORT_MODULES.basketball.initial(gameId, program);
+  if (isProgramOf(program, 'wrestling')) return SPORT_MODULES.wrestling.initial(gameId, program);
+  throw new Error(`no sport module for program ${program}`);
+}
+
+/** Folds every command into `live` in order, stopping at the first one the source may not write. */
+function applyAll<L, C>(module: SportModule<L, C, never>, live: L, commands: readonly C[], context: { source: SourceId; now: EpochMs }): ApplyResult<L> {
+  let next = live;
+  for (const command of commands) {
+    const result = module.apply(next, command, context);
+    if (!result.ok) return result;
+    next = result.live;
+  }
+  return { ok: true, live: next };
+}
+
+/** Applies a call's commands to a game's live state; null when the input names another sport than the state's. */
+export function applyLive(live: GameLive, input: GameApplyInput, now: EpochMs): ApplyResult<GameLive> | null {
+  const context = { source: input.source, now };
+  if (input.sport === 'basketball' && live.sport === 'basketball') return applyAll(SPORT_MODULES.basketball, live, input.commands, context);
+  if (input.sport === 'wrestling' && live.sport === 'wrestling') return applyAll(SPORT_MODULES.wrestling, live, input.commands, context);
+  return null;
+}
+
+export function nextLiveChange(live: GameLive, now: EpochMs): EpochMs | null {
+  return live.sport === 'basketball' ? SPORT_MODULES.basketball.nextChange(live, now) : SPORT_MODULES.wrestling.nextChange(live, now);
+}
+
+/** Every player a call's commands name, each with the side it puts them on, or null for either team. */
+export function playersNamed(input: GameApplyInput): readonly NamedPlayer[] {
+  if (input.sport === 'basketball') return input.commands.flatMap<NamedPlayer>(SPORT_MODULES.basketball.players);
+  return input.commands.flatMap<NamedPlayer>(SPORT_MODULES.wrestling.players);
+}
+
+export { basketball, wrestling };

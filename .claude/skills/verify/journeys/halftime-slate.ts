@@ -40,7 +40,7 @@ const boundValue = (page: Page, name: string) => page.evaluate(`window.dtvRender
 
 await s.run(async () => {
   const alex = await s.operator('alex');
-  const activate = alex.getByRole('button', { name: 'Activate' }).first();
+  const activate = alex.locator('.show-list li', { hasText: 'Saint Joseph' }).getByRole('button', { name: 'Activate' });
   const rows = alex.getByRole('grid', { name: 'Rundown cues' }).getByRole('row');
   await Promise.race([activate.waitFor(), rows.first().waitFor()]);
   if (await activate.isVisible()) await activate.click();

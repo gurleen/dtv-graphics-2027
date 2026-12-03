@@ -203,7 +203,7 @@ describe('sportsdataverseEdits', () => {
       {
         id: 'drexel-mbb@2025-26/reed-josh', teamId: 'drexel-mbb', seasonId: '2025-26', firstName: 'Josh', lastName: 'Reed', jersey: '5', position: 'G',
         classYear: 'SO', redshirt: false, hometown: 'Wyndmoor, PA',
-        headshot: null, motionHeadshot: null, sourceKey: 'espn:5239623',
+        headshot: null, motionHeadshot: null, sourceKey: 'espn:5239623', weightClass: null, rank: null,
       },
     ] as never);
     expect(putValues(plan.edits, 'playerStats')).toEqual([
@@ -307,7 +307,7 @@ describe('sportsdataverseEdits', () => {
       ['drexel-mbb@2025-26/baker-amaris', 'Baker', 'ncaa:4'],
       ['drexel-mbb@2025-26/walk-on', 'On', null],
     ]);
-    expect(after.all('playerStats').map((row) => [row.id, row.stats.gp])).toEqual([
+    expect(after.all('playerStats').map((row) => [row.id, row.stats.sport === 'basketball' && row.stats.gp])).toEqual([
       ['drexel-mbb@2025-26/philon-labaron', 3],
       ['drexel-mbb@2025-26/reed-josh', 2],
     ]);
@@ -374,7 +374,7 @@ describe('sportsdataverseEdits', () => {
       ['drexel-mbb@2025-26/philon-jr-labaron', 'espn:4873090'],
       ['drexel-mbb@2025-26/reed-josh', 'espn:5239623'],
     ]);
-    expect(after.get('playerStats', 'drexel-mbb@2025-26/philon-jr-labaron' as never)?.stats.totals.pts).toBe(8);
+    expect(after.get('playerStats', 'drexel-mbb@2025-26/philon-jr-labaron' as never)?.stats).toMatchObject({ sport: 'basketball', totals: { pts: 8 } });
   });
 
   test("before tip-off, a roster whose returning players are all still in last season's class is skipped; one that moved up is planned", () => {

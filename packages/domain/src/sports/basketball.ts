@@ -10,6 +10,9 @@ import { z } from 'zod';
 import { GameId, PlayerId, SourceId } from '../ids';
 import { type EpochMs, Side, sides } from '../primitives';
 import type { ProgramOf } from '../programs';
+import { type ApplyResult, Clock, expiresAt, OPERATOR, remainingAt, setClock, startClock, stopClock, type StatDef } from './shared';
+
+export { type ApplyResult, Clock, OPERATOR, relevantStats, remainingAt } from './shared';
 
 type BasketballProgram = ProgramOf<'basketball'>;
 
@@ -54,38 +57,12 @@ export const BasketballTeamSeasonStats = z.object({
 });
 export type BasketballTeamSeasonStats = z.infer<typeof BasketballTeamSeasonStats>;
 
-/**
- * A countdown anchored on the server's clock. Nothing ticks it: the display is computed
- * from `remainingMs` and `since` at projection time, so a restart or a reconnect cannot
- * lose time, and every renderer shows the same value.
- */
-export const Clock = z.discriminatedUnion('running', [
-  z.object({ running: z.literal(false), remainingMs: count }),
-  z.object({ running: z.literal(true), remainingMs: count, since: z.number() }),
-]);
-export type Clock = z.infer<typeof Clock>;
-
-export const remainingAt = (clock: Clock, now: EpochMs): number =>
-  clock.running ? Math.max(0, clock.remainingMs - (now - clock.since)) : clock.remainingMs;
-
-/** When a running game clock reaches zero; the shot clock stops there too. */
-const expiresAt = (clock: Clock): EpochMs | null => (clock.running ? clock.since + clock.remainingMs : null);
-
 /** The shot clock as of `now`, frozen at the instant the game clock expired. */
 const shotAt = (live: Pick<BasketballLive, 'clock'>, now: EpochMs): EpochMs => Math.min(now, expiresAt(live.clock) ?? now);
 
 /** The shot clock's remaining time as displayed: it stops when the game clock does, and shows nothing between periods. */
 export const shotClockAt = (live: BasketballLive, now: EpochMs): number | null =>
   live.shotClock && (live.phase === 'pregame' || live.phase === 'live') ? remainingAt(live.shotClock, shotAt(live, now)) : null;
-
-const startClock = (clock: Clock, now: EpochMs): Clock =>
-  clock.running ? clock : { running: true, remainingMs: clock.remainingMs, since: now };
-
-const stopClock = (clock: Clock, now: EpochMs): Clock =>
-  clock.running ? { running: false, remainingMs: remainingAt(clock, now) } : clock;
-
-const setClock = (remainingMs: number, running: boolean, now: EpochMs): Clock =>
-  running ? { running: true, remainingMs, since: now } : { running: false, remainingMs };
 
 /** `13:59` from a minute up, `4.3` below it. */
 export const formatGameClock = (remainingMs: number): string => {
@@ -222,17 +199,11 @@ const COMMAND_GROUP: Record<BasketballCommand['type'], FieldGroup | 'operator'> 
   authority: 'operator',
 };
 
-export type ApplyResult<L> =
-  | { readonly ok: true; readonly live: L }
-  | { readonly ok: false; readonly reason: 'not-authority'; readonly group: FieldGroup | 'operator' };
-
-export const OPERATOR = SourceId.parse('operator');
-
 export function applyBasketball(
   live: BasketballLive,
   command: BasketballCommand,
   context: { readonly source: SourceId; readonly now: EpochMs },
-): ApplyResult<BasketballLive> {
+): ApplyResult<BasketballLive, FieldGroup> {
   const group = COMMAND_GROUP[command.type];
   const allowed = group === 'operator' ? context.source === OPERATOR : live.authority[group] === context.source;
   if (!allowed) return { ok: false, reason: 'not-authority', group };
@@ -372,9 +343,6 @@ export const avg = (total: number, games: number): string => (games > 0 ? (total
 export const pct = (made: number, attempted: number): string =>
   attempted > 0 ? `${((made / attempted) * 100).toFixed(1)}%` : '-';
 
-/** `holds` is false for a stat that would print a zero, so a lower third that picks stats for itself leaves it out. */
-type StatDef<T> = { readonly label: string; readonly value: (stats: T) => string; readonly holds: (stats: T) => boolean };
-
 /** The stats a cue can pick for a player's season, by key, most important first. */
 export const PLAYER_SEASON_STATS = {
   ppg: { label: 'PPG', value: (s) => avg(s.totals.pts, s.gp), holds: (s) => s.gp > 0 && s.totals.pts > 0 },
@@ -400,10 +368,6 @@ export const PLAYER_GAME_STATS = {
   ft: { label: 'FT', value: (l) => `${l.ftm}-${l.fta}`, holds: (l) => l.ftm > 0 },
 } as const satisfies Record<string, StatDef<StatLine>>;
 export type PlayerGameStatKey = keyof typeof PLAYER_GAME_STATS;
-
-/** The first `max` stats of a catalogue that hold for `stats`, in the catalogue's order of importance. */
-export const relevantStats = <K extends string, T>(catalogue: Record<K, StatDef<T>>, stats: T, max = 4): K[] =>
-  (Object.keys(catalogue) as K[]).filter((key) => catalogue[key].holds(stats)).slice(0, max);
 
 // Insights: what the run of play says about one team, from `shots` and the game clock.
 

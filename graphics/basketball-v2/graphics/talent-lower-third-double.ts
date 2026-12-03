@@ -8,7 +8,7 @@ export const talentLowerThirdDouble = defineGraphic({
   params: talentParams(2),
 })({
   name: 'Talent Lower Third (Double)',
-  sport: 'basketball',
+  sport: null,
   layer: 'lower',
   clears: ['bug'],
   demo: { talents: ['rob-brooks', 'mike-tuberosa'] },

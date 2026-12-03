@@ -1,7 +1,7 @@
 # Architecture
 
-This repo is becoming a Bun monorepo that runs DragonsTV shows from the basketball-v2 Rive scenes. It holds the
-scenes, a data model in SQLite, an oRPC API, a server, an operator controller, a `/renderer` page for OBS, and the
+This repo is becoming a Bun monorepo that runs DragonsTV shows from Rive scenes: basketball-v2 for basketball games and
+wrestling-v2 for wrestling duals. It holds the scenes, a data model in SQLite, an oRPC API, a server, an operator controller, a `/renderer` page for OBS, and the
 stakeholder site at `preview.dragonstv.io`. The live-data packages are separate processes that use the same API.
 
 This document describes the target design and why it has this shape. The shared plan doc tracks progress phase by
@@ -15,6 +15,7 @@ rive.yaml               unchanged; the repo root stays the Rive project
 data/seed/              teams.json (vendored), fixtures.json, rosters/*.csv
 data/db/                dtv.sqlite and backups/ (gitignored)
 graphics/basketball-v2  @dtv/basketball-v2: scenes, generators, scenes.gen.ts, one registry entry per graphic
+graphics/wrestling-v2   @dtv/wrestling-v2: the same for a wrestling dual
 packages/domain         @dtv/domain: the data model, sport rules, edits, import planning. Pure; runs in a browser.
 packages/db             @dtv/db: the SQLite file. DDL derived from the domain, migrate, commit, seed, backup.
 packages/playout        @dtv/playout: scene facts, the registry kit, the show reducer, the projector
@@ -37,14 +38,15 @@ apps/site               the stakeholder site: build script and viewer
 | `@dtv/db` | domain, `bun:sqlite` |
 | `@dtv/playout` | domain, zod |
 | `@dtv/basketball-v2` | playout, domain, zod; its golden test may also import db |
-| `@dtv/graphics` | basketball-v2, playout, domain, zod |
+| `@dtv/wrestling-v2` | basketball-v2 (its Score to Break plays basketball's scene), playout, domain, zod; its golden test may also import db |
+| `@dtv/graphics` | basketball-v2, wrestling-v2, playout, domain, zod; its tests may also import db |
 | `@dtv/renderer` | playout, domain, `@rive-app/canvas-single` |
 | `@dtv/api` | playout, domain, zod, `@orpc/*`, partysocket |
 | `@dtv/sportsdataverse` | domain, hyparquet, hyparquet-compressors |
 | `apps/server` | api, db, graphics, playout, domain, sportsdataverse, zod, `@orpc/server`, and the controller and `/renderer` pages as HTML imports |
 | `apps/controller` | api, renderer, graphics, playout, domain, react, React Aria Components, `@fontsource`; its proofs may import playwright |
 | `apps/renderer` | api, renderer, graphics |
-| `apps/site` | its build script may import db; its browser code may not |
+| `apps/site` | its build script may import db and wrestling-v2 (for the demo dual); its browser code may not |
 | `packages/live-*` | api, domain |
 | `@dtv/live-statcrew` | api, domain, fast-xml-parser, zod, `node:*` |
 | `@dtv/live-allsport` | api, domain, zod, `node:*`, `bun:ffi` (Windows COM ports) |
@@ -368,13 +370,13 @@ graphics that would overlap are never on air together.
 
 | Layer | Graphics |
 |---|---|
-| `bug` | Scorebug, Score to Break, Halftime Adjustments |
-| `lower` | Player, staff, team, and talent lower thirds, Starting Five, Player To Watch, Player Of The Game, Matchup Locator lower third, Burning Question, Scorebug Slider |
-| `card` | Matchup Locator, Halftime Statistics, Conference Standings, Press Conference, Halftime Slate, Bars Slate |
+| `bug` | Scorebug, Score to Break, Halftime Adjustments; for wrestling, Bout Scorebug and its Score to Break |
+| `lower` | Player, staff, team, and talent lower thirds, Starting Five, Player To Watch, Player Of The Game, Matchup Locator lower third, Burning Question, Scorebug Slider; for wrestling, Bout Matchup, Wrestler Lower Third, Bout Result |
+| `card` | Matchup Locator, Halftime Statistics, Conference Standings, Press Conference, Halftime Slate, Bars Slate; for wrestling, Dual Scorecard |
 
 An entry can name layers it covers in `clears`. The double and triple talent lower thirds clear `bug`, because they
 overlap the scorebug. Press Conference clears `bug`, and the Halftime Slate and Bars Slate clear `bug` and `lower`, because they fill
-the frame. Take, air, and toggle share one placement rule. Putting a graphic on air takes off the layers
+the frame. The Bout Matchup clears `bug`, and the Dual Scorecard clears `bug` and `lower`. Take, air, and toggle share one placement rule. Putting a graphic on air takes off the layers
 it covers, and putting a graphic on a covered layer takes off the graphic that covers it. A take whose preview holds
 both puts only the covering graphic on air, so the two are never on air together.
 
@@ -497,6 +499,12 @@ export const scoreToBreak = defineGraphic({
 });
 ```
 
+Each entry names the `sport` whose games offer it, or `null` for a graphic any game can play (the slates, the talent
+and staff lower thirds, a team). `graphicsFor(registry, sport)` in `@dtv/playout` lists what a show offers: its game's
+sport's entries and the null ones, or every entry when no game is active. The free panel reads it, and so should every
+picker. `GRAPHICS` in `@dtv/graphics` joins the sport packages; a wrestling entry may play a basketball-v2 scene, as
+`wrestling-v2/score-to-break` does.
+
 A bind is pure. It returns every public property except `isPlaying`, which the renderer owns, so a misspelled
 property fails to compile. `defineGraphic` takes two calls so that `free: () => ({ side: 'left' })` keeps its
 literal type. A file of `@ts-expect-error` cases in `bun run check` proves the types refuse a misspelled property,
@@ -504,7 +512,8 @@ a wrong value kind, `isPlaying`, and a bad internal property name.
 
 ### Scene facts come from the .rml
 
-`packages/playout/scripts/scene-codegen.ts` reads each `.rml` and writes `scenes.gen.ts`. The file holds the
+`packages/playout/scripts/scene-codegen.ts` reads each `.rml` of each package `bun run codegen` names and writes
+that package's `scenes.gen.ts`. The file holds the
 artboard, the state machine, the view model, every timeline's length in milliseconds, the public and internal
 properties with their kinds, and the Default instance's values. `--check` fails when the file is stale. The codegen refuses a scene without one
 artboard, one state machine, a Default view-model instance, a public boolean `isPlaying`, and `Intro` and `Outro`
@@ -572,8 +581,10 @@ from a CDN that a venue network may block.
 
 ### The site
 
-The site build seeds an in-memory database and writes `world.json` with the snapshot, the demo game's live state,
-and the demo game's show with one cue per graphic from each entry's `demo`. It copies the signed scenes, the images the cues bind,
+The site build seeds an in-memory database and writes `world.json` with the snapshot and one demo game per sport,
+each with its live state and a show with one cue per graphic it plays, from each entry's `demo`. A graphic for any
+sport plays on the basketball game. The seed starts the wrestling dual before its first bout, so the site plays it at
+the moment the wrestling scenes show (`demoDual` in `@dtv/wrestling-v2`, which the golden test uses too). It copies the signed scenes, the images the cues bind,
 and the fonts. In the browser, `createLocalShow` (in `@dtv/playout`, pure) runs the same reducer and projector as the
 server over that fixed World, and the same renderer draws it. The site needs no server.
 

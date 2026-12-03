@@ -10,4 +10,9 @@ describe('headshots', () => {
     expect(headshotKey('2182', 'mbb', '0')).not.toBe(headshotKey('2182', 'mbb', '00'));
     expect(HEADSHOT_KEY.test(headshotKey('213', 'wbb', '00'))).toBe(true);
   });
+  test('a wrestler is keyed by the last part of their player id, and nothing can leave the folder', () => {
+    expect(String(headshotUrl('164', 'wr', 'cartagena-walsh-shane'))).toBe('/headshots/164/wr/cartagena-walsh-shane.png');
+    expect(HEADSHOT_KEY.test(headshotKey('164', 'wr', 'cartagena-walsh-shane'))).toBe(true);
+    for (const name of ['../../secret', 'knox-anthony/x', 'Knox-Anthony', 'knox_anthony', '-knox', '123']) expect(HEADSHOT_KEY.test(headshotKey('164', 'wr', name))).toBe(false);
+  });
 });
