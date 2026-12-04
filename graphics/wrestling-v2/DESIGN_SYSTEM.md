@@ -8,8 +8,8 @@ scene's generator names the basketball scene it was built from. This file lists 
 ## Namespaces
 
 The `.rml` files of both packages compile as one document, so the wrestling scenes take their namespaces from
-basketball's registry ([Identifiers](../basketball-v2/DESIGN_SYSTEM.md#identifiers)): 58 to 62, artboards at y
-36200 to 41000. Take the next one there.
+basketball's registry ([Identifiers](../basketball-v2/DESIGN_SYSTEM.md#identifiers)): 58 to 63, artboards at y
+36200 to 42200. Take the next one there.
 
 | Thing | Pattern | Example |
 |---|---|---|
@@ -126,3 +126,13 @@ names, ranks and calls; and `RT` in Bold.
   state machine plays once, over 0.8 s: the riding cell flashes white, a `+1` (Bold 40) pops out of it and rises past
   its top edge, an outline draws round the cell, and the label comes back as `RT +1` with the cell outlined. If the
   point goes away the layer resets, ready to play again.
+
+## The wrestler bio
+
+A sidebar column at (96, y), 430 wide, standing 16 above the bout scorebug: its height follows `noteCount`
+(a range mapper sets the notes panel's height and the column's y, so it always ends at 830). Name panel 96 and
+photo panel 220 in team tint, season panel 112 and notes panel 112 + 56 per note in dark glass, square seams and
+12 outer corners. The crest is the logo at 0.75 and 18% at x 130 behind the rank; the rank (`#` Regular 50,
+number Bold 104) takes the strong shadow, the name, detail and rank label the light one. Captions (`SEASON`,
+`HOMETOWN`, `NATIONAL RANK`, the detail line) are Bold 20–22 at 60% white. Each note has a 4-wide marker in the
+team's secondary colour.

@@ -47,6 +47,7 @@ test('a show offers its sport’s graphics and those for any sport', () => {
     'wrestling-v2/score-to-break',
     'wrestling-v2/bout-matchup',
     'wrestling-v2/wrestler-lower-third',
+    'wrestling-v2/wrestler-bio',
     'wrestling-v2/bout-result',
     'wrestling-v2/probable-lineups',
     'wrestling-v2/dual-scorecard',

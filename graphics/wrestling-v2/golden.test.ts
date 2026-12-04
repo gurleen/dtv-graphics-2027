@@ -18,6 +18,7 @@ const drift = (graphic: string, properties: readonly string[], reason: string) =
 const KNOWN_DRIFT: Readonly<Record<string, string>> = Object.fromEntries([
   ...drift('bout-matchup', ['awayDetail', 'homeDetail'], 'The scene shows a class year beside the school (JUNIOR, SOPHOMORE); the seed’s placeholder wrestlers have none.'),
   ...drift('wrestler-lower-third', ['classYear'], 'The scene shows SOPHOMORE; the seed’s placeholder wrestlers have no class year.'),
+  ...drift('wrestler-bio', ['detail', 'hometown', 'hometownShown'], 'The scene shows a class year (SOPHOMORE) and a hometown (BETHLEHEM, PA); the seed’s placeholder wrestlers have neither.'),
   ...drift(
     'score-to-break',
     ['awayScore', 'homeScore', 'status', 'awayPrimaryColor', 'awaySecondaryColor'],
@@ -93,6 +94,7 @@ test('the free panel holds the bout scorebug at 1 and Score to Break at 2, and e
     'Score to break · left',
     'Bout matchup · 157',
     'Devin Brooks · 157 · season',
+    'Bio · Devin Brooks',
     'Bout result · 157',
     'Probable lineups',
     'Dual scorecard',

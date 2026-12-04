@@ -503,6 +503,71 @@ export const SCENES = {
       "row10Start": false
     }
   },
+  "wrestler_bio": {
+    "file": "wrestler_bio.rml",
+    "artboard": "Wrestling Wrestler Bio v2",
+    "stateMachine": "Wrestler Bio",
+    "viewModel": "WrestlingWrestlerBioV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1200,
+      "Hold": 17,
+      "Outro": 400,
+      "Hidden": 17
+    },
+    "props": {
+      "firstName": "string",
+      "lastName": "string",
+      "detail": "string",
+      "rank": "string",
+      "hometown": "string",
+      "record": "string",
+      "bonus": "string",
+      "note1": "string",
+      "note2": "string",
+      "note3": "string",
+      "noteCount": "number",
+      "isPlaying": "boolean",
+      "ranked": "boolean",
+      "hometownShown": "boolean",
+      "seasonShown": "boolean",
+      "shownNote1": "boolean",
+      "shownNote2": "boolean",
+      "shownNote3": "boolean",
+      "teamPrimaryColor": "color",
+      "teamSecondaryColor": "color",
+      "headshot": "image",
+      "teamLogo": "image"
+    },
+    "groups": {},
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "firstName": "DEVIN",
+      "lastName": "BROOKS",
+      "detail": "DREXEL  ·  SOPHOMORE  ·  157 LBS",
+      "rank": "11",
+      "hometown": "BETHLEHEM, PA",
+      "record": "13-2",
+      "bonus": "4 FALLS\n2 TECH FALLS\n3 MAJORS",
+      "note1": "2025 EIWA RUNNER-UP",
+      "note2": "NCAA QUALIFIER AS A FRESHMAN",
+      "note3": "",
+      "ranked": true,
+      "hometownShown": true,
+      "seasonShown": true,
+      "shownNote1": true,
+      "shownNote2": true,
+      "shownNote3": false,
+      "noteCount": 2,
+      "headshot": "asset:Wrestler Bio v2 Headshot Placeholder",
+      "teamLogo": "asset:Wrestler Bio v2 Drexel",
+      "teamPrimaryColor": "#07294d",
+      "teamSecondaryColor": "#ffc600"
+    }
+  },
   "wrestler_lower_third": {
     "file": "wrestler_lower_third.rml",
     "artboard": "Wrestling Wrestler Lower Third v2",

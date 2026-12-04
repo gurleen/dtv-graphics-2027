@@ -423,7 +423,8 @@ Namespaces in use:
 | 60 | Wrestling Wrestler Lower Third | 38600 |
 | 61 | Wrestling Bout Result | 39800 |
 | 62 | Wrestling Dual Scorecard | 41000 |
-| **63** | **Next free** | **42200** |
+| 63 | Wrestling Wrestler Bio | 42200 |
+| **64** | **Next free** | **43400** |
 
 Artboards sit at x 0 and step 1200 in y. Update this table when you take a
 namespace.

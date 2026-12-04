@@ -23,7 +23,10 @@ const KIND_BY_ELEMENT: Record<string, PropKind> = {
 };
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-const decode = (value: string) => value.replace(/&(amp|lt|gt|quot|apos);/g, (_, name: string) => ENTITIES[name]!);
+const decode = (value: string) =>
+  value
+    .replace(/&#(x[0-9a-fA-F]+|\d+);/g, (_, code: string) => String.fromCodePoint(code.startsWith('x') ? parseInt(code.slice(1), 16) : Number(code)))
+    .replace(/&(amp|lt|gt|quot|apos);/g, (_, name: string) => ENTITIES[name]!);
 
 const attributes = (tag: string): Record<string, string> =>
   Object.fromEntries([...tag.matchAll(/([A-Za-z_][\w-]*)="([^"]*)"/g)].map(([, key, value]) => [key!, decode(value!)]));

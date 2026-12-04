@@ -20,6 +20,7 @@ the 2nd period for the scorebug, and for the rest the break after Drexel's 8-5 d
 | `wrestling-v2/score-to-break` | basketball-v2's `score_to_break.rml` | 46 | bug, free panel 2 | `side` |
 | `wrestling-v2/bout-matchup` | `bout_matchup.rml` | 59 | lower, clears bug | `weight` (`current` by default), `title` (`Up next`) |
 | `wrestling-v2/wrestler-lower-third` | `wrestler_lower_third.rml` | 60 | lower | `player`, `line` (`season` or `none`) |
+| `wrestling-v2/wrestler-bio` | `wrestler_bio.rml` | 63 | lower | `player`, `notes` (up to three lines) |
 | `wrestling-v2/bout-result` | `bout_result.rml` | 61 | lower | `weight` (`current` by default) |
 | `wrestling-v2/probable-lineups` | `dual_scorecard.rml` | 62 | card, clears bug and lower | none |
 | `wrestling-v2/dual-scorecard` | `dual_scorecard.rml` | 62 | card, clears bug and lower | `view`: `auto`, `live`, `final` |
@@ -37,6 +38,12 @@ A `weight` of `current` is the bout the bug shows: the one on the mat, or the st
   and the dual score before that bout. It spans the action-safe width, so it takes the scorebug off air.
 - **Wrestler lower third.** One wrestler: weight class, rank, class year and the season line built from
   `WRESTLER_SEASON_STATS` (`13-2 · 4 FALLS · 2 TECH FALLS · 3 MAJORS`, only the stats that hold).
+- **Wrestler bio.** A column on the left, the bout scorebug's width, standing 16 above it while the bout goes on:
+  the name over the school, class year and weight; the photo panel with the crest, the headshot and the national
+  rank (gone when unranked); the season record large with the bonus wins one to a line; then the hometown and up
+  to three lines the operator writes in the cue (each wraps onto two lines, then shrinks). The notes panel fits the
+  notes written and the column drops to keep standing on the scorebug. A light along the top wipes it open
+  downward; the outro folds it back up.
 - **Bout result.** The winner, the result split into its type and detail (`DEC`, `8-5`), the team points, the
   loser, and the dual score after that bout. It refuses to bind until an operator confirms the result.
 - **Probable lineups and dual scorecard.** Two graphics on one scene, because a sponsor presents a graphic and
