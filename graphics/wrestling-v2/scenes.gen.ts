@@ -155,13 +155,17 @@ export const SCENES = {
     "stateMachine": "Bout Scorebug",
     "viewModel": "WrestlingBoutScorebugV2",
     "layers": [
-      "Display"
+      "Display",
+      "Riding Point"
     ],
     "animations": {
       "Intro": 1100,
       "Hold": 17,
       "Outro": 400,
-      "Hidden": 17
+      "Hidden": 17,
+      "Riding Point Earned": 833,
+      "Riding Point Held": 17,
+      "Riding Point None": 17
     },
     "props": {
       "awayAcronym": "string",
@@ -178,23 +182,30 @@ export const SCENES = {
       "label": "string",
       "clock": "string",
       "centerText": "string",
+      "weightClass": "string",
       "awayDualScore": "number",
       "homeDualScore": "number",
       "awayStalls": "number",
       "homeStalls": "number",
+      "period1": "number",
+      "period2": "number",
+      "period3": "number",
       "isPlaying": "boolean",
       "awayDimmed": "boolean",
       "homeDimmed": "boolean",
       "awayRiding": "boolean",
       "homeRiding": "boolean",
       "ridingPoint": "boolean",
+      "periodPips": "boolean",
       "awayPrimaryColor": "color",
       "homePrimaryColor": "color",
       "awaySecondaryColor": "color",
       "homeSecondaryColor": "color",
       "awayBandColor": "color",
       "homeBandColor": "color",
-      "sponsorLogo": "image"
+      "sponsorLogo": "image",
+      "awayLogo": "image",
+      "homeLogo": "image"
     },
     "groups": {},
     "internal": {
@@ -224,6 +235,7 @@ export const SCENES = {
       "_homeCallLevel": "number",
       "_centerLevel": "number",
       "_ridingLit": "number",
+      "_ridingShown": "number",
       "_clockSpacing1": "number",
       "_clockSpacing2": "number",
       "_clockSpacing3": "number",
@@ -264,10 +276,17 @@ export const SCENES = {
       "homeRiding": true,
       "ridingTime": "0:47",
       "ridingPoint": false,
-      "label": "157 LBS · 2ND",
+      "label": "",
       "clock": "1:24",
       "centerText": "",
-      "sponsorLogo": "asset:Bout Scorebug v2 Independence Blue Cross"
+      "sponsorLogo": "asset:Bout Scorebug v2 Independence Blue Cross",
+      "awayLogo": "asset:Bout Scorebug v2 Lehigh",
+      "homeLogo": "asset:Bout Scorebug v2 Drexel",
+      "weightClass": "157",
+      "periodPips": true,
+      "period1": 0.45,
+      "period2": 1,
+      "period3": 0
     }
   },
   "dual_scorecard": {

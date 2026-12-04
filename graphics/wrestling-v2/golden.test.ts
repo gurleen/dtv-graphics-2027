@@ -132,8 +132,9 @@ describe('the bout scorebug', () => {
 
   test('a final bout shows its result in place of the clock and dims the loser', () => {
     const final = apply(moments.bout, [{ type: 'result', weight: '157', result: { type: 'fall', winner: 'away', atMs: 200_000 } }]);
-    expect(pick(values(final), ['label', 'centerText', 'awayDimmed', 'homeDimmed', 'awayDualScore', 'homeRiding', 'ridingTime'])).toEqual({
-      label: '157 LBS · FINAL',
+    expect(pick(values(final), ['weightClass', 'label', 'centerText', 'awayDimmed', 'homeDimmed', 'awayDualScore', 'homeRiding', 'ridingTime'])).toEqual({
+      weightClass: '157',
+      label: 'FINAL',
       centerText: 'FALL 3:20',
       awayDimmed: false,
       homeDimmed: true,

@@ -4,8 +4,14 @@ import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { ranked, rankOf, requireDual, requireWrestling, wrestlerAt } from './shared';
 
-const { airedLabel, airedScore, BAND_COLORS, bandOf, boutStage, bugWeight, dualScore, formatBoutClock, periodLabel, remainingAt, resultCode, ridingAt, ridingPointAt, showingAired } =
+const { airedLabel, airedScore, BAND_COLORS, bandOf, boutStage, bugWeight, dualScore, formatBoutClock, remainingAt, resultCode, ridingAt, ridingPointAt, showingAired } =
   wrestling;
+
+/** Overtime spelled out: the line over the clock has the room the short forms (SV, TB1) are for elsewhere. */
+const OVERTIME_LABELS = { sv: 'Sudden victory', tb1: 'Tiebreaker 1', tb2: 'Tiebreaker 2' } as const;
+
+/** A finished period's bar, half lit. */
+const PIP_PAST = 0.45;
 
 export const boutScorebug = defineGraphic({
   id: 'wrestling-v2/bout-scorebug',
@@ -44,6 +50,9 @@ export const boutScorebug = defineGraphic({
     };
     const away = side('away');
     const home = side('home');
+    // Each regulation period's bar: 1 for the current one, PIP_PAST for those done, 0 for those to come.
+    const period = live.period;
+    const pips = stage !== 'upNext' && stage !== 'final' && typeof period === 'number' ? ([1, 2, 3] as const).map((n) => (n === period ? 1 : n < period ? PIP_PAST : 0)) : null;
     return {
       awayAcronym: ranked(sides.away, sides.away.brand.abbreviation),
       homeAcronym: ranked(sides.home, sides.home.brand.abbreviation),
@@ -71,9 +80,17 @@ export const boutScorebug = defineGraphic({
       homeRiding: riding.leader === 'home',
       ridingTime: riding.leader ? formatBoutClock(riding.ms) : '',
       ridingPoint: stage === 'live' && ridingPointAt(live, weight, now) !== null,
-      label: stage === 'upNext' ? 'Up next' : `${weight} lbs · ${stage === 'final' ? 'Final' : periodLabel(live.period)}`,
+      weightClass: weight,
+      // In regulation the period is three bars over the clock; otherwise the line is words (UP NEXT, FINAL, SUDDEN VICTORY).
+      label: stage === 'upNext' ? 'Up next' : stage === 'final' ? 'Final' : typeof live.period === 'number' ? '' : OVERTIME_LABELS[live.period],
+      periodPips: pips !== null,
+      period1: pips?.[0] ?? 0,
+      period2: pips?.[1] ?? 0,
+      period3: pips?.[2] ?? 0,
       clock: formatBoutClock(remainingAt(live.clock, now)),
       centerText: stage === 'upNext' ? `${weight} lbs` : bout.result ? resultCode(bout.result) : '',
+      awayLogo: sides.away.brand.logo,
+      homeLogo: sides.home.brand.logo,
       sponsorLogo: context.sponsor?.logoOnDark ?? null,
     };
   },

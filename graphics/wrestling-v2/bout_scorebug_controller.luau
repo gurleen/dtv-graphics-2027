@@ -25,6 +25,8 @@ local FLASH_DECAY = 0.55
 local CALL_GLOW = 0.7
 local SWAP_DURATION = 0.18
 local LIT_DURATION = 0.25
+-- The riding cell slides in (and the clock eases left to make room) over this long.
+local SLIDE_DURATION = 0.5
 local NEUTRAL_RIDING = 0.4
 
 -- Digit advances in font units (1000 per em), the widest as the cell, and the
@@ -48,7 +50,10 @@ type Row = {
     value: string, target: string, elapsed: number, flashElapsed: number, level: number,
 }
 type Swap = { input: Property<string>, text: Property<string>, level: Property<number>, current: number }
-type Riding = { away: Property<boolean>, home: Property<boolean>, lit: Property<number>, current: number }
+type Riding = {
+    away: Property<boolean>, home: Property<boolean>, lit: Property<number>, current: number,
+    shown: Property<number>?, slide: number,
+}
 type TabularClock = {
     input: Property<string>, chars: {Property<string>}, spacings: {Property<number>},
     x: Property<number>, face: ClockFace, shown: string?,
@@ -63,7 +68,15 @@ local function rankText(raw: string): string
     local digits = trim(raw)
     if string.sub(digits, 1, 1) == '#' then digits = trim(string.sub(digits, 2)) end
     if digits == '' then return '' end
-    return '#' .. digits .. ' '
+    -- After the surname, so every surname starts at the same edge, ranked or not.
+    return ' #' .. digits
+end
+
+-- Cubic ease-in-out: for a move that both starts and stops in view.
+local function easeInOut(t: number): number
+    if t < 0.5 then return 4 * t * t * t end
+    local inverse = -2 * t + 2
+    return 1 - inverse * inverse * inverse / 2
 end
 
 -- Cubic ease-out: quick departure, visible settle.
@@ -187,7 +200,10 @@ local function init(self: Controller, context: Context): boolean
     if away and home and lit then
         local level = if away.value or home.value then 1 else NEUTRAL_RIDING
         lit.value = level
-        self.riding = { away = away, home = home, lit = lit, current = level }
+        local shown = vm:getNumber('_ridingShown')
+        local slide = if away.value or home.value then 1 else 0
+        if shown then shown.value = slide end
+        self.riding = { away = away, home = home, lit = lit, current = level, shown = shown, slide = slide }
     end
     local clock = bindClock(vm, 'clock', 'clock', CLOCK_SLOTS, CLOCK_FACE)
     if clock then table.insert(self.clocks, clock) end
@@ -247,6 +263,9 @@ local function advanceRiding(riding: Riding, seconds: number)
     local goal = if riding.away.value or riding.home.value then 1 else NEUTRAL_RIDING
     riding.current = approach(riding.current, goal, seconds * (1 - NEUTRAL_RIDING) / LIT_DURATION)
     setNumber(riding.lit, riding.current)
+    -- No riding time on either side: the cell is away and the clock centred.
+    riding.slide = approach(riding.slide, if riding.away.value or riding.home.value then 1 else 0, seconds / SLIDE_DURATION)
+    if riding.shown then setNumber(riding.shown, easeInOut(riding.slide)) end
 end
 
 local function advance(self: Controller, seconds: number): boolean

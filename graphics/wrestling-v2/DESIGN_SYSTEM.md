@@ -48,7 +48,7 @@ the school in full.
 
 | Scene | Where | Label |
 |---|---|---|
-| Bout scorebug | the 40-high strip across the top of the block | `DUAL` |
+| Bout scorebug | the right end of the 40-high strip | none: the weight class holds the corner |
 | Bout matchup | the strip under the band, before the sponsor | `DUAL SCORE` |
 | Bout result | the right end of the strip | none: the score after this bout |
 
@@ -105,3 +105,24 @@ across at 18%, centred 520 in, behind the rank and class year, cropped by the pa
 weight and the light one under the name, `LBS`, the rank and the class year; and `LBS`, the class year and the
 stat strip's `SEASON` label in Bold at 60% white. The name's capitals share their vertical midpoint with the
 weight's, so `157 LBS` and the name read as one line.
+
+## The bout scorebug
+
+The scorebug takes the same treatment, and no longer matches basketball's (which is expected to follow): square
+corners where its strip, rows and clock panel meet; each row's crest (the team logo about 215 across at 18%,
+centred 110 in, under the score cell's band); the strong shadow under the bout scores and the light one under the
+names, ranks and calls; and `RT` in Bold.
+
+- **Period.** In regulation the line over the clock is three bars (30 × 6, 6 apart): the current period white, the
+  ones done at 45%, the ones to come a faint track. `SUDDEN VICTORY`, `TIEBREAKER 1`, `TIEBREAKER 2`, `UP NEXT` and
+  `FINAL` are words on that line instead (Bold 24 at 80%), spelled out where other graphics say `SV` and `TB1`.
+
+- **Strip.** The weight class holds the left corner (`157` Bold 26, `LBS` Bold 18 at 60%), and the dual strip
+  (colour chip, acronym in Bold at 60%, score) stays at the right.
+- **Riding time.** With no riding time for either wrestler the riding cell is gone and the clock is centred in the
+  panel. When riding time starts the cell slides in 44 from the right edge as it fades up, and the clock eases left
+  to make room, over 0.5 s (cubic in-out, driven by `_ridingShown` from the controller). A wrestler's rank follows the surname (`KESSLER #4`), so every surname starts at one edge.
+- **Riding point.** When a wrestler's riding time reaches a point (`ridingPoint` turns on), a layer of its own in the
+  state machine plays once, over 0.8 s: the riding cell flashes white, a `+1` (Bold 40) pops out of it and rises past
+  its top edge, an outline draws round the cell, and the label comes back as `RT +1` with the cell outlined. If the
+  point goes away the layer resets, ready to play again.

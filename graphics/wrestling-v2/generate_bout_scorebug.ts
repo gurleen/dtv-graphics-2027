@@ -7,10 +7,11 @@
  *
  * The basketball scorebug's corner block, laid out for a dual meet: 430 x 176 at (96, 846).
  *
- *   Strip  40 high across the top: `DUAL`, then each team's colour chip, acronym and dual
- *          score, right-aligned. It slides up from behind the rows once the glass is open.
+ *   Strip  40 high across the top: the weight class (157 LBS), then each team's colour chip,
+ *          acronym and dual score, right-aligned. It slides up from behind the rows once the glass
+ *          is open.
  *   Rows   one per wrestler, 234 x 64, away above home: team tint, the 8-wide secondary
- *          marker, rank and surname (shrunk to fit), stall pips under the name, and the bout
+ *          marker, surname and rank after it (shrunk to fit; every surname starts at one edge), stall pips under the name, and the bout
  *          score on a 62-wide cell in the wrestler's band colour. A call replaces rank and
  *          surname and brightens the row; a score change flashes the row and rolls the score.
  *          A dimmed row is the bout's loser.
@@ -49,9 +50,26 @@ const NAME_X = 20;
 const NAME_W = CELL_X - 10 - NAME_X;
 const NAME_BASELINE = 45;
 const OUTER = 12;
-const INNER = 3;
+// Square where the panels meet, so the bug reads as one block (as on the other wrestling graphics).
+const INNER = 0;
 const MARKER_W = 8;
 const RIDING = { x: 128, y: 40, w: 58, h: 54 };
+// With riding time the clock stands left of the riding cell; with none the cell is gone and the clock is centred.
+const CLOCK_TEXT_W = 124;
+const CLOCK_SIDE_X = 4;
+const RIDING_SLIDE = 44;
+const CLOCK_CENTRED_X = (CLOCK_W - CLOCK_TEXT_W) / 2;
+// Regulation's three periods as bars over the clock: the current one lit, those done half lit, those to come
+// faint. Overtime, UP NEXT and FINAL are words on the same line instead.
+const PIP_W = 30;
+const PIP_H = 6;
+const PIP_GAP = 6;
+const PIP_Y = 21;
+const PIP_PAST = 0.45;
+const PIP_CURRENT = 1;
+const CREST_X = 110;
+const CREST_SCALE = 0.3;
+const CREST_OPACITY = 0.18;
 const SPONSOR_Y = 115.5;
 const SPONSOR_DROP = 8;
 const DRIFT = 16;
@@ -66,7 +84,7 @@ const DEFAULTS = {
   awaySecondaryColor: 'FFB69E70', homeSecondaryColor: 'FFFFC600',
   awayBandColor: 'FFD42E2E', homeBandColor: 'FF1E9E4A',
   awayRank: '4', homeRank: '11', awayName: 'KESSLER', homeName: 'BROOKS',
-  awayScore: '4', homeScore: '5', label: '157 LBS · 2ND', clock: '1:24', ridingTime: '0:47',
+  awayScore: '4', homeScore: '5', weightClass: '157', label: '', clock: '1:24', ridingTime: '0:47',
 };
 
 const EASE_OUT = '<CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/>';
@@ -99,13 +117,15 @@ const CLOCK_REVEAL = id(352);
 const RIDING_REVEAL = id(353);
 const CENTER_REVEAL = id(354);
 const TRACE_SHAPE = id(360);
+// The riding point: a flash, a +1 that pops out of the cell, a trace round it, and the labels held back until it lands.
+const POINT_FLASH = id(390), POINT_BURST = id(391), POINT_TRACE = id(393), POINT_TRACE_TRIM = id(394), RIDING_LABELS = id(395);
 const TRACE_TRIM = id(361);
 const SPONSOR = id(362);
 const DIVIDER = id(363);
 const ROWS_EDGE = id(500), ROWS_MASK = id(501), ROWS_LIGHT = id(502);
 const CLOCK_EDGE = id(505), CLOCK_MASK = id(506), CLOCK_LIGHT = id(507);
 const SHEEN = id(600), SILHOUETTE = id(610), STRIP_MASK = id(620);
-const BOLD = id(900), REGULAR = id(901), SPONSOR_ASSET = id(912), SCRIPT = id(950);
+const BOLD = id(900), REGULAR = id(901), AWAY_LOGO_ASSET = id(910), HOME_LOGO_ASSET = id(911), SPONSOR_ASSET = id(912), SCRIPT = id(950);
 
 // View model properties. Public ones are listed first; `_` ones are written by the controller.
 const P = {
@@ -118,11 +138,13 @@ const P = {
   awayCall: 1026, homeCall: 1027, awayStalls: 1028, homeStalls: 1029,
   awayDimmed: 1030, homeDimmed: 1031, awayRiding: 1032, homeRiding: 1033,
   ridingTime: 1034, ridingPoint: 1035, label: 1036, clock: 1037, centerText: 1038, sponsorLogo: 1039,
+  awayLogo: 1040, homeLogo: 1041, weightClass: 1042,
+  periodPips: 1043, period1: 1044, period2: 1045, period3: 1046,
   _awayShown: 1050, _awayIncoming: 1051, _awayRoll: 1052, _awayFlash: 1053,
   _awayRankText: 1054, _awayCallText: 1055, _awayCallLevel: 1056,
   _homeShown: 1060, _homeIncoming: 1061, _homeRoll: 1062, _homeFlash: 1063,
   _homeRankText: 1064, _homeCallText: 1065, _homeCallLevel: 1066,
-  _centerText: 1070, _centerLevel: 1071, _ridingLit: 1072,
+  _centerText: 1070, _centerLevel: 1071, _ridingLit: 1072, _ridingShown: 1073,
   _clockChar1: 1080, _clockChar2: 1081, _clockChar3: 1082, _clockChar4: 1083, _clockChar5: 1084,
   _clockSpacing1: 1085, _clockSpacing2: 1086, _clockSpacing3: 1087, _clockSpacing4: 1088, _clockSpacing5: 1089,
   _clockX: 1090,
@@ -134,7 +156,7 @@ type Prop = keyof typeof P;
 
 // Converters.
 const C = {
-  wholeNumber: 1101, visible: 1100, inverse: 1102,
+  wholeNumber: 1101, visible: 1100, inverse: 1102, clockSlide: 1103, ridingSlide: 1104,
   stallPip1: 1120, stallPip2: 1121,
 } as const;
 
@@ -156,8 +178,11 @@ const glaze = (name: string, width: number, height: number, radii: Radii, bottom
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="${height}"><GradientStop colorValue="${top}" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>`;
 
-const paint = (styleId: string, font: string, size: number, spacing: number, color = 'FFFFFFFF', binding = '') =>
-  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}">${binding}<Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
+// The wrestling graphics' shadows: strong under the bout scores, light under the rest of the text on colour.
+const TEXT_SHADOW = '<Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill>';
+const TEXT_SHADOW_SOFT = '<Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill>';
+const paint = (styleId: string, font: string, size: number, spacing: number, color = 'FFFFFFFF', binding = '', shadow = '') =>
+  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}">${binding}${shadow}<Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
 
 const tabularPaint = (styleId: string, font: string, size: number, spacing: Prop, value: number) =>
   `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${value}">${bind(spacing, 390)}<Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>`;
@@ -230,17 +255,22 @@ const dualTeam = (side: 'away' | 'home', base: number) => {
       </LayoutComponent>
       <Text name="${label} Dual" id="${id(base + 2)}" wrapValue="noWrap">
         <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-        ${paint(id(base + 3), REGULAR, 23, 1, 'D9FFFFFF')}
+        ${paint(id(base + 3), BOLD, 23, 0.5, '99FFFFFF')}
         ${paint(id(base + 4), BOLD, 27, 0.5)}
         ${run(`${label} Dual Acronym`, id(base + 3), DEFAULTS[acronym], acronym)}${run(`${label} Dual Gap`, id(base + 3), ' ')}${run(`${label} Dual Score`, id(base + 4), String(DEFAULTS[dual]), dual, C.wholeNumber)}
       </Text>`;
 };
 
-const DUAL_BOX_X = 84;
+// Clear of the weight class in the corner; the row is right-aligned inside it.
+const DUAL_BOX_X = 130;
 const DUAL_BOX_W = BLOCK_W - 16 - DUAL_BOX_X;
 const strip = `<Node name="Dual Strip" id="${STRIP}" x="0" y="0">
   <ClippingShape name="Dual Strip Clip" sourceId="${STRIP_MASK}"/>
-  <Text name="Dual Label" x="18" y="28" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth">${paint(id(410), REGULAR, 20, 2, 'A6FFFFFF')}${run('Dual Label Value', id(410), 'DUAL')}</Text>
+  <!-- The weight class in the corner, then the dual score at the other end. -->
+  <Text name="Weight Class" x="18" y="29" originValue="baseline" wrapValue="noWrap" width="120" height="34" sizingValue="fixed" overflowValue="fitFontSize">
+    ${paint(id(410), BOLD, 26, 0.5, 'FFFFFFFF', '', TEXT_SHADOW_SOFT)}${paint(id(411), BOLD, 18, 0.5, '99FFFFFF')}
+    ${run('Weight Class Value', id(410), DEFAULTS.weightClass, 'weightClass')}${run('Weight Class Unit', id(411), ' LBS')}
+  </Text>
   <Node name="Dual Scores" x="${DUAL_BOX_X}" y="0">
     <LayoutComponent name="Dual Row" id="${id(420)}" clip="false" width="${DUAL_BOX_W}" height="${STRIP_H}" styleId="${id(421)}">
       <LayoutComponentStyle name="Dual Row Style" id="${id(421)}" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" flexDirectionValue="row" layoutAlignmentType="centerRight" gapHorizontal="8" gapHorizontalUnitsValue="points"/>
@@ -269,7 +299,7 @@ const row = (side: 'away' | 'home') => {
   const pips = [0, 1].map((n) => `<Shape name="${L} Stall ${n + 1}" x="${n * 20}" y="0" opacity="0">${bind(p('Stalls'), OPACITY, eased(`${L} Stall Pip ${n + 1}`, [n === 0 ? C.stallPip1 : C.stallPip2], 0.3))}
           <Rectangle width="16" height="4" originX="0" originY="0" cornerRadiusTL="2"/>${solid('FFFFFFFF')}</Shape>`).join('\n        ');
   const scoreText = (name: string, styleId: string, baseline: number, property: Prop, extra = '') =>
-    `<Text name="${name}" x="0" y="${baseline}" originValue="baseline" wrapValue="noWrap" width="${CELL_W}" sizingValue="fixed" alignValue="center">${paint(styleId, BOLD, 54, 0)}${run(`${name} Value`, styleId, DEFAULTS[p('Score') as 'awayScore'], property)}${extra}</Text>`;
+    `<Text name="${name}" x="0" y="${baseline}" originValue="baseline" wrapValue="noWrap" width="${CELL_W}" sizingValue="fixed" alignValue="center">${paint(styleId, BOLD, 54, 0, 'FFFFFFFF', '', TEXT_SHADOW)}${run(`${name} Value`, styleId, DEFAULTS[p('Score') as 'awayScore'], property)}${extra}</Text>`;
   return `<Node name="${L} Row" id="${id(base)}" x="0" y="${y}">
   <Shape name="${L} Dim" opacity="0">${bind(p('Dimmed'), OPACITY, eased(`${L} Dim`, [C.visible], 0.35))}
     <ClippingShape name="${L} Dim Clip" sourceId="${ROWS_MASK}"/>
@@ -291,11 +321,11 @@ const row = (side: 'away' | 'home') => {
         <Shape name="${L} Score Clip Area" id="${id(base + 11)}"><Rectangle width="${CELL_W}" height="${ROW_H}" originX="0" originY="0"/></Shape>
       </Node>
       <Text name="${L} Call" x="${NAME_X}" y="${NAME_BASELINE}" opacity="0" originValue="baseline" wrapValue="noWrap" width="${NAME_W}" height="38" sizingValue="fixed" overflowValue="fitFontSize">${bind(q('CallLevel'), OPACITY)}
-        ${paint(id(base + 21), BOLD, 30, 1)}${run(`${L} Call Value`, id(base + 21), '', q('CallText'))}
+        ${paint(id(base + 21), BOLD, 30, 1, 'FFFFFFFF', '', TEXT_SHADOW_SOFT)}${run(`${L} Call Value`, id(base + 21), '', q('CallText'))}
       </Text>
       <Text name="${L} Name" x="${NAME_X}" y="${NAME_BASELINE}" originValue="baseline" wrapValue="noWrap" width="${NAME_W}" height="46" sizingValue="fixed" overflowValue="fitFontSize">${bind(q('CallLevel'), OPACITY, shownGroup(`${L} Name Shown`))}
-        ${paint(id(base + 22), REGULAR, 26, 1, 'B3FFFFFF')}${paint(id(base + 23), BOLD, 38, 0.5)}
-        ${run(`${L} Rank Value`, id(base + 22), `#${DEFAULTS[p('Rank') as 'awayRank']} `, q('RankText'))}${run(`${L} Name Value`, id(base + 23), DEFAULTS[p('Name') as 'awayName'], p('Name'))}
+        ${paint(id(base + 22), REGULAR, 26, 1, 'B3FFFFFF', '', TEXT_SHADOW_SOFT)}${paint(id(base + 23), BOLD, 38, 0.5, 'FFFFFFFF', '', TEXT_SHADOW_SOFT)}
+        ${run(`${L} Name Value`, id(base + 23), DEFAULTS[p('Name') as 'awayName'], p('Name'))}${run(`${L} Rank Value`, id(base + 22), ` #${DEFAULTS[p('Rank') as 'awayRank']}`, q('RankText'))}
         ${cascade(`${L} Name`, id(base + 51), 'backward', 20)}
       </Text>
       <Node name="${L} Stalls" x="${NAME_X}" y="${NAME_BASELINE + 6}">
@@ -308,7 +338,12 @@ const row = (side: 'away' | 'home') => {
       <Shape name="${L} Score Cell Divider"><Rectangle width="1" height="${ROW_H}" originX="0" originY="0"/>${solid('59FFFFFF')}</Shape>
       <Shape name="${L} Score Cell Band">${rectangle(CELL_W, ROW_H, [0, INNER, 0, INNER])}${solid(DEFAULTS[p('BandColor') as 'awayBandColor'], bind(p('BandColor'), COLOR))}</Shape>
     </Node>
-    <Shape name="${L} Tint" opacity="0.78">${rectangle(ROW_W, ROW_H, radii)}${solid(DEFAULTS[p('PrimaryColor') as 'awayPrimaryColor'], bind(p('PrimaryColor'), COLOR))}</Shape>
+    <!-- The crest, as on the other wrestling graphics: the team's logo large and faint, cropped by the row, under the score cell's band. -->
+    <Node name="${L} Crest" x="${CREST_X}" y="${ROW_H / 2}">
+      <ClippingShape name="${L} Crest Clip" sourceId="${id(base + 70)}"/>
+      <Image name="${L} Crest Image" opacity="${CREST_OPACITY}" scaleX="${CREST_SCALE}" scaleY="${CREST_SCALE}" assetId="${away ? AWAY_LOGO_ASSET : HOME_LOGO_ASSET}">${bind(p('Logo'), IMAGE)}</Image>
+    </Node>
+    <Shape name="${L} Tint" id="${id(base + 70)}" opacity="0.78">${rectangle(ROW_W, ROW_H, radii)}${solid(DEFAULTS[p('PrimaryColor') as 'awayPrimaryColor'], bind(p('PrimaryColor'), COLOR))}</Shape>
     <Shape name="${L} Underlay">${rectangle(ROW_W, ROW_H, radii)}${solid('59000000')}</Shape>
   </Node>
 </Node>`;
@@ -327,12 +362,24 @@ const tabularText = (o: { name: string; prefix: 'clock' | 'riding'; layout: type
 };
 
 const ridingCell = `<Node name="Riding Cell" x="${RIDING.x}" y="${RIDING.y}">
+        <Node name="Riding Point Burst" id="${POINT_BURST}" x="${RIDING.w / 2}" y="${RIDING.h / 2}" opacity="0">
+          <Text name="Riding Point Burst Text" x="${-RIDING.w}" y="14" originValue="baseline" wrapValue="noWrap" width="${2 * RIDING.w}" sizingValue="fixed" alignValue="center">${paint(id(392), BOLD, 40, 0.5, 'FFFFFFFF', '', TEXT_SHADOW_SOFT)}${run('Riding Point Burst Value', id(392), '+1')}</Text>
+        </Node>
+        <Shape name="Riding Point Flash" id="${POINT_FLASH}" opacity="0">
+          <Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0"/>${solid('FFFFFFFF')}
+        </Shape>
+        <Shape name="Riding Point Trace" id="${POINT_TRACE}" x="${RIDING.w / 2}" y="${RIDING.h / 2}" opacity="0">
+          <Rectangle width="${RIDING.w + 6}" height="${RIDING.h + 6}" originX="0.5" originY="0.5" cornerRadiusTL="4"/>
+          <Stroke thickness="3" cap="round"><SolidColor colorValue="FFFFFFFF"/><TrimPath name="Riding Point Trace Trim" id="${POINT_TRACE_TRIM}" start="0" end="0"/></Stroke>
+        </Shape>
         <Shape name="Riding Point Outline" opacity="0">${bind('ridingPoint', OPACITY, eased('Riding Point Outline', [C.visible], 0.2))}
           <Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0" cornerRadiusTL="3"/>
           <Stroke thickness="3"><SolidColor colorValue="FFFFFFFF"/></Stroke>
         </Shape>
-        <Text name="Riding Label" x="0" y="17" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Label', [C.visible, C.inverse], 0.2))}${paint(id(370), REGULAR, 16, 2, 'E6FFFFFF')}${run('Riding Label Value', id(370), 'RT')}</Text>
-        <Text name="Riding Point Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Point Label', [C.visible], 0.2))}${paint(id(371), REGULAR, 16, 2, 'FFFFFFFF')}${run('Riding Point Label Value', id(371), 'RT +1')}</Text>
+        <Node name="Riding Labels" id="${RIDING_LABELS}">
+        <Text name="Riding Label" x="0" y="17" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Label', [C.visible, C.inverse], 0.2))}${paint(id(370), BOLD, 16, 0.5, 'E6FFFFFF')}${run('Riding Label Value', id(370), 'RT')}</Text>
+        <Text name="Riding Point Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Point Label', [C.visible], 0.2))}${paint(id(371), BOLD, 16, 0.5, 'FFFFFFFF')}${run('Riding Point Label Value', id(371), 'RT +1')}</Text>
+        </Node>
         <Node name="Riding Value" opacity="1">${bind('_ridingLit', OPACITY)}
           ${tabularText({ name: 'Riding Time', prefix: 'riding', layout: RIDING_LAYOUT, font: REGULAR, size: 30, baseline: 46, width: RIDING.w, styleBase: 380, reveal: RIDING_REVEAL })}
         </Node>
@@ -360,17 +407,25 @@ const clockPanel = `<Node name="Clock Panel" id="${CLOCK}" x="${CLOCK_X}" y="${R
       ${cascade('Center', CENTER_REVEAL, 'forward', 26)}
     </Text>
     <Node name="Clock Face">${bind('_centerLevel', OPACITY, shownGroup('Clock Face Shown'))}
+      <Node name="Riding Slot" x="0" y="0">${bind('_ridingShown', X, C.ridingSlide)}${bind('_ridingShown', OPACITY)}
       <!-- Drawn round the riding cell during the intro, then faded out; invisible at rest. -->
       <Shape name="Riding Trace" id="${TRACE_SHAPE}" x="${RIDING.x + RIDING.w / 2}" y="${RIDING.y + RIDING.h / 2}" opacity="0">
         <Rectangle width="${RIDING.w + 4}" height="${RIDING.h + 4}" originX="0.5" originY="0.5" cornerRadiusTL="5"/>
         <Stroke thickness="1.5" cap="round"><SolidColor colorValue="E6FFFFFF"/><TrimPath name="Riding Trace Trim" id="${TRACE_TRIM}" start="0" end="1"/></Stroke>
       </Shape>
-      <Node name="Clock Value" x="4" y="0">
-        ${tabularText({ name: 'Clock', prefix: 'clock', layout: CLOCK_LAYOUT, font: BOLD, size: 62, baseline: 89, width: 124, styleBase: 320, reveal: CLOCK_REVEAL })}
-      </Node>
       ${ridingCell}
+      </Node>
+      <Node name="Clock Value" x="${CLOCK_SIDE_X}" y="0">${bind('_ridingShown', X, C.clockSlide)}
+        ${tabularText({ name: 'Clock', prefix: 'clock', layout: CLOCK_LAYOUT, font: BOLD, size: 62, baseline: 89, width: CLOCK_TEXT_W, styleBase: 320, reveal: CLOCK_REVEAL })}
+      </Node>
     </Node>
-    <Text name="Label" x="10" y="33" originValue="baseline" wrapValue="noWrap" width="${CLOCK_W - 20}" height="30" sizingValue="fixed" alignValue="center" overflowValue="fitFontSize">${paint(id(373), REGULAR, 24, 2, 'E6FFFFFF')}${run('Label Value', id(373), DEFAULTS.label, 'label')}
+    <Node name="Period Pips" x="${(CLOCK_W - 3 * PIP_W - 2 * PIP_GAP) / 2}" y="${PIP_Y}" opacity="1">${bind('periodPips', OPACITY, eased('Period Pips', [C.visible], 0.25))}
+      ${[1, 2, 3].map((n) => `<Node name="Period ${n}" x="${(n - 1) * (PIP_W + PIP_GAP)}" y="0">
+        <Shape name="Period ${n} Lit">${bind(`period${n}` as Prop, OPACITY, eased(`Period ${n} Lit`, [], 0.3))}<Rectangle width="${PIP_W}" height="${PIP_H}" originX="0" originY="0" cornerRadiusTL="1"/>${solid('FFFFFFFF')}</Shape>
+        <Shape name="Period ${n} Track"><Rectangle width="${PIP_W}" height="${PIP_H}" originX="0" originY="0" cornerRadiusTL="1"/>${solid('2EFFFFFF')}</Shape>
+      </Node>`).join('\n      ')}
+    </Node>
+    <Text name="Label" x="10" y="33" originValue="baseline" wrapValue="noWrap" width="${CLOCK_W - 20}" height="30" sizingValue="fixed" alignValue="center" overflowValue="fitFontSize">${paint(id(373), BOLD, 24, 0.5, 'CCFFFFFF')}${run('Label Value', id(373), DEFAULTS.label, 'label')}
       ${cascade('Label', LABEL_REVEAL, 'forward', 14)}
     </Text>
     <Image name="Sponsor Logo" id="${SPONSOR}" x="${CLOCK_W / 2}" y="${SPONSOR_Y}" scaleX="0.105" scaleY="0.105" assetId="${SPONSOR_ASSET}">${bind('sponsorLogo', IMAGE)}</Image>
@@ -504,6 +559,26 @@ const outro = animation('Outro', 32, OUTRO_FRAMES, 'oneShot', tracks.map((t) => 
 const hidden = animation('Hidden', 33, 1, 'oneShot',
   [id(100), id(200), CLOCK, BACKING, STRIP, ROWS_LIGHT, CLOCK_LIGHT, SHEEN].map((object) => keyed(object, OPACITY, [[0, 0]])));
 
+// Riding point: its own layer, so it can fire at any moment of the bout without touching Display.
+const POINT_FRAMES = 50;
+const earn = animation('Riding Point Earned', 34, POINT_FRAMES, 'oneShot', [
+  keyed(POINT_FLASH, OPACITY, [[0, 0, FADE], [5, 0.9, FADE], [28, 0]]),
+  keyed(POINT_BURST, OPACITY, [[0, 0, EASE_OUT], [4, 1], [20, 1, EASE_IN], [32, 0]]),
+  keyed(POINT_BURST, Y, [[0, RIDING.h / 2, EASE_OUT], [34, -8]]),
+  keyed(POINT_BURST, SCALE_X, [[0, 0.5, EASE_OUT], [10, 1.15, EASE_OUT], [18, 1]]),
+  keyed(POINT_BURST, SCALE_Y, [[0, 0.5, EASE_OUT], [10, 1.15, EASE_OUT], [18, 1]]),
+  keyed(POINT_TRACE_TRIM, TRIM_END, [[0, 0], [6, 0, TRACE], [30, 1]]),
+  keyed(POINT_TRACE, OPACITY, [[0, 1], [30, 1, TRACE_FADE], [46, 0]]),
+  keyed(RIDING_LABELS, OPACITY, [[0, 1, EASE_IN], [4, 0], [32, 0, EASE_OUT], [44, 1]]),
+]);
+const pointRest = (name: string, local: number) => animation(name, local, 1, 'loop', [
+  keyed(POINT_FLASH, OPACITY, [[0, 0]]), keyed(POINT_BURST, OPACITY, [[0, 0]]), keyed(POINT_TRACE, OPACITY, [[0, 0]]), keyed(RIDING_LABELS, OPACITY, [[0, 1]]),
+]);
+const pointHeld = pointRest('Riding Point Held', 35);
+const pointNone = pointRest('Riding Point None', 36);
+const riding = (op: 'equal' | 'notEqual') =>
+  `<TransitionViewModelCondition opValue="${op}"><TransitionPropertyViewModelComparator><BindablePropertyBoolean>${bind('ridingPoint', BOOL)}</BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition>`;
+
 const playing = (op: 'equal' | 'notEqual') =>
   `<TransitionViewModelCondition opValue="${op}"><TransitionPropertyViewModelComparator><BindablePropertyBoolean>${bind('isPlaying', BOOL)}</BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition>`;
 
@@ -517,6 +592,15 @@ const stateMachine = `<StateMachine name="Bout Scorebug" id="${id(7)}"><StateMac
   </AnimationState>
   <AnimationState x="420" y="0" id="${id(40)}" animationId="${id(30)}"><StateTransition stateToId="${id(42)}" duration="0">${playing('notEqual')}</StateTransition></AnimationState>
   <AnimationState x="660" y="0" id="${id(42)}" animationId="${id(32)}" reset="true"><StateTransition stateToId="${id(43)}" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" duration="0"/></AnimationState>
+</StateMachineLayer><StateMachineLayer name="Riding Point">
+  <AnyState x="820" y="200"/><ExitState x="940" y="200"/>
+  <EntryState x="0" y="300"><StateTransition stateToId="${id(46)}"/></EntryState>
+  <AnimationState x="180" y="300" id="${id(46)}" animationId="${id(36)}"><StateTransition stateToId="${id(44)}" duration="0">${riding('equal')}</StateTransition></AnimationState>
+  <AnimationState x="420" y="300" id="${id(44)}" animationId="${id(34)}" reset="true">
+    <StateTransition stateToId="${id(45)}" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" duration="0"/>
+    <StateTransition stateToId="${id(46)}" duration="0">${riding('notEqual')}</StateTransition>
+  </AnimationState>
+  <AnimationState x="660" y="300" id="${id(45)}" animationId="${id(35)}"><StateTransition stateToId="${id(46)}" duration="0">${riding('notEqual')}</StateTransition></AnimationState>
 </StateMachineLayer></StateMachine>`;
 
 // --- view model -----------------------------------------------------------------------
@@ -524,6 +608,8 @@ const stateMachine = `<StateMachine name="Bout Scorebug" id="${id(7)}"><StateMac
 type Value = string | number | boolean;
 const element = (name: Prop, value: Value) => {
   if (name === 'sponsorLogo') return ['AssetImage', SPONSOR_ASSET] as const;
+  if (name === 'awayLogo') return ['AssetImage', AWAY_LOGO_ASSET] as const;
+  if (name === 'homeLogo') return ['AssetImage', HOME_LOGO_ASSET] as const;
   if (typeof value === 'boolean') return ['Boolean', String(value)] as const;
   if (typeof value === 'number') return ['Number', String(value)] as const;
   if (/Color$/.test(name)) return ['Color', value] as const;
@@ -534,12 +620,13 @@ const VALUES: Record<Prop, Value> = {
   ...DEFAULTS,
   awayCall: '', homeCall: '', awayStalls: 0, homeStalls: 0,
   awayDimmed: false, homeDimmed: false, awayRiding: false, homeRiding: true,
-  ridingPoint: false, centerText: '', sponsorLogo: '',
+  ridingPoint: false, centerText: '', sponsorLogo: '', awayLogo: '', homeLogo: '',
+  periodPips: true, period1: PIP_PAST, period2: PIP_CURRENT, period3: 0,
   _awayShown: DEFAULTS.awayScore, _awayIncoming: DEFAULTS.awayScore, _awayRoll: 0, _awayFlash: 0,
-  _awayRankText: `#${DEFAULTS.awayRank} `, _awayCallText: '', _awayCallLevel: 0,
+  _awayRankText: ` #${DEFAULTS.awayRank}`, _awayCallText: '', _awayCallLevel: 0,
   _homeShown: DEFAULTS.homeScore, _homeIncoming: DEFAULTS.homeScore, _homeRoll: 0, _homeFlash: 0,
-  _homeRankText: `#${DEFAULTS.homeRank} `, _homeCallText: '', _homeCallLevel: 0,
-  _centerText: '', _centerLevel: 0, _ridingLit: 1,
+  _homeRankText: ` #${DEFAULTS.homeRank}`, _homeCallText: '', _homeCallLevel: 0,
+  _centerText: '', _centerLevel: 0, _ridingLit: 1, _ridingShown: 1,
   ...Object.fromEntries(CLOCK_LAYOUT.chars.map((c, i) => [`_clockChar${i + 1}`, c])),
   ...Object.fromEntries(CLOCK_LAYOUT.spacings.map((s, i) => [`_clockSpacing${i + 1}`, s])),
   _clockX: CLOCK_LAYOUT.x,
@@ -565,6 +652,8 @@ ${names.map((name) => {
 const converters = `<DataConverterToString name="Whole Number" id="${id(C.wholeNumber)}" decimals="0" round="true"/>
 <!-- A boolean read as 0 or 1, for opacity. -->
 <DataConverterToNumber name="Visible" id="${id(C.visible)}"/>
+<DataConverterRangeMapper name="Clock Slide" id="${id(C.clockSlide)}" minInput="0" maxInput="1" minOutput="${CLOCK_CENTRED_X}" maxOutput="${CLOCK_SIDE_X}" clampLower="true" clampUpper="true"/>
+<DataConverterRangeMapper name="Riding Slide" id="${id(C.ridingSlide)}" minInput="0" maxInput="1" minOutput="${RIDING_SLIDE}" maxOutput="0" clampLower="true" clampUpper="true"/>
 <DataConverterRangeMapper name="Inverse" id="${id(C.inverse)}" minInput="0" maxInput="1" minOutput="1" maxOutput="0" clampLower="true" clampUpper="true"/>
 <!-- Stall pip n shows when the wrestler has n or more warnings. -->
 <DataConverterRangeMapper name="Stall Pip 1" id="${id(C.stallPip1)}" minInput="0" maxInput="1" minOutput="0" maxOutput="1" clampLower="true" clampUpper="true"/>
@@ -585,10 +674,15 @@ ${intro}
 ${hold}
 ${outro}
 ${hidden}
+${earn}
+${pointHeld}
+${pointNone}
 ${stateMachine}
 </Artboard>
 <FontAsset name="Bout Scorebug v2 Zuume Bold" id="${BOLD}" file="assets/fonts/Zuume-Bold.ttf"/>
 <FontAsset name="Bout Scorebug v2 Zuume Regular" id="${REGULAR}" file="assets/fonts/Zuume-Regular.ttf"/>
+<ImageAsset name="Bout Scorebug v2 Lehigh" id="${AWAY_LOGO_ASSET}" file="assets/images/scorebug/lehigh.png"/>
+<ImageAsset name="Bout Scorebug v2 Drexel" id="${HOME_LOGO_ASSET}" file="assets/images/scorebug/drexel.png"/>
 <ImageAsset name="Bout Scorebug v2 Independence Blue Cross" id="${SPONSOR_ASSET}" file="assets/images/sponsors/independence_blue_cross.png"/>
 ${viewModel}
 ${converters}

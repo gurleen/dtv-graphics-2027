@@ -35,9 +35,13 @@
 </Node>
 <Node name="Dual Strip" id="58:400" x="0" y="0">
   <ClippingShape name="Dual Strip Clip" sourceId="58:620"/>
-  <Text name="Dual Label" x="18" y="28" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="58:410" fontAssetId="58:901" fontSize="20" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Dual Label Value" styleId="58:410" text="DUAL"></TextValueRun></Text>
-  <Node name="Dual Scores" x="84" y="0">
-    <LayoutComponent name="Dual Row" id="58:420" clip="false" width="330" height="40" styleId="58:421">
+  <!-- The weight class in the corner, then the dual score at the other end. -->
+  <Text name="Weight Class" x="18" y="29" originValue="baseline" wrapValue="noWrap" width="120" height="34" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="58:410" fontAssetId="58:900" fontSize="26" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="58:411" fontAssetId="58:900" fontSize="18" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Weight Class Value" styleId="58:410" text="157"><DataBindContext sourcePathIds="58:1000-58:1042" propertyKey="268"/></TextValueRun><TextValueRun name="Weight Class Unit" styleId="58:411" text=" LBS"></TextValueRun>
+  </Text>
+  <Node name="Dual Scores" x="130" y="0">
+    <LayoutComponent name="Dual Row" id="58:420" clip="false" width="284" height="40" styleId="58:421">
       <LayoutComponentStyle name="Dual Row Style" id="58:421" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" flexDirectionValue="row" layoutAlignmentType="centerRight" gapHorizontal="8" gapHorizontalUnitsValue="points"/>
       <LayoutComponent name="Away Chip" id="58:430" clip="false" width="7" height="18" styleId="58:431">
         <LayoutComponentStyle name="Away Chip Style" id="58:431"/>
@@ -51,7 +55,7 @@
       </LayoutComponent>
       <Text name="Away Dual" id="58:432" wrapValue="noWrap">
         <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-        <TextStylePaint id="58:433" fontAssetId="58:901" fontSize="23" letterSpacing="1"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+        <TextStylePaint id="58:433" fontAssetId="58:900" fontSize="23" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
         <TextStylePaint id="58:434" fontAssetId="58:900" fontSize="27" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
         <TextValueRun name="Away Dual Acronym" styleId="58:433" text="LEH"><DataBindContext sourcePathIds="58:1000-58:1010" propertyKey="268"/></TextValueRun><TextValueRun name="Away Dual Gap" styleId="58:433" text=" "></TextValueRun><TextValueRun name="Away Dual Score" styleId="58:434" text="10"><DataBindContext sourcePathIds="58:1000-58:1012" propertyKey="268" converterId="58:1101"/></TextValueRun>
       </Text>
@@ -68,25 +72,25 @@
       </LayoutComponent>
       <Text name="Home Dual" id="58:442" wrapValue="noWrap">
         <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-        <TextStylePaint id="58:443" fontAssetId="58:901" fontSize="23" letterSpacing="1"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+        <TextStylePaint id="58:443" fontAssetId="58:900" fontSize="23" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
         <TextStylePaint id="58:444" fontAssetId="58:900" fontSize="27" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
         <TextValueRun name="Home Dual Acronym" styleId="58:443" text="DREX"><DataBindContext sourcePathIds="58:1000-58:1011" propertyKey="268"/></TextValueRun><TextValueRun name="Home Dual Gap" styleId="58:443" text=" "></TextValueRun><TextValueRun name="Home Dual Score" styleId="58:444" text="3"><DataBindContext sourcePathIds="58:1000-58:1013" propertyKey="268" converterId="58:1101"/></TextValueRun>
       </Text>
     </LayoutComponent>
   </Node>
-  <Shape name="Dual Strip Glaze"><Rectangle width="430" height="40" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+  <Shape name="Dual Strip Glaze"><Rectangle width="430" height="40" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="40"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="40"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Dual Strip Backing"><Rectangle width="430" height="40" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/><Fill><SolidColor colorValue="D10E1116"></SolidColor></Fill></Shape>
 </Node>
 <Node name="Away Row" id="58:100" x="0" y="44">
-  <Shape name="Away Dim" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1030" propertyKey="18" converterId="58:1146"/>
+  <Shape name="Away Dim" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1030" propertyKey="18" converterId="58:1154"/>
     <ClippingShape name="Away Dim Clip" sourceId="58:501"/>
-    <Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/><Fill><SolidColor colorValue="8C0E1116"></SolidColor></Fill>
+    <Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/><Fill><SolidColor colorValue="8C0E1116"></SolidColor></Fill>
   </Shape>
   <Shape name="Away Marker" id="58:101" x="0" y="64">
-    <Rectangle width="8" height="64" originX="0" originY="1" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusBL="3"/>
+    <Rectangle width="8" height="64" originX="0" originY="1" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusBL="0"/>
     <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="58:1000-58:1022" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Node name="Away Panel" id="58:102">
@@ -95,48 +99,53 @@
       <Node name="Away Score Window" x="172" y="0">
         <ClippingShape name="Away Score Clip" sourceId="58:111"/>
         <Node name="Away Score Reel" id="58:112"><DataBindContext sourcePathIds="58:1000-58:1052" propertyKey="14"/>
-          <Text name="Away Score" x="0" y="51" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:120" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Score Value" styleId="58:120" text="4"><DataBindContext sourcePathIds="58:1000-58:1050" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Score Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24"><TextModifierRange name="Away Score Cascade Range" id="58:152" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0"><CubicInterpolatorComponent name="Away Score Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup></Text>
-          <Text name="Away Incoming Score" x="0" y="115" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:125" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Incoming Score Value" styleId="58:125" text="4"><DataBindContext sourcePathIds="58:1000-58:1051" propertyKey="268"/></TextValueRun></Text>
+          <Text name="Away Score" x="0" y="51" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:120" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Score Value" styleId="58:120" text="4"><DataBindContext sourcePathIds="58:1000-58:1050" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Score Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24"><TextModifierRange name="Away Score Cascade Range" id="58:152" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0"><CubicInterpolatorComponent name="Away Score Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup></Text>
+          <Text name="Away Incoming Score" x="0" y="115" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:125" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Incoming Score Value" styleId="58:125" text="4"><DataBindContext sourcePathIds="58:1000-58:1051" propertyKey="268"/></TextValueRun></Text>
         </Node>
         <Shape name="Away Score Clip Area" id="58:111"><Rectangle width="62" height="64" originX="0" originY="0"/></Shape>
       </Node>
       <Text name="Away Call" x="20" y="45" opacity="0" originValue="baseline" wrapValue="noWrap" width="142" height="38" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="58:1000-58:1056" propertyKey="18"/>
-        <TextStylePaint id="58:121" fontAssetId="58:900" fontSize="30" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Call Value" styleId="58:121" text=""><DataBindContext sourcePathIds="58:1000-58:1055" propertyKey="268"/></TextValueRun>
+        <TextStylePaint id="58:121" fontAssetId="58:900" fontSize="30" letterSpacing="1"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Call Value" styleId="58:121" text=""><DataBindContext sourcePathIds="58:1000-58:1055" propertyKey="268"/></TextValueRun>
       </Text>
-      <Text name="Away Name" x="20" y="45" originValue="baseline" wrapValue="noWrap" width="142" height="46" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="58:1000-58:1056" propertyKey="18" converterId="58:1147"/>
-        <TextStylePaint id="58:122" fontAssetId="58:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="58:123" fontAssetId="58:900" fontSize="38" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-        <TextValueRun name="Away Rank Value" styleId="58:122" text="#4 "><DataBindContext sourcePathIds="58:1000-58:1054" propertyKey="268"/></TextValueRun><TextValueRun name="Away Name Value" styleId="58:123" text="KESSLER"><DataBindContext sourcePathIds="58:1000-58:1016" propertyKey="268"/></TextValueRun>
+      <Text name="Away Name" x="20" y="45" originValue="baseline" wrapValue="noWrap" width="142" height="46" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="58:1000-58:1056" propertyKey="18" converterId="58:1155"/>
+        <TextStylePaint id="58:122" fontAssetId="58:901" fontSize="26" letterSpacing="1"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="58:123" fontAssetId="58:900" fontSize="38" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+        <TextValueRun name="Away Name Value" styleId="58:123" text="KESSLER"><DataBindContext sourcePathIds="58:1000-58:1016" propertyKey="268"/></TextValueRun><TextValueRun name="Away Rank Value" styleId="58:122" text=" #4"><DataBindContext sourcePathIds="58:1000-58:1054" propertyKey="268"/></TextValueRun>
         <TextModifierGroup name="Away Name Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="20"><TextModifierRange name="Away Name Cascade Range" id="58:151" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0"><CubicInterpolatorComponent name="Away Name Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup>
       </Text>
       <Node name="Away Stalls" x="20" y="51">
-        <Shape name="Away Stall 1" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1028" propertyKey="18" converterId="58:1142"/>
+        <Shape name="Away Stall 1" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1028" propertyKey="18" converterId="58:1150"/>
           <Rectangle width="16" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill></Shape>
-        <Shape name="Away Stall 2" x="20" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1028" propertyKey="18" converterId="58:1144"/>
+        <Shape name="Away Stall 2" x="20" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1028" propertyKey="18" converterId="58:1152"/>
           <Rectangle width="16" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill></Shape>
       </Node>
     </Node>
-    <Shape name="Away Flash" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1053" propertyKey="18"/><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Shape name="Away Flash" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1053" propertyKey="18"/><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
       <Fill><LinearGradient startX="234" startY="0" endX="80" endY="0"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="26FFFFFF" position="1"/></LinearGradient></Fill>
     </Shape>
-    <Shape name="Away Glaze"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Shape name="Away Glaze"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
     <Node name="Away Score Cell" x="172" y="0">
       <Shape name="Away Score Cell Divider"><Rectangle width="1" height="64" originX="0" originY="0"/><Fill><SolidColor colorValue="59FFFFFF"></SolidColor></Fill></Shape>
-      <Shape name="Away Score Cell Band"><Rectangle width="62" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="3"/><Fill><SolidColor colorValue="FFD42E2E"><DataBindContext sourcePathIds="58:1000-58:1024" propertyKey="37"/></SolidColor></Fill></Shape>
+      <Shape name="Away Score Cell Band"><Rectangle width="62" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/><Fill><SolidColor colorValue="FFD42E2E"><DataBindContext sourcePathIds="58:1000-58:1024" propertyKey="37"/></SolidColor></Fill></Shape>
     </Node>
-    <Shape name="Away Tint" opacity="0.78"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/><Fill><SolidColor colorValue="FF6C2B2A"><DataBindContext sourcePathIds="58:1000-58:1020" propertyKey="37"/></SolidColor></Fill></Shape>
-    <Shape name="Away Underlay"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/><Fill><SolidColor colorValue="59000000"></SolidColor></Fill></Shape>
+    <!-- The crest, as on the other wrestling graphics: the team's logo large and faint, cropped by the row, under the score cell's band. -->
+    <Node name="Away Crest" x="110" y="32">
+      <ClippingShape name="Away Crest Clip" sourceId="58:170"/>
+      <Image name="Away Crest Image" opacity="0.18" scaleX="0.3" scaleY="0.3" assetId="58:910"><DataBindContext sourcePathIds="58:1000-58:1040" propertyKey="206"/></Image>
+    </Node>
+    <Shape name="Away Tint" id="58:170" opacity="0.78"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/><Fill><SolidColor colorValue="FF6C2B2A"><DataBindContext sourcePathIds="58:1000-58:1020" propertyKey="37"/></SolidColor></Fill></Shape>
+    <Shape name="Away Underlay"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/><Fill><SolidColor colorValue="59000000"></SolidColor></Fill></Shape>
   </Node>
 </Node>
 <Node name="Home Row" id="58:200" x="0" y="112">
-  <Shape name="Home Dim" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1031" propertyKey="18" converterId="58:1153"/>
+  <Shape name="Home Dim" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1031" propertyKey="18" converterId="58:1161"/>
     <ClippingShape name="Home Dim Clip" sourceId="58:501"/>
-    <Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/><Fill><SolidColor colorValue="8C0E1116"></SolidColor></Fill>
+    <Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/><Fill><SolidColor colorValue="8C0E1116"></SolidColor></Fill>
   </Shape>
   <Shape name="Home Marker" id="58:201" x="0" y="0">
-    <Rectangle width="8" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusBL="12"/>
+    <Rectangle width="8" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusBL="12"/>
     <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="58:1000-58:1023" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Node name="Home Panel" id="58:202">
@@ -145,39 +154,44 @@
       <Node name="Home Score Window" x="172" y="0">
         <ClippingShape name="Home Score Clip" sourceId="58:211"/>
         <Node name="Home Score Reel" id="58:212"><DataBindContext sourcePathIds="58:1000-58:1062" propertyKey="14"/>
-          <Text name="Home Score" x="0" y="51" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:220" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Score Value" styleId="58:220" text="5"><DataBindContext sourcePathIds="58:1000-58:1060" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Score Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24"><TextModifierRange name="Home Score Cascade Range" id="58:252" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0"><CubicInterpolatorComponent name="Home Score Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup></Text>
-          <Text name="Home Incoming Score" x="0" y="115" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:225" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Incoming Score Value" styleId="58:225" text="5"><DataBindContext sourcePathIds="58:1000-58:1061" propertyKey="268"/></TextValueRun></Text>
+          <Text name="Home Score" x="0" y="51" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:220" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Score Value" styleId="58:220" text="5"><DataBindContext sourcePathIds="58:1000-58:1060" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Score Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24"><TextModifierRange name="Home Score Cascade Range" id="58:252" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0"><CubicInterpolatorComponent name="Home Score Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup></Text>
+          <Text name="Home Incoming Score" x="0" y="115" originValue="baseline" wrapValue="noWrap" width="62" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:225" fontAssetId="58:900" fontSize="54" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Incoming Score Value" styleId="58:225" text="5"><DataBindContext sourcePathIds="58:1000-58:1061" propertyKey="268"/></TextValueRun></Text>
         </Node>
         <Shape name="Home Score Clip Area" id="58:211"><Rectangle width="62" height="64" originX="0" originY="0"/></Shape>
       </Node>
       <Text name="Home Call" x="20" y="45" opacity="0" originValue="baseline" wrapValue="noWrap" width="142" height="38" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="58:1000-58:1066" propertyKey="18"/>
-        <TextStylePaint id="58:221" fontAssetId="58:900" fontSize="30" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Call Value" styleId="58:221" text=""><DataBindContext sourcePathIds="58:1000-58:1065" propertyKey="268"/></TextValueRun>
+        <TextStylePaint id="58:221" fontAssetId="58:900" fontSize="30" letterSpacing="1"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Call Value" styleId="58:221" text=""><DataBindContext sourcePathIds="58:1000-58:1065" propertyKey="268"/></TextValueRun>
       </Text>
-      <Text name="Home Name" x="20" y="45" originValue="baseline" wrapValue="noWrap" width="142" height="46" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="58:1000-58:1066" propertyKey="18" converterId="58:1154"/>
-        <TextStylePaint id="58:222" fontAssetId="58:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="58:223" fontAssetId="58:900" fontSize="38" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-        <TextValueRun name="Home Rank Value" styleId="58:222" text="#11 "><DataBindContext sourcePathIds="58:1000-58:1064" propertyKey="268"/></TextValueRun><TextValueRun name="Home Name Value" styleId="58:223" text="BROOKS"><DataBindContext sourcePathIds="58:1000-58:1017" propertyKey="268"/></TextValueRun>
+      <Text name="Home Name" x="20" y="45" originValue="baseline" wrapValue="noWrap" width="142" height="46" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="58:1000-58:1066" propertyKey="18" converterId="58:1162"/>
+        <TextStylePaint id="58:222" fontAssetId="58:901" fontSize="26" letterSpacing="1"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="58:223" fontAssetId="58:900" fontSize="38" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+        <TextValueRun name="Home Name Value" styleId="58:223" text="BROOKS"><DataBindContext sourcePathIds="58:1000-58:1017" propertyKey="268"/></TextValueRun><TextValueRun name="Home Rank Value" styleId="58:222" text=" #11"><DataBindContext sourcePathIds="58:1000-58:1064" propertyKey="268"/></TextValueRun>
         <TextModifierGroup name="Home Name Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="20"><TextModifierRange name="Home Name Cascade Range" id="58:251" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0"><CubicInterpolatorComponent name="Home Name Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup>
       </Text>
       <Node name="Home Stalls" x="20" y="51">
-        <Shape name="Home Stall 1" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1029" propertyKey="18" converterId="58:1149"/>
+        <Shape name="Home Stall 1" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1029" propertyKey="18" converterId="58:1157"/>
           <Rectangle width="16" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill></Shape>
-        <Shape name="Home Stall 2" x="20" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1029" propertyKey="18" converterId="58:1151"/>
+        <Shape name="Home Stall 2" x="20" y="0" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1029" propertyKey="18" converterId="58:1159"/>
           <Rectangle width="16" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill></Shape>
       </Node>
     </Node>
-    <Shape name="Home Flash" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1063" propertyKey="18"/><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Shape name="Home Flash" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1063" propertyKey="18"/><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
       <Fill><LinearGradient startX="234" startY="0" endX="80" endY="0"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="26FFFFFF" position="1"/></LinearGradient></Fill>
     </Shape>
-    <Shape name="Home Glaze"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Shape name="Home Glaze"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
     <Node name="Home Score Cell" x="172" y="0">
       <Shape name="Home Score Cell Divider"><Rectangle width="1" height="64" originX="0" originY="0"/><Fill><SolidColor colorValue="59FFFFFF"></SolidColor></Fill></Shape>
-      <Shape name="Home Score Cell Band"><Rectangle width="62" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="3"/><Fill><SolidColor colorValue="FF1E9E4A"><DataBindContext sourcePathIds="58:1000-58:1025" propertyKey="37"/></SolidColor></Fill></Shape>
+      <Shape name="Home Score Cell Band"><Rectangle width="62" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/><Fill><SolidColor colorValue="FF1E9E4A"><DataBindContext sourcePathIds="58:1000-58:1025" propertyKey="37"/></SolidColor></Fill></Shape>
     </Node>
-    <Shape name="Home Tint" opacity="0.78"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/><Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="58:1000-58:1021" propertyKey="37"/></SolidColor></Fill></Shape>
-    <Shape name="Home Underlay"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/><Fill><SolidColor colorValue="59000000"></SolidColor></Fill></Shape>
+    <!-- The crest, as on the other wrestling graphics: the team's logo large and faint, cropped by the row, under the score cell's band. -->
+    <Node name="Home Crest" x="110" y="32">
+      <ClippingShape name="Home Crest Clip" sourceId="58:270"/>
+      <Image name="Home Crest Image" opacity="0.18" scaleX="0.3" scaleY="0.3" assetId="58:911"><DataBindContext sourcePathIds="58:1000-58:1041" propertyKey="206"/></Image>
+    </Node>
+    <Shape name="Home Tint" id="58:270" opacity="0.78"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/><Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="58:1000-58:1021" propertyKey="37"/></SolidColor></Fill></Shape>
+    <Shape name="Home Underlay"><Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/><Fill><SolidColor colorValue="59000000"></SolidColor></Fill></Shape>
   </Node>
 </Node>
 <Node name="Clock Panel" id="58:300" x="238" y="44">
@@ -188,33 +202,31 @@
       <TextModifierGroup name="Center Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="26"><TextModifierRange name="Center Cascade Range" id="58:354" unitsValue="1" modifyFrom="1" falloffFrom="1.45" falloffTo="2" modifyTo="2"><CubicInterpolatorComponent name="Center Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup>
     </Text>
     <Node name="Clock Face"><DataBindContext sourcePathIds="58:1000-58:1071" propertyKey="18" converterId="58:1140"/>
+      <Node name="Riding Slot" x="0" y="0"><DataBindContext sourcePathIds="58:1000-58:1073" propertyKey="13" converterId="58:1104"/><DataBindContext sourcePathIds="58:1000-58:1073" propertyKey="18"/>
       <!-- Drawn round the riding cell during the intro, then faded out; invisible at rest. -->
       <Shape name="Riding Trace" id="58:360" x="157" y="67" opacity="0">
         <Rectangle width="62" height="58" originX="0.5" originY="0.5" cornerRadiusTL="5"/>
         <Stroke thickness="1.5" cap="round"><SolidColor colorValue="E6FFFFFF"/><TrimPath name="Riding Trace Trim" id="58:361" start="0" end="1"/></Stroke>
       </Shape>
-      <Node name="Clock Value" x="4" y="0">
-        <Text name="Clock" x="2.1545" y="89" originValue="baseline" wrapValue="noWrap" width="124" sizingValue="fixed" alignValue="center"><DataBindContext sourcePathIds="58:1000-58:1090" propertyKey="13"/>
-      <TextStylePaint id="58:320" fontAssetId="58:900" fontSize="62" letterSpacing="4.809"><DataBindContext sourcePathIds="58:1000-58:1085" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
-      <TextStylePaint id="58:321" fontAssetId="58:900" fontSize="62" letterSpacing="0.686"><DataBindContext sourcePathIds="58:1000-58:1086" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
-      <TextStylePaint id="58:322" fontAssetId="58:900" fontSize="62" letterSpacing="1.306"><DataBindContext sourcePathIds="58:1000-58:1087" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
-      <TextStylePaint id="58:323" fontAssetId="58:900" fontSize="62" letterSpacing="1.12"><DataBindContext sourcePathIds="58:1000-58:1088" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
-      <TextStylePaint id="58:324" fontAssetId="58:900" fontSize="62" letterSpacing="0.5"><DataBindContext sourcePathIds="58:1000-58:1089" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
-      <TextValueRun name="Clock Character 1" styleId="58:320" text="1"><DataBindContext sourcePathIds="58:1000-58:1080" propertyKey="268"/></TextValueRun>
-      <TextValueRun name="Clock Character 2" styleId="58:321" text=":"><DataBindContext sourcePathIds="58:1000-58:1081" propertyKey="268"/></TextValueRun>
-      <TextValueRun name="Clock Character 3" styleId="58:322" text="2"><DataBindContext sourcePathIds="58:1000-58:1082" propertyKey="268"/></TextValueRun>
-      <TextValueRun name="Clock Character 4" styleId="58:323" text="4"><DataBindContext sourcePathIds="58:1000-58:1083" propertyKey="268"/></TextValueRun>
-      <TextValueRun name="Clock Character 5" styleId="58:324" text=""><DataBindContext sourcePathIds="58:1000-58:1084" propertyKey="268"/></TextValueRun>
-      <TextModifierGroup name="Clock Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="26"><TextModifierRange name="Clock Cascade Range" id="58:352" unitsValue="1" modifyFrom="1" falloffFrom="1.45" falloffTo="2" modifyTo="2"><CubicInterpolatorComponent name="Clock Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup>
-    </Text>
-      </Node>
       <Node name="Riding Cell" x="128" y="40">
+        <Node name="Riding Point Burst" id="58:391" x="29" y="27" opacity="0">
+          <Text name="Riding Point Burst Text" x="-58" y="14" originValue="baseline" wrapValue="noWrap" width="116" sizingValue="fixed" alignValue="center"><TextStylePaint id="58:392" fontAssetId="58:900" fontSize="40" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Riding Point Burst Value" styleId="58:392" text="+1"></TextValueRun></Text>
+        </Node>
+        <Shape name="Riding Point Flash" id="58:390" opacity="0">
+          <Rectangle width="58" height="54" originX="0" originY="0"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill>
+        </Shape>
+        <Shape name="Riding Point Trace" id="58:393" x="29" y="27" opacity="0">
+          <Rectangle width="64" height="60" originX="0.5" originY="0.5" cornerRadiusTL="4"/>
+          <Stroke thickness="3" cap="round"><SolidColor colorValue="FFFFFFFF"/><TrimPath name="Riding Point Trace Trim" id="58:394" start="0" end="0"/></Stroke>
+        </Shape>
         <Shape name="Riding Point Outline" opacity="0"><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="18" converterId="58:1131"/>
           <Rectangle width="58" height="54" originX="0" originY="0" cornerRadiusTL="3"/>
           <Stroke thickness="3"><SolidColor colorValue="FFFFFFFF"/></Stroke>
         </Shape>
-        <Text name="Riding Label" x="0" y="17" originValue="baseline" wrapValue="noWrap" width="58" sizingValue="fixed" alignValue="center"><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="18" converterId="58:1133"/><TextStylePaint id="58:370" fontAssetId="58:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="E6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Riding Label Value" styleId="58:370" text="RT"></TextValueRun></Text>
-        <Text name="Riding Point Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="58" sizingValue="fixed" alignValue="center"><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="18" converterId="58:1135"/><TextStylePaint id="58:371" fontAssetId="58:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Riding Point Label Value" styleId="58:371" text="RT +1"></TextValueRun></Text>
+        <Node name="Riding Labels" id="58:395">
+        <Text name="Riding Label" x="0" y="17" originValue="baseline" wrapValue="noWrap" width="58" sizingValue="fixed" alignValue="center"><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="18" converterId="58:1133"/><TextStylePaint id="58:370" fontAssetId="58:900" fontSize="16" letterSpacing="0.5"><Fill><SolidColor colorValue="E6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Riding Label Value" styleId="58:370" text="RT"></TextValueRun></Text>
+        <Text name="Riding Point Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="58" sizingValue="fixed" alignValue="center"><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="18" converterId="58:1135"/><TextStylePaint id="58:371" fontAssetId="58:900" fontSize="16" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Riding Point Label Value" styleId="58:371" text="RT +1"></TextValueRun></Text>
+        </Node>
         <Node name="Riding Value" opacity="1"><DataBindContext sourcePathIds="58:1000-58:1072" propertyKey="18"/>
           <Text name="Riding Time" x="0.0075" y="46" originValue="baseline" wrapValue="noWrap" width="58" sizingValue="fixed" alignValue="center"><DataBindContext sourcePathIds="58:1000-58:1099" propertyKey="13"/>
       <TextStylePaint id="58:380" fontAssetId="58:901" fontSize="30" letterSpacing="0.515"><DataBindContext sourcePathIds="58:1000-58:1095" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
@@ -243,15 +255,45 @@
           <Rectangle width="58" height="54" originX="0" originY="0" cornerRadiusTL="3"/><Fill><SolidColor colorValue="14FFFFFF"></SolidColor></Fill>
         </Shape>
       </Node>
+      </Node>
+      <Node name="Clock Value" x="4" y="0"><DataBindContext sourcePathIds="58:1000-58:1073" propertyKey="13" converterId="58:1103"/>
+        <Text name="Clock" x="2.1545" y="89" originValue="baseline" wrapValue="noWrap" width="124" sizingValue="fixed" alignValue="center"><DataBindContext sourcePathIds="58:1000-58:1090" propertyKey="13"/>
+      <TextStylePaint id="58:320" fontAssetId="58:900" fontSize="62" letterSpacing="4.809"><DataBindContext sourcePathIds="58:1000-58:1085" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
+      <TextStylePaint id="58:321" fontAssetId="58:900" fontSize="62" letterSpacing="0.686"><DataBindContext sourcePathIds="58:1000-58:1086" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
+      <TextStylePaint id="58:322" fontAssetId="58:900" fontSize="62" letterSpacing="1.306"><DataBindContext sourcePathIds="58:1000-58:1087" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
+      <TextStylePaint id="58:323" fontAssetId="58:900" fontSize="62" letterSpacing="1.12"><DataBindContext sourcePathIds="58:1000-58:1088" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
+      <TextStylePaint id="58:324" fontAssetId="58:900" fontSize="62" letterSpacing="0.5"><DataBindContext sourcePathIds="58:1000-58:1089" propertyKey="390"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill><TextStyleFeature name="kern" tag="1801810542" featureValue="0"/></TextStylePaint>
+      <TextValueRun name="Clock Character 1" styleId="58:320" text="1"><DataBindContext sourcePathIds="58:1000-58:1080" propertyKey="268"/></TextValueRun>
+      <TextValueRun name="Clock Character 2" styleId="58:321" text=":"><DataBindContext sourcePathIds="58:1000-58:1081" propertyKey="268"/></TextValueRun>
+      <TextValueRun name="Clock Character 3" styleId="58:322" text="2"><DataBindContext sourcePathIds="58:1000-58:1082" propertyKey="268"/></TextValueRun>
+      <TextValueRun name="Clock Character 4" styleId="58:323" text="4"><DataBindContext sourcePathIds="58:1000-58:1083" propertyKey="268"/></TextValueRun>
+      <TextValueRun name="Clock Character 5" styleId="58:324" text=""><DataBindContext sourcePathIds="58:1000-58:1084" propertyKey="268"/></TextValueRun>
+      <TextModifierGroup name="Clock Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="26"><TextModifierRange name="Clock Cascade Range" id="58:352" unitsValue="1" modifyFrom="1" falloffFrom="1.45" falloffTo="2" modifyTo="2"><CubicInterpolatorComponent name="Clock Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup>
+    </Text>
+      </Node>
     </Node>
-    <Text name="Label" x="10" y="33" originValue="baseline" wrapValue="noWrap" width="172" height="30" sizingValue="fixed" alignValue="center" overflowValue="fitFontSize"><TextStylePaint id="58:373" fontAssetId="58:901" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="E6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Label Value" styleId="58:373" text="157 LBS · 2ND"><DataBindContext sourcePathIds="58:1000-58:1036" propertyKey="268"/></TextValueRun>
+    <Node name="Period Pips" x="45" y="21" opacity="1"><DataBindContext sourcePathIds="58:1000-58:1043" propertyKey="18" converterId="58:1142"/>
+      <Node name="Period 1" x="0" y="0">
+        <Shape name="Period 1 Lit"><DataBindContext sourcePathIds="58:1000-58:1044" propertyKey="18" converterId="58:1144"/><Rectangle width="30" height="6" originX="0" originY="0" cornerRadiusTL="1"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill></Shape>
+        <Shape name="Period 1 Track"><Rectangle width="30" height="6" originX="0" originY="0" cornerRadiusTL="1"/><Fill><SolidColor colorValue="2EFFFFFF"></SolidColor></Fill></Shape>
+      </Node>
+      <Node name="Period 2" x="36" y="0">
+        <Shape name="Period 2 Lit"><DataBindContext sourcePathIds="58:1000-58:1045" propertyKey="18" converterId="58:1146"/><Rectangle width="30" height="6" originX="0" originY="0" cornerRadiusTL="1"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill></Shape>
+        <Shape name="Period 2 Track"><Rectangle width="30" height="6" originX="0" originY="0" cornerRadiusTL="1"/><Fill><SolidColor colorValue="2EFFFFFF"></SolidColor></Fill></Shape>
+      </Node>
+      <Node name="Period 3" x="72" y="0">
+        <Shape name="Period 3 Lit"><DataBindContext sourcePathIds="58:1000-58:1046" propertyKey="18" converterId="58:1148"/><Rectangle width="30" height="6" originX="0" originY="0" cornerRadiusTL="1"/><Fill><SolidColor colorValue="FFFFFFFF"></SolidColor></Fill></Shape>
+        <Shape name="Period 3 Track"><Rectangle width="30" height="6" originX="0" originY="0" cornerRadiusTL="1"/><Fill><SolidColor colorValue="2EFFFFFF"></SolidColor></Fill></Shape>
+      </Node>
+    </Node>
+    <Text name="Label" x="10" y="33" originValue="baseline" wrapValue="noWrap" width="172" height="30" sizingValue="fixed" alignValue="center" overflowValue="fitFontSize"><TextStylePaint id="58:373" fontAssetId="58:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="CCFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Label Value" styleId="58:373" text=""><DataBindContext sourcePathIds="58:1000-58:1036" propertyKey="268"/></TextValueRun>
       <TextModifierGroup name="Label Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Label Cascade Range" id="58:351" unitsValue="1" modifyFrom="1" falloffFrom="1.45" falloffTo="2" modifyTo="2"><CubicInterpolatorComponent name="Label Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/></TextModifierRange></TextModifierGroup>
     </Text>
     <Image name="Sponsor Logo" id="58:362" x="96" y="115.5" scaleX="0.105" scaleY="0.105" assetId="58:912"><DataBindContext sourcePathIds="58:1000-58:1039" propertyKey="206"/></Image>
     <!-- Anchored at its seam end, so the intro draws it outward. -->
     <Shape name="Sponsor Divider" id="58:363" x="10" y="99"><Rectangle width="172" height="1" originX="0" originY="0"/><Fill><SolidColor colorValue="26FFFFFF"></SolidColor></Fill></Shape>
   </Node>
-  <Shape name="Clock Glaze"><Rectangle width="192" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="12"/>
+  <Shape name="Clock Glaze"><Rectangle width="192" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -406,6 +448,28 @@
   <KeyedObject objectId="58:507"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
   <KeyedObject objectId="58:600"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
 </LinearAnimation>
+<LinearAnimation name="Riding Point Earned" id="58:34" fps="60" duration="50" loopValue="oneShot">
+  <KeyedObject objectId="58:390"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="5" value="0.9" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="28" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:391"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="4" value="1" interpolationType="hold"/><KeyFrameDouble frame="20" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble><KeyFrameDouble frame="32" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:391"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="27" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="34" value="-8" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:391"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="10" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:391"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="10" value="1.15" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="18" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:394"><KeyedProperty propertyKey="115"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="6" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.65" y1="0" x2="0.35" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="30" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:393"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="30" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.37" y1="0" x2="0.63" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="46" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:395"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble><KeyFrameDouble frame="4" value="0" interpolationType="hold"/><KeyFrameDouble frame="32" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="44" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="Riding Point Held" id="58:35" fps="60" duration="1" loopValue="loop">
+  <KeyedObject objectId="58:390"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:391"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:393"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:395"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+</LinearAnimation>
+<LinearAnimation name="Riding Point None" id="58:36" fps="60" duration="1" loopValue="loop">
+  <KeyedObject objectId="58:390"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:391"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:393"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+  <KeyedObject objectId="58:395"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+</LinearAnimation>
 <StateMachine name="Bout Scorebug" id="58:7"><StateMachineLayer name="Display">
   <AnyState x="820" y="-120"/><ExitState x="940" y="-120"/>
   <EntryState x="0" y="0"><StateTransition stateToId="58:43"/></EntryState>
@@ -416,10 +480,21 @@
   </AnimationState>
   <AnimationState x="420" y="0" id="58:40" animationId="58:30"><StateTransition stateToId="58:42" duration="0"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="58:1000-58:1002" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
   <AnimationState x="660" y="0" id="58:42" animationId="58:32" reset="true"><StateTransition stateToId="58:43" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" duration="0"/></AnimationState>
+</StateMachineLayer><StateMachineLayer name="Riding Point">
+  <AnyState x="820" y="200"/><ExitState x="940" y="200"/>
+  <EntryState x="0" y="300"><StateTransition stateToId="58:46"/></EntryState>
+  <AnimationState x="180" y="300" id="58:46" animationId="58:36"><StateTransition stateToId="58:44" duration="0"><TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
+  <AnimationState x="420" y="300" id="58:44" animationId="58:34" reset="true">
+    <StateTransition stateToId="58:45" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" duration="0"/>
+    <StateTransition stateToId="58:46" duration="0"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition>
+  </AnimationState>
+  <AnimationState x="660" y="300" id="58:45" animationId="58:35"><StateTransition stateToId="58:46" duration="0"><TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="58:1000-58:1035" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition></StateTransition></AnimationState>
 </StateMachineLayer></StateMachine>
 </Artboard>
 <FontAsset name="Bout Scorebug v2 Zuume Bold" id="58:900" file="assets/fonts/Zuume-Bold.ttf"/>
 <FontAsset name="Bout Scorebug v2 Zuume Regular" id="58:901" file="assets/fonts/Zuume-Regular.ttf"/>
+<ImageAsset name="Bout Scorebug v2 Lehigh" id="58:910" file="assets/images/scorebug/lehigh.png"/>
+<ImageAsset name="Bout Scorebug v2 Drexel" id="58:911" file="assets/images/scorebug/drexel.png"/>
 <ImageAsset name="Bout Scorebug v2 Independence Blue Cross" id="58:912" file="assets/images/sponsors/independence_blue_cross.png"/>
 <ViewModel name="WrestlingBoutScorebugV2" id="58:1000" defaultInstanceId="58:1001">
 <ViewModelPropertyBoolean name="isPlaying" id="58:1002" componentProps="1"/>
@@ -453,6 +528,13 @@
 <ViewModelPropertyString name="clock" id="58:1037" componentProps="1"/>
 <ViewModelPropertyString name="centerText" id="58:1038" componentProps="1"/>
 <ViewModelPropertyAssetImage name="sponsorLogo" id="58:1039" componentProps="1"/>
+<ViewModelPropertyAssetImage name="awayLogo" id="58:1040" componentProps="1"/>
+<ViewModelPropertyAssetImage name="homeLogo" id="58:1041" componentProps="1"/>
+<ViewModelPropertyString name="weightClass" id="58:1042" componentProps="1"/>
+<ViewModelPropertyBoolean name="periodPips" id="58:1043" componentProps="1"/>
+<ViewModelPropertyNumber name="period1" id="58:1044" componentProps="1"/>
+<ViewModelPropertyNumber name="period2" id="58:1045" componentProps="1"/>
+<ViewModelPropertyNumber name="period3" id="58:1046" componentProps="1"/>
 <ViewModelPropertyString name="_awayShown" id="58:1050"/>
 <ViewModelPropertyString name="_awayIncoming" id="58:1051"/>
 <ViewModelPropertyNumber name="_awayRoll" id="58:1052"/>
@@ -470,6 +552,7 @@
 <ViewModelPropertyString name="_centerText" id="58:1070"/>
 <ViewModelPropertyNumber name="_centerLevel" id="58:1071"/>
 <ViewModelPropertyNumber name="_ridingLit" id="58:1072"/>
+<ViewModelPropertyNumber name="_ridingShown" id="58:1073"/>
 <ViewModelPropertyString name="_clockChar1" id="58:1080"/>
 <ViewModelPropertyString name="_clockChar2" id="58:1081"/>
 <ViewModelPropertyString name="_clockChar3" id="58:1082"/>
@@ -518,27 +601,35 @@
 <ViewModelInstanceBoolean viewModelPropertyId="58:1033" propertyValue="true"/>
 <ViewModelInstanceString viewModelPropertyId="58:1034" propertyValue="0:47"/>
 <ViewModelInstanceBoolean viewModelPropertyId="58:1035" propertyValue="false"/>
-<ViewModelInstanceString viewModelPropertyId="58:1036" propertyValue="157 LBS · 2ND"/>
+<ViewModelInstanceString viewModelPropertyId="58:1036" propertyValue=""/>
 <ViewModelInstanceString viewModelPropertyId="58:1037" propertyValue="1:24"/>
 <ViewModelInstanceString viewModelPropertyId="58:1038" propertyValue=""/>
 <ViewModelInstanceAssetImage viewModelPropertyId="58:1039" propertyValue="58:912"/>
+<ViewModelInstanceAssetImage viewModelPropertyId="58:1040" propertyValue="58:910"/>
+<ViewModelInstanceAssetImage viewModelPropertyId="58:1041" propertyValue="58:911"/>
+<ViewModelInstanceString viewModelPropertyId="58:1042" propertyValue="157"/>
+<ViewModelInstanceBoolean viewModelPropertyId="58:1043" propertyValue="true"/>
+<ViewModelInstanceNumber viewModelPropertyId="58:1044" propertyValue="0.45"/>
+<ViewModelInstanceNumber viewModelPropertyId="58:1045" propertyValue="1"/>
+<ViewModelInstanceNumber viewModelPropertyId="58:1046" propertyValue="0"/>
 <ViewModelInstanceString viewModelPropertyId="58:1050" propertyValue="4"/>
 <ViewModelInstanceString viewModelPropertyId="58:1051" propertyValue="4"/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1052" propertyValue="0"/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1053" propertyValue="0"/>
-<ViewModelInstanceString viewModelPropertyId="58:1054" propertyValue="#4 "/>
+<ViewModelInstanceString viewModelPropertyId="58:1054" propertyValue=" #4"/>
 <ViewModelInstanceString viewModelPropertyId="58:1055" propertyValue=""/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1056" propertyValue="0"/>
 <ViewModelInstanceString viewModelPropertyId="58:1060" propertyValue="5"/>
 <ViewModelInstanceString viewModelPropertyId="58:1061" propertyValue="5"/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1062" propertyValue="0"/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1063" propertyValue="0"/>
-<ViewModelInstanceString viewModelPropertyId="58:1064" propertyValue="#11 "/>
+<ViewModelInstanceString viewModelPropertyId="58:1064" propertyValue=" #11"/>
 <ViewModelInstanceString viewModelPropertyId="58:1065" propertyValue=""/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1066" propertyValue="0"/>
 <ViewModelInstanceString viewModelPropertyId="58:1070" propertyValue=""/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1071" propertyValue="0"/>
 <ViewModelInstanceNumber viewModelPropertyId="58:1072" propertyValue="1"/>
+<ViewModelInstanceNumber viewModelPropertyId="58:1073" propertyValue="1"/>
 <ViewModelInstanceString viewModelPropertyId="58:1080" propertyValue="1"/>
 <ViewModelInstanceString viewModelPropertyId="58:1081" propertyValue=":"/>
 <ViewModelInstanceString viewModelPropertyId="58:1082" propertyValue="2"/>
@@ -564,6 +655,8 @@
 <DataConverterToString name="Whole Number" id="58:1101" decimals="0" round="true"/>
 <!-- A boolean read as 0 or 1, for opacity. -->
 <DataConverterToNumber name="Visible" id="58:1100"/>
+<DataConverterRangeMapper name="Clock Slide" id="58:1103" minInput="0" maxInput="1" minOutput="34" maxOutput="4" clampLower="true" clampUpper="true"/>
+<DataConverterRangeMapper name="Riding Slide" id="58:1104" minInput="0" maxInput="1" minOutput="44" maxOutput="0" clampLower="true" clampUpper="true"/>
 <DataConverterRangeMapper name="Inverse" id="58:1102" minInput="0" maxInput="1" minOutput="1" maxOutput="0" clampLower="true" clampUpper="true"/>
 <!-- Stall pip n shows when the wrestler has n or more warnings. -->
 <DataConverterRangeMapper name="Stall Pip 1" id="58:1120" minInput="0" maxInput="1" minOutput="0" maxOutput="1" clampLower="true" clampUpper="true"/>
@@ -579,19 +672,27 @@
 <DataConverterInterpolator name="Riding Home Band Ease" id="58:1138" duration="0.3"/>
 <DataConverterGroup name="Riding Home Band" id="58:1139"><DataConverterGroupItem converterId="58:1100"/><DataConverterGroupItem converterId="58:1138"/></DataConverterGroup>
 <DataConverterGroup name="Clock Face Shown" id="58:1140"><DataConverterGroupItem converterId="58:1102"/></DataConverterGroup>
-<DataConverterInterpolator name="Away Stall Pip 1 Ease" id="58:1141" duration="0.3"/>
-<DataConverterGroup name="Away Stall Pip 1" id="58:1142"><DataConverterGroupItem converterId="58:1120"/><DataConverterGroupItem converterId="58:1141"/></DataConverterGroup>
-<DataConverterInterpolator name="Away Stall Pip 2 Ease" id="58:1143" duration="0.3"/>
-<DataConverterGroup name="Away Stall Pip 2" id="58:1144"><DataConverterGroupItem converterId="58:1121"/><DataConverterGroupItem converterId="58:1143"/></DataConverterGroup>
-<DataConverterInterpolator name="Away Dim Ease" id="58:1145" duration="0.35"/>
-<DataConverterGroup name="Away Dim" id="58:1146"><DataConverterGroupItem converterId="58:1100"/><DataConverterGroupItem converterId="58:1145"/></DataConverterGroup>
-<DataConverterGroup name="Away Name Shown" id="58:1147"><DataConverterGroupItem converterId="58:1102"/></DataConverterGroup>
-<DataConverterInterpolator name="Home Stall Pip 1 Ease" id="58:1148" duration="0.3"/>
-<DataConverterGroup name="Home Stall Pip 1" id="58:1149"><DataConverterGroupItem converterId="58:1120"/><DataConverterGroupItem converterId="58:1148"/></DataConverterGroup>
-<DataConverterInterpolator name="Home Stall Pip 2 Ease" id="58:1150" duration="0.3"/>
-<DataConverterGroup name="Home Stall Pip 2" id="58:1151"><DataConverterGroupItem converterId="58:1121"/><DataConverterGroupItem converterId="58:1150"/></DataConverterGroup>
-<DataConverterInterpolator name="Home Dim Ease" id="58:1152" duration="0.35"/>
-<DataConverterGroup name="Home Dim" id="58:1153"><DataConverterGroupItem converterId="58:1100"/><DataConverterGroupItem converterId="58:1152"/></DataConverterGroup>
-<DataConverterGroup name="Home Name Shown" id="58:1154"><DataConverterGroupItem converterId="58:1102"/></DataConverterGroup>
+<DataConverterInterpolator name="Period Pips Ease" id="58:1141" duration="0.25"/>
+<DataConverterGroup name="Period Pips" id="58:1142"><DataConverterGroupItem converterId="58:1100"/><DataConverterGroupItem converterId="58:1141"/></DataConverterGroup>
+<DataConverterInterpolator name="Period 1 Lit Ease" id="58:1143" duration="0.3"/>
+<DataConverterGroup name="Period 1 Lit" id="58:1144"><DataConverterGroupItem converterId="58:1143"/></DataConverterGroup>
+<DataConverterInterpolator name="Period 2 Lit Ease" id="58:1145" duration="0.3"/>
+<DataConverterGroup name="Period 2 Lit" id="58:1146"><DataConverterGroupItem converterId="58:1145"/></DataConverterGroup>
+<DataConverterInterpolator name="Period 3 Lit Ease" id="58:1147" duration="0.3"/>
+<DataConverterGroup name="Period 3 Lit" id="58:1148"><DataConverterGroupItem converterId="58:1147"/></DataConverterGroup>
+<DataConverterInterpolator name="Away Stall Pip 1 Ease" id="58:1149" duration="0.3"/>
+<DataConverterGroup name="Away Stall Pip 1" id="58:1150"><DataConverterGroupItem converterId="58:1120"/><DataConverterGroupItem converterId="58:1149"/></DataConverterGroup>
+<DataConverterInterpolator name="Away Stall Pip 2 Ease" id="58:1151" duration="0.3"/>
+<DataConverterGroup name="Away Stall Pip 2" id="58:1152"><DataConverterGroupItem converterId="58:1121"/><DataConverterGroupItem converterId="58:1151"/></DataConverterGroup>
+<DataConverterInterpolator name="Away Dim Ease" id="58:1153" duration="0.35"/>
+<DataConverterGroup name="Away Dim" id="58:1154"><DataConverterGroupItem converterId="58:1100"/><DataConverterGroupItem converterId="58:1153"/></DataConverterGroup>
+<DataConverterGroup name="Away Name Shown" id="58:1155"><DataConverterGroupItem converterId="58:1102"/></DataConverterGroup>
+<DataConverterInterpolator name="Home Stall Pip 1 Ease" id="58:1156" duration="0.3"/>
+<DataConverterGroup name="Home Stall Pip 1" id="58:1157"><DataConverterGroupItem converterId="58:1120"/><DataConverterGroupItem converterId="58:1156"/></DataConverterGroup>
+<DataConverterInterpolator name="Home Stall Pip 2 Ease" id="58:1158" duration="0.3"/>
+<DataConverterGroup name="Home Stall Pip 2" id="58:1159"><DataConverterGroupItem converterId="58:1121"/><DataConverterGroupItem converterId="58:1158"/></DataConverterGroup>
+<DataConverterInterpolator name="Home Dim Ease" id="58:1160" duration="0.35"/>
+<DataConverterGroup name="Home Dim" id="58:1161"><DataConverterGroupItem converterId="58:1100"/><DataConverterGroupItem converterId="58:1160"/></DataConverterGroup>
+<DataConverterGroup name="Home Name Shown" id="58:1162"><DataConverterGroupItem converterId="58:1102"/></DataConverterGroup>
 <ScriptAsset name="bout_scorebug_controller" folderPath="graphics/wrestling-v2" id="58:950" file="graphics/wrestling-v2/bout_scorebug_controller.luau"/>
 </Rive>
