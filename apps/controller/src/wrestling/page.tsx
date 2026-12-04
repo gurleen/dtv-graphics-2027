@@ -19,7 +19,7 @@ import '../scorebug/scorebug.css';
 import '../show/show.css';
 import { keyOfCall, useCallKeys } from './keys';
 import { moving, useApply, useNow, useWrestling } from './live';
-import { nextBoutCommands, onMatCommands, parseBoutClock, parseRank, periodCommands, pickerOrder, scoreCommand } from './rules';
+import { nextBoutCommands, offMatCommands, onMatCommands, parseBoutClock, parseRank, periodCommands, pickerOrder, scoreCommand } from './rules';
 import './wrestling.css';
 
 const {
@@ -639,6 +639,10 @@ function ResultRow({ dual, weight }: { readonly dual: Dual; readonly weight: wre
           </Menu>
         </Popover>
       </MenuTrigger>
+      <span className="spacer" />
+      <Button className="button" onPress={() => void apply(`Take ${weight} off the mat`, offMatCommands(live))}>
+        Off the mat
+      </Button>
     </div>
   );
 }

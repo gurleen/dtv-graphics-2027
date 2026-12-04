@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { GameId, type Player, SourceId, wrestling } from '@dtv/domain';
 import { CALL_KEYS, releaseFor } from './keys';
-import { nextBoutCommands, onMatCommands, parseBoutClock, parseRank, pickerOrder, scoreCommand } from './rules';
+import { nextBoutCommands, offMatCommands, onMatCommands, parseBoutClock, parseRank, pickerOrder, scoreCommand } from './rules';
 
 const GAME = GameId.parse('2026-27/2026-12-05/lehigh-wr.at.drexel-wr');
 const ALLSPORT = SourceId.parse('allsport');
@@ -20,6 +20,15 @@ describe('putting a bout on the mat', () => {
   test('a feed holding the clock keeps it', () => {
     const live = { ...BASE, phase: 'live' as const, authority: { ...BASE.authority, clock: ALLSPORT } };
     expect(onMatCommands(live, '157')).toEqual([{ type: 'current', weight: '157' }]);
+  });
+
+  test('taking a bout off the mat stops a running clock the operator holds first, and leaves a feed’s clock alone', () => {
+    const live = { ...BASE, phase: 'live' as const, current: '157' as const };
+    expect(offMatCommands(live)).toEqual([{ type: 'current', weight: null }]);
+    const running = { ...live, clock: { running: true as const, remainingMs: 120_000, since: 0 } };
+    expect(offMatCommands(running)).toEqual([{ type: 'clock', action: 'stop' }, { type: 'current', weight: null }]);
+    expect(offMatCommands({ ...running, authority: { ...BASE.authority, clock: ALLSPORT } })).toEqual([{ type: 'current', weight: null }]);
+    expect(offMatCommands(BASE)).toEqual([]);
   });
 
   test('next bout follows the bout order and stops after the last', () => {

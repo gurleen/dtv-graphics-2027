@@ -26,6 +26,16 @@ export function onMatCommands(live: Live, weight: wrestling.Weight): Command[] {
   ];
 }
 
+/**
+ * Takes the bout off the mat without a result: it keeps its score and riding time and can go back on from the lineup.
+ * A running clock the operator holds stops first, so riding time is banked to the bout it was earned in.
+ */
+export function offMatCommands(live: Live): Command[] {
+  if (live.current === null) return [];
+  const stop = live.authority.clock === OPERATOR && live.clock.running;
+  return [...(stop ? [{ type: 'clock', action: 'stop' } as const] : []), { type: 'current', weight: null }];
+}
+
 /** Next bout: the one after the bout on the mat, or nothing after the last. */
 export function nextBoutCommands(live: Live): Command[] {
   const next = wrestling.nextWeight(live);

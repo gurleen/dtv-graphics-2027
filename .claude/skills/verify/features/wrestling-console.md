@@ -29,6 +29,7 @@ Preconditions: a fresh `dtv.sh up`, the doctor passing. The seed's dual starts a
 
 - **Run.** `.claude/skills/verify/journeys/wrestling-console.ts --port=8992` exits 0 with 50 checks passed, in about 40 s.
 - It sets the start weight to 157 and back, picks Whitlock at 125 for Drexel and ranks him 12, reloads, puts 157 on the mat by its row, scores +3 by hand and calls it with T, lets a +2 air on its own, switches to Direct, swaps bands, rides Drexel with the clock running, confirms DEC 4-3, undoes and confirms it again, airs the bout scorebug and takes the bout result, moves to 165 and checks the Show page's bar. Each step is read back with `s.live(GAME)`, `s.world()` or `s.view('alex')`.
+- **Off the mat.** `.claude/skills/verify/journeys/off-the-mat.ts --port=8998` exits 0 with 11 checks passed. It puts 157 on the mat, scores +2 and starts the clock, then presses Off the mat in the Result row: the clock stops, 157 keeps its score with no result, the panel shows no bout, and 157 goes back on from its row with its score.
 
 ## Gotchas
 
