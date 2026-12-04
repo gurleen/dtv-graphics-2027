@@ -25,7 +25,7 @@ packages/api            @dtv/api: the oRPC contract and the client helpers
 packages/sportsdataverse @dtv/sportsdataverse: downloads and reads the sportsdataverse parquet files
 packages/live-*         live-data packages: separate processes that write through the API
 packages/live-statcrew  @dtv/live-statcrew: watches a StatCrew XML file and pushes the box score to a game
-packages/live-allsport  @dtv/live-allsport: reads a Daktronics AllSport 5000 serial stream and pushes the clock, score and more to a game
+packages/live-allsport  @dtv/live-allsport: reads a Daktronics AllSport 5000 serial stream and pushes the clock, score and more to a basketball or wrestling game
 apps/server             Bun.serve: the store (the one writer), the oRPC router, static files
 apps/controller         React: the show, data and tools pages
 apps/renderer           the /renderer page for OBS
@@ -451,7 +451,8 @@ The owner chose the controller's design on 2026-10-21, from four rounds of quest
 - The tools page (`#/tools`) has a tab list down the left side, one row of a table in
   `apps/controller/src/tools/registry.ts` per tool, and each tab deep-links as `#/tools/<id>`. The StatCrew tab
   starts and stops the live-statcrew feed and shows its state and log. The AllSport tab does the same for the
-  live-allsport feed, with a port field that lists the server's serial devices and a Score switch.
+  live-allsport feed, with a port field that lists the server's serial devices and a Score switch. Its game list holds basketball
+  and wrestling games; the StatCrew tab's holds basketball only (`FEED_SPORTS` in `@dtv/api`, which the server's `validate` also reads).
 - Keyboard first, with every action also on a click. Space takes, Up and Down
   select a rundown row and my preview follows it, Enter cues the selected row again, N is Next (it takes a one-step graphic off air), Esc clears my preview, Shift+Esc clears the program lower third, and 1 to 9 air the free panel.
   Keys do nothing while typing. Only Clear All is guarded, by a hold or a second press.
