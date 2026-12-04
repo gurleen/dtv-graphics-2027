@@ -22,13 +22,13 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { backup, dbLocation, migrate, openDb, seed } from '@dtv/db';
 import controllerPage from '@dtv/controller';
-import { type GameId, PROGRAMS } from '@dtv/domain';
+import type { GameId } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import rendererPage from '@dtv/renderer-page';
 import { rpcWebSocket } from './router';
 import { headshotHandler } from './headshots';
 import { createFeedSupervisor } from './feed-supervisor';
-import { type Feeds, portExists, serialPorts } from './feeds';
+import { type Feeds, feedDrives, portExists, serialPorts } from './feeds';
 import { createStore, systemClock } from './store';
 
 const ROOT = resolve(import.meta.dir, '../../..');
@@ -49,10 +49,7 @@ if (process.argv.includes('--seed')) {
 
 const store = createStore({ db, registry: GRAPHICS, clock: systemClock, backupDir: BACKUPS });
 
-const isBasketball = (id: GameId) => {
-  const game = store.world().get('game', id);
-  return game !== undefined && PROGRAMS[game.program].sport === 'basketball';
-};
+const drives = (feed: Parameters<typeof feedDrives>[1], id: GameId) => feedDrives(store.world(), feed, id);
 const serverUrl = `--server=ws://localhost:${PORT}/rpc`;
 
 const feeds: Feeds = {
@@ -60,7 +57,7 @@ const feeds: Feeds = {
     inputs: ['file', 'game'],
     command: ({ file, game }) => [process.execPath, join(ROOT, 'packages/live-statcrew/src/main.ts'), `--file=${file}`, `--game=${game}`, serverUrl],
     validate: async ({ file, game }) => {
-      if (!isBasketball(game)) return 'no-game';
+      if (!drives('statcrew', game)) return 'no-game';
       return (await Bun.file(file).exists()) ? null : 'no-file';
     },
   }),
@@ -68,7 +65,7 @@ const feeds: Feeds = {
     inputs: ['port', 'game', 'score'],
     command: ({ port, game, score }) => [process.execPath, join(ROOT, 'packages/live-allsport/src/main.ts'), `--port=${port}`, `--game=${game}`, `--score=${score}`, serverUrl],
     validate: ({ port, game }) => {
-      if (!isBasketball(game)) return 'no-game';
+      if (!drives('allsport', game)) return 'no-game';
       return portExists(port) ? null : 'no-port';
     },
   }),

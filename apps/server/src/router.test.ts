@@ -8,7 +8,7 @@ import { GameId, SourceId } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import { OperatorId, type Registry } from '@dtv/playout';
 import { createFeedSupervisor } from './feed-supervisor';
-import type { Feeds } from './feeds';
+import { type Feeds, feedDrives } from './feeds';
 import { rpcWebSocket } from './router';
 import { createStore, systemClock } from './store';
 
@@ -36,18 +36,17 @@ beforeEach(async () => {
     },
   };
   const store = createStore({ db, registry, clock: systemClock, backupDir: join(dir, 'backups') });
-  const hasGame = (game: GameId) => store.world().get('game', game) !== undefined;
   const fake = join(import.meta.dir, 'feed-fake-tool.ts');
   feeds = {
     statcrew: createFeedSupervisor({
       inputs: ['file', 'game'],
       command: ({ file, game }) => [process.execPath, fake, 'run', file, game],
-      validate: async ({ file, game }) => (!hasGame(game) ? 'no-game' : (await Bun.file(file).exists()) ? null : 'no-file'),
+      validate: async ({ file, game }) => (!feedDrives(store.world(), 'statcrew', game) ? 'no-game' : (await Bun.file(file).exists()) ? null : 'no-file'),
     }),
     allsport: createFeedSupervisor({
       inputs: ['port', 'game', 'score'],
       command: ({ port, game, score }) => [process.execPath, fake, 'run', port, game, String(score)],
-      validate: async ({ port, game }) => (!hasGame(game) ? 'no-game' : (await Bun.file(port).exists()) ? null : 'no-port'),
+      validate: async ({ port, game }) => (!feedDrives(store.world(), 'allsport', game) ? 'no-game' : (await Bun.file(port).exists()) ? null : 'no-port'),
     }),
     ports: () => ['/dev/cu.fake'],
   };
@@ -109,6 +108,16 @@ test('the AllSport feed lists ports, refuses a missing device or game, and a dif
   const restarted = await api.tools.allsport.start({ port, game, score: false });
   expect(restarted).toMatchObject({ state: 'running', score: false });
   expect(await api.tools.allsport.stop()).toMatchObject({ state: 'stopped', port, game, score: false });
+});
+
+test('the AllSport feed starts on a wrestling dual and StatCrew refuses it', async () => {
+  const { api } = client;
+  const game = GameId.parse('2026-27/2026-12-05/lehigh-wr.at.drexel-wr');
+  const port = join(dir, 'tty');
+  writeFileSync(port, '');
+  expect(await api.tools.allsport.start({ port, game, score: true })).toMatchObject({ state: 'running', port, game });
+  await expect(api.tools.statcrew.start({ file: port, game })).rejects.toMatchObject({ code: 'NO_GAME' });
+  await api.tools.allsport.stop();
 });
 
 test('a wrestling dual takes wrestling commands over the socket; a call that does not parse or names the wrong sport is refused', async () => {

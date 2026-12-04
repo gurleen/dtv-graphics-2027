@@ -2,7 +2,8 @@ import { afterEach, beforeEach, expect, test } from 'bun:test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parseSerialComm, serialPorts } from './feeds';
+import { GameId } from '@dtv/domain';
+import { feedDrives, parseSerialComm, serialPorts } from './feeds';
 
 let dev: string;
 const touch = (...names: string[]) => names.forEach((name) => writeFileSync(join(dev, name), ''));
@@ -34,4 +35,12 @@ test('Windows offers the registry COM ports in number order, except Bluetooth li
   ].join('\r\n');
   expect(parseSerialComm(output)).toEqual(['COM1', 'COM3', 'COM10']);
   expect(parseSerialComm('')).toEqual([]);
+});
+
+test('the AllSport feed drives basketball and wrestling games, StatCrew only basketball, and neither an unknown game', () => {
+  const programs = { 'a/mbb': 'mbb', 'a/wr': 'wr' } as const;
+  const world = { get: (_kind: 'game', id: GameId) => (id in programs ? { program: programs[id as keyof typeof programs] } : undefined) };
+  const [basketball, wrestling, nobody] = [GameId.parse('a/mbb'), GameId.parse('a/wr'), GameId.parse('a/none')];
+  expect([feedDrives(world, 'allsport', basketball), feedDrives(world, 'allsport', wrestling), feedDrives(world, 'allsport', nobody)]).toEqual([true, true, false]);
+  expect([feedDrives(world, 'statcrew', basketball), feedDrives(world, 'statcrew', wrestling)]).toEqual([true, false]);
 });

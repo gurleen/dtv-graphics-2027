@@ -1,7 +1,7 @@
 /** The feed tools the server supervises, as the router sees them, and the serial devices an AllSport feed can read. */
 
-import type { StatcrewPlay } from '@dtv/api';
-import type { GameId } from '@dtv/domain';
+import { FEED_SPORTS, type StatcrewPlay } from '@dtv/api';
+import { type GameId, PROGRAMS, type ProgramCode } from '@dtv/domain';
 import { existsSync, readdirSync } from 'node:fs';
 import type { FeedSupervisor } from './feed-supervisor';
 
@@ -14,6 +14,12 @@ export interface Feeds {
   /** The serial devices that could be a console. */
   readonly ports: () => readonly string[];
 }
+
+/** Whether `id` is a game of a sport `feed` can drive. */
+export const feedDrives = (world: { get(kind: 'game', id: GameId): { readonly program: ProgramCode } | undefined }, feed: keyof typeof FEED_SPORTS, id: GameId): boolean => {
+  const game = world.get('game', id);
+  return game !== undefined && (FEED_SPORTS[feed] as readonly string[]).includes(PROGRAMS[game.program].sport);
+};
 
 /** `/dev/cu.*` on macOS, except the two that are not serial ports; `/dev/ttyUSB*` and `/dev/ttyACM*` on Linux. */
 const CANDIDATE = { darwin: /^cu\.(?!Bluetooth-Incoming-Port$|debug-console$)/, linux: /^tty(USB|ACM)/ } as const;
