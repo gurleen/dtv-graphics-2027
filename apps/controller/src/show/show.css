@@ -79,22 +79,25 @@
   padding: 0 var(--space-2);
   border-radius: var(--radius);
   font: 500 var(--text-xs) / 16px var(--mono);
-  color: var(--on-color);
+  color: var(--text);
 }
 
 :where(.show-page, .show-portal) .tag.pgm,
 .tag.pgm:where(.show-portal) {
   background: var(--pgm);
+  color: var(--on-pgm);
 }
 
 :where(.show-page, .show-portal) .tag.pvw,
 .tag.pvw:where(.show-portal) {
   background: var(--pvw);
+  color: var(--on-pvw);
 }
 
 :where(.show-page, .show-portal) .tag.bonus,
 :where(.show-page, .show-portal) .tag.overridden {
   background: var(--warn);
+  color: var(--on-warn);
 }
 
 :where(.show-page, .show-portal) .cue-error,

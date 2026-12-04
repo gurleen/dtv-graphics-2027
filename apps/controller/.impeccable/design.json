@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T15:44:28.448Z",
+  "title": "Design System: DTV Controller",
+  "extensions": {
+    "colorMeta": {
+      "booth-charcoal": {
+        "role": "neutral",
+        "displayName": "Booth Charcoal",
+        "canonical": "#1c1e22",
+        "oklch": "oklch(23.5% 0.008 264)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404245",
+          "#5f6166",
+          "#808287",
+          "#a3a5a9",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "panel-graphite": {
+        "role": "neutral",
+        "displayName": "Panel Graphite",
+        "canonical": "#24272c",
+        "oklch": "oklch(27.2% 0.010 260)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5e6167",
+          "#7f8289",
+          "#a2a5aa",
+          "#c7c9cc",
+          "#eeeeef"
+        ]
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Panel Raised",
+        "canonical": "#2c3036",
+        "oklch": "oklch(30.8% 0.012 258)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#3f4247",
+          "#5d6268",
+          "#7e838a",
+          "#a2a5aa",
+          "#c7c9cc",
+          "#eeeef0"
+        ]
+      },
+      "seam-grey": {
+        "role": "neutral",
+        "displayName": "Seam Grey",
+        "canonical": "#3a3e45",
+        "oklch": "oklch(36.3% 0.013 261)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242528",
+          "#3f4247",
+          "#5d6169",
+          "#7e838a",
+          "#a2a5ab",
+          "#c7c9cd",
+          "#eeeef0"
+        ]
+      },
+      "seam-grey-strong": {
+        "role": "neutral",
+        "displayName": "Seam Grey Strong",
+        "canonical": "#50555d",
+        "oklch": "oklch(44.8% 0.015 259)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232528",
+          "#3f4248",
+          "#5c626a",
+          "#7d838b",
+          "#a1a5ac",
+          "#c7c9cd",
+          "#edeef0"
+        ]
+      },
+      "console-white": {
+        "role": "neutral",
+        "displayName": "Console White",
+        "canonical": "#e3e5e8",
+        "oklch": "oklch(92.1% 0.005 258)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242526",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "muted-grey": {
+        "role": "neutral",
+        "displayName": "Muted Grey",
+        "canonical": "#8b9098",
+        "oklch": "oklch(65.2% 0.013 259)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232528",
+          "#3f4247",
+          "#5d6169",
+          "#7e838a",
+          "#a2a5ab",
+          "#c7c9cd",
+          "#eeeef0"
+        ]
+      },
+      "faint-grey": {
+        "role": "neutral",
+        "displayName": "Faint Grey",
+        "canonical": "#6b7078",
+        "oklch": "oklch(54.4% 0.014 259)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232528",
+          "#3f4247",
+          "#5d6269",
+          "#7e838b",
+          "#a1a5ab",
+          "#c7c9cd",
+          "#eeeef0"
+        ]
+      },
+      "focus-steel-blue": {
+        "role": "secondary",
+        "displayName": "Focus Steel Blue",
+        "canonical": "#5b7bb5",
+        "oklch": "oklch(58.4% 0.097 261)",
+        "tonalRamp": [
+          "#080b11",
+          "#1a2538",
+          "#2e4266",
+          "#426097",
+          "#6282bc",
+          "#8ea6d0",
+          "#bbcae4",
+          "#e9eff9"
+        ]
+      },
+      "selected-slate": {
+        "role": "neutral",
+        "displayName": "Selected Slate",
+        "canonical": "#2e3440",
+        "oklch": "oklch(32.4% 0.023 264)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#23252a",
+          "#3e424b",
+          "#5b616e",
+          "#7c8290",
+          "#a0a5af",
+          "#c6c9cf",
+          "#edeef1"
+        ]
+      },
+      "program-red": {
+        "role": "primary",
+        "displayName": "Program Red",
+        "canonical": "#d23c3c",
+        "oklch": "oklch(57.9% 0.187 25)",
+        "tonalRamp": [
+          "#150606",
+          "#431211",
+          "#78191a",
+          "#b21b24",
+          "#db4846",
+          "#ec827b",
+          "#f8b6b0",
+          "#ffe8e5"
+        ]
+      },
+      "on-program-white": {
+        "role": "neutral",
+        "displayName": "On-Program White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "preview-green": {
+        "role": "primary",
+        "displayName": "Preview Green",
+        "canonical": "#2fa84f",
+        "oklch": "oklch(64.6% 0.166 148)",
+        "tonalRamp": [
+          "#050e06",
+          "#062e10",
+          "#005119",
+          "#007821",
+          "#219b45",
+          "#70b97b",
+          "#acd6b1",
+          "#e4f3e5"
+        ]
+      },
+      "standby-amber": {
+        "role": "secondary",
+        "displayName": "Standby Amber",
+        "canonical": "#e0b44c",
+        "oklch": "oklch(79.0% 0.130 85)",
+        "tonalRamp": [
+          "#0f0b03",
+          "#312300",
+          "#573d00",
+          "#815900",
+          "#a47b00",
+          "#bfa160",
+          "#d9c7a2",
+          "#f4eee0"
+        ]
+      },
+      "diff-add-green": {
+        "role": "tertiary",
+        "displayName": "Diff Add Green",
+        "canonical": "#59c27a",
+        "oklch": "oklch(73.4% 0.143 151)",
+        "tonalRamp": [
+          "#050e07",
+          "#092d16",
+          "#015025",
+          "#007635",
+          "#2e9955",
+          "#74b786",
+          "#aed5b6",
+          "#e5f3e7"
+        ]
+      },
+      "diff-remove-red": {
+        "role": "tertiary",
+        "displayName": "Diff Remove Red",
+        "canonical": "#d06a6a",
+        "oklch": "oklch(64.3% 0.129 21)",
+        "tonalRamp": [
+          "#120808",
+          "#3b1919",
+          "#6a2b2c",
+          "#9c3e40",
+          "#c36060",
+          "#d88e8c",
+          "#eabcba",
+          "#fbeae9"
+        ]
+      },
+      "monitor-black": {
+        "role": "neutral",
+        "displayName": "Monitor Black",
+        "canonical": "#000000",
+        "oklch": "oklch(0.0% 0.000 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (Mono)",
+        "purpose": "Score and game clock in the score bar."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dialog headings and the operator-name field."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default for rows, fields and buttons."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Small buttons, badges, secondary columns."
+      },
+      "label": {
+        "displayName": "Section Label",
+        "purpose": "Uppercase muted panel headings."
+      },
+      "label-mono": {
+        "displayName": "Label Mono",
+        "purpose": "PGM/PVW tags, layer names, key caps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float",
+        "value": "0 8px 32px rgb(0 0 0 / 50%)",
+        "purpose": "Modals and popovers only; nothing at rest casts a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hold",
+        "value": "600ms linear",
+        "purpose": "Clear All's red fill sweeping while held."
+      },
+      {
+        "name": "pending",
+        "value": "1s ease-in-out infinite, opacity to 0.55",
+        "purpose": "A command on its way to the server."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "booth-laptop",
+        "value": "1440px",
+        "purpose": "Design size (1440 x 900); no smaller layouts."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default terse bordered control.",
+      "html": "<button class=\"ds-btn\">Cue <kbd class=\"ds-kbd\">Enter</kbd></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 12px;border:1px solid #50555d;border-radius:3px;background:#2c3036;color:#e3e5e8;font:13px/1.35 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}.ds-btn:hover{border-color:#6b7078}.ds-btn:active{background:#2e3440}.ds-btn:focus-visible{outline:2px solid #5b7bb5;outline-offset:1px}.ds-kbd{margin-left:6px;padding:0 4px;border:1px solid #50555d;border-radius:3px;font:11px/16px 'IBM Plex Mono',ui-monospace,monospace;color:#8b9098}"
+    },
+    {
+      "name": "Take Button",
+      "kind": "button",
+      "refersTo": "button-take",
+      "description": "The one loud button: puts preview on program.",
+      "html": "<button class=\"ds-take\">Take <kbd class=\"ds-kbd\">Space</kbd></button>",
+      "css": ".ds-take{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;min-width:180px;padding:0 12px;border:1px solid #d23c3c;border-radius:3px;background:color-mix(in srgb,#d23c3c 30%,#2c3036);color:#e3e5e8;font:600 13px 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}.ds-take:focus-visible{outline:2px solid #5b7bb5;outline-offset:1px}.ds-kbd{margin-left:6px;padding:0 4px;border:1px solid #50555d;border-radius:3px;font:11px/16px 'IBM Plex Mono',ui-monospace,monospace;color:#8b9098;letter-spacing:0;text-transform:none}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main non-air action in a dialog.",
+      "html": "<button class=\"ds-btn-primary\">Apply import</button>",
+      "css": ".ds-btn-primary{height:26px;padding:0 12px;border:1px solid #5b7bb5;border-radius:3px;background:color-mix(in srgb,#5b7bb5 35%,#2c3036);color:#e3e5e8;font:13px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}.ds-btn-primary:focus-visible{outline:2px solid #5b7bb5;outline-offset:1px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed field with a muted label above.",
+      "html": "<label class=\"ds-field\"><span>Jersey</span><input value=\"23\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:2px;font:11px 'IBM Plex Sans',system-ui,sans-serif;color:#8b9098}.ds-field input{height:26px;padding:0 8px;border:1px solid #50555d;border-radius:3px;background:#1c1e22;color:#e3e5e8;font:13px 'IBM Plex Sans',system-ui,sans-serif}.ds-field input:focus{outline:2px solid #5b7bb5;outline-offset:-1px}"
+    },
+    {
+      "name": "Top Bar Nav",
+      "kind": "nav",
+      "refersTo": "nav-link-current",
+      "description": "Page links in the 40px top bar.",
+      "html": "<nav class=\"ds-topbar\"><b>DTV</b><a class=\"ds-nav\" aria-current=\"page\">Show</a><a class=\"ds-nav\">Data</a><a class=\"ds-nav\">Tools</a></nav>",
+      "css": ".ds-topbar{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;background:#24272c;border-bottom:1px solid #3a3e45;color:#e3e5e8;font:13px 'IBM Plex Sans',system-ui,sans-serif}.ds-nav{padding:2px 8px;border-radius:3px;color:#8b9098;cursor:pointer}.ds-nav:hover{color:#e3e5e8}.ds-nav[aria-current]{background:#2e3440;color:#e3e5e8}"
+    },
+    {
+      "name": "Tally Tags",
+      "kind": "chip",
+      "refersTo": "tag-program",
+      "description": "PGM and PVW tags; red and green mean nothing else.",
+      "html": "<span class=\"ds-tag ds-pgm\">PGM</span> <span class=\"ds-tag ds-pvw\">PVW</span> <span class=\"ds-tag ds-warn\">BONUS</span>",
+      "css": ".ds-tag{padding:0 4px;border-radius:3px;font:500 11px/16px 'IBM Plex Mono',ui-monospace,monospace;color:#fff}.ds-pgm{background:#d23c3c}.ds-pgm{color:#fff}.ds-pvw{background:#2fa84f;color:#1c1e22}.ds-warn{background:#e0b44c;color:#1c1e22}"
+    },
+    {
+      "name": "Rundown Row",
+      "kind": "custom",
+      "refersTo": "cue-row-selected",
+      "description": "Signature row: the Mono index carries the tally.",
+      "html": "<div class=\"ds-rows\"><div class=\"ds-row\"><span class=\"ds-i ds-on\">1</span>Scorebug</div><div class=\"ds-row ds-sel\"><span class=\"ds-i ds-next\">2</span>Player lower third: Josh Reed</div><div class=\"ds-row\"><span class=\"ds-i\">3</span>Matchup locator</div></div>",
+      "css": ".ds-rows{background:#24272c;font:13px 'IBM Plex Sans',system-ui,sans-serif;color:#e3e5e8;width:360px}.ds-row{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:6px;min-height:30px;padding:0 4px;border:1px solid transparent;border-bottom-color:#3a3e45}.ds-row:hover{background:#2c3036}.ds-sel{border-color:#5b7bb5;background:#2e3440}.ds-i{font:12px 'IBM Plex Mono',ui-monospace,monospace;color:#6b7078}.ds-on{color:#d23c3c}.ds-next{color:#2fa84f}"
+    },
+    {
+      "name": "Monitor",
+      "kind": "card",
+      "description": "16:9 black frame whose 2px border names the bus.",
+      "html": "<div class=\"ds-mons\"><div class=\"ds-mon ds-mpvw\"><span>PVW</span></div><div class=\"ds-mon ds-mpgm\"><span>PGM</span><i>Scene not signed</i></div></div>",
+      "css": ".ds-mons{display:flex;gap:8px}.ds-mon{position:relative;width:200px;aspect-ratio:16/9;border:2px solid #3a3e45;border-radius:3px;background:#000;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;color:#8b9098}.ds-mon span{position:absolute;top:4px;left:6px}.ds-mpvw{border-color:#2fa84f}.ds-mpgm{border-color:#d23c3c}.ds-mon i{position:absolute;left:0;right:0;bottom:0;padding:4px 8px;background:rgb(0 0 0/55%);color:#e0b44c;font:11px 'IBM Plex Sans',sans-serif;font-style:normal}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Vision Mixer",
+    "overview": "The controller is a hardware switcher rendered in software. On a vision mixer, red means program and green means\npreview, and every operator who has sat at one reads those colours before reading a word. This console borrows that\ngrammar and nothing else: the panels are charcoal and graphite, the type is small and even, and colour is held back\nfor the few things that touch air. A new student should be able to glance at the screen during a timeout and know\nwhat is live, what is next, and what is still on its way to the server.\n\nThe look is dense and quiet. Rows are 26 to 30 pixels, text is 13 pixels, and the whole show fits a 1440 x 900 laptop\nwithout scrolling the page. Controls are terse and bordered, like keys on a desk. State shows as a border, a tint or a\ntally colour, never as movement or a change in size. The one motion in the system is functional: a pending command\npulses amber until the server answers, and Clear All fills red while its hold counts down.\n\nVideo is the brightest thing on screen. Monitors sit on pure black inside a tally-coloured frame, so the operator's eye\ngoes to the picture and the frame says which bus it is.",
+    "keyCharacteristics": [
+      "Dark, flat, tonal: three surface steps separated by 1px borders.",
+      "Tally colour is semantic: red is program, green is preview, amber is pending, locked or a warning.",
+      "Terse hardware controls: 3px corners, 26px rows, a bordered default state.",
+      "IBM Plex Sans for words, IBM Plex Mono for numbers, indexes, keys and tags.",
+      "Keyboard first: every key is printed in a `kbd` cap beside the control it fires."
+    ],
+    "rules": [
+      {
+        "name": "The Tally Rule",
+        "body": "Red and green mean program and preview and nothing else. A new error state, a delete button or a success toast does not borrow them; errors and warnings are amber, destructive actions take a red border only when they change air.",
+        "section": "colors"
+      },
+      {
+        "name": "The Air Earns Colour Rule",
+        "body": "A control is neutral at rest. Only the control whose action changes air (Take, Clear All, a free-panel button that is up) carries tally colour, so the coloured thing on screen is the thing to be careful with.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tokens Only Rule",
+        "body": "Pages style themselves with the variables in `src/app/tokens.css` and `color-mix()` of them. A new hex value in a page stylesheet is a token that has not been added yet. ",
+        "section": "colors"
+      },
+      {
+        "name": "The Numbers Are Mono Rule",
+        "body": "A number an operator reads live (score, clock, jersey, cue index, period) is set in Plex Mono so it never shifts width as it changes. ",
+        "section": "typography"
+      },
+      {
+        "name": "The Nothing Moves Rule",
+        "body": "Space for transient states is reserved: the problem strip under the program monitor always occupies its 34px, so a warning never shifts a monitor or a button the operator is about to press. ",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Desk Rule",
+        "body": "Panels, cards, rows and buttons never take a shadow. If something needs to stand out, raise it a tonal step or give it a border. ",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use program red and preview green only for program and preview.",
+      "Do put tally colour on the index, tag, border or frame of an item, not on its whole fill; a full red fill is for Take and the Clear All hold.",
+      "Do set live numbers in IBM Plex Mono.",
+      "Do print the key for any keyboard action in a `kbd` cap beside its control.",
+      "Do reserve the space for a transient warning so nothing the operator is aiming at moves.",
+      "Do add a token to `tokens.css` before using a new colour or size."
+    ],
+    "donts": [
+      "Don't use red or green for errors, success, deletion or decoration; use amber for attention.",
+      "Don't add shadows to panels, rows or buttons.",
+      "Don't animate state changes beyond the pending pulse and the hold fill; the console stays still so changes on air are the only motion an operator watches.",
+      "Don't round corners past 3px or introduce pill shapes.",
+      "Don't design for widths below 1440 x 900 or add mobile layouts; the booth runs laptops."
+    ]
+  }
+}

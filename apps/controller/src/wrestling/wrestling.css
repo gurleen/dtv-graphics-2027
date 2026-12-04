@@ -76,6 +76,7 @@
 
 .wrestling-page .tag.point {
   background: var(--pvw);
+  color: var(--on-pvw);
 }
 
 /* Segmented toggles */
@@ -426,7 +427,7 @@
 
 .scorebar .tag.held-count[data-on] {
   background: var(--warn);
-  color: var(--bg);
+  color: var(--on-warn);
 }
 
 .wrestling-page .rail-cues .quick-row {

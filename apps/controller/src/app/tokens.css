@@ -19,6 +19,10 @@
 
   --pgm: #d23c3c;
   --pvw: #2fa84f;
+  /* Text on a tally fill: white on red, charcoal on green and amber, each at least 4.5:1. */
+  --on-pgm: #ffffff;
+  --on-pvw: #1c1e22;
+  --on-warn: #1c1e22;
   --warn: #e0b44c;
   --lock: #e0b44c;
   --add: #59c27a;
