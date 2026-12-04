@@ -52,6 +52,26 @@ shot clock that is not in use, is written once, stopped.
 To map a field, `bun packages/live-allsport/scripts/sniff.ts --port=COM1` prints each new message with a caret under
 every character that changed, while you press keys on the console. Stop the feed first: a COM port has one reader.
 
+## Wrestling in `cg`
+
+A console on a wrestling code sends the same framing with a 47-character text. No public source documents it: it was
+mapped from a key-press capture of our console on 2026-12-04, and `src/wrestling-cg.ts` reads it. The feed tool does
+not run it yet; it still refuses a game that is not basketball.
+
+| Characters | Field |
+|---|---|
+| 0-6, 7 | Main clock, `s` while stopped |
+| 8-9, 10-11 | Team (dual) score, Home then Guest |
+| 12-13, 14-15 | Match (bout) score, Home then Guest |
+| 16 | Period |
+| 17-24 | Net advantage (riding) time, `m:ss` |
+| 25, 26 | `<` while Home holds the net advantage, `>` while Guest does |
+| 27-46 | Four `m:ss` timers resting at 5:00, 5:00, 1:30, 1:30: blood and injury time, unconfirmed. The CG output likely does not send them live |
+
+The console keeps one net advantage clock, not one per wrestler: it counts up while the leader is on top and down while
+the other wrestler is, and the leader's mark stays on at 0:00 until the other side gains. The board reads who is on top
+from that direction. The clock and the advantage time change in alternate frames, about half a second apart.
+
 ## What it reads: `rtd`
 
 Packets are `SYN ... SOH <header> STX <text> EOT <checksum> ETB`. The header `004210` and a zero-based index place
