@@ -200,6 +200,15 @@ describe('the bout on the mat', () => {
     expect(wrestling.boutStage(live.bouts['165'])).toBe('upNext');
   });
 
+  test('a bout stays up next through clock starts and scores until the operator starts it, and can go back', () => {
+    const scored = run(BASE, [[{ type: 'clock', action: 'start' }], [{ type: 'clockSet', remainingMs: 170_000, running: true }], [score('home', 2)]]);
+    expect(wrestling.boutStage(scored.bouts['157'])).toBe('upNext');
+    const started = run(scored, [[{ type: 'started', started: true }]]);
+    expect(wrestling.boutStage(started.bouts['157'])).toBe('live');
+    expect(wrestling.boutStage(run(started, [[{ type: 'started', started: false }]]).bouts['157'])).toBe('upNext');
+    expect(applyWrestling(scored, { type: 'started', started: true }, { source: ALLSPORT, now: NOW })).toMatchObject({ ok: false, reason: 'not-authority' });
+  });
+
   test('the lineup names a wrestler for one side of one weight', () => {
     const live = run(BASE, [[{ type: 'lineup', weight: '157', side: 'away', player: KESSLER }]]);
     expect(live.bouts['157'].away).toBe(KESSLER);
@@ -208,7 +217,8 @@ describe('the bout on the mat', () => {
 
   test('the status line reads the dual', () => {
     expect(statusLine({ ...BASE, current: null })).toBe('Starts at 133');
-    expect(statusLine(run(BASE, [[{ type: 'clock', action: 'start' }]]))).toBe('157 1st');
+    expect(statusLine(run(BASE, [[{ type: 'clock', action: 'start' }]]))).toBe('Starts at 157');
+    expect(statusLine(run(BASE, [[{ type: 'started', started: true }]]))).toBe('157 1st');
     expect(statusLine({ ...BASE, phase: 'final' })).toBe('Final');
   });
 });

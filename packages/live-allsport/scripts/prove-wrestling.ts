@@ -102,7 +102,7 @@ async function main() {
 
   console_.state.running = true;
   const running = await until(game.id, api, 'the clock running', (live) => live.clock.running);
-  assert(running.clock.running && running.bouts[WEIGHT].started, 'starting the clock starts the bout');
+  assert(running.clock.running && !running.bouts[WEIGHT].started, 'the console’s clock leaves the bug up next: only the operator starts a bout');
   const clockLive = async () => {
     const live = await until(game.id, api, 'a read', () => true);
     return wrestling.remainingAt(live.clock, Date.now());

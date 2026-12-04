@@ -38,6 +38,7 @@ export function demoDual(seeded: wrestling.WrestlingLive, now: EpochMs): { reado
       { type: 'result', weight: '141', result: { type: 'decision', winner: 'home', score: { away: 1, home: 4 } } },
       { type: 'result', weight: '149', result: { type: 'fall', winner: 'away', atMs: 252_000 } },
       { type: 'current', weight: '157' },
+      { type: 'started', started: true },
       { type: 'period', period: 2 },
       { type: 'clockSet', remainingMs: 84_000, running: false },
       ...scores(4, 5),

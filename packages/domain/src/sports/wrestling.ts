@@ -182,7 +182,7 @@ export type Riding = z.infer<typeof Riding>;
 export const Bout = z.object({
   away: PlayerId.nullable(),
   home: PlayerId.nullable(),
-  /** Set by the first clock start or score on the mat; before it the bug shows the bout as up next. */
+  /** Set by the operator when the bug should leave up next for the bout itself; nothing sets it on its own. */
   started: z.boolean(),
   /** What the scoreboard says. What is on air is this less what is held. */
   score: sides(count),
@@ -252,6 +252,8 @@ export const WrestlingCommand = z.discriminatedUnion('type', [
   z.object({ type: z.literal('clock'), action: z.enum(['start', 'stop']) }),
   z.object({ type: z.literal('clockSet'), remainingMs: count, running: z.boolean().optional() }),
   z.object({ type: z.literal('period'), period: Period }),
+  /** Takes the bug from up next to the bout on the mat, or with false back to up next. */
+  z.object({ type: z.literal('started'), started: z.boolean() }),
   /** Who is on top for riding time, or null for neutral. */
   z.object({ type: z.literal('top'), side: Side.nullable() }),
   /** Each side's banked riding time on the bout on the mat, to correct it. */
@@ -282,6 +284,7 @@ const COMMAND_GROUP: Record<WrestlingCommand['type'], FieldGroup | 'operator'> =
   clock: 'clock',
   clockSet: 'clock',
   period: 'clock',
+  started: 'operator',
   top: 'riding',
   riding: 'riding',
   release: 'operator',
@@ -379,17 +382,17 @@ function nextLive(live: WrestlingLive, command: WrestlingCommand, now: EpochMs):
       const score = { ...onMat.score, [side]: value };
       if (value < was) {
         // A correction airs at once and drops what this side held.
-        return withBout(live, current, (bout) => ({ ...bout, score, started: true, held: bout.held.filter((held) => held.side !== side) }));
+        return withBout(live, current, (bout) => ({ ...bout, score, held: bout.held.filter((held) => held.side !== side) }));
       }
       const points = value - was;
       if (live.scoring.mode === 'direct') {
-        return { ...withBout(live, current, (bout) => ({ ...bout, score, started: true })), lastAired: { weight: current, side, points, call: null, at: now } };
+        return { ...withBout(live, current, (bout) => ({ ...bout, score })), lastAired: { weight: current, side, points, call: null, at: now } };
       }
       const same = onMat.held.find((held) => held.side === side && held.at === now);
       const held = same
         ? onMat.held.map((each) => (each === same ? { ...each, points: each.points + points } : each))
         : [...onMat.held, { side, points, at: now }];
-      return withBout(live, current, (bout) => ({ ...bout, score, started: true, held }));
+      return withBout(live, current, (bout) => ({ ...bout, score, held }));
     }
     case 'release': {
       if (current === null || !onMat) return live;
@@ -400,16 +403,13 @@ function nextLive(live: WrestlingLive, command: WrestlingCommand, now: EpochMs):
         lastAired: { weight: current, side: held.side, points: held.points, call: command.call, at: now },
       };
     }
-    case 'clock': {
-      const clock = command.action === 'start' ? startClock(live.clock, now) : stopClock(live.clock, now);
-      const started = command.action === 'start' && current !== null && !live.bouts[current].started;
-      return started ? { ...withBout(live, current, (bout) => ({ ...bout, started: true })), clock } : { ...live, clock };
-    }
-    case 'clockSet': {
-      const clock = setClock(command.remainingMs, command.running ?? live.clock.running, now);
-      const started = clock.running && current !== null && !live.bouts[current].started;
-      return started ? { ...withBout(live, current, (bout) => ({ ...bout, started: true })), clock } : { ...live, clock };
-    }
+    case 'clock':
+      return { ...live, clock: command.action === 'start' ? startClock(live.clock, now) : stopClock(live.clock, now) };
+    case 'clockSet':
+      return { ...live, clock: setClock(command.remainingMs, command.running ?? live.clock.running, now) };
+    case 'started':
+      if (current === null) return live;
+      return withBout(live, current, (bout) => ({ ...bout, started: command.started }));
     case 'period':
       return { ...live, period: command.period };
     case 'top':

@@ -340,6 +340,7 @@ function BoutPanel({ dual, held }: { readonly dual: Dual; readonly held: readonl
         </h2>
         <ClockControls dual={dual} />
       </header>
+      <StageRow dual={dual} weight={weight} />
       <ScoringRow dual={dual} />
       <div className="sides">
         {SIDES.map((side) => (
@@ -399,6 +400,33 @@ function ClockControls({ dual }: { readonly dual: Dual }) {
           </Button>
         </>
       )}
+    </div>
+  );
+}
+
+/** What the bug shows for the bout on the mat. Only the operator moves it out of up next; a result makes it final. */
+function StageRow({ dual, weight }: { readonly dual: Dual; readonly weight: wrestling.Weight }) {
+  const { live, apply } = dual;
+  const bout = live.bouts[weight];
+  return (
+    <div className="row">
+      <span>Scorebug</span>
+      <ToggleButtonGroup
+        className="segmented"
+        aria-label="Scorebug"
+        selectionMode="single"
+        disallowEmptySelection
+        isDisabled={!!bout.result}
+        selectedKeys={[bout.started ? 'live' : 'upNext']}
+        onSelectionChange={(keys) => {
+          const key = [...keys][0];
+          if (key) void apply(key === 'live' ? 'Bout live' : 'Up next', [{ type: 'started', started: key === 'live' }]);
+        }}
+      >
+        <ToggleButton id="upNext" className="segment">Up next</ToggleButton>
+        <ToggleButton id="live" className="segment">Live</ToggleButton>
+      </ToggleButtonGroup>
+      {bout.result && <span className="muted">Final once a result is confirmed</span>}
     </div>
   );
 }
