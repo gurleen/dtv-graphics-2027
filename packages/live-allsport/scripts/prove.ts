@@ -6,83 +6,28 @@
  *   bun packages/live-allsport/scripts/prove.ts
  */
 
-import { connect, first } from '@dtv/api';
-import { basketball, type GameId, type GameLive, indexWorld, PROGRAMS, resolveGame, type World } from '@dtv/domain';
+import { basketball, type GameId, type GameLive, PROGRAMS, resolveGame } from '@dtv/domain';
 import { strict as assert } from 'node:assert';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { type FakeConsole, openConsole } from './console';
+import { type Api, createHarness, log } from './harness';
 
-const ROOT = resolve(import.meta.dir, '../../..');
 const PORT = 8995;
-const URL = `ws://localhost:${PORT}/rpc`;
-const dir = mkdtempSync(join(tmpdir(), 'allsport-prove-'));
-const children: Bun.Subprocess[] = [];
-const consoles: FakeConsole[] = [];
+const harness = createHarness(PORT);
 
-const log = (message: string) => console.log(`prove: ${message}`);
-
-async function until(game: GameId, api: ReturnType<typeof connect>['api'], what: string, ok: (live: basketball.BasketballLive) => boolean, withinMs = 10_000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), withinMs);
-  let last: GameLive | undefined;
-  try {
-    for await (const live of await api.game.watch({ game }, { signal: controller.signal })) {
-      last = live;
-      if (live.sport === 'basketball' && ok(live)) return live;
-    }
-  } catch {
-    // The deadline aborted the stream.
-  } finally {
-    clearTimeout(timer);
-    controller.abort();
-  }
-  throw new Error(`timed out waiting for ${what}; last state ${JSON.stringify(last)}`);
-}
+const until = (game: GameId, api: Api, what: string, ok: (live: basketball.BasketballLive) => boolean, withinMs?: number) =>
+  harness.until(api, game, what, (live: GameLive): live is basketball.BasketballLive => live.sport === 'basketball', ok, withinMs);
 
 /** The game clock as `game.watch` shows it, projected to the moment of the read. */
 const clockNow = (live: basketball.BasketballLive) => basketball.remainingAt(live.clock, Date.now());
 
 async function main() {
-  const server = Bun.spawn(['bun', 'apps/server/src/main.ts', '--seed'], {
-    cwd: ROOT,
-    env: { ...process.env, DTV_DB: join(dir, 'dtv.sqlite'), PORT: String(PORT) },
-    stdout: 'ignore',
-    stderr: 'inherit',
-  });
-  children.push(server);
-
-  const { api, close } = connect({ url: URL, client: 'prove' });
-  let world!: World;
-  for (let attempt = 0; ; attempt++) {
-    try {
-      world = indexWorld(await first((signal) => api.data.watch(undefined, { signal })));
-      break;
-    } catch (error) {
-      if (attempt > 40) throw error;
-      await Bun.sleep(250);
-    }
-  }
+  const { api, close, world } = await harness.startServer();
 
   const game = world.all('game').find((each) => resolveGame(world, each.id) && PROGRAMS[each.program].sport === 'basketball');
   assert(game, 'a seeded basketball game');
   log(`game ${game.id}`);
 
-  const fake = await openConsole();
-  consoles.push(fake);
-  const tool = Bun.spawn(['bun', 'packages/live-allsport/src/main.ts', `--port=${fake.path}`, `--game=${game.id}`, '--format=rtd', `--server=${URL}`], {
-    cwd: ROOT,
-    stdout: 'pipe',
-    stderr: 'pipe',
-  });
-  children.push(tool);
-  const output: string[] = [];
-  for (const stream of [tool.stdout, tool.stderr]) {
-    void (async () => {
-      for await (const chunk of stream.pipeThrough(new TextDecoderStream())) output.push(...chunk.split('\n').filter(Boolean));
-    })();
-  }
+  const fake = await harness.openConsole();
+  const { tool, output } = harness.startTool([`--port=${fake.path}`, `--game=${game.id}`, '--format=rtd']);
 
   await until(game.id, api, 'the handover', (live) => live.authority.clock === 'allsport' && live.authority.score === 'allsport');
   log('clock and score handed to allsport');
@@ -136,17 +81,4 @@ async function main() {
   close();
 }
 
-try {
-  await main();
-  log('PASS');
-} catch (error) {
-  console.error(error);
-  log('FAIL');
-  process.exitCode = 1;
-} finally {
-  for (const fake of consoles) fake.close();
-  for (const child of children) child.kill();
-  await Promise.all(children.map((child) => child.exited));
-  rmSync(dir, { recursive: true, force: true });
-  process.exit(process.exitCode ?? 0);
-}
+await harness.run(main);

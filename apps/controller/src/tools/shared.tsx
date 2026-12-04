@@ -1,7 +1,7 @@
 /** The pieces every feed tab shares: the basketball game choice, the state line, the log, and a guarded call. */
 
 import type { FeedStatus } from '@dtv/api';
-import { PROGRAMS } from '@dtv/domain';
+import { PROGRAMS, type Sport } from '@dtv/domain';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Label, ListBox, ListBoxItem, Popover, Select, SelectValue } from 'react-aria-components';
 import { useController } from '../app/context';
@@ -53,18 +53,18 @@ export function useCall() {
 }
 
 /** The game a feed form shows: a running feed's own first, so a reload shows what is running; then the active game, then the last one used. */
-export function useGameChoice(feed: (FeedStatus & { readonly game: string | null }) | null | undefined) {
+export function useGameChoice(feed: (FeedStatus & { readonly game: string | null }) | null | undefined, sports: readonly Sport[]) {
   const { world, show } = useController();
   const [chosen, setChosen] = useState<string | null>(null);
   const games = useMemo(
     () =>
       world
         ? [...world.all('game')]
-            .filter((game) => PROGRAMS[game.program].sport === 'basketball')
+            .filter((game) => sports.includes(PROGRAMS[game.program].sport))
             .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
-            .map((game) => ({ id: game.id as string, label: gameLabel(world, game) }))
+            .map((game) => ({ id: game.id as string, label: gameLabel(world, game), sport: PROGRAMS[game.program].sport }))
         : [],
-    [world],
+    [world, sports],
   );
   const game = chosen ?? (feed?.state === 'running' ? feed.game : (show?.game?.id ?? feed?.game)) ?? null;
   return { games, game, choose: setChosen };

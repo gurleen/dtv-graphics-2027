@@ -1,5 +1,6 @@
 /** The StatCrew tab: starts and stops the feed that writes a StatCrew box score into a game, and shows the file's plays and the feed's log. */
 
+import { FEED_SPORTS } from '@dtv/api';
 import { Button, Input, Label, TextField } from 'react-aria-components';
 import { useController } from '../app/context';
 import { useStream } from '../app/streams';
@@ -10,7 +11,7 @@ export function StatcrewTool() {
   const { api } = useController();
   const feed = useStream((signal) => api.tools.statcrew.watch(undefined, { signal }), [api]);
   const { value: file, choose: chooseFile } = useCachedInput('dtv.tools.statcrew.file', feed && { ...feed, value: feed.file });
-  const { games, game, choose } = useGameChoice(feed);
+  const { games, game, choose } = useGameChoice(feed, FEED_SPORTS.statcrew);
   const { call, busy, error, setError } = useCall();
 
   const running = feed?.state === 'running';

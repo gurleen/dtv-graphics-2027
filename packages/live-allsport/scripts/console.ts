@@ -15,6 +15,8 @@ export interface FakeConsole {
   /** The slave device, the path to give `--port`. */
   readonly path: string;
   send(values: Partial<Record<FieldName, string>>): void;
+  /** Writes bytes as they are, for a format `send` has no packets for. */
+  sendBytes(bytes: Uint8Array): void;
   close(): void;
 }
 
@@ -27,6 +29,10 @@ export async function openConsole(): Promise<FakeConsole> {
     path,
     send(values) {
       for (const packet of packetsFor(values)) child.stdin.write(`${Buffer.from(packet).toString('hex')}\n`);
+      child.stdin.flush();
+    },
+    sendBytes(bytes) {
+      child.stdin.write(`${Buffer.from(bytes).toString('hex')}\n`);
       child.stdin.flush();
     },
     close: () => child.kill(),

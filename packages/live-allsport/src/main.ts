@@ -76,10 +76,11 @@ if (!feedSport.formats.includes(format)) {
   process.exit(2);
 }
 const groups = feedSport.groups(score);
+const groupList = groups.length > 2 ? `${groups.slice(0, -1).join(', ')}, and ${groups.at(-1)}` : groups.join(' and ');
 
 /** Hands the groups to `to`; with `from`, only the groups `from` still holds. */
 const hand = (to: SourceId, from?: SourceId) =>
-  untilAnswered((signal) => api.game.apply({ ...feedSport.authority(groups, to, from), gameId, source: feedSport.operator }, { signal }), { withinMs: SEND_WITHIN_MS }).then(() => log(from ? `handed back whichever of ${groups.join(' and ')} it still held` : `handed ${groups.join(' and ')} to ${to}`));
+  untilAnswered((signal) => api.game.apply({ ...feedSport.authority(groups, to, from), gameId, source: feedSport.operator }, { signal }), { withinMs: SEND_WITHIN_MS }).then(() => log(from ? `handed back whichever of ${groupList} it still held` : `handed ${groupList} to ${to}`));
 
 const session = feedSport.open(format, groups);
 let running = true;
@@ -238,7 +239,7 @@ function fail(message: string): never {
 }
 
 await hand(source);
-log(`${view.sides.away.team.id} at ${view.sides.home.team.id}, writing ${groups.join(' and ')} as ${source}`);
+log(`${view.sides.away.team.id} at ${view.sides.home.team.id}, writing ${groupList} as ${source}`);
 for (const signal of ['SIGINT', 'SIGTERM'] as const) process.on(signal, () => void shutdown());
 // The server stops a feed with a `stop` line on stdin: Windows has no SIGINT to send a child.
 process.stdin.on('data', (chunk) => /^stop\r?$/m.test(String(chunk)) && void shutdown());
