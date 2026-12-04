@@ -62,3 +62,12 @@ test('at 0:00 the old leader’s mark stays on, and the side wearing it down is 
   board.apply('29:35    1 1 2 31    0:00<  5:00 5:00 1:30 1:30', 500);
   expect(board.read(500).advantage).toEqual({ ms: 0, side: null, top: 'away' });
 });
+
+test('the lead changing hands through 0:00 keeps the new leader on top as the mark flips', () => {
+  const board = createWrestlingCgBoard();
+  const tops = ['0:01<  ', '0:00<  ', '0:01 > ', '0:02 > '].map((advantage, index) => {
+    board.apply(`29:35    1 1 2 31    ${advantage}5:00 5:00 1:30 1:30`, index * 1000);
+    return board.read(index * 1000).advantage?.top;
+  });
+  expect(tops).toEqual([null, 'away', 'away', 'away']);
+});

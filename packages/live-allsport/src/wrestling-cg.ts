@@ -49,7 +49,8 @@ export interface WrestlingBoard {
   readonly teamScore: Sides<number | undefined>;
   /**
    * The console keeps one net advantage clock: `side` is who has banked more, `ms` by how much. `top` is who it
-   * shows in control now, read from the clock's direction: rising for `side`, falling for the other, still for neither.
+   * shows in control now, read from which way the signed net moves (toward home or toward guest), and neither once it
+   * holds still. Signed, because the lead changes hands through 0:00 as the mark flips.
    */
   readonly advantage: { readonly ms: number; readonly side: Side | null; readonly top: Side | null } | undefined;
   readonly blood: Sides<Time | undefined>;
@@ -68,9 +69,9 @@ export function wrestlingCgText(values: Partial<Record<WrestlingCgFieldName, str
 
 export function createWrestlingCgBoard() {
   let text: string | undefined;
-  let advantageShown: number | undefined;
-  let advantageMovedAt = -Infinity;
-  let advantageRising = false;
+  let netShown: number | undefined;
+  let netMovedAt = -Infinity;
+  let gaining: Side | null = null;
 
   const field = (name: WrestlingCgFieldName) => {
     const [start, length] = WRESTLING_CG_FIELDS[name];
@@ -87,28 +88,27 @@ export function createWrestlingCgBoard() {
     apply(message: string, now: number) {
       if (message.length < WRESTLING_CG_LENGTH) return;
       text = message;
-      const shown = time('advantage')?.remainingMs;
-      if (shown !== undefined && advantageShown !== undefined && shown !== advantageShown) {
-        advantageMovedAt = now;
-        advantageRising = shown > advantageShown;
+      const ms = time('advantage')?.remainingMs;
+      const net = ms === undefined ? undefined : leader() === 'away' ? -ms : ms;
+      if (net !== undefined && netShown !== undefined && net !== netShown) {
+        netMovedAt = now;
+        gaining = net > netShown ? 'home' : 'away';
       }
-      advantageShown = shown;
+      netShown = net;
     },
     read(now: number): WrestlingBoard {
       const none = { away: undefined, home: undefined };
       if (text === undefined) return { clock: undefined, period: undefined, score: none, teamScore: none, advantage: undefined, blood: none, injury: none };
       const shown = time('clock');
       const advantage = time('advantage');
-      const marked = leader();
-      const side = advantage && advantage.remainingMs > 0 ? marked : null;
-      const moving = now - advantageMovedAt <= TICK_HOLD_MS;
-      const other = marked === 'home' ? 'away' : marked === 'away' ? 'home' : null;
+      const side = advantage && advantage.remainingMs > 0 ? leader() : null;
+      const moving = now - netMovedAt <= TICK_HOLD_MS;
       return {
         clock: shown ? { ...shown, running: field('clockStopped') !== 's' && shown.remainingMs > 0 } : undefined,
         period: integer('period') || undefined,
         score: { home: integer('scoreHome'), away: integer('scoreAway') },
         teamScore: { home: integer('teamScoreHome'), away: integer('teamScoreAway') },
-        advantage: advantage && { ms: advantage.remainingMs, side, top: moving ? (advantageRising ? marked : other) : null },
+        advantage: advantage && { ms: advantage.remainingMs, side, top: moving ? gaining : null },
         blood: { home: time('bloodHome'), away: time('bloodAway') },
         injury: { home: time('injuryHome'), away: time('injuryAway') },
       };
