@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "apps/controller/src/wrestling/wrestling.css"
+        ],
+        "createdAt": "2026-12-04T15:45:44.497Z",
+        "reason": "agent triage: .side-card's 3px top border is the wrestler's mat band colour (domain signal, set in 1fcdd38), on the console's 3px radius; no visible clash"
+      }
+    ]
+  }
+}
