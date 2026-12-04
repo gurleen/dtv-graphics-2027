@@ -103,4 +103,5 @@ acronyms in Bold at 60% white. The `+3` cell is dark glass and takes no shadow.
 The lower third follows the matchup: square corners where its panels meet; the crest in the name panel (about 400
 across at 18%, centred 520 in, behind the rank and class year, cropped by the panel); the strong shadow under the
 weight and the light one under the name, `LBS`, the rank and the class year; and `LBS`, the class year and the
-stat strip's `SEASON` label in Bold at 60% white.
+stat strip's `SEASON` label in Bold at 60% white. The name's capitals share their vertical midpoint with the
+weight's, so `157 LBS` and the name read as one line.

@@ -76,8 +76,9 @@
     <TextValueRun name="Weight Class Unit" styleId="60:221" text=" LBS"></TextValueRun>
     <TextModifierGroup name="Weight Class Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Weight Class Reveal" id="60:240" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
   </Text>
-  <!-- On the weight's baseline, so 157 LBS and the name read as one line. -->
-  <Text name="Full Name" x="168" y="70" originValue="baseline" wrapValue="noWrap" width="294" height="60" sizingValue="fixed" overflowValue="fitFontSize">
+  <!-- Centred on the weight: the name's capitals (Zuume 54, 37 tall) share their midpoint with the weight's
+       (Zuume 68, 46 tall, on baseline 70), so the baseline sits 5 higher. -->
+  <Text name="Full Name" x="168" y="65" originValue="baseline" wrapValue="noWrap" width="294" height="60" sizingValue="fixed" overflowValue="fitFontSize">
     <TextStylePaint id="60:222" fontAssetId="60:901" fontSize="54" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextStylePaint id="60:223" fontAssetId="60:900" fontSize="54" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="First Name Value" styleId="60:222" text="DEVIN"><DataBindContext sourcePathIds="60:1000-60:1010" propertyKey="268"/></TextValueRun>

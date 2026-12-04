@@ -222,8 +222,9 @@ const namePanel = `<Node name="Name Panel" id="${NAME_PANEL}" x="${COLUMN_X}" y=
     ${run('Weight Class Unit', id(221), ' LBS')}
     ${rise('Weight Class', WEIGHT_REVEAL)}
   </Text>
-  <!-- On the weight's baseline, so 157 LBS and the name read as one line. -->
-  <Text name="Full Name" x="${NAME_X}" y="70" originValue="baseline" wrapValue="noWrap" width="${NAME_WIDTH}" height="60" sizingValue="fixed" overflowValue="fitFontSize">
+  <!-- Centred on the weight: the name's capitals (Zuume 54, 37 tall) share their midpoint with the weight's
+       (Zuume 68, 46 tall, on baseline 70), so the baseline sits 5 higher. -->
+  <Text name="Full Name" x="${NAME_X}" y="65" originValue="baseline" wrapValue="noWrap" width="${NAME_WIDTH}" height="60" sizingValue="fixed" overflowValue="fitFontSize">
     ${paint(id(222), FONT_REGULAR, 54, 0.5, 'D9FFFFFF', TEXT_SHADOW_SOFT)}
     ${paint(id(223), FONT_BOLD, 54, 0.5, 'FFFFFFFF', TEXT_SHADOW_SOFT)}
     ${run('First Name Value', id(222), WRESTLER.firstName, P.firstName)}
