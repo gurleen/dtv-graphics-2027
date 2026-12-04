@@ -9,13 +9,19 @@
 
 import {
   EditBatch, type EntityKind, GameApplyInput, GameId, type GameLive, ProgramCode, type Revision, type RosterError, type RosterPlan, type SdvLoadReport,
-  SeasonId, type Side, type Sides, TeamId, type WorldSnapshot,
+  SeasonId, type Side, type Sides, type Sport, TeamId, type WorldSnapshot,
 } from '@dtv/domain';
 import { BusRef, CommandId, type OutputFrame, OperatorId, ShowCommand, type ShowView } from '@dtv/playout';
 import { eventIterator, oc, type } from '@orpc/contract';
 import { z } from 'zod';
 
 const detail = z.object({ detail: z.string() });
+
+/** The sports each feed tool can drive a game of: the server refuses any other, and a tool's form lists only these. */
+export const FEED_SPORTS = {
+  statcrew: ['basketball'],
+  allsport: ['basketball', 'wrestling'],
+} as const satisfies Record<string, readonly Sport[]>;
 
 /** What every feed process the server supervises reports. `exited` is a process that ended on its own (a crash, bad arguments); `exitCode` says how. */
 export interface FeedStatus {

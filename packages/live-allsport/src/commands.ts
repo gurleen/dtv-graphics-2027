@@ -31,15 +31,15 @@ export interface Commands {
 }
 
 /** Slack on top of the display's own precision, for the delay between the console's reading and ours. */
-const TOLERANCE_MS = 50;
+export const TOLERANCE_MS = 50;
 
-const projected = (timer: Timer, now: number) => (timer.running ? Math.max(0, timer.remainingMs - (now - timer.at)) : timer.remainingMs);
+export const projected = (timer: Timer, now: number) => (timer.running ? Math.max(0, timer.remainingMs - (now - timer.at)) : timer.remainingMs);
 
 /**
  * Whether the server's projection of `sent` no longer matches the console. The server's clock runs by itself,
  * so a running clock needs a write only when it drifts past what the display can show; a stopped one, on any change.
  */
-function needsWrite(sent: Timer | null | undefined, time: { remainingMs: number; precisionMs: number }, running: boolean, now: number): boolean {
+export function needsWrite(sent: Timer | null | undefined, time: { remainingMs: number; precisionMs: number }, running: boolean, now: number): boolean {
   if (!sent || sent.running !== running) return true;
   if (!running) return sent.remainingMs !== time.remainingMs;
   return Math.abs(projected(sent, now) - time.remainingMs) > time.precisionMs + TOLERANCE_MS;
