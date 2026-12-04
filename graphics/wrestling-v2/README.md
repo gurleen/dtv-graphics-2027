@@ -25,10 +25,13 @@ the 2nd period for the scorebug, and for the rest the break after Drexel's 8-5 d
 | `wrestling-v2/bout-result` | `bout_result.rml` | 61 | lower | `weight` (`current` by default) |
 | `wrestling-v2/probable-lineups` | `dual_scorecard.rml` | 62 | card, clears bug and lower | none |
 | `wrestling-v2/dual-scorecard` | `dual_scorecard.rml` | 62 | card, clears bug and lower | `view`: `auto`, `live`, `final` |
+| `wrestling-v2/tale-of-the-tape` | `tale_of_the_tape.rml` | 65 | card, clears bug and lower | `weight` (`current` by default) |
+| `wrestling-v2/featured-bout` | `tale_of_the_tape.rml` | 65 | card, clears bug and lower | `weight` (`current` by default) |
 
 A `weight` of `current` is the bout the bug shows: the one on the mat, or the start weight's before the first.
 
-- **Bout scorebug.** The bout on the mat in three stages. Up next: the label `UP NEXT`, the weight in the centre
+- **Bout scorebug.** The bout on the mat in three stages. The operator moves it from up next to live with the
+  Scorebug switch on the bout panel, not the clock or a score; a confirmed result makes it final. Up next: the label `UP NEXT`, the weight in the centre
   and empty score cells. Live: `157 LBS · 2ND`, the clock, riding time on the leader's band colour (outlined as
   `RT +1` from a minute's advantage), stall pips, and a call (`TAKEDOWN +3`) on the row for about 2.2 s once it
   airs. Final: the result code in the centre, `157 LBS · FINAL`, and the loser's row dimmed. Scores are the
@@ -65,6 +68,11 @@ A `weight` of `current` is the bout the bug shows: the one on the mat, or the st
   each has its own: Independence Blue Cross the lineups, Drexel Physical Therapy the scorecard. Both show ten
   rows in weight order with the start weight marked. The lineups show each wrestler's record. The scorecard's
   `auto` shows the results so far and the bout on the mat, and the final once the dual is over.
+- **Tale of the tape and featured bout.** Two graphics on one scene, for the same reason: Belfor presents Featured
+  Bout, and Tale of the Tape has no sponsor. Both set one bout's wrestlers side by side, headshot and name in each
+  team panel, and compare them in six rows: record, rank (`NR` when unranked), class (`JR`, `RS SO`), falls, tech
+  falls and majors. A row the data has nothing for shows `-`. With no sponsor the foot strip names the dual
+  (`#14 RUTGERS AT DREXEL`).
 - **Sponsor strip.** A sponsor's wordmark for dark glass (`logoOnDark`) draws on the strip itself. A full-colour
   logo (`logoOnLight`) draws on a white chip. With no sponsor the strip is bare.
 

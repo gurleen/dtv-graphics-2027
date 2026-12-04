@@ -2,7 +2,7 @@ import { type Side, wrestling } from '@dtv/domain';
 import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { conferenceRecord, overallRecord, ranked, rankOf, requireDual, requireWrestling, wrestlerAt, wrestlerRecord } from './shared';
+import { conferenceRecord, overallRecord, ranked, rankOf, requireDual, requireWrestling, sponsorValues, wrestlerAt, wrestlerRecord } from './shared';
 
 type View = 'lineup' | 'live' | 'final';
 
@@ -72,13 +72,6 @@ export function scorecardValues(view: View, context: BindContext) {
     row: wrestling.WEIGHTS.map(row),
     ...sponsorValues(context),
   };
-}
-
-/** A wordmark for dark glass sits on the strip itself; a full-colour logo needs the white chip under it. */
-function sponsorValues({ sponsor }: BindContext) {
-  const onDark = sponsor?.logoOnDark ?? null;
-  const onLight = sponsor?.logoOnLight ?? null;
-  return { sponsorLogo: onDark ?? onLight, showSponsor: (onDark ?? onLight) !== null, sponsorChip: onDark === null && onLight !== null };
 }
 
 export const dualScorecard = defineGraphic({

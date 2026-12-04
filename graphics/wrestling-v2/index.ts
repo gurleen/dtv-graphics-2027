@@ -12,10 +12,11 @@ import { boutScorebug } from './graphics/bout-scorebug';
 import { dualScorecard } from './graphics/dual-scorecard';
 import { probableLineups } from './graphics/probable-lineups';
 import { scoreToBreak } from './graphics/score-to-break';
+import { featuredBout, taleOfTheTape } from './graphics/tale-of-the-tape';
 import { wrestlerBio } from './graphics/wrestler-bio';
 import { wrestlerLowerThird } from './graphics/wrestler-lower-third';
 
-const ENTRIES = [boutScorebug, scoreToBreak, boutMatchup, wrestlerLowerThird, wrestlerBio, boutPop, boutResult, probableLineups, dualScorecard] as const;
+const ENTRIES = [boutScorebug, scoreToBreak, boutMatchup, wrestlerLowerThird, wrestlerBio, boutPop, boutResult, probableLineups, dualScorecard, taleOfTheTape, featuredBout] as const;
 
 type Entry = (typeof ENTRIES)[number];
 

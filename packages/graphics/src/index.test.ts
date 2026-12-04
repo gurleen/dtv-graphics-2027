@@ -67,6 +67,7 @@ test('every graphic’s params fit the generic form, with a picker for each id',
     'basketball-v2/team-lower-third': ['team: team'],
     'wrestling-v2/bout-scorebug': [],
     'wrestling-v2/score-to-break': [],
+    'wrestling-v2/tale-of-the-tape': [],
     'wrestling-v2/bout-matchup': [],
     'wrestling-v2/wrestler-lower-third': ['player: player'],
     'wrestling-v2/wrestler-bio': ['player: player'],
@@ -74,6 +75,7 @@ test('every graphic’s params fit the generic form, with a picker for each id',
     'wrestling-v2/bout-result': [],
     'wrestling-v2/probable-lineups': [],
     'wrestling-v2/dual-scorecard': [],
+    'wrestling-v2/featured-bout': [],
   });
 });
 

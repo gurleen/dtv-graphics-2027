@@ -1,7 +1,7 @@
 /** What several wrestling binds read the same way. Each throws a message an operator can act on. */
 
 import { type GameView, isProgramOf, type Player, type PlayerId, type ProgramOf, resolveTeam, type Side, type TeamView, wrestling, type WinLoss, type World } from '@dtv/domain';
-import type { ShowContext } from '@dtv/playout';
+import type { BindContext, ShowContext } from '@dtv/playout';
 import { z } from 'zod';
 
 export const fail = (message: string): never => {
@@ -84,3 +84,10 @@ export const dualStrip = (game: GameView, score: { readonly away: number; readon
 });
 
 export const SEPARATOR = '  ·  ';
+
+/** A wordmark for dark glass sits on the strip itself; a full-colour logo needs the white chip under it. */
+export function sponsorValues({ sponsor }: BindContext) {
+  const onDark = sponsor?.logoOnDark ?? null;
+  const onLight = sponsor?.logoOnLight ?? null;
+  return { sponsorLogo: onDark ?? onLight, showSponsor: (onDark ?? onLight) !== null, sponsorChip: onDark === null && onLight !== null };
+}

@@ -34,6 +34,21 @@ const KNOWN_DRIFT: Readonly<Record<string, string>> = Object.fromEntries([
     ],
     'The scene’s Default is the live scorecard after 157. The lineup card shows each record and no result, score or bout on the mat.',
   ),
+  ...drift(
+    'tale-of-the-tape',
+    ['awayClassYear', 'homeClassYear'],
+    'The scene shows a class year (JR, SO); the seed’s placeholder wrestlers have none.',
+  ),
+  ...drift(
+    'featured-bout',
+    ['awayClassYear', 'homeClassYear'],
+    'The scene shows a class year (JR, SO); the seed’s placeholder wrestlers have none.',
+  ),
+  ...drift(
+    'featured-bout',
+    ['title', 'showSponsor', 'sponsorChip', 'showFooter'],
+    'The scene’s Default is Tale of the Tape, with no sponsor, so its foot strip names the dual. Belfor presents Featured Bout, a full-colour logo on the white chip.',
+  ),
   ...drift('probable-lineups', ['sponsorChip'], 'The scene’s Default has the Drexel Physical Therapy logo on its chip. Independence Blue Cross presents the lineups with a wordmark for dark glass, which takes no chip.'),
 ]);
 
@@ -100,6 +115,8 @@ test('the free panel holds the bout scorebug at 1 and Score to Break at 2, and e
     'Bout result · 157',
     'Probable lineups',
     'Dual scorecard',
+    'Tale of the tape · 157',
+    'Featured bout · 157',
   ]);
 });
 

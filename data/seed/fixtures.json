@@ -150,7 +150,8 @@
       { "id": "basketball-v2/player-of-the-game", "sponsorId": "steamfitters-local-420" },
       { "id": "basketball-v2/player-to-watch", "sponsorId": "belfor" },
       { "id": "wrestling-v2/probable-lineups", "sponsorId": "independence-blue-cross" },
-      { "id": "wrestling-v2/dual-scorecard", "sponsorId": "drexel-physical-therapy" }
+      { "id": "wrestling-v2/dual-scorecard", "sponsorId": "drexel-physical-therapy" },
+      { "id": "wrestling-v2/featured-bout", "sponsorId": "belfor" }
     ],
     "venue": [
       { "id": "daskalakis-athletic-center", "name": "Daskalakis Athletic Center", "city": "Philadelphia", "state": "PA" }

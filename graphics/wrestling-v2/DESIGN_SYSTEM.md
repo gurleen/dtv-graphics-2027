@@ -8,8 +8,8 @@ scene's generator names the basketball scene it was built from. This file lists 
 ## Namespaces
 
 The `.rml` files of both packages compile as one document, so the wrestling scenes take their namespaces from
-basketball's registry ([Identifiers](../basketball-v2/DESIGN_SYSTEM.md#identifiers)): 58 to 64, artboards at y
-36200 to 43400. Take the next one there.
+basketball's registry ([Identifiers](../basketball-v2/DESIGN_SYSTEM.md#identifiers)): 58 to 65, artboards at y
+36200 to 44600. Take the next one there.
 
 | Thing | Pattern | Example |
 |---|---|---|
@@ -143,3 +143,22 @@ Basketball's Scorebug Slider, two lines tall: at (530, 890), 132 high (the bout 
 text up to the action-safe edge. Square at the seam, 12 at the outer corners. Line one is the kicker (Bold 26 at
 60%), the title (Bold 44) and the tag (Bold 26 at 60%); line two the detail (Bold 32 at 85%). An 8-wide marker on
 the seam edge takes the team's secondary colour when the pop is about one side.
+
+## The tale of the tape
+
+The dual scorecard's card (1600 × 764 at (160, 158), 24 outer corners, square seams, 4-unit gaps), its team
+panels widened to 520 for the wrestlers and the column narrowed to 552. Each team panel carries a 6-high stripe in
+the team's secondary colour along its top, the crest (the logo at 0.9 and 18%, pushed 120 toward the outer edge
+and cropped by the panel), and the headshot filling the panel from 28 down, cropped from its top. A shade
+(transparent to 95% black from y 360) holds the name block over the jersey: the first name Bold 44 at 85%, the
+surname Bold 92 with the strong shadow, the school Bold 26 at 60%.
+
+The column's header is the title (Bold 34 at 70%) over the weight (`157` Bold 116 with the strong shadow, `LBS`
+Bold 56 at 60%). Six rows of 84 follow, the value Bold 60 on either side of a Bold 26 label at 60% on a faint
+centre band, hairlines between. The 60-high foot strip presents the sponsor as the scorecard does, or names the
+dual in Bold 26 at 60% when there is none.
+
+The column opens from its centre over 0.43 s, the team panels unfold outward from its edges, the wrestlers rise 40
+into their panels, the rows fill top to bottom with each side a beat apart, and one sheen crosses the glass; 1.5 s
+in all. The outro folds the panels into the column and closes it on its centre, and its last frame is empty.
+

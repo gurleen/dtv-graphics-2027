@@ -52,6 +52,8 @@ test('a show offers its sport’s graphics and those for any sport', () => {
     'wrestling-v2/bout-result',
     'wrestling-v2/probable-lineups',
     'wrestling-v2/dual-scorecard',
+    'wrestling-v2/tale-of-the-tape',
+    'wrestling-v2/featured-bout',
   ]);
   expect(ids('basketball').filter((id) => !id.startsWith('basketball-v2/'))).toEqual([]);
 });
