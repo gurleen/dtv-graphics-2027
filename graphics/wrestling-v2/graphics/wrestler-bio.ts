@@ -28,8 +28,8 @@ export const wrestlerBio = defineGraphic({
     const detail = [team.school.name, classYearName(player), player.weightClass ? `${player.weightClass} lbs` : ''].filter(Boolean).join(SEPARATOR);
     const [note1 = '', note2 = '', note3 = ''] = params.notes;
     const rank = rankOf(player);
-    // Sidearm writes some hometowns with a closing period (MONTGOMERY, PA.); the line drops it.
-    const hometown = (player.hometown ?? '').trim().replace(/\.$/, '');
+    // As the roster writes it, AP style (Monmouth Beach, N.J.): its abbreviations end with their period.
+    const hometown = (player.hometown ?? '').trim();
     return {
       firstName: player.firstName,
       lastName: player.lastName,
