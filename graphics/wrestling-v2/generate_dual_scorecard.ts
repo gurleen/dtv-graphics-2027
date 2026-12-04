@@ -342,7 +342,7 @@ const glaze = (name: string, width: number, height: number, radii: Radii, stroke
 
 const backing = (name: string, x: number, width: number, radii: Radii) => `<Shape name="${name} Backing" x="${x}" y="0">
     ${rectangle(width, CARD_HEIGHT, radii)}
-    <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    <Fill><SolidColor colorValue="EB08090C"/></Fill>
   </Shape>`;
 const AWAY_BACKING_RADII: Radii = [OUTER_RADIUS, 0, OUTER_RADIUS, 0];
 const HOME_BACKING_RADII: Radii = [0, OUTER_RADIUS, 0, OUTER_RADIUS];
