@@ -6,6 +6,7 @@
 
 import type { Registry } from '@dtv/playout';
 import { boutMatchup } from './graphics/bout-matchup';
+import { boutPop } from './graphics/bout-pop';
 import { boutResult } from './graphics/bout-result';
 import { boutScorebug } from './graphics/bout-scorebug';
 import { dualScorecard } from './graphics/dual-scorecard';
@@ -14,7 +15,7 @@ import { scoreToBreak } from './graphics/score-to-break';
 import { wrestlerBio } from './graphics/wrestler-bio';
 import { wrestlerLowerThird } from './graphics/wrestler-lower-third';
 
-const ENTRIES = [boutScorebug, scoreToBreak, boutMatchup, wrestlerLowerThird, wrestlerBio, boutResult, probableLineups, dualScorecard] as const;
+const ENTRIES = [boutScorebug, scoreToBreak, boutMatchup, wrestlerLowerThird, wrestlerBio, boutPop, boutResult, probableLineups, dualScorecard] as const;
 
 type Entry = (typeof ENTRIES)[number];
 

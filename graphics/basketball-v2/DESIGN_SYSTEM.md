@@ -424,7 +424,8 @@ Namespaces in use:
 | 61 | Wrestling Bout Result | 39800 |
 | 62 | Wrestling Dual Scorecard | 41000 |
 | 63 | Wrestling Wrestler Bio | 42200 |
-| **64** | **Next free** | **43400** |
+| 64 | Wrestling Bout Pop | 43400 |
+| **65** | **Next free** | **44600** |
 
 Artboards sit at x 0 and step 1200 in y. Update this table when you take a
 namespace.

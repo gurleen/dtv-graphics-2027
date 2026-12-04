@@ -8,8 +8,8 @@ scene's generator names the basketball scene it was built from. This file lists 
 ## Namespaces
 
 The `.rml` files of both packages compile as one document, so the wrestling scenes take their namespaces from
-basketball's registry ([Identifiers](../basketball-v2/DESIGN_SYSTEM.md#identifiers)): 58 to 63, artboards at y
-36200 to 42200. Take the next one there.
+basketball's registry ([Identifiers](../basketball-v2/DESIGN_SYSTEM.md#identifiers)): 58 to 64, artboards at y
+36200 to 43400. Take the next one there.
 
 | Thing | Pattern | Example |
 |---|---|---|
@@ -136,3 +136,10 @@ photo panel 220 in team tint, season panel 112 and notes panel 112 + 56 per note
 number Bold 104) takes the strong shadow, the name, detail and rank label the light one. Captions (`SEASON`,
 `HOMETOWN`, `NATIONAL RANK`, the detail line) are Bold 20–22 at 60% white. Each note has a 4-wide marker in the
 team's secondary colour.
+
+## The bout pop
+
+Basketball's Scorebug Slider, two lines tall: at (530, 890), 132 high (the bout scorebug's rows), as wide as its
+text up to the action-safe edge. Square at the seam, 12 at the outer corners. Line one is the kicker (Bold 26 at
+60%), the title (Bold 44) and the tag (Bold 26 at 60%); line two the detail (Bold 32 at 85%). An 8-wide marker on
+the seam edge takes the team's secondary colour when the pop is about one side.

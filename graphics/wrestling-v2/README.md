@@ -21,6 +21,7 @@ the 2nd period for the scorebug, and for the rest the break after Drexel's 8-5 d
 | `wrestling-v2/bout-matchup` | `bout_matchup.rml` | 59 | lower, clears bug | `weight` (`current` by default), `title` (`Up next`) |
 | `wrestling-v2/wrestler-lower-third` | `wrestler_lower_third.rml` | 60 | lower | `player`, `line` (`season` or `none`) |
 | `wrestling-v2/wrestler-bio` | `wrestler_bio.rml` | 63 | lower | `player`, `notes` (up to three lines) |
+| `wrestling-v2/bout-pop` | `bout_pop.rml` | 64 | lower | `kind` and its fields (below) |
 | `wrestling-v2/bout-result` | `bout_result.rml` | 61 | lower | `weight` (`current` by default) |
 | `wrestling-v2/probable-lineups` | `dual_scorecard.rml` | 62 | card, clears bug and lower | none |
 | `wrestling-v2/dual-scorecard` | `dual_scorecard.rml` | 62 | card, clears bug and lower | `view`: `auto`, `live`, `final` |
@@ -44,6 +45,20 @@ A `weight` of `current` is the bout the bug shows: the one on the mat, or the st
   to three lines the operator writes in the cue (each wraps onto two lines, then shrinks). The notes panel fits the
   notes written and the column drops to keep standing on the scorebug. A light along the top wipes it open
   downward; the outro folds it back up.
+- **Bout pop.** Two lines of dark glass that slide out of the bout scorebug's right edge, as tall as its rows
+  and as wide as the text: a kicker (a team's acronym, or a category) and a title, a tag, then the detail. A pop about
+  one side carries that team's secondary colour as a marker on the seam, as the scorebug's rows do. The kinds:
+  `wrestler` (class, national rank, record, bonus wins), `hometown`, `rankedMatchup`, `onDeck` (the next bout),
+  `dualMath` (where a team stands and what a decision, major, tech fall or fall on the mat does for it, or that it
+  has clinched or can no longer win), `ridingTime` (the advantage and how far it is from a point), `stalling` (what
+  the call cost and what the next one costs), `timeout` (injury, blood or recovery time and the NCAA allowance),
+  `challenge` and `custom`. A challenge picks one of the usual calls a coach may challenge (NCAA Rule 3.13.4: any
+  wrestling-related call or no-call except a fall and coach behavior): a takedown, escape, reversal or near fall for
+  the challenging side, none for the opponent, in or out of bounds, before or after time expired, an illegal hold or
+  not, stalling or not. Each names the wrestlers on the mat by surname. `custom` takes the coach's own words. The
+  ruling adds `Call overturned · <team> keeps its challenge` or `Call stands · <team> loses its challenge`, as a team
+  has one challenge per dual and is charged it only when the call stands (3.13.9). A kind that has nothing to say (no stall call,
+  nobody ranked) refuses to bind, so its cue shows why.
 - **Bout result.** The winner, the result split into its type and detail (`DEC`, `8-5`), the team points, the
   loser, and the dual score after that bout. It refuses to bind until an operator confirms the result.
 - **Probable lineups and dual scorecard.** Two graphics on one scene, because a sponsor presents a graphic and

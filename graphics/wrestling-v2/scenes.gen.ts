@@ -88,6 +88,41 @@ export const SCENES = {
       "sponsorLogo": "asset:Bout Matchup v2 Independence Blue Cross"
     }
   },
+  "bout_pop": {
+    "file": "bout_pop.rml",
+    "artboard": "Wrestling Bout Pop v2",
+    "stateMachine": "Bout Pop",
+    "viewModel": "WrestlingBoutPopV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1200,
+      "Hold": 17,
+      "Outro": 400,
+      "Hidden": 17
+    },
+    "props": {
+      "kicker": "string",
+      "title": "string",
+      "tag": "string",
+      "detail": "string",
+      "isPlaying": "boolean",
+      "accented": "boolean",
+      "accentColor": "color"
+    },
+    "groups": {},
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "kicker": "LEH",
+      "title": "COLE KESSLER",
+      "tag": "JUNIOR",
+      "detail": "#4 NATIONALLY  ·  16-1 THIS SEASON  ·  6 FALLS  ·  3 TECH FALLS  ·  4 MAJORS",
+      "accentColor": "#b69e70",
+      "accented": true
+    }
+  },
   "bout_result": {
     "file": "bout_result.rml",
     "artboard": "Wrestling Bout Result v2",
