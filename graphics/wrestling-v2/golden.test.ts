@@ -192,3 +192,23 @@ test('a sponsor’s wordmark for dark glass goes on the strip, a full-colour log
   expect(strip(bound(WRESTLING_V2['wrestling-v2/dual-scorecard'], {}, context))).toEqual(['/assets/images/sponsors/drexel_physical_therapy_trimmed.png', true, true]);
   expect(strip(scorecardValues('live', { ...context, sponsor: undefined }))).toEqual([null, false, false]);
 });
+
+test('a nationally ranked team carries its rank wherever a graphic names it', () => {
+  const lehigh = seeded.game!.sides.away.team.id;
+  const { snapshot } = seeded.world;
+  const teamSeason = snapshot.entities.teamSeason.map((each) => (each.teamId === lehigh ? { ...each, nationalRank: 4 } : each));
+  const world = indexWorld({ ...snapshot, entities: { ...snapshot.entities, teamSeason } });
+  const homeWon = { ...moments.between.bouts['149'], result: { ...moments.between.bouts['149'].result!, winner: 'home' as const } };
+  const live = { ...moments.between, bouts: { ...moments.between.bouts, '149': homeWon } };
+  const ranked = (state: wrestling.WrestlingLive) => showContext({ world, gameId: DUAL, live: () => state, now: NOW });
+  const card = bound(WRESTLING_V2['wrestling-v2/dual-scorecard'], {}, ranked(live));
+  const result = bound(WRESTLING_V2['wrestling-v2/bout-result'], { weight: '149' }, ranked(live));
+  expect([
+    card.awaySchool,
+    card.homeSchool,
+    bound(WRESTLING_V2['wrestling-v2/bout-matchup'], {}, ranked(live)).awayDetail,
+    bound(WRESTLING_V2['wrestling-v2/bout-scorebug'], {}, ranked(moments.bout)).awayAcronym,
+    result.loserSchool,
+    result.awayAcronym,
+  ]).toEqual(['#4 LEHIGH', 'DREXEL', '#4 LEHIGH', '#4 LEH', '#4 LEHIGH', '#4 LEH']);
+});

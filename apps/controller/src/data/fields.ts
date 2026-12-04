@@ -83,6 +83,7 @@ export const FIELDS = {
     int('conference.losses', 'Conf L'),
     text('streak', 'Streak', { empty: 'null', mono: true, hint: 'W3 or L1' }),
     int('rank', 'Rank', { empty: 'null' }),
+    int('nationalRank', 'National rank', { empty: 'null' }),
     ...statFields('stats').map((each) => ({ ...each, ensure: withTeamStats })),
     int('stats.opponentPts', 'OPP PTS', { ensure: withTeamStats }),
   ],

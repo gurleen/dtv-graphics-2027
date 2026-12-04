@@ -65,10 +65,13 @@ export const overallRecord = (team: TeamView) => (team.season ? record(team.seas
 /** `2-0 EIWA`; empty when the team has no conference. */
 export const conferenceRecord = (team: TeamView) => (team.season && team.conference ? `${record(team.season.conference)} ${team.conference.shortName}` : '');
 
+/** `#14 Rutgers`: a team's name or acronym with its national rank, as every graphic names a team. */
+export const ranked = (team: TeamView, name: string) => (team.season?.nationalRank ? `#${team.season.nationalRank} ${name}` : name);
+
 /** Each team's colour chip and acronym beside its dual score, as every strip with the dual score shows them. */
 export const dualStrip = ({ sides }: GameView, score: { readonly away: number; readonly home: number }) => ({
-  awayAcronym: sides.away.brand.abbreviation,
-  homeAcronym: sides.home.brand.abbreviation,
+  awayAcronym: ranked(sides.away, sides.away.brand.abbreviation),
+  homeAcronym: ranked(sides.home, sides.home.brand.abbreviation),
   awayDualScore: String(score.away),
   homeDualScore: String(score.home),
   awayPrimaryColor: sides.away.brand.primaryColor,

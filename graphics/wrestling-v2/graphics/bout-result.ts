@@ -2,7 +2,7 @@ import { wrestling } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { BoutWeight, dualStrip, fail, fullName, rankOf, requireDual, requireWrestler, requireWrestling, weightOf, wrestlerAt } from './shared';
+import { BoutWeight, dualStrip, fail, fullName, ranked, rankOf, requireDual, requireWrestler, requireWrestling, weightOf, wrestlerAt } from './shared';
 
 export const boutResult = defineGraphic({
   id: 'wrestling-v2/bout-result',
@@ -33,7 +33,7 @@ export const boutResult = defineGraphic({
       teamPoints: `+${wrestling.teamPoints(result)}`,
       loserRank: rankOf(loser?.player),
       loserName: loser ? fullName(loser.player) : '',
-      loserSchool: loser?.team.school.name ?? '',
+      loserSchool: loser ? ranked(loser.team, loser.team.school.name) : '',
       ...dualStrip(game, wrestling.dualScoreAround(live, weight, 'after')),
       teamLogo: winner.team.brand.logo,
       teamPrimaryColor: winner.team.brand.primaryColor,

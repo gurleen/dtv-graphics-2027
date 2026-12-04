@@ -2,7 +2,7 @@ import { type Side, wrestling } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { BoutWeight, classYearName, dualStrip, rankOf, requireDual, requireWrestler, requireWrestling, SEPARATOR, weightOf, wrestlerRecord } from './shared';
+import { BoutWeight, classYearName, dualStrip, ranked, rankOf, requireDual, requireWrestler, requireWrestling, SEPARATOR, weightOf, wrestlerRecord } from './shared';
 
 export const boutMatchup = defineGraphic({
   id: 'wrestling-v2/bout-matchup',
@@ -25,7 +25,7 @@ export const boutMatchup = defineGraphic({
     const side = (key: Side) => {
       const { player, team } = requireWrestler(context, game, weight, bout, key);
       // The detail reads outward from the weight cell: class year then school on the left, the reverse on the right.
-      const detail = [classYearName(player), team.school.name].filter(Boolean);
+      const detail = [classYearName(player), ranked(team, team.school.name)].filter(Boolean);
       return {
         firstName: player.firstName,
         lastName: player.lastName,

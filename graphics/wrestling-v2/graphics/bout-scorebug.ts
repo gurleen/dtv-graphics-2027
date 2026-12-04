@@ -2,7 +2,7 @@ import { type Side, wrestling } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { rankOf, requireDual, requireWrestling, wrestlerAt } from './shared';
+import { ranked, rankOf, requireDual, requireWrestling, wrestlerAt } from './shared';
 
 const { airedLabel, airedScore, BAND_COLORS, bandOf, boutStage, bugWeight, dualScore, formatBoutClock, periodLabel, remainingAt, resultCode, ridingAt, ridingPointAt, showingAired } =
   wrestling;
@@ -45,8 +45,8 @@ export const boutScorebug = defineGraphic({
     const away = side('away');
     const home = side('home');
     return {
-      awayAcronym: sides.away.brand.abbreviation,
-      homeAcronym: sides.home.brand.abbreviation,
+      awayAcronym: ranked(sides.away, sides.away.brand.abbreviation),
+      homeAcronym: ranked(sides.home, sides.home.brand.abbreviation),
       awayDualScore: dual.away,
       homeDualScore: dual.home,
       awayRank: away.rank,

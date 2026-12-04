@@ -2,7 +2,7 @@ import { type Side, wrestling } from '@dtv/domain';
 import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { conferenceRecord, overallRecord, rankOf, requireDual, requireWrestling, wrestlerAt, wrestlerRecord } from './shared';
+import { conferenceRecord, overallRecord, ranked, rankOf, requireDual, requireWrestling, wrestlerAt, wrestlerRecord } from './shared';
 
 type View = 'lineup' | 'live' | 'final';
 
@@ -53,8 +53,8 @@ export function scorecardValues(view: View, context: BindContext) {
   return {
     title: TITLES[view],
     showScore: view !== 'lineup',
-    awaySchool: sides.away.school.name,
-    homeSchool: sides.home.school.name,
+    awaySchool: ranked(sides.away, sides.away.school.name),
+    homeSchool: ranked(sides.home, sides.home.school.name),
     awayMascot: sides.away.school.mascot,
     homeMascot: sides.home.school.mascot,
     awayScore: String(dual.away),

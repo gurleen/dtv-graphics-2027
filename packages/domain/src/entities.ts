@@ -73,6 +73,8 @@ export const TeamSeason = z.object({
   streak: z.string().regex(/^[WL]\d+$/).nullable().default(null),
   /** Place in the conference standings, 1-based; ties are not marked on air. */
   rank: z.number().int().min(1).nullable().default(null),
+  /** National poll rank, typed by an operator (no poll is imported). Null when unranked. */
+  nationalRank: z.number().int().min(1).max(99).nullable().default(null),
   stats: z.discriminatedUnion('sport', [basketball.BasketballTeamSeasonStats]).nullable().default(null),
 });
 

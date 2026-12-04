@@ -33,7 +33,7 @@ const ROSTER_COLUMNS = [
 const STAFF_COLUMNS = [column('staff', 'firstName'), column('staff', 'lastName'), column('staff', 'title'), column('staff', 'detail')];
 
 const PLAYER_STAT_IDS = ['stats.gp', 'stats.totals.min', 'stats.totals.pts', 'stats.totals.fgm', 'stats.totals.fga', 'stats.totals.tpm', 'stats.totals.tpa', 'stats.totals.ftm', 'stats.totals.fta', 'stats.totals.reb', 'stats.totals.ast', 'stats.totals.stl', 'stats.totals.blk', 'stats.totals.to', 'stats.totals.pf'];
-const TEAM_SEASON_COLUMNS = ['overall.wins', 'overall.losses', 'conference.wins', 'conference.losses', 'streak', 'rank', 'stats.gp', 'stats.totals.pts', 'stats.totals.reb', 'stats.totals.ast', 'stats.opponentPts'];
+const TEAM_SEASON_COLUMNS = ['overall.wins', 'overall.losses', 'conference.wins', 'conference.losses', 'streak', 'rank', 'nationalRank', 'stats.gp', 'stats.totals.pts', 'stats.totals.reb', 'stats.totals.ast', 'stats.opponentPts'];
 
 function useSeasonLabel(season: SeasonId) {
   return useController().world?.get('season', season)?.name ?? season;
