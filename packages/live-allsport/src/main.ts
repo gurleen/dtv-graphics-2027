@@ -1,19 +1,20 @@
 /**
- * Pushes a Daktronics AllSport 5000 console's basketball clock, score and more into the running show server.
+ * Pushes a Daktronics AllSport 5000 console's clock, score and more into a basketball or wrestling game on the running show server.
  *
  *   bun packages/live-allsport/src/main.ts --port=<path> --game=<GameId> [--score=true|false] [--format=rtd|cg] [--baud=<rate>] [--server=ws://localhost:8975/rpc] [--source=allsport]
  *
  * `--format` defaults to `cg`, what our console sends; `--baud` follows it, 9600 for `cg` and 19200 for `rtd`.
+ * Wrestling reads `cg` only.
  */
 
 import { connect, untilAnswered, watch } from '@dtv/api';
-import { basketball, GameId, indexWorld, PROGRAMS, resolveGame, SourceId, type World } from '@dtv/domain';
+import { GameId, indexWorld, PROGRAMS, resolveGame, SourceId, type World } from '@dtv/domain';
 import { closeSync, createReadStream, openSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { z } from 'zod';
-import { type AllsportGroup, commandsFor, NOTHING_SENT } from './commands';
-import { createDecoder, DEFAULT_BAUD, FORMATS } from './decoder';
+import { DEFAULT_BAUD, FORMATS } from './decoder';
+import { SPORT_FEEDS } from './feed-sport';
 import { openComPort } from './windows';
 
 const USAGE =
@@ -47,7 +48,6 @@ if (!parsedArgs.success) {
 }
 const { port, game: gameId, score, format, server, source } = parsedArgs.data;
 const baud = parsedArgs.data.baud ?? DEFAULT_BAUD[format];
-const groups: readonly AllsportGroup[] = score ? ['clock', 'score'] : ['clock'];
 
 const log = (message: string) => console.log(`[${new Date().toLocaleTimeString()}] ${message}`);
 const refusal = (error: unknown) => error as { code?: string; data?: { group?: string }; message?: string };
@@ -69,21 +69,19 @@ await firstWorld.promise;
 
 const view = resolveGame(world!, gameId);
 if (!view) fail(`game ${gameId} is not in the server's data`);
-if (PROGRAMS[view.program].sport !== 'basketball') fail(`game ${gameId} is ${PROGRAMS[view.program].sport}, not basketball`);
+const sport = PROGRAMS[view.program].sport;
+const feedSport = SPORT_FEEDS[sport] ?? fail(`game ${gameId} is ${sport}; the feed drives basketball and wrestling`);
+if (!feedSport.formats.includes(format)) {
+  console.error(`${sport} reads the ${feedSport.formats.join(' or ')} format, not ${format}\n${USAGE}`);
+  process.exit(2);
+}
+const groups = feedSport.groups(score);
 
 /** Hands the groups to `to`; with `from`, only the groups `from` still holds. */
 const hand = (to: SourceId, from?: SourceId) =>
-  untilAnswered(
-    (signal) =>
-      api.game.apply(
-        { sport: 'basketball', gameId, source: basketball.OPERATOR, commands: groups.map((group) => ({ type: 'authority', group, source: to, from })) },
-        { signal },
-      ),
-    { withinMs: SEND_WITHIN_MS },
-  ).then(() => log(from ? `handed back whichever of ${groups.join(' and ')} it still held` : `handed ${groups.join(' and ')} to ${to}`));
+  untilAnswered((signal) => api.game.apply({ ...feedSport.authority(groups, to, from), gameId, source: feedSport.operator }, { signal }), { withinMs: SEND_WITHIN_MS }).then(() => log(from ? `handed back whichever of ${groups.join(' and ')} it still held` : `handed ${groups.join(' and ')} to ${to}`));
 
-const decoder = createDecoder(format);
-let sent = NOTHING_SENT;
+const session = feedSport.open(format, groups);
 let running = true;
 let lastPushAt = 0;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -110,11 +108,11 @@ async function pushOnce() {
   if (!running) return;
   lastPushAt = Date.now();
   try {
-    const next = commandsFor(decoder.read(), sent, Date.now(), groups);
-    if (!next.commands.length) return;
-    await untilAnswered((signal) => api.game.apply({ sport: 'basketball', gameId, source, commands: next.commands }, { signal }), { withinMs: SEND_WITHIN_MS });
-    describe(next.commands, sent.clock?.running);
-    sent = next.sent;
+    const next = session.plan(Date.now());
+    if (!next.apply.commands.length) return;
+    await untilAnswered((signal) => api.game.apply({ ...next.apply, gameId, source }, { signal }), { withinMs: SEND_WITHIN_MS });
+    for (const line of next.lines) log(line);
+    next.commit();
     problem = '';
   } catch (error) {
     const { code, data, message } = refusal(error);
@@ -125,21 +123,11 @@ async function pushOnce() {
   }
 }
 
-/** One line per meaningful change: the clock starting or stopping, a score, the period. Not one per tick. */
-function describe(commands: readonly basketball.BasketballCommand[], wasRunning: boolean | undefined) {
-  for (const command of commands) {
-    if (command.type === 'clockSet' && command.running !== (wasRunning ?? false)) {
-      log(`clock ${command.running ? 'started' : 'stopped'} at ${basketball.formatGameClock(command.remainingMs)}`);
-    } else if (command.type === 'score') log(`score ${command.side} ${command.value}`);
-    else if (command.type === 'period') log(`period ${command.period}`);
-  }
-}
-
 /** Decodes what the console sent and schedules a push. */
 function take(chunk: Buffer) {
   heardAt = Date.now();
   quiet = false;
-  dropped += decoder.push(chunk, Date.now());
+  dropped += session.push(chunk, Date.now());
   schedule();
 }
 
@@ -237,7 +225,7 @@ async function shutdown() {
   clearTimeout(timer);
   reading?.destroy();
   await queue;
-  await hand(basketball.OPERATOR, source).catch((error) => log(`could not hand back: ${refusal(error).message}`));
+  await hand(feedSport.operator, source).catch((error) => log(`could not hand back: ${refusal(error).message}`));
   stop.abort();
   close();
   // A destroyed stream on a terminal can leave its read pending, which would keep the process alive.
