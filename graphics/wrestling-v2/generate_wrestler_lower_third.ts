@@ -50,7 +50,8 @@ const BLOCK_WIDTH = COLUMN_X + COLUMN_WIDTH;
 const STRIP_Y = NAME_HEIGHT + GAP;
 const SEAM = HEADSHOT_WIDTH + HALF_GAP;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+// Square where the panels meet, so the block reads as one piece (as on the dual scorecard and the matchup).
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const SWEEP_START = -120;
@@ -65,7 +66,9 @@ const RANK_WIDTH = 180;
 const RANK_BASELINE = 40;
 const CLASS_RANKED_BASELINE = 68;
 const CLASS_ALONE_BASELINE = 52;
-const LOGO_SCALE = 0.3;
+// The crest, as on the matchup: the team's logo large, faint and cropped by the name panel.
+const LOGO_SCALE = 0.55;
+const CREST_X = 520;
 
 // Timeline lengths in frames at 60 fps.
 const INTRO_FRAMES = 72;
@@ -172,8 +175,11 @@ const backing = (name: string, x: number, width: number, height: number, radii: 
 const rise = (name: string, rangeId: string) =>
   `<TextModifierGroup name="${name} Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="${name} Reveal" id="${rangeId}" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>`;
 
-const paint = (styleId: string, font: string, size: number, spacing: number, color: string) =>
-  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}"><Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
+// The scorecard's strong shadow under the big weight, the matchup's light one under the other text on team colour.
+const TEXT_SHADOW = '<Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill>';
+const TEXT_SHADOW_SOFT = '<Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill>';
+const paint = (styleId: string, font: string, size: number, spacing: number, color: string, shadow = '') =>
+  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}">${shadow}<Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
 
 const run = (name: string, styleId: string, value: string, property?: number) =>
   `<TextValueRun name="${name}" styleId="${styleId}" text="${value}">${property === undefined ? '' : bound(property, TEXT)}</TextValueRun>`;
@@ -210,15 +216,16 @@ const namePanel = `<Node name="Name Panel" id="${NAME_PANEL}" x="${COLUMN_X}" y=
   <ClippingShape name="Name Reveal Clip" sourceId="${NAME_MASK}"/>
   <Node name="Name Content" id="${NAME_CONTENT}">
   <Text name="Weight Class" x="${WEIGHT_X}" y="70" originValue="baseline" wrapValue="noWrap" width="${WEIGHT_WIDTH}" height="74" sizingValue="fixed" overflowValue="fitFontSize">
-    ${paint(id(220), FONT_BOLD, 68, 0, 'FFFFFFFF')}
-    ${paint(id(221), FONT_REGULAR, 22, 2, '99FFFFFF')}
+    ${paint(id(220), FONT_BOLD, 68, 0, 'FFFFFFFF', TEXT_SHADOW)}
+    ${paint(id(221), FONT_BOLD, 22, 0.5, '99FFFFFF', TEXT_SHADOW_SOFT)}
     ${run('Weight Class Value', id(220), WRESTLER.weightClass, P.weightClass)}
     ${run('Weight Class Unit', id(221), ' LBS')}
     ${rise('Weight Class', WEIGHT_REVEAL)}
   </Text>
-  <Text name="Full Name" x="${NAME_X}" y="0" wrapValue="noWrap" width="${NAME_WIDTH}" height="${NAME_HEIGHT}" sizingValue="fixed" overflowValue="fitFontSize" verticalAlignValue="middle" fitFromBaseline="false">
-    ${paint(id(222), FONT_REGULAR, 54, 0.5, 'D9FFFFFF')}
-    ${paint(id(223), FONT_BOLD, 54, 0.5, 'FFFFFFFF')}
+  <!-- On the weight's baseline, so 157 LBS and the name read as one line. -->
+  <Text name="Full Name" x="${NAME_X}" y="70" originValue="baseline" wrapValue="noWrap" width="${NAME_WIDTH}" height="60" sizingValue="fixed" overflowValue="fitFontSize">
+    ${paint(id(222), FONT_REGULAR, 54, 0.5, 'D9FFFFFF', TEXT_SHADOW_SOFT)}
+    ${paint(id(223), FONT_BOLD, 54, 0.5, 'FFFFFFFF', TEXT_SHADOW_SOFT)}
     ${run('First Name Value', id(222), WRESTLER.firstName, P.firstName)}
     ${run('Name Gap', id(222), ' ')}
     ${run('Last Name Value', id(223), WRESTLER.lastName, P.lastName)}
@@ -226,20 +233,20 @@ const namePanel = `<Node name="Name Panel" id="${NAME_PANEL}" x="${COLUMN_X}" y=
   </Text>
   <!-- RANKED #11 over the class year; unranked, the class year stands alone, lowered. -->
   <Text name="Rank" x="${RANK_RIGHT - RANK_WIDTH}" y="${RANK_BASELINE}" originValue="baseline" wrapValue="noWrap" width="${RANK_WIDTH}" height="36" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    ${paint(id(224), FONT_BOLD, 30, 1, 'FFFFFFFF')}
+    ${paint(id(224), FONT_BOLD, 30, 1, 'FFFFFFFF', TEXT_SHADOW_SOFT)}
     ${run('Rank Label', id(224), RANK_LABEL, P.rankLabel)}
     ${run('Rank Value', id(224), WRESTLER.rank, P.rank)}
     ${rise('Rank', RANK_REVEAL)}
   </Text>
   <Text name="Class Year" x="${RANK_RIGHT - RANK_WIDTH}" y="${CLASS_RANKED_BASELINE}" originValue="baseline" wrapValue="noWrap" width="${RANK_WIDTH}" height="28" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">${bound(P.classYearY, Y)}
-    ${paint(id(225), FONT_REGULAR, 22, 2, 'B3FFFFFF')}
+    ${paint(id(225), FONT_BOLD, 22, 0.5, '99FFFFFF', TEXT_SHADOW_SOFT)}
     ${run('Class Year Value', id(225), WRESTLER.classYear, P.classYear)}
     ${rise('Class Year', CLASS_REVEAL)}
   </Text>
   </Node>
   ${glaze('Name', COLUMN_WIDTH, NAME_HEIGHT, NAME_RADII)}
-  <!-- The logo sits behind the rank and class year as a large faded mark, cropped by the panel. -->
-  <Image name="Team Logo" id="${TEAM_LOGO}" x="560" y="42" opacity="0.18" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}<ClippingShape name="Team Logo Clip" sourceId="${NAME_TINT}"/></Image>
+  <!-- The crest: a large faded mark, cropped by the panel. -->
+  <Image name="Team Logo" id="${TEAM_LOGO}" x="${CREST_X}" y="${NAME_HEIGHT / 2}" opacity="0.18" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}<ClippingShape name="Team Logo Clip" sourceId="${NAME_TINT}"/></Image>
   ${teamTint('Name Tint', NAME_TINT, COLUMN_WIDTH, NAME_HEIGHT, NAME_RADII)}
   ${underlay('Name Underlay', COLUMN_WIDTH, NAME_HEIGHT, NAME_RADII)}
   ${backing('Name Backing', -HALF_GAP, COLUMN_WIDTH + HALF_GAP, NAME_HEIGHT + GAP, [0, OUTER_RADIUS, 0, 0])}
@@ -251,7 +258,7 @@ const strip = `<Node name="Stat Strip" id="${STRIP}" x="${COLUMN_X}" y="${STRIP_
   <ClippingShape name="Stat Reveal Clip" sourceId="${STRIP_MASK}"/>
   <Node name="Stat Sliding Content" id="${STRIP_SLIDE}">
   <Text name="Stat Line" x="20" y="32" originValue="baseline" wrapValue="noWrap" width="${COLUMN_WIDTH - 40}" height="34" sizingValue="fixed" overflowValue="fitFontSize">${bound(P.statOpacity, OPACITY)}
-    ${paint(id(320), FONT_REGULAR, 22, 2, 'A6FFFFFF')}
+    ${paint(id(320), FONT_BOLD, 22, 0.5, '99FFFFFF')}
     ${paint(id(321), FONT_BOLD, 28, 0.5, 'FFFFFFFF')}
     ${run('Stat Label Value', id(320), WRESTLER.statLabel, P.statLabel)}
     ${run('Stat Label Gap', id(320), STAT_GAP, P.statGap)}

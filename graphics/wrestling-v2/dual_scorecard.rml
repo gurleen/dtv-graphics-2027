@@ -43,31 +43,23 @@
     <ClippingShape name="Away Stripe Hairline Clip" sourceId="62:104"/>
   </Shape>
   <Node name="Away Content" id="62:101" x="0" y="0">
-    <Text name="Away School" x="20" y="74" originValue="baseline" wrapValue="noWrap" width="260" height="38" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:120" fontAssetId="62:901" fontSize="32" letterSpacing="3"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Away School" x="20" y="84" originValue="baseline" wrapValue="noWrap" width="260" height="55" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:120" fontAssetId="62:900" fontSize="46" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away School Run 1" styleId="62:120" text="LEHIGH"><DataBindContext sourcePathIds="62:1000-62:1011" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Away School Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away School Reveal" id="62:110" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Away Mascot" x="22" y="134" originValue="baseline" wrapValue="noWrap" width="256" height="74" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <Text name="Away Mascot" x="22" y="142" originValue="baseline" wrapValue="noWrap" width="256" height="74" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
     <TextStylePaint id="62:121" fontAssetId="62:900" fontSize="62" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Mascot Run 1" styleId="62:121" text="MOUNTAIN HAWKS"><DataBindContext sourcePathIds="62:1000-62:1012" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Away Mascot Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Mascot Reveal" id="62:111" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Node name="Away Logo Group" id="62:105" x="150" y="300">
-      <Image name="Away Logo" x="0" y="0" scaleX="0.28" scaleY="0.28" assetId="62:910"><DataBindContext sourcePathIds="62:1000-62:1021" propertyKey="206"/></Image>
-    </Node>
-    <Shape name="Away Logo Bloom" id="62:106" x="150" y="300">
-      <Ellipse width="380" height="380"/>
-      <Fill><RadialGradient startX="0" startY="0" endX="190" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-      <ClippingShape name="Away Logo Bloom Clip" sourceId="62:104"/>
-    </Shape>
     <!-- Live and final: the dual score, with both records on one line under it. -->
     <Node name="Away Score Group" id="62:107" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:962"/>
   
     <Text name="Away Score" x="16" y="660" originValue="baseline" wrapValue="noWrap" width="268" height="276" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:122" fontAssetId="62:900" fontSize="230" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="62:122" fontAssetId="62:900" fontSize="230" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Score Run 1" styleId="62:122" text="10"><DataBindContext sourcePathIds="62:1000-62:1013" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Away Score Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Score Reveal" id="62:112" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Away Record Line" x="16" y="716" originValue="baseline" wrapValue="noWrap" width="268" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:123" fontAssetId="62:901" fontSize="26" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Away Record Line" x="48" y="714" originValue="baseline" wrapValue="noWrap" width="204" height="36" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:123" fontAssetId="62:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Record Line Run 1" styleId="62:123" text="6-1"><DataBindContext sourcePathIds="62:1000-62:1014" propertyKey="268"/></TextValueRun><TextValueRun name="Away Record Line Run 2" styleId="62:123" text="  ·  "><DataBindContext sourcePathIds="62:1000-62:1015" propertyKey="268" converterId="62:961"/></TextValueRun><TextValueRun name="Away Record Line Run 3" styleId="62:123" text="2-0 EIWA"><DataBindContext sourcePathIds="62:1000-62:1015" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Away Record Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Record Line Reveal" id="62:113" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -75,26 +67,43 @@
     <Node name="Away Record Group" id="62:108" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:964"/>
   
     <Text name="Away Record" x="16" y="610" originValue="baseline" wrapValue="noWrap" width="268" height="180" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:124" fontAssetId="62:900" fontSize="150" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="62:124" fontAssetId="62:900" fontSize="150" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Record Run 1" styleId="62:124" text="6-1"><DataBindContext sourcePathIds="62:1000-62:1014" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Away Record Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Record Reveal" id="62:114" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Away Conference Record" x="16" y="668" originValue="baseline" wrapValue="noWrap" width="268" height="36" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:125" fontAssetId="62:901" fontSize="30" letterSpacing="3"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Away Conference Record" x="48" y="676" originValue="baseline" wrapValue="noWrap" width="204" height="50" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:125" fontAssetId="62:900" fontSize="42" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Conference Record Run 1" styleId="62:125" text="2-0 EIWA"><DataBindContext sourcePathIds="62:1000-62:1015" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Away Conference Record Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Conference Record Reveal" id="62:115" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
+    <!-- Below the text: the record chips, then the crest. -->
+    <Node name="Away Live Record Chip" id="62:117" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:962"/>
+  <Shape name="Away Record Chip Fill" x="38" y="678">
+      <Rectangle width="224" height="50" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="4" cornerRadiusTR="4" cornerRadiusBL="4" cornerRadiusBR="4"/>
+      <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    </Shape>
+</Node>
+    <Node name="Away Lineup Record Chip" id="62:116" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:964"/>
+  <Shape name="Away Record Chip Fill" x="38" y="639">
+      <Rectangle width="224" height="50" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="4" cornerRadiusTR="4" cornerRadiusBL="4" cornerRadiusBR="4"/>
+      <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    </Shape>
+</Node>
+    <Node name="Away Logo Group" id="62:105" x="80" y="330">
+      <ClippingShape name="Away Crest Clip" sourceId="62:104"/>
+      <Image name="Away Logo" x="0" y="0" opacity="0.24" scaleX="0.8" scaleY="0.8" assetId="62:910"><DataBindContext sourcePathIds="62:1000-62:1021" propertyKey="206"/></Image>
+    </Node>
   </Node>
   <Shape name="Away Glaze" x="0" y="0">
-    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="6" cornerRadiusBL="24" cornerRadiusBR="6"/>
+    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="0" cornerRadiusBL="24" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="764"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="764"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Away Tint" id="62:104" x="0" y="0" opacity="0.78">
-    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="6" cornerRadiusBL="24" cornerRadiusBR="6"/>
+    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="0" cornerRadiusBL="24" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF6C2B2A"><DataBindContext sourcePathIds="62:1000-62:1023" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Underlay" x="0" y="0">
-    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="6" cornerRadiusBL="24" cornerRadiusBR="6"/>
+    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="0" cornerRadiusBL="24" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Away Backing" x="0" y="0">
@@ -135,10 +144,14 @@
   </Node>
 </Node>
   <Node name="Row 1 Away Name" id="62:3006" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1112" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 1 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3031" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3032" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 1 Away Name Run 1" styleId="62:3031" text=""><DataBindContext sourcePathIds="62:1000-62:1104" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 1 Away Name Run 2" styleId="62:3032" text="DELA CRUZ"><DataBindContext sourcePathIds="62:1000-62:1103" propertyKey="268"/></TextValueRun>
+    <Text name="Row 1 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3032" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 1 Away Name Run 1" styleId="62:3032" text="DELA CRUZ"><DataBindContext sourcePathIds="62:1000-62:1103" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 1 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Away Name Reveal" id="62:3051" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 1 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3031" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 1 Away Rank Run 1" styleId="62:3031" text=""><DataBindContext sourcePathIds="62:1000-62:1104" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 1 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Away Rank Reveal" id="62:3053" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 1 Away Points" id="62:3007" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1107" propertyKey="18" converterId="62:962"/>
   <Text name="Row 1 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -153,8 +166,8 @@
     <TextStylePaint id="62:3073" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 1 Mat Weight Run 1" styleId="62:3073" text="125"><DataBindContext sourcePathIds="62:1000-62:1100" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 1 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Mat Weight Reveal" id="62:3083" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 1 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3074" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 1 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3074" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 1 Mat Tag Run 1" styleId="62:3074" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 1 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Mat Tag Reveal" id="62:3084" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -164,8 +177,8 @@
     <TextStylePaint id="62:3071" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 1 Start Weight Run 1" styleId="62:3071" text="125"><DataBindContext sourcePathIds="62:1000-62:1100" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 1 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Start Weight Reveal" id="62:3081" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 1 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3072" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 1 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3072" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 1 Start Tag Run 1" styleId="62:3072" text="START"></TextValueRun>
     <TextModifierGroup name="Row 1 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Start Tag Reveal" id="62:3082" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -189,10 +202,14 @@
   </Node>
 </Node>
   <Node name="Row 1 Home Name" id="62:3016" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1107" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 1 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3041" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3042" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 1 Home Name Run 1" styleId="62:3041" text="#18  "><DataBindContext sourcePathIds="62:1000-62:1109" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 1 Home Name Run 2" styleId="62:3042" text="OKAFOR"><DataBindContext sourcePathIds="62:1000-62:1108" propertyKey="268"/></TextValueRun>
+    <Text name="Row 1 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3042" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 1 Home Name Run 1" styleId="62:3042" text="OKAFOR"><DataBindContext sourcePathIds="62:1000-62:1108" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 1 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Home Name Reveal" id="62:3061" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 1 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3041" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 1 Home Rank Run 1" styleId="62:3041" text="#18"><DataBindContext sourcePathIds="62:1000-62:1109" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 1 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 1 Home Rank Reveal" id="62:3063" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 1 Home Points" id="62:3017" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1112" propertyKey="18" converterId="62:962"/>
   <Text name="Row 1 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -237,10 +254,14 @@
   </Node>
 </Node>
   <Node name="Row 2 Away Name" id="62:3106" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1132" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 2 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3131" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3132" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 2 Away Name Run 1" styleId="62:3131" text="#9  "><DataBindContext sourcePathIds="62:1000-62:1124" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 2 Away Name Run 2" styleId="62:3132" text="BRANDT"><DataBindContext sourcePathIds="62:1000-62:1123" propertyKey="268"/></TextValueRun>
+    <Text name="Row 2 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3132" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 2 Away Name Run 1" styleId="62:3132" text="BRANDT"><DataBindContext sourcePathIds="62:1000-62:1123" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 2 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Away Name Reveal" id="62:3151" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 2 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3131" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 2 Away Rank Run 1" styleId="62:3131" text="#9"><DataBindContext sourcePathIds="62:1000-62:1124" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 2 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Away Rank Reveal" id="62:3153" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 2 Away Points" id="62:3107" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1127" propertyKey="18" converterId="62:962"/>
   <Text name="Row 2 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -255,8 +276,8 @@
     <TextStylePaint id="62:3173" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 2 Mat Weight Run 1" styleId="62:3173" text="133"><DataBindContext sourcePathIds="62:1000-62:1120" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 2 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Mat Weight Reveal" id="62:3183" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 2 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3174" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 2 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3174" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 2 Mat Tag Run 1" styleId="62:3174" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 2 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Mat Tag Reveal" id="62:3184" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -266,8 +287,8 @@
     <TextStylePaint id="62:3171" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 2 Start Weight Run 1" styleId="62:3171" text="133"><DataBindContext sourcePathIds="62:1000-62:1120" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 2 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Start Weight Reveal" id="62:3181" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 2 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3172" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 2 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3172" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 2 Start Tag Run 1" styleId="62:3172" text="START"></TextValueRun>
     <TextModifierGroup name="Row 2 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Start Tag Reveal" id="62:3182" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -291,10 +312,14 @@
   </Node>
 </Node>
   <Node name="Row 2 Home Name" id="62:3116" x="0" y="0" opacity="0.5"><DataBindContext sourcePathIds="62:1000-62:1127" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 2 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3141" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3142" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 2 Home Name Run 1" styleId="62:3141" text=""><DataBindContext sourcePathIds="62:1000-62:1129" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 2 Home Name Run 2" styleId="62:3142" text="WHITLOCK"><DataBindContext sourcePathIds="62:1000-62:1128" propertyKey="268"/></TextValueRun>
+    <Text name="Row 2 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3142" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 2 Home Name Run 1" styleId="62:3142" text="WHITLOCK"><DataBindContext sourcePathIds="62:1000-62:1128" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 2 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Home Name Reveal" id="62:3161" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 2 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3141" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 2 Home Rank Run 1" styleId="62:3141" text=""><DataBindContext sourcePathIds="62:1000-62:1129" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 2 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 2 Home Rank Reveal" id="62:3163" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 2 Home Points" id="62:3117" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1132" propertyKey="18" converterId="62:962"/>
   <Text name="Row 2 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -339,10 +364,14 @@
   </Node>
 </Node>
   <Node name="Row 3 Away Name" id="62:3206" x="0" y="0" opacity="0.5"><DataBindContext sourcePathIds="62:1000-62:1152" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 3 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3231" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3232" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 3 Away Name Run 1" styleId="62:3231" text=""><DataBindContext sourcePathIds="62:1000-62:1144" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 3 Away Name Run 2" styleId="62:3232" text="MADDOX"><DataBindContext sourcePathIds="62:1000-62:1143" propertyKey="268"/></TextValueRun>
+    <Text name="Row 3 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3232" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 3 Away Name Run 1" styleId="62:3232" text="MADDOX"><DataBindContext sourcePathIds="62:1000-62:1143" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 3 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Away Name Reveal" id="62:3251" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 3 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3231" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 3 Away Rank Run 1" styleId="62:3231" text=""><DataBindContext sourcePathIds="62:1000-62:1144" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 3 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Away Rank Reveal" id="62:3253" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 3 Away Points" id="62:3207" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1147" propertyKey="18" converterId="62:962"/>
   <Text name="Row 3 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -357,8 +386,8 @@
     <TextStylePaint id="62:3273" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 3 Mat Weight Run 1" styleId="62:3273" text="141"><DataBindContext sourcePathIds="62:1000-62:1140" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 3 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Mat Weight Reveal" id="62:3283" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 3 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3274" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 3 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3274" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 3 Mat Tag Run 1" styleId="62:3274" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 3 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Mat Tag Reveal" id="62:3284" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -368,8 +397,8 @@
     <TextStylePaint id="62:3271" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 3 Start Weight Run 1" styleId="62:3271" text="141"><DataBindContext sourcePathIds="62:1000-62:1140" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 3 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Start Weight Reveal" id="62:3281" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 3 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3272" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 3 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3272" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 3 Start Tag Run 1" styleId="62:3272" text="START"></TextValueRun>
     <TextModifierGroup name="Row 3 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Start Tag Reveal" id="62:3282" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -393,10 +422,14 @@
   </Node>
 </Node>
   <Node name="Row 3 Home Name" id="62:3216" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1147" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 3 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3241" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3242" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 3 Home Name Run 1" styleId="62:3241" text="#22  "><DataBindContext sourcePathIds="62:1000-62:1149" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 3 Home Name Run 2" styleId="62:3242" text="RIVERA"><DataBindContext sourcePathIds="62:1000-62:1148" propertyKey="268"/></TextValueRun>
+    <Text name="Row 3 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3242" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 3 Home Name Run 1" styleId="62:3242" text="RIVERA"><DataBindContext sourcePathIds="62:1000-62:1148" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 3 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Home Name Reveal" id="62:3261" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 3 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3241" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 3 Home Rank Run 1" styleId="62:3241" text="#22"><DataBindContext sourcePathIds="62:1000-62:1149" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 3 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 3 Home Rank Reveal" id="62:3263" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 3 Home Points" id="62:3217" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1152" propertyKey="18" converterId="62:962"/>
   <Text name="Row 3 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -441,10 +474,14 @@
   </Node>
 </Node>
   <Node name="Row 4 Away Name" id="62:3306" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1172" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 4 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3331" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3332" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 4 Away Name Run 1" styleId="62:3331" text=""><DataBindContext sourcePathIds="62:1000-62:1164" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 4 Away Name Run 2" styleId="62:3332" text="PRUITT"><DataBindContext sourcePathIds="62:1000-62:1163" propertyKey="268"/></TextValueRun>
+    <Text name="Row 4 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3332" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 4 Away Name Run 1" styleId="62:3332" text="PRUITT"><DataBindContext sourcePathIds="62:1000-62:1163" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 4 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Away Name Reveal" id="62:3351" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 4 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3331" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 4 Away Rank Run 1" styleId="62:3331" text=""><DataBindContext sourcePathIds="62:1000-62:1164" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 4 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Away Rank Reveal" id="62:3353" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 4 Away Points" id="62:3307" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1167" propertyKey="18" converterId="62:962"/>
   <Text name="Row 4 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -459,8 +496,8 @@
     <TextStylePaint id="62:3373" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 4 Mat Weight Run 1" styleId="62:3373" text="149"><DataBindContext sourcePathIds="62:1000-62:1160" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 4 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Mat Weight Reveal" id="62:3383" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 4 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3374" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 4 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3374" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 4 Mat Tag Run 1" styleId="62:3374" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 4 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Mat Tag Reveal" id="62:3384" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -470,8 +507,8 @@
     <TextStylePaint id="62:3371" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 4 Start Weight Run 1" styleId="62:3371" text="149"><DataBindContext sourcePathIds="62:1000-62:1160" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 4 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Start Weight Reveal" id="62:3381" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 4 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3372" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 4 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3372" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 4 Start Tag Run 1" styleId="62:3372" text="START"></TextValueRun>
     <TextModifierGroup name="Row 4 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Start Tag Reveal" id="62:3382" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -495,10 +532,14 @@
   </Node>
 </Node>
   <Node name="Row 4 Home Name" id="62:3316" x="0" y="0" opacity="0.5"><DataBindContext sourcePathIds="62:1000-62:1167" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 4 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3341" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3342" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 4 Home Name Run 1" styleId="62:3341" text=""><DataBindContext sourcePathIds="62:1000-62:1169" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 4 Home Name Run 2" styleId="62:3342" text="HARTMAN"><DataBindContext sourcePathIds="62:1000-62:1168" propertyKey="268"/></TextValueRun>
+    <Text name="Row 4 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3342" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 4 Home Name Run 1" styleId="62:3342" text="HARTMAN"><DataBindContext sourcePathIds="62:1000-62:1168" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 4 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Home Name Reveal" id="62:3361" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 4 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3341" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 4 Home Rank Run 1" styleId="62:3341" text=""><DataBindContext sourcePathIds="62:1000-62:1169" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 4 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 4 Home Rank Reveal" id="62:3363" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 4 Home Points" id="62:3317" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1172" propertyKey="18" converterId="62:962"/>
   <Text name="Row 4 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -543,10 +584,14 @@
   </Node>
 </Node>
   <Node name="Row 5 Away Name" id="62:3406" x="0" y="0" opacity="0.5"><DataBindContext sourcePathIds="62:1000-62:1192" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 5 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3431" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3432" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 5 Away Name Run 1" styleId="62:3431" text="#4  "><DataBindContext sourcePathIds="62:1000-62:1184" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 5 Away Name Run 2" styleId="62:3432" text="KESSLER"><DataBindContext sourcePathIds="62:1000-62:1183" propertyKey="268"/></TextValueRun>
+    <Text name="Row 5 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3432" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 5 Away Name Run 1" styleId="62:3432" text="KESSLER"><DataBindContext sourcePathIds="62:1000-62:1183" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 5 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Away Name Reveal" id="62:3451" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 5 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3431" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 5 Away Rank Run 1" styleId="62:3431" text="#4"><DataBindContext sourcePathIds="62:1000-62:1184" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 5 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Away Rank Reveal" id="62:3453" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 5 Away Points" id="62:3407" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1187" propertyKey="18" converterId="62:962"/>
   <Text name="Row 5 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -561,8 +606,8 @@
     <TextStylePaint id="62:3473" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 5 Mat Weight Run 1" styleId="62:3473" text="157"><DataBindContext sourcePathIds="62:1000-62:1180" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 5 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Mat Weight Reveal" id="62:3483" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 5 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3474" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 5 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3474" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 5 Mat Tag Run 1" styleId="62:3474" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 5 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Mat Tag Reveal" id="62:3484" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -572,8 +617,8 @@
     <TextStylePaint id="62:3471" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 5 Start Weight Run 1" styleId="62:3471" text="157"><DataBindContext sourcePathIds="62:1000-62:1180" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 5 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Start Weight Reveal" id="62:3481" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 5 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3472" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 5 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3472" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 5 Start Tag Run 1" styleId="62:3472" text="START"></TextValueRun>
     <TextModifierGroup name="Row 5 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Start Tag Reveal" id="62:3482" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -597,10 +642,14 @@
   </Node>
 </Node>
   <Node name="Row 5 Home Name" id="62:3416" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1187" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 5 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3441" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3442" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 5 Home Name Run 1" styleId="62:3441" text="#11  "><DataBindContext sourcePathIds="62:1000-62:1189" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 5 Home Name Run 2" styleId="62:3442" text="BROOKS"><DataBindContext sourcePathIds="62:1000-62:1188" propertyKey="268"/></TextValueRun>
+    <Text name="Row 5 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3442" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 5 Home Name Run 1" styleId="62:3442" text="BROOKS"><DataBindContext sourcePathIds="62:1000-62:1188" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 5 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Home Name Reveal" id="62:3461" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 5 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3441" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 5 Home Rank Run 1" styleId="62:3441" text="#11"><DataBindContext sourcePathIds="62:1000-62:1189" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 5 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 5 Home Rank Reveal" id="62:3463" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 5 Home Points" id="62:3417" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1192" propertyKey="18" converterId="62:962"/>
   <Text name="Row 5 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -645,10 +694,14 @@
   </Node>
 </Node>
   <Node name="Row 6 Away Name" id="62:3506" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1212" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 6 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3531" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3532" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 6 Away Name Run 1" styleId="62:3531" text=""><DataBindContext sourcePathIds="62:1000-62:1204" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 6 Away Name Run 2" styleId="62:3532" text="VOSS"><DataBindContext sourcePathIds="62:1000-62:1203" propertyKey="268"/></TextValueRun>
+    <Text name="Row 6 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3532" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 6 Away Name Run 1" styleId="62:3532" text="VOSS"><DataBindContext sourcePathIds="62:1000-62:1203" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 6 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Away Name Reveal" id="62:3551" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 6 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3531" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 6 Away Rank Run 1" styleId="62:3531" text=""><DataBindContext sourcePathIds="62:1000-62:1204" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 6 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Away Rank Reveal" id="62:3553" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 6 Away Points" id="62:3507" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1207" propertyKey="18" converterId="62:962"/>
   <Text name="Row 6 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -663,8 +716,8 @@
     <TextStylePaint id="62:3573" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 6 Mat Weight Run 1" styleId="62:3573" text="165"><DataBindContext sourcePathIds="62:1000-62:1200" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 6 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Mat Weight Reveal" id="62:3583" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 6 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3574" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 6 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3574" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 6 Mat Tag Run 1" styleId="62:3574" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 6 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Mat Tag Reveal" id="62:3584" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -674,8 +727,8 @@
     <TextStylePaint id="62:3571" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 6 Start Weight Run 1" styleId="62:3571" text="165"><DataBindContext sourcePathIds="62:1000-62:1200" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 6 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Start Weight Reveal" id="62:3581" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 6 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3572" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 6 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3572" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 6 Start Tag Run 1" styleId="62:3572" text="START"></TextValueRun>
     <TextModifierGroup name="Row 6 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Start Tag Reveal" id="62:3582" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -699,10 +752,14 @@
   </Node>
 </Node>
   <Node name="Row 6 Home Name" id="62:3516" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1207" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 6 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3541" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3542" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 6 Home Name Run 1" styleId="62:3541" text=""><DataBindContext sourcePathIds="62:1000-62:1209" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 6 Home Name Run 2" styleId="62:3542" text="SANTORO"><DataBindContext sourcePathIds="62:1000-62:1208" propertyKey="268"/></TextValueRun>
+    <Text name="Row 6 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3542" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 6 Home Name Run 1" styleId="62:3542" text="SANTORO"><DataBindContext sourcePathIds="62:1000-62:1208" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 6 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Home Name Reveal" id="62:3561" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 6 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3541" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 6 Home Rank Run 1" styleId="62:3541" text=""><DataBindContext sourcePathIds="62:1000-62:1209" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 6 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 6 Home Rank Reveal" id="62:3563" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 6 Home Points" id="62:3517" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1212" propertyKey="18" converterId="62:962"/>
   <Text name="Row 6 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -747,10 +804,14 @@
   </Node>
 </Node>
   <Node name="Row 7 Away Name" id="62:3606" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1232" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 7 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3631" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3632" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 7 Away Name Run 1" styleId="62:3631" text="#14  "><DataBindContext sourcePathIds="62:1000-62:1224" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 7 Away Name Run 2" styleId="62:3632" text="HALLORAN"><DataBindContext sourcePathIds="62:1000-62:1223" propertyKey="268"/></TextValueRun>
+    <Text name="Row 7 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3632" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 7 Away Name Run 1" styleId="62:3632" text="HALLORAN"><DataBindContext sourcePathIds="62:1000-62:1223" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 7 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Away Name Reveal" id="62:3651" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 7 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3631" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 7 Away Rank Run 1" styleId="62:3631" text="#14"><DataBindContext sourcePathIds="62:1000-62:1224" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 7 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Away Rank Reveal" id="62:3653" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 7 Away Points" id="62:3607" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1227" propertyKey="18" converterId="62:962"/>
   <Text name="Row 7 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -765,8 +826,8 @@
     <TextStylePaint id="62:3673" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 7 Mat Weight Run 1" styleId="62:3673" text="174"><DataBindContext sourcePathIds="62:1000-62:1220" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 7 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Mat Weight Reveal" id="62:3683" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 7 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3674" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 7 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3674" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 7 Mat Tag Run 1" styleId="62:3674" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 7 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Mat Tag Reveal" id="62:3684" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -776,8 +837,8 @@
     <TextStylePaint id="62:3671" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 7 Start Weight Run 1" styleId="62:3671" text="174"><DataBindContext sourcePathIds="62:1000-62:1220" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 7 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Start Weight Reveal" id="62:3681" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 7 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3672" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 7 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3672" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 7 Start Tag Run 1" styleId="62:3672" text="START"></TextValueRun>
     <TextModifierGroup name="Row 7 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Start Tag Reveal" id="62:3682" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -801,10 +862,14 @@
   </Node>
 </Node>
   <Node name="Row 7 Home Name" id="62:3616" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1227" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 7 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3641" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3642" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 7 Home Name Run 1" styleId="62:3641" text=""><DataBindContext sourcePathIds="62:1000-62:1229" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 7 Home Name Run 2" styleId="62:3642" text="ADEYEMI"><DataBindContext sourcePathIds="62:1000-62:1228" propertyKey="268"/></TextValueRun>
+    <Text name="Row 7 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3642" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 7 Home Name Run 1" styleId="62:3642" text="ADEYEMI"><DataBindContext sourcePathIds="62:1000-62:1228" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 7 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Home Name Reveal" id="62:3661" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 7 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3641" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 7 Home Rank Run 1" styleId="62:3641" text=""><DataBindContext sourcePathIds="62:1000-62:1229" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 7 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 7 Home Rank Reveal" id="62:3663" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 7 Home Points" id="62:3617" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1232" propertyKey="18" converterId="62:962"/>
   <Text name="Row 7 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -849,10 +914,14 @@
   </Node>
 </Node>
   <Node name="Row 8 Away Name" id="62:3706" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1252" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 8 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3731" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3732" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 8 Away Name Run 1" styleId="62:3731" text=""><DataBindContext sourcePathIds="62:1000-62:1244" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 8 Away Name Run 2" styleId="62:3732" text="LINDQVIST"><DataBindContext sourcePathIds="62:1000-62:1243" propertyKey="268"/></TextValueRun>
+    <Text name="Row 8 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3732" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 8 Away Name Run 1" styleId="62:3732" text="LINDQVIST"><DataBindContext sourcePathIds="62:1000-62:1243" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 8 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Away Name Reveal" id="62:3751" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 8 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3731" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 8 Away Rank Run 1" styleId="62:3731" text=""><DataBindContext sourcePathIds="62:1000-62:1244" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 8 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Away Rank Reveal" id="62:3753" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 8 Away Points" id="62:3707" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1247" propertyKey="18" converterId="62:962"/>
   <Text name="Row 8 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -867,8 +936,8 @@
     <TextStylePaint id="62:3773" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 8 Mat Weight Run 1" styleId="62:3773" text="184"><DataBindContext sourcePathIds="62:1000-62:1240" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 8 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Mat Weight Reveal" id="62:3783" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 8 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3774" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 8 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3774" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 8 Mat Tag Run 1" styleId="62:3774" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 8 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Mat Tag Reveal" id="62:3784" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -878,8 +947,8 @@
     <TextStylePaint id="62:3771" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 8 Start Weight Run 1" styleId="62:3771" text="184"><DataBindContext sourcePathIds="62:1000-62:1240" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 8 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Start Weight Reveal" id="62:3781" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 8 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3772" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 8 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3772" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 8 Start Tag Run 1" styleId="62:3772" text="START"></TextValueRun>
     <TextModifierGroup name="Row 8 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Start Tag Reveal" id="62:3782" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -903,10 +972,14 @@
   </Node>
 </Node>
   <Node name="Row 8 Home Name" id="62:3716" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1247" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 8 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3741" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3742" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 8 Home Name Run 1" styleId="62:3741" text="#7  "><DataBindContext sourcePathIds="62:1000-62:1249" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 8 Home Name Run 2" styleId="62:3742" text="GRANT"><DataBindContext sourcePathIds="62:1000-62:1248" propertyKey="268"/></TextValueRun>
+    <Text name="Row 8 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3742" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 8 Home Name Run 1" styleId="62:3742" text="GRANT"><DataBindContext sourcePathIds="62:1000-62:1248" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 8 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Home Name Reveal" id="62:3761" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 8 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3741" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 8 Home Rank Run 1" styleId="62:3741" text="#7"><DataBindContext sourcePathIds="62:1000-62:1249" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 8 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 8 Home Rank Reveal" id="62:3763" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 8 Home Points" id="62:3717" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1252" propertyKey="18" converterId="62:962"/>
   <Text name="Row 8 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -951,10 +1024,14 @@
   </Node>
 </Node>
   <Node name="Row 9 Away Name" id="62:3806" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1272" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 9 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3831" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3832" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 9 Away Name Run 1" styleId="62:3831" text=""><DataBindContext sourcePathIds="62:1000-62:1264" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 9 Away Name Run 2" styleId="62:3832" text="COLBURN"><DataBindContext sourcePathIds="62:1000-62:1263" propertyKey="268"/></TextValueRun>
+    <Text name="Row 9 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3832" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 9 Away Name Run 1" styleId="62:3832" text="COLBURN"><DataBindContext sourcePathIds="62:1000-62:1263" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 9 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Away Name Reveal" id="62:3851" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 9 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3831" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 9 Away Rank Run 1" styleId="62:3831" text=""><DataBindContext sourcePathIds="62:1000-62:1264" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 9 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Away Rank Reveal" id="62:3853" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 9 Away Points" id="62:3807" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1267" propertyKey="18" converterId="62:962"/>
   <Text name="Row 9 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -969,8 +1046,8 @@
     <TextStylePaint id="62:3873" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 9 Mat Weight Run 1" styleId="62:3873" text="197"><DataBindContext sourcePathIds="62:1000-62:1260" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 9 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Mat Weight Reveal" id="62:3883" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 9 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3874" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 9 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3874" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 9 Mat Tag Run 1" styleId="62:3874" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 9 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Mat Tag Reveal" id="62:3884" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -980,8 +1057,8 @@
     <TextStylePaint id="62:3871" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 9 Start Weight Run 1" styleId="62:3871" text="197"><DataBindContext sourcePathIds="62:1000-62:1260" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 9 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Start Weight Reveal" id="62:3881" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 9 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3872" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 9 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3872" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 9 Start Tag Run 1" styleId="62:3872" text="START"></TextValueRun>
     <TextModifierGroup name="Row 9 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Start Tag Reveal" id="62:3882" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -1005,10 +1082,14 @@
   </Node>
 </Node>
   <Node name="Row 9 Home Name" id="62:3816" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1267" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 9 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3841" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3842" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 9 Home Name Run 1" styleId="62:3841" text=""><DataBindContext sourcePathIds="62:1000-62:1269" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 9 Home Name Run 2" styleId="62:3842" text="FELD"><DataBindContext sourcePathIds="62:1000-62:1268" propertyKey="268"/></TextValueRun>
+    <Text name="Row 9 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3842" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 9 Home Name Run 1" styleId="62:3842" text="FELD"><DataBindContext sourcePathIds="62:1000-62:1268" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 9 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Home Name Reveal" id="62:3861" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 9 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3841" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 9 Home Rank Run 1" styleId="62:3841" text=""><DataBindContext sourcePathIds="62:1000-62:1269" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 9 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 9 Home Rank Reveal" id="62:3863" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 9 Home Points" id="62:3817" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1272" propertyKey="18" converterId="62:962"/>
   <Text name="Row 9 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -1053,10 +1134,14 @@
   </Node>
 </Node>
   <Node name="Row 10 Away Name" id="62:3906" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1292" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 10 Away Name" x="140" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="62:3931" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3932" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 10 Away Name Run 1" styleId="62:3931" text="#20  "><DataBindContext sourcePathIds="62:1000-62:1284" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 10 Away Name Run 2" styleId="62:3932" text="DOMBROWSKI"><DataBindContext sourcePathIds="62:1000-62:1283" propertyKey="268"/></TextValueRun>
+    <Text name="Row 10 Away Name" x="124" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3932" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 10 Away Name Run 1" styleId="62:3932" text="DOMBROWSKI"><DataBindContext sourcePathIds="62:1000-62:1283" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 10 Away Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Away Name Reveal" id="62:3951" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 10 Away Rank" x="314" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3931" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 10 Away Rank Run 1" styleId="62:3931" text="#20"><DataBindContext sourcePathIds="62:1000-62:1284" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 10 Away Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Away Rank Reveal" id="62:3953" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 10 Away Points" id="62:3907" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1287" propertyKey="18" converterId="62:962"/>
   <Text name="Row 10 Away Points" x="361" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -1071,8 +1156,8 @@
     <TextStylePaint id="62:3973" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 10 Mat Weight Run 1" styleId="62:3973" text="285"><DataBindContext sourcePathIds="62:1000-62:1280" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 10 Mat Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Mat Weight Reveal" id="62:3983" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 10 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3974" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 10 Mat Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3974" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 10 Mat Tag Run 1" styleId="62:3974" text="ON THE MAT"></TextValueRun>
     <TextModifierGroup name="Row 10 Mat Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Mat Tag Reveal" id="62:3984" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -1082,8 +1167,8 @@
     <TextStylePaint id="62:3971" fontAssetId="62:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 10 Start Weight Run 1" styleId="62:3971" text="285"><DataBindContext sourcePathIds="62:1000-62:1280" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 10 Start Weight Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Start Weight Reveal" id="62:3981" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Row 10 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="17" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:3972" fontAssetId="62:901" fontSize="14" letterSpacing="2.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Row 10 Start Tag" x="432" y="53" originValue="baseline" wrapValue="noWrap" width="128" height="19" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:3972" fontAssetId="62:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Row 10 Start Tag Run 1" styleId="62:3972" text="START"></TextValueRun>
     <TextModifierGroup name="Row 10 Start Tag Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Start Tag Reveal" id="62:3982" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -1107,10 +1192,14 @@
   </Node>
 </Node>
   <Node name="Row 10 Home Name" id="62:3916" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1287" propertyKey="18" converterId="62:966"/>
-    <Text name="Row 10 Home Name" x="652" y="43" originValue="baseline" wrapValue="noWrap" width="200" height="41" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="62:3941" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="62:3942" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextValueRun name="Row 10 Home Name Run 1" styleId="62:3941" text=""><DataBindContext sourcePathIds="62:1000-62:1289" propertyKey="268" converterId="62:960"/></TextValueRun><TextValueRun name="Row 10 Home Name Run 2" styleId="62:3942" text="MARSH"><DataBindContext sourcePathIds="62:1000-62:1288" propertyKey="268"/></TextValueRun>
+    <Text name="Row 10 Home Name" x="688" y="43" originValue="baseline" wrapValue="noWrap" width="180" height="41" sizingValue="fixed" overflowValue="fitFontSize">
+    <TextStylePaint id="62:3942" fontAssetId="62:900" fontSize="34" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 10 Home Name Run 1" styleId="62:3942" text="MARSH"><DataBindContext sourcePathIds="62:1000-62:1288" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Row 10 Home Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Home Name Reveal" id="62:3961" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Row 10 Home Rank" x="634" y="43" originValue="baseline" wrapValue="noWrap" width="44" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
+    <TextStylePaint id="62:3941" fontAssetId="62:901" fontSize="26" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextValueRun name="Row 10 Home Rank Run 1" styleId="62:3941" text=""><DataBindContext sourcePathIds="62:1000-62:1289" propertyKey="268" converterId="62:960"/></TextValueRun>
+    <TextModifierGroup name="Row 10 Home Rank Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Row 10 Home Rank Reveal" id="62:3963" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Row 10 Home Points" id="62:3917" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1292" propertyKey="18" converterId="62:962"/>
   <Text name="Row 10 Home Points" x="571" y="45" originValue="baseline" wrapValue="noWrap" width="60" height="48" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
@@ -1153,17 +1242,17 @@
     <TextStylePaint id="62:402" fontAssetId="62:901" fontSize="22" letterSpacing="3"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Sponsor Label Run 1" styleId="62:402" text="PRESENTED BY"></TextValueRun>
     <TextModifierGroup name="Sponsor Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Sponsor Label Reveal" id="62:403" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Node name="Sponsor Chip" id="62:404" x="476" y="10">
+    <Node name="Sponsor Chip" id="62:404" x="476" y="6">
       <Node name="Sponsor Logo Box" x="10" y="5">
-        <LayoutComponent name="Sponsor Logo Frame" id="62:406" width="180" height="30" styleId="62:407">
+        <LayoutComponent name="Sponsor Logo Frame" id="62:406" width="180" height="38" styleId="62:407">
           <LayoutComponentStyle name="Sponsor Logo Frame Style" id="62:407" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points"/>
           <Image name="Sponsor Logo" id="62:405" fit="contain" alignmentX="0" alignmentY="0" assetId="62:912"><DataBindContext sourcePathIds="62:1000-62:1027" propertyKey="206"/></Image>
         </LayoutComponent>
       </Node>
       <Node name="Sponsor Chip Body" id="62:408" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1029" propertyKey="18" converterId="62:962"/>
   <Shape name="Sponsor Chip Fill" x="0" y="0">
-        <Rectangle width="200" height="40" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="4" cornerRadiusTR="4" cornerRadiusBL="4" cornerRadiusBR="4"/>
-        <Fill><LinearGradient startX="0" startY="0" endX="0" endY="40"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFE9ECF0" position="1"/></LinearGradient></Fill>
+        <Rectangle width="200" height="48" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="4" cornerRadiusTR="4" cornerRadiusBL="4" cornerRadiusBR="4"/>
+        <Fill><LinearGradient startX="0" startY="0" endX="0" endY="48"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFE9ECF0" position="1"/></LinearGradient></Fill>
       </Shape>
 </Node>
     </Node>
@@ -1175,7 +1264,7 @@
   <Fill><SolidColor colorValue="0AFFFFFF"/></Fill>
 </Shape>
   <Shape name="Table Glaze" x="0" y="0">
-    <Rectangle width="992" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="6" cornerRadiusTR="6" cornerRadiusBL="6" cornerRadiusBR="6"/>
+    <Rectangle width="992" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="764"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="764"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -1198,31 +1287,23 @@
     <ClippingShape name="Home Stripe Hairline Clip" sourceId="62:204"/>
   </Shape>
   <Node name="Home Content" id="62:201" x="0" y="0">
-    <Text name="Home School" x="20" y="74" originValue="baseline" wrapValue="noWrap" width="260" height="38" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:220" fontAssetId="62:901" fontSize="32" letterSpacing="3"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Home School" x="20" y="84" originValue="baseline" wrapValue="noWrap" width="260" height="55" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:220" fontAssetId="62:900" fontSize="46" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home School Run 1" styleId="62:220" text="DREXEL"><DataBindContext sourcePathIds="62:1000-62:1016" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Home School Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home School Reveal" id="62:210" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Home Mascot" x="22" y="134" originValue="baseline" wrapValue="noWrap" width="256" height="74" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <Text name="Home Mascot" x="22" y="142" originValue="baseline" wrapValue="noWrap" width="256" height="74" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
     <TextStylePaint id="62:221" fontAssetId="62:900" fontSize="62" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Mascot Run 1" styleId="62:221" text="DRAGONS"><DataBindContext sourcePathIds="62:1000-62:1017" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Home Mascot Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Mascot Reveal" id="62:211" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Node name="Home Logo Group" id="62:205" x="150" y="300">
-      <Image name="Home Logo" x="0" y="0" scaleX="0.28" scaleY="0.28" assetId="62:911"><DataBindContext sourcePathIds="62:1000-62:1022" propertyKey="206"/></Image>
-    </Node>
-    <Shape name="Home Logo Bloom" id="62:206" x="150" y="300">
-      <Ellipse width="380" height="380"/>
-      <Fill><RadialGradient startX="0" startY="0" endX="190" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-      <ClippingShape name="Home Logo Bloom Clip" sourceId="62:204"/>
-    </Shape>
     <!-- Live and final: the dual score, with both records on one line under it. -->
     <Node name="Home Score Group" id="62:207" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:962"/>
   
     <Text name="Home Score" x="16" y="660" originValue="baseline" wrapValue="noWrap" width="268" height="276" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:222" fontAssetId="62:900" fontSize="230" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="62:222" fontAssetId="62:900" fontSize="230" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Score Run 1" styleId="62:222" text="6"><DataBindContext sourcePathIds="62:1000-62:1018" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Home Score Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Score Reveal" id="62:212" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Home Record Line" x="16" y="716" originValue="baseline" wrapValue="noWrap" width="268" height="31" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:223" fontAssetId="62:901" fontSize="26" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Home Record Line" x="48" y="714" originValue="baseline" wrapValue="noWrap" width="204" height="36" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:223" fontAssetId="62:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Record Line Run 1" styleId="62:223" text="4-3"><DataBindContext sourcePathIds="62:1000-62:1019" propertyKey="268"/></TextValueRun><TextValueRun name="Home Record Line Run 2" styleId="62:223" text="  ·  "><DataBindContext sourcePathIds="62:1000-62:1020" propertyKey="268" converterId="62:961"/></TextValueRun><TextValueRun name="Home Record Line Run 3" styleId="62:223" text="1-1 EIWA"><DataBindContext sourcePathIds="62:1000-62:1020" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Home Record Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Record Line Reveal" id="62:213" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
@@ -1230,26 +1311,43 @@
     <Node name="Home Record Group" id="62:208" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:964"/>
   
     <Text name="Home Record" x="16" y="610" originValue="baseline" wrapValue="noWrap" width="268" height="180" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:224" fontAssetId="62:900" fontSize="150" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="62:224" fontAssetId="62:900" fontSize="150" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Record Run 1" styleId="62:224" text="4-3"><DataBindContext sourcePathIds="62:1000-62:1019" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Home Record Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Record Reveal" id="62:214" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Home Conference Record" x="16" y="668" originValue="baseline" wrapValue="noWrap" width="268" height="36" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="62:225" fontAssetId="62:901" fontSize="30" letterSpacing="3"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <Text name="Home Conference Record" x="48" y="676" originValue="baseline" wrapValue="noWrap" width="204" height="50" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
+    <TextStylePaint id="62:225" fontAssetId="62:900" fontSize="42" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Conference Record Run 1" styleId="62:225" text="1-1 EIWA"><DataBindContext sourcePathIds="62:1000-62:1020" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Home Conference Record Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Conference Record Reveal" id="62:215" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
+    <!-- Below the text: the record chips, then the crest. -->
+    <Node name="Home Live Record Chip" id="62:217" x="0" y="0" opacity="1"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:962"/>
+  <Shape name="Home Record Chip Fill" x="38" y="678">
+      <Rectangle width="224" height="50" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="4" cornerRadiusTR="4" cornerRadiusBL="4" cornerRadiusBR="4"/>
+      <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    </Shape>
+</Node>
+    <Node name="Home Lineup Record Chip" id="62:216" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="62:1000-62:1003" propertyKey="18" converterId="62:964"/>
+  <Shape name="Home Record Chip Fill" x="38" y="639">
+      <Rectangle width="224" height="50" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="4" cornerRadiusTR="4" cornerRadiusBL="4" cornerRadiusBR="4"/>
+      <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    </Shape>
+</Node>
+    <Node name="Home Logo Group" id="62:205" x="220" y="330">
+      <ClippingShape name="Home Crest Clip" sourceId="62:204"/>
+      <Image name="Home Logo" x="0" y="0" opacity="0.24" scaleX="0.8" scaleY="0.8" assetId="62:911"><DataBindContext sourcePathIds="62:1000-62:1022" propertyKey="206"/></Image>
+    </Node>
   </Node>
   <Shape name="Home Glaze" x="0" y="0">
-    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="6" cornerRadiusTR="24" cornerRadiusBL="6" cornerRadiusBR="24"/>
+    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="24" cornerRadiusBL="0" cornerRadiusBR="24"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="764"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="764"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Tint" id="62:204" x="0" y="0" opacity="0.78">
-    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="6" cornerRadiusTR="24" cornerRadiusBL="6" cornerRadiusBR="24"/>
+    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="24" cornerRadiusBL="0" cornerRadiusBR="24"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="62:1000-62:1024" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Home Underlay" x="0" y="0">
-    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="6" cornerRadiusTR="24" cornerRadiusBL="6" cornerRadiusBR="24"/>
+    <Rectangle width="300" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="24" cornerRadiusBL="0" cornerRadiusBR="24"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Home Backing" x="-2" y="0">
@@ -1265,7 +1363,7 @@
 <Shape name="Card Silhouette" id="62:610">
   <Rectangle x="0" y="0" width="1600" height="764" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="24" cornerRadiusBL="24" cornerRadiusBR="24"/>
 </Shape>
-<Shape name="Sponsor Slide Mask" id="62:620" x="304" y="704"><Rectangle width="992" height="60" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="6" cornerRadiusTR="6" cornerRadiusBL="6" cornerRadiusBR="6"/></Shape>
+<Shape name="Sponsor Slide Mask" id="62:620" x="304" y="704"><Rectangle width="992" height="60" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/></Shape>
 </Node>
 
 <LinearAnimation name="Intro" id="62:31" fps="60" duration="86" loopValue="oneShot">
@@ -1321,21 +1419,6 @@
     <KeyFrameDouble frame="0" value="40" interpolationType="hold"/>
     <KeyFrameDouble frame="14" value="40" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="64" value="0" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="0.6" interpolationType="hold"/>
-    <KeyFrameDouble frame="18" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="60" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0.6" interpolationType="hold"/>
-    <KeyFrameDouble frame="18" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="60" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="44" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:105"><KeyedProperty propertyKey="16">
     <KeyFrameDouble frame="0" value="1.12" interpolationType="hold"/>
@@ -1427,21 +1510,6 @@
     <KeyFrameDouble frame="14" value="-40" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="64" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="0.6" interpolationType="hold"/>
-    <KeyFrameDouble frame="18" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="60" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0.6" interpolationType="hold"/>
-    <KeyFrameDouble frame="18" value="0.6" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="60" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    <KeyFrameDouble frame="18" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="44" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:205"><KeyedProperty propertyKey="16">
     <KeyFrameDouble frame="0" value="1.12" interpolationType="hold"/>
     <KeyFrameDouble frame="22" value="1.12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1587,6 +1655,16 @@
     <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="44" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3053"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="22" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="44" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3053"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="44" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3051"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="22" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1613,6 +1691,16 @@
     <KeyFrameDouble frame="44" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3060"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="44" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3063"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="22" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="44" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3063"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="44" value="1.4" interpolationType="hold"/>
@@ -1702,6 +1790,16 @@
     <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="46" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3153"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="24" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="46" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3153"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="46" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3151"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="24" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1728,6 +1826,16 @@
     <KeyFrameDouble frame="46" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3160"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="46" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3163"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="24" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="46" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3163"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="46" value="1.4" interpolationType="hold"/>
@@ -1817,6 +1925,16 @@
     <KeyFrameDouble frame="26" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="48" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3253"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="26" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="48" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3253"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="26" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="48" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3251"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="26" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1843,6 +1961,16 @@
     <KeyFrameDouble frame="48" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3260"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="26" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="48" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3263"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="26" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="48" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3263"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="26" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="48" value="1.4" interpolationType="hold"/>
@@ -1932,6 +2060,16 @@
     <KeyFrameDouble frame="28" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="50" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3353"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="28" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="50" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3353"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="28" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="50" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3351"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="28" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -1958,6 +2096,16 @@
     <KeyFrameDouble frame="50" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3360"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="28" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="50" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3363"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="28" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="50" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3363"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="28" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="50" value="1.4" interpolationType="hold"/>
@@ -2047,6 +2195,16 @@
     <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="52" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3453"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="30" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="52" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3453"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="52" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3451"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="30" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2073,6 +2231,16 @@
     <KeyFrameDouble frame="52" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3460"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="52" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3463"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="30" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="52" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3463"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="30" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="52" value="1.4" interpolationType="hold"/>
@@ -2162,6 +2330,16 @@
     <KeyFrameDouble frame="32" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="54" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3553"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="32" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="54" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3553"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="32" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="54" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3551"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="32" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2188,6 +2366,16 @@
     <KeyFrameDouble frame="54" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3560"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="32" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="54" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3563"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="32" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="54" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3563"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="32" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="54" value="1.4" interpolationType="hold"/>
@@ -2277,6 +2465,16 @@
     <KeyFrameDouble frame="34" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="56" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3653"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="34" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="56" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3653"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="34" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="56" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3651"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="34" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2303,6 +2501,16 @@
     <KeyFrameDouble frame="56" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3660"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="34" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="56" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3663"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="34" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="56" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3663"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="34" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="56" value="1.4" interpolationType="hold"/>
@@ -2392,6 +2600,16 @@
     <KeyFrameDouble frame="36" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="58" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3753"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="36" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="58" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3753"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="36" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="58" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3751"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="36" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2418,6 +2636,16 @@
     <KeyFrameDouble frame="58" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3760"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="36" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="58" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3763"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="36" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="58" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3763"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="36" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="58" value="1.4" interpolationType="hold"/>
@@ -2507,6 +2735,16 @@
     <KeyFrameDouble frame="38" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="60" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3853"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="38" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="60" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3853"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="38" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="60" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3851"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="38" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2533,6 +2771,16 @@
     <KeyFrameDouble frame="60" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3860"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="38" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="60" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3863"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="38" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="60" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3863"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="38" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="60" value="1.4" interpolationType="hold"/>
@@ -2622,6 +2870,16 @@
     <KeyFrameDouble frame="40" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="62" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3953"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="40" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="62" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3953"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="40" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="62" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3951"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
     <KeyFrameDouble frame="40" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -2648,6 +2906,16 @@
     <KeyFrameDouble frame="62" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3960"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="40" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="62" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3963"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
+    <KeyFrameDouble frame="40" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="62" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3963"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="40" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="62" value="1.4" interpolationType="hold"/>
@@ -2739,15 +3007,6 @@
   <KeyedObject objectId="62:101"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:105"><KeyedProperty propertyKey="16">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -2759,15 +3018,6 @@
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:201"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:205"><KeyedProperty propertyKey="16">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
@@ -2946,6 +3196,12 @@
   <KeyedObject objectId="62:3050"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3053"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3053"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3051"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -2962,6 +3218,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3060"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3063"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3063"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3061"><KeyedProperty propertyKey="327">
@@ -3012,6 +3274,12 @@
   <KeyedObject objectId="62:3150"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3153"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3153"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3151"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3028,6 +3296,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3160"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3163"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3163"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3161"><KeyedProperty propertyKey="327">
@@ -3078,6 +3352,12 @@
   <KeyedObject objectId="62:3250"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3253"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3253"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3251"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3094,6 +3374,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3260"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3263"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3263"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3261"><KeyedProperty propertyKey="327">
@@ -3144,6 +3430,12 @@
   <KeyedObject objectId="62:3350"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3353"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3353"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3351"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3160,6 +3452,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3360"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3363"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3363"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3361"><KeyedProperty propertyKey="327">
@@ -3210,6 +3508,12 @@
   <KeyedObject objectId="62:3450"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3453"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3453"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3451"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3226,6 +3530,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3460"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3463"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3463"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3461"><KeyedProperty propertyKey="327">
@@ -3276,6 +3586,12 @@
   <KeyedObject objectId="62:3550"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3553"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3553"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3551"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3292,6 +3608,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3560"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3563"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3563"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3561"><KeyedProperty propertyKey="327">
@@ -3342,6 +3664,12 @@
   <KeyedObject objectId="62:3650"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3653"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3653"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3651"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3358,6 +3686,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3660"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3663"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3663"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3661"><KeyedProperty propertyKey="327">
@@ -3408,6 +3742,12 @@
   <KeyedObject objectId="62:3750"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3753"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3753"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3751"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3424,6 +3764,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3760"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3763"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3763"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3761"><KeyedProperty propertyKey="327">
@@ -3474,6 +3820,12 @@
   <KeyedObject objectId="62:3850"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3853"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3853"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3851"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3490,6 +3842,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3860"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3863"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3863"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3861"><KeyedProperty propertyKey="327">
@@ -3540,6 +3898,12 @@
   <KeyedObject objectId="62:3950"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3953"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3953"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3951"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3556,6 +3920,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3960"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3963"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3963"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3961"><KeyedProperty propertyKey="327">
@@ -3622,16 +3992,6 @@
     <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="24" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:106"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
-    <KeyFrameDouble frame="16" value="0" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:105"><KeyedProperty propertyKey="16">
     <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
     <KeyFrameDouble frame="16" value="1.06" interpolationType="hold"/>
@@ -3647,16 +4007,6 @@
   <KeyedObject objectId="62:201"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="-24" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="62:206"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
-    <KeyFrameDouble frame="16" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:205"><KeyedProperty propertyKey="16">
     <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
@@ -3847,6 +4197,12 @@
   <KeyedObject objectId="62:3050"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3053"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3053"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3051"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3863,6 +4219,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3060"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3063"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3063"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3061"><KeyedProperty propertyKey="327">
@@ -3913,6 +4275,12 @@
   <KeyedObject objectId="62:3150"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3153"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3153"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3151"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3929,6 +4297,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3160"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3163"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3163"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3161"><KeyedProperty propertyKey="327">
@@ -3979,6 +4353,12 @@
   <KeyedObject objectId="62:3250"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3253"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3253"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3251"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -3995,6 +4375,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3260"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3263"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3263"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3261"><KeyedProperty propertyKey="327">
@@ -4045,6 +4431,12 @@
   <KeyedObject objectId="62:3350"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3353"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3353"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3351"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -4061,6 +4453,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3360"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3363"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3363"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3361"><KeyedProperty propertyKey="327">
@@ -4111,6 +4509,12 @@
   <KeyedObject objectId="62:3450"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3453"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3453"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3451"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -4127,6 +4531,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3460"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3463"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3463"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3461"><KeyedProperty propertyKey="327">
@@ -4177,6 +4587,12 @@
   <KeyedObject objectId="62:3550"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3553"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3553"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3551"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -4193,6 +4609,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3560"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3563"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3563"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3561"><KeyedProperty propertyKey="327">
@@ -4243,6 +4665,12 @@
   <KeyedObject objectId="62:3650"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3653"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3653"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3651"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -4259,6 +4687,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3660"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3663"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3663"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3661"><KeyedProperty propertyKey="327">
@@ -4309,6 +4743,12 @@
   <KeyedObject objectId="62:3750"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3753"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3753"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3751"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -4325,6 +4765,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3760"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3763"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3763"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3761"><KeyedProperty propertyKey="327">
@@ -4375,6 +4821,12 @@
   <KeyedObject objectId="62:3850"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3853"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3853"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3851"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -4391,6 +4843,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3860"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3863"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3863"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3861"><KeyedProperty propertyKey="327">
@@ -4441,6 +4899,12 @@
   <KeyedObject objectId="62:3950"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3953"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3953"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3951"><KeyedProperty propertyKey="327">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -4457,6 +4921,12 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3960"><KeyedProperty propertyKey="317">
+    <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3963"><KeyedProperty propertyKey="327">
+    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+  </KeyedProperty></KeyedObject>
+  <KeyedObject objectId="62:3963"><KeyedProperty propertyKey="317">
     <KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="62:3961"><KeyedProperty propertyKey="327">

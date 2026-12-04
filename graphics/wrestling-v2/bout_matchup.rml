@@ -48,7 +48,7 @@
     <TextModifierGroup name="Title Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Title Reveal" id="59:404" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
   </Text>
   <Shape name="Title Glaze" x="0" y="0">
-    <Rectangle width="440" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="440" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -65,17 +65,17 @@
   <ClippingShape name="Band Reveal Clip" sourceId="59:510"/>
   <Node name="Weight Panel" id="59:310" x="796" y="48">
   <Text name="Weight Class" x="8" y="86" originValue="baseline" wrapValue="noWrap" width="120" height="84" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="59:311" fontAssetId="59:900" fontSize="78" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:311" fontAssetId="59:900" fontSize="78" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Weight Class Value" styleId="59:311" text="157"><DataBindContext sourcePathIds="59:1000-59:1004" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Weight Class Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Weight Class Reveal" id="59:312" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
   </Text>
   <Text name="Pounds" x="8" y="116" originValue="baseline" wrapValue="noWrap" width="120" height="24" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">
-    <TextStylePaint id="59:313" fontAssetId="59:901" fontSize="20" letterSpacing="3"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:313" fontAssetId="59:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Pounds Value" styleId="59:313" text="POUNDS"></TextValueRun>
     <TextModifierGroup name="Pounds Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Pounds Reveal" id="59:314" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
   </Text>
   <Shape name="Weight Glaze" x="0" y="0">
-    <Rectangle width="136" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="136" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="136"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="136"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -88,8 +88,8 @@
   <Node name="Away Content" id="59:111" x="0" y="0">
   <!-- First name in Regular, last name in Bold, on one line. -->
   <Text name="Away Name" x="212" y="72" originX="0" originValue="baseline" wrapValue="noWrap" width="408" height="66" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="59:1000-59:1042" propertyKey="285"/>
-    <TextStylePaint id="59:120" fontAssetId="59:901" fontSize="58" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
-    <TextStylePaint id="59:121" fontAssetId="59:900" fontSize="58" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:120" fontAssetId="59:901" fontSize="58" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:121" fontAssetId="59:900" fontSize="58" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away First Name" styleId="59:120" text="COLE"><DataBindContext sourcePathIds="59:1000-59:1010" propertyKey="268"/></TextValueRun>
     <TextValueRun name="Away Name Gap" styleId="59:120" text=" "></TextValueRun>
     <TextValueRun name="Away Last Name" styleId="59:121" text="KESSLER"><DataBindContext sourcePathIds="59:1000-59:1011" propertyKey="268"/></TextValueRun>
@@ -97,8 +97,8 @@
   </Text>
   <!-- The record, then the detail (class year and school); the gap is empty when either is blank. -->
   <Text name="Away Record" x="212" y="116" originX="0" originValue="baseline" wrapValue="noWrap" width="408" height="38" sizingValue="fixed" overflowValue="fitFontSize"><DataBindContext sourcePathIds="59:1000-59:1042" propertyKey="285"/>
-    <TextStylePaint id="59:122" fontAssetId="59:900" fontSize="34" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextStylePaint id="59:123" fontAssetId="59:901" fontSize="28" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:122" fontAssetId="59:900" fontSize="34" letterSpacing="1"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:123" fontAssetId="59:900" fontSize="28" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Record Value" styleId="59:122" text="16-1"><DataBindContext sourcePathIds="59:1000-59:1013" propertyKey="268"/></TextValueRun>
     <TextValueRun name="Away Record Gap" styleId="59:123" text="   "><DataBindContext sourcePathIds="59:1000-59:1040" propertyKey="268"/></TextValueRun>
     <TextValueRun name="Away Detail Value" styleId="59:123" text="JUNIOR  ·  LEHIGH"><DataBindContext sourcePathIds="59:1000-59:1014" propertyKey="268"/></TextValueRun>
@@ -107,14 +107,14 @@
   <!-- The national rank at the seam end; the controller fades it out when the rank is blank. -->
   <Node name="Away Rank" id="59:140" x="0" y="0"><DataBindContext sourcePathIds="59:1000-59:1041" propertyKey="18"/>
   <Text name="Away Rank Number" x="618" y="88" originValue="baseline" wrapValue="noWrap" width="150" height="96" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="59:124" fontAssetId="59:901" fontSize="46" letterSpacing="0"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
-    <TextStylePaint id="59:125" fontAssetId="59:900" fontSize="88" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:124" fontAssetId="59:901" fontSize="46" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:125" fontAssetId="59:900" fontSize="88" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Rank Sign" styleId="59:124" text="#"></TextValueRun>
     <TextValueRun name="Away Rank Value" styleId="59:125" text="4"><DataBindContext sourcePathIds="59:1000-59:1012" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Away Rank Number Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Rank Number Reveal" id="59:132" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
   </Text>
   <Text name="Away Rank Label" x="618" y="118" originValue="baseline" wrapValue="noWrap" width="150" height="22" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="59:126" fontAssetId="59:901" fontSize="18" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:126" fontAssetId="59:900" fontSize="20" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Away Rank Label Value" styleId="59:126" text="NATIONAL RANK"></TextValueRun>
     <TextModifierGroup name="Away Rank Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Rank Label Reveal" id="59:133" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
   </Text>
@@ -122,7 +122,7 @@
   </Node>
   <!-- Grows upward from the panel's bottom edge. -->
   <Shape name="Away Marker" id="59:102" x="0" y="136">
-    <Rectangle x="0" y="-136" width="8" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="3" cornerRadiusBR="0"/>
+    <Rectangle x="0" y="-136" width="8" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFB69E70"><DataBindContext sourcePathIds="59:1000-59:1018" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <!-- The cut-out headshot covers its frame, aligned to the top; the tint crops it at the
@@ -149,17 +149,22 @@
     <ClippingShape name="Away Logo Bloom Clip" sourceId="59:112"/>
   </Shape>
   </Node>
+  <!-- The crest, as on the dual scorecard: the team's logo large and faint, cropped by the band. -->
+  <Node name="Away Crest" x="620" y="68">
+    <ClippingShape name="Away Crest Clip" sourceId="59:112"/>
+    <Image name="Away Crest Image" opacity="0.18" scaleX="0.7" scaleY="0.7" assetId="59:910"><DataBindContext sourcePathIds="59:1000-59:1016" propertyKey="206"/></Image>
+  </Node>
   <Shape name="Away Panel Glaze" x="0" y="0">
-    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="136"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="136"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Away Panel Tint" id="59:112" x="0" y="0" opacity="0.78">
-    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF6C2B2A"><DataBindContext sourcePathIds="59:1000-59:1017" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Panel Underlay" x="0" y="0">
-    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Away Panel Backing" x="0" y="0">
@@ -171,8 +176,8 @@
   <Node name="Home Content" id="59:211" x="0" y="0">
   <!-- First name in Regular, last name in Bold, on one line. -->
   <Text name="Home Name" x="580" y="72" originX="1" originValue="baseline" wrapValue="noWrap" width="408" height="66" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><DataBindContext sourcePathIds="59:1000-59:1132" propertyKey="285"/>
-    <TextStylePaint id="59:220" fontAssetId="59:901" fontSize="58" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
-    <TextStylePaint id="59:221" fontAssetId="59:900" fontSize="58" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:220" fontAssetId="59:901" fontSize="58" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:221" fontAssetId="59:900" fontSize="58" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home First Name" styleId="59:220" text="DEVIN"><DataBindContext sourcePathIds="59:1000-59:1100" propertyKey="268"/></TextValueRun>
     <TextValueRun name="Home Name Gap" styleId="59:220" text=" "></TextValueRun>
     <TextValueRun name="Home Last Name" styleId="59:221" text="BROOKS"><DataBindContext sourcePathIds="59:1000-59:1101" propertyKey="268"/></TextValueRun>
@@ -180,8 +185,8 @@
   </Text>
   <!-- The record, then the detail (class year and school); the gap is empty when either is blank. -->
   <Text name="Home Record" x="580" y="116" originX="1" originValue="baseline" wrapValue="noWrap" width="408" height="38" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><DataBindContext sourcePathIds="59:1000-59:1132" propertyKey="285"/>
-    <TextStylePaint id="59:222" fontAssetId="59:900" fontSize="34" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-    <TextStylePaint id="59:223" fontAssetId="59:901" fontSize="28" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:222" fontAssetId="59:900" fontSize="34" letterSpacing="1"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:223" fontAssetId="59:900" fontSize="28" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Detail Value" styleId="59:223" text="DREXEL  ·  SOPHOMORE"><DataBindContext sourcePathIds="59:1000-59:1104" propertyKey="268"/></TextValueRun>
     <TextValueRun name="Home Record Gap" styleId="59:223" text="   "><DataBindContext sourcePathIds="59:1000-59:1130" propertyKey="268"/></TextValueRun>
     <TextValueRun name="Home Record Value" styleId="59:222" text="13-2"><DataBindContext sourcePathIds="59:1000-59:1103" propertyKey="268"/></TextValueRun>
@@ -190,14 +195,14 @@
   <!-- The national rank at the seam end; the controller fades it out when the rank is blank. -->
   <Node name="Home Rank" id="59:240" x="0" y="0"><DataBindContext sourcePathIds="59:1000-59:1131" propertyKey="18"/>
   <Text name="Home Rank Number" x="24" y="88" originValue="baseline" wrapValue="noWrap" width="150" height="96" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="59:224" fontAssetId="59:901" fontSize="46" letterSpacing="0"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
-    <TextStylePaint id="59:225" fontAssetId="59:900" fontSize="88" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:224" fontAssetId="59:901" fontSize="46" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:225" fontAssetId="59:900" fontSize="88" letterSpacing="0"><Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Rank Sign" styleId="59:224" text="#"></TextValueRun>
     <TextValueRun name="Home Rank Value" styleId="59:225" text="11"><DataBindContext sourcePathIds="59:1000-59:1102" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Home Rank Number Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Rank Number Reveal" id="59:232" unitsValue="1" modifyFrom="-1" modifyTo="0" falloffFrom="-1" falloffTo="-0.4"/></TextModifierGroup>
   </Text>
   <Text name="Home Rank Label" x="24" y="118" originValue="baseline" wrapValue="noWrap" width="150" height="22" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="59:226" fontAssetId="59:901" fontSize="18" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="59:226" fontAssetId="59:900" fontSize="20" letterSpacing="0.5"><Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Home Rank Label Value" styleId="59:226" text="NATIONAL RANK"></TextValueRun>
     <TextModifierGroup name="Home Rank Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Rank Label Reveal" id="59:233" unitsValue="1" modifyFrom="-1" modifyTo="0" falloffFrom="-1" falloffTo="-0.4"/></TextModifierGroup>
   </Text>
@@ -205,7 +210,7 @@
   </Node>
   <!-- Grows upward from the panel's bottom edge. -->
   <Shape name="Home Marker" id="59:202" x="784" y="136">
-    <Rectangle x="0" y="-136" width="8" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="3"/>
+    <Rectangle x="0" y="-136" width="8" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="59:1000-59:1108" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <!-- The cut-out headshot covers its frame, aligned to the top; the tint crops it at the
@@ -232,17 +237,22 @@
     <ClippingShape name="Home Logo Bloom Clip" sourceId="59:212"/>
   </Shape>
   </Node>
+  <!-- The crest, as on the dual scorecard: the team's logo large and faint, cropped by the band. -->
+  <Node name="Home Crest" x="172" y="68">
+    <ClippingShape name="Home Crest Clip" sourceId="59:212"/>
+    <Image name="Home Crest Image" opacity="0.18" scaleX="0.7" scaleY="0.7" assetId="59:911"><DataBindContext sourcePathIds="59:1000-59:1106" propertyKey="206"/></Image>
+  </Node>
   <Shape name="Home Panel Glaze" x="0" y="0">
-    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="136"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="136"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Panel Tint" id="59:212" x="0" y="0" opacity="0.78">
-    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="59:1000-59:1107" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Home Panel Underlay" x="0" y="0">
-    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="792" height="136" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Home Panel Backing" x="-2" y="0">
@@ -262,7 +272,7 @@
     <LayoutComponentStyle name="Dual Score Style" id="59:459" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="8" gapHorizontalUnitsValue="points"/>
     <Text name="Dual Score Label" wrapValue="noWrap">
       <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-      <TextStylePaint id="59:453" fontAssetId="59:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="59:453" fontAssetId="59:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="Dual Score Label Value" styleId="59:453" text="DUAL SCORE"></TextValueRun>
       <TextModifierGroup name="Dual Score Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Dual Score Label Reveal" id="59:454" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
     </Text>
@@ -278,9 +288,9 @@
     </LayoutComponent>
     <Text name="Away Dual Score" wrapValue="noWrap">
       <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-      <TextStylePaint id="59:462" fontAssetId="59:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="59:462" fontAssetId="59:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextStylePaint id="59:463" fontAssetId="59:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-      <TextValueRun name="Away Acronym Value" styleId="59:462" text="LEH"><DataBindContext sourcePathIds="59:1000-59:1019" propertyKey="268"/></TextValueRun>
+      <TextValueRun name="Away School Value" styleId="59:462" text="LEHIGH"><DataBindContext sourcePathIds="59:1000-59:1019" propertyKey="268"/></TextValueRun>
       <TextValueRun name="Away Dual Gap" styleId="59:462" text=" "></TextValueRun>
       <TextValueRun name="Away Dual Score Value" styleId="59:463" text="10"><DataBindContext sourcePathIds="59:1000-59:1020" propertyKey="268"/></TextValueRun>
       <TextModifierGroup name="Away Dual Score Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Dual Score Reveal" id="59:464" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
@@ -297,9 +307,9 @@
     </LayoutComponent>
     <Text name="Home Dual Score" wrapValue="noWrap">
       <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-      <TextStylePaint id="59:472" fontAssetId="59:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="59:472" fontAssetId="59:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextStylePaint id="59:473" fontAssetId="59:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-      <TextValueRun name="Home Acronym Value" styleId="59:472" text="DREX"><DataBindContext sourcePathIds="59:1000-59:1109" propertyKey="268"/></TextValueRun>
+      <TextValueRun name="Home School Value" styleId="59:472" text="DREXEL"><DataBindContext sourcePathIds="59:1000-59:1109" propertyKey="268"/></TextValueRun>
       <TextValueRun name="Home Dual Gap" styleId="59:472" text=" "></TextValueRun>
       <TextValueRun name="Home Dual Score Value" styleId="59:473" text="3"><DataBindContext sourcePathIds="59:1000-59:1110" propertyKey="268"/></TextValueRun>
       <TextModifierGroup name="Home Dual Score Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Dual Score Reveal" id="59:474" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>
@@ -316,7 +326,7 @@
   <Image name="Sponsor Logo" id="59:457" x="1600" y="26" scaleX="0.13" scaleY="0.13" assetId="59:912"><DataBindContext sourcePathIds="59:1000-59:1050" propertyKey="206"/></Image>
   </Node>
   <Shape name="Strip Glaze" x="0" y="0">
-    <Rectangle width="1728" height="52" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="12"/>
+    <Rectangle width="1728" height="52" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="52"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="52"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -332,7 +342,7 @@
 <Shape name="Title Rise Mask" id="59:512" x="620" y="-24"><Rectangle width="488" height="72" originX="0" originY="0"/></Shape>
 <Shape name="Strip Slide Mask" id="59:513" x="-60" y="186"><Rectangle width="1848" height="114" originX="0" originY="0"/></Shape>
 <Shape name="Block Silhouette" id="59:610"><Rectangle x="0" y="48" width="1728" height="192" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="12" cornerRadiusBR="12"/></Shape>
-<Shape name="Title Silhouette" id="59:611"><Rectangle x="644" y="0" width="440" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/></Shape>
+<Shape name="Title Silhouette" id="59:611"><Rectangle x="644" y="0" width="440" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/></Shape>
 </Node>
 
 <!-- Intro: seam ignition at the weight cell, glass wiping outward, rising type, the
@@ -1197,7 +1207,7 @@
 <ViewModelPropertyString name="awayRank" id="59:1012" componentProps="1"/>
 <ViewModelPropertyString name="awayRecord" id="59:1013" componentProps="1"/>
 <ViewModelPropertyString name="awayDetail" id="59:1014" componentProps="1"/>
-<ViewModelPropertyString name="awayAcronym" id="59:1019" componentProps="1"/>
+<ViewModelPropertyString name="awaySchool" id="59:1019" componentProps="1"/>
 <ViewModelPropertyString name="awayDualScore" id="59:1020" componentProps="1"/>
 <ViewModelPropertyAssetImage name="awayHeadshot" id="59:1015" componentProps="1"/>
 <ViewModelPropertyAssetImage name="awayLogo" id="59:1016" componentProps="1"/>
@@ -1208,7 +1218,7 @@
 <ViewModelPropertyString name="homeRank" id="59:1102" componentProps="1"/>
 <ViewModelPropertyString name="homeRecord" id="59:1103" componentProps="1"/>
 <ViewModelPropertyString name="homeDetail" id="59:1104" componentProps="1"/>
-<ViewModelPropertyString name="homeAcronym" id="59:1109" componentProps="1"/>
+<ViewModelPropertyString name="homeSchool" id="59:1109" componentProps="1"/>
 <ViewModelPropertyString name="homeDualScore" id="59:1110" componentProps="1"/>
 <ViewModelPropertyAssetImage name="homeHeadshot" id="59:1105" componentProps="1"/>
 <ViewModelPropertyAssetImage name="homeLogo" id="59:1106" componentProps="1"/>
@@ -1236,7 +1246,7 @@
 <ViewModelInstanceString viewModelPropertyId="59:1012" propertyValue="4"/>
 <ViewModelInstanceString viewModelPropertyId="59:1013" propertyValue="16-1"/>
 <ViewModelInstanceString viewModelPropertyId="59:1014" propertyValue="JUNIOR  ·  LEHIGH"/>
-<ViewModelInstanceString viewModelPropertyId="59:1019" propertyValue="LEH"/>
+<ViewModelInstanceString viewModelPropertyId="59:1019" propertyValue="LEHIGH"/>
 <ViewModelInstanceString viewModelPropertyId="59:1020" propertyValue="10"/>
 <ViewModelInstanceAssetImage viewModelPropertyId="59:1015" propertyValue="59:913"/>
 <ViewModelInstanceAssetImage viewModelPropertyId="59:1016" propertyValue="59:910"/>
@@ -1247,7 +1257,7 @@
 <ViewModelInstanceString viewModelPropertyId="59:1102" propertyValue="11"/>
 <ViewModelInstanceString viewModelPropertyId="59:1103" propertyValue="13-2"/>
 <ViewModelInstanceString viewModelPropertyId="59:1104" propertyValue="DREXEL  ·  SOPHOMORE"/>
-<ViewModelInstanceString viewModelPropertyId="59:1109" propertyValue="DREX"/>
+<ViewModelInstanceString viewModelPropertyId="59:1109" propertyValue="DREXEL"/>
 <ViewModelInstanceString viewModelPropertyId="59:1110" propertyValue="3"/>
 <ViewModelInstanceAssetImage viewModelPropertyId="59:1105" propertyValue="59:913"/>
 <ViewModelInstanceAssetImage viewModelPropertyId="59:1106" propertyValue="59:911"/>

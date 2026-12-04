@@ -1,15 +1,12 @@
--- Turns a wrestler's rank (`9`, or `#9`) into the run printed before the surname,
--- `#9` and its gap, or nothing when the wrestler is unranked, so an unranked name
--- starts where a ranked one would have its rank.
-
-local GAP = '  '
+-- Turns a wrestler's rank (`9`, or `#9`) into `#9` for the rank column beside the
+-- surname, or nothing when the wrestler is unranked.
 
 type Rank = {}
 
 local function convert(self: Rank, input: DataValueString): DataValueString
     local output: DataValueString = DataValue.string()
     local rank = string.match(input.value, '^%s*#?%s*(.-)%s*$') or ''
-    output.value = if rank == '' then '' else '#' .. rank .. GAP
+    output.value = if rank == '' then '' else '#' .. rank
     return output
 end
 

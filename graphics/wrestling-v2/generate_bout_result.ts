@@ -8,7 +8,7 @@
  * Basketball's team lower third (`graphics/basketball-v2/generate_team_lower_third.ts`) for
  * the end of a bout, in the winner's colours: the same block, logo panel and intro/outro.
  *
- *   Logo panel    the winner's marker and logo over a soft bloom.
+ *   Logo panel    the winner's marker and logo.
  *   Name panel    the winner's first and last name; the result (`DEC 8-5`) at the right.
  *   Points cell   the team points the result earns (`+3`), dark glass.
  *   Strip         `DEF.`, the loser's rank, name and school; at the right the dual score after
@@ -56,7 +56,8 @@ const POINTS_X = COLUMN_X + NAME_WIDTH + GAP;
 const STRIP_Y = NAME_HEIGHT + GAP;
 const SEAM = LOGO_SIZE + HALF_GAP;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+// Square where the panels meet, so the block reads as one piece (as on the dual scorecard and the matchup).
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const TEXT_INSET = 24;
@@ -106,7 +107,6 @@ const LOGO_PANEL = id(100);
 const MARKER = id(101);
 const LOGO_TINT = id(130);
 const LOGO_GROUP = id(140);
-const LOGO_BLOOM = id(154);
 const NAME_PANEL = id(200);
 const NAME_CONTENT = id(210);
 const NAME_TINT = id(230);
@@ -184,8 +184,15 @@ const backing = (name: string, x: number, width: number, height: number, radii: 
 const rise = (name: string, rangeId: string) =>
   `<TextModifierGroup name="${name} Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="${name} Reveal" id="${rangeId}" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup>`;
 
-const paint = (styleId: string, font: string, size: number, spacing: number, color: string) =>
-  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}"><Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
+// The matchup's light shadow under text on team colour, so it holds over the crest.
+const TEXT_SHADOW_SOFT = '<Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill>';
+const paint = (styleId: string, font: string, size: number, spacing: number, color: string, shadow = false) =>
+  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}">${shadow ? TEXT_SHADOW_SOFT : ''}<Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
+
+// The winner's crest in the name panel, as on the matchup: large, faint and cropped, behind the result.
+const CREST_X = 470;
+const CREST_SCALE = 0.5;
+const CREST_OPACITY = 0.18;
 
 const run = (name: string, styleId: string, value: string, property?: number) =>
   `<TextValueRun name="${name}" styleId="${styleId}" text="${value}">${property === undefined ? '' : bound(property, TEXT)}</TextValueRun>`;
@@ -210,11 +217,6 @@ const logoPanel = `<Node name="Logo Panel" id="${LOGO_PANEL}" x="0" y="0">
   <Node name="Logo Group" id="${LOGO_GROUP}" x="70" y="${LOGO_SIZE / 2}">
     <Image name="Team Logo" x="0" y="0" scaleX="0.115" scaleY="0.115" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}</Image>
   </Node>
-  <Shape name="Logo Bloom" id="${LOGO_BLOOM}" x="70" y="${LOGO_SIZE / 2}">
-    <Ellipse width="176" height="176"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="88" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="Logo Bloom Clip" sourceId="${LOGO_TINT}"/>
-  </Shape>
   ${teamTint('Logo Tint', LOGO_TINT, LOGO_SIZE, LOGO_SIZE, LOGO_RADII)}
   ${underlay('Logo Underlay', LOGO_SIZE, LOGO_SIZE, LOGO_RADII)}
   ${backing('Logo Backing', 0, LOGO_SIZE + HALF_GAP, LOGO_SIZE, [OUTER_RADIUS, 0, OUTER_RADIUS, 0])}
@@ -228,21 +230,25 @@ const namePanel = `<Node name="Name Panel" id="${NAME_PANEL}" x="${COLUMN_X}" y=
   <ClippingShape name="Name Reveal Clip" sourceId="${NAME_MASK}"/>
   <Node name="Name Content" id="${NAME_CONTENT}">
   <Text name="Winner Name" x="${TEXT_INSET}" y="60" originValue="baseline" wrapValue="noWrap" width="${NAME_TEXT_WIDTH}" height="60" sizingValue="fixed" overflowValue="fitFontSize">
-    ${paint(id(220), FONT_REGULAR, 54, 0.5, 'D9FFFFFF')}
-    ${paint(id(221), FONT_BOLD, 54, 0.5, 'FFFFFFFF')}
+    ${paint(id(220), FONT_REGULAR, 54, 0.5, 'D9FFFFFF', true)}
+    ${paint(id(221), FONT_BOLD, 54, 0.5, 'FFFFFFFF', true)}
     ${run('First Name Value', id(220), WINNER.firstName, P.firstName)}
     ${run('Name Gap', id(220), ' ')}
     ${run('Last Name Value', id(221), WINNER.lastName, P.lastName)}
     ${rise('Name', NAME_REVEAL)}
   </Text>
   <Text name="Result" x="${RESULT_X}" y="58" originValue="baseline" wrapValue="noWrap" width="${RESULT_WIDTH}" height="52" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    ${paint(id(222), FONT_BOLD, 46, 1, 'FFFFFFFF')}
-    ${paint(id(223), FONT_REGULAR, 46, 1, 'E6FFFFFF')}
+    ${paint(id(222), FONT_BOLD, 46, 1, 'FFFFFFFF', true)}
+    ${paint(id(223), FONT_REGULAR, 46, 1, 'E6FFFFFF', true)}
     ${run('Result Type Value', id(222), WINNER.resultType, P.resultType)}
     ${run('Result Gap', id(223), RESULT_GAP, P.resultGap)}
     ${run('Result Detail Value', id(223), WINNER.resultDetail, P.resultDetail)}
     ${rise('Result', RESULT_REVEAL)}
   </Text>
+  </Node>
+  <Node name="Crest" x="${CREST_X}" y="${NAME_HEIGHT / 2}">
+    <ClippingShape name="Crest Clip" sourceId="${NAME_TINT}"/>
+    <Image name="Crest Image" opacity="${CREST_OPACITY}" scaleX="${CREST_SCALE}" scaleY="${CREST_SCALE}" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}</Image>
   </Node>
   ${glaze('Name', NAME_WIDTH, NAME_HEIGHT, NAME_RADII)}
   ${teamTint('Name Tint', NAME_TINT, NAME_WIDTH, NAME_HEIGHT, NAME_RADII)}
@@ -281,7 +287,7 @@ const dualTeam = (label: 'Away' | 'Home', team: (typeof DUAL)['away'], base: num
     </LayoutComponent>
     <Text name="${label} Dual Score" wrapValue="noWrap">
       <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-      ${paint(id(base + 2), FONT_REGULAR, 22, 1, 'D9FFFFFF')}
+      ${paint(id(base + 2), FONT_BOLD, 22, 0.5, '99FFFFFF')}
       ${paint(id(base + 3), FONT_BOLD, 28, 0.5, 'FFFFFFFF')}
       ${run(`${label} Acronym Value`, id(base + 2), team.acronym, acronym)}
       ${run(`${label} Dual Gap`, id(base + 2), ' ')}
@@ -302,7 +308,7 @@ const strip = `<Node name="Strip" id="${STRIP}" x="${COLUMN_X}" y="${STRIP_Y}">
   <Node name="Strip Sliding Content" id="${STRIP_SLIDE}">
   <!-- DEF., then the loser's rank and name, then the school; the gaps follow the values. -->
   <Text name="Loser" x="${TEXT_INSET}" y="32" originValue="baseline" wrapValue="noWrap" width="${LOSER_WIDTH}" height="34" sizingValue="fixed" overflowValue="fitFontSize">
-    ${paint(id(320), FONT_REGULAR, 22, 2, 'A6FFFFFF')}
+    ${paint(id(320), FONT_BOLD, 22, 0.5, '99FFFFFF')}
     ${paint(id(321), FONT_BOLD, 28, 0.5, 'FFFFFFFF')}
     ${run('Defeated Label', id(320), 'DEF.   ')}
     ${run('Loser Rank Value', id(321), LOSER_RANK_TEXT, P.loserRankText)}
@@ -379,9 +385,6 @@ const intro: Track[] = [
   move(LOGO_GROUP, SCALE_X, 1.12, 1, 8, 48, EASE_OUT),
   move(LOGO_GROUP, SCALE_Y, 1.12, 1, 8, 48, EASE_OUT),
   move(LOGO_GROUP, OPACITY, 0, 1, 8, 30, EASE_OUT),
-  move(LOGO_BLOOM, SCALE_X, 0.7, 1, 10, 50, EASE_OUT),
-  move(LOGO_BLOOM, SCALE_Y, 0.7, 1, 10, 50, EASE_OUT),
-  move(LOGO_BLOOM, OPACITY, 0, 1, 10, 44, EASE_OUT),
   move(NAME_CONTENT, X, -CONTENT_DRIFT, 0, 8, 44, EASE_OUT),
   move(POINTS_CONTENT, X, -CONTENT_DRIFT, 0, 20, 50, EASE_OUT),
   move(STRIP_SLIDE, Y, -STRIP_HEIGHT, 0, 22, 46, EASE_OUT),
@@ -404,7 +407,6 @@ const settled: Track[] = [
   ...EDGE_LIGHTS.flatMap((light) => [hold(light, SCALE_Y, 1), hold(light, OPACITY, 0)]),
   hold(MARKER, SCALE_Y, 1),
   hold(LOGO_GROUP, SCALE_X, 1), hold(LOGO_GROUP, SCALE_Y, 1), hold(LOGO_GROUP, OPACITY, 1),
-  hold(LOGO_BLOOM, SCALE_X, 1), hold(LOGO_BLOOM, SCALE_Y, 1), hold(LOGO_BLOOM, OPACITY, 1),
   hold(NAME_CONTENT, X, 0),
   hold(POINTS_CONTENT, X, 0),
   hold(STRIP_SLIDE, Y, 0),
@@ -422,8 +424,6 @@ const outro: Track[] = [
   closing(LOGO_GROUP, SCALE_X, 1, 1.06, 0, OUTRO_FRAMES),
   closing(LOGO_GROUP, SCALE_Y, 1, 1.06, 0, OUTRO_FRAMES),
   closing(LOGO_GROUP, OPACITY, 1, 0, 0, 20),
-  hold(LOGO_BLOOM, SCALE_X, 1), hold(LOGO_BLOOM, SCALE_Y, 1),
-  closing(LOGO_BLOOM, OPACITY, 1, 0, 0, 20),
   closing(NAME_CONTENT, X, 0, -18, 0, OUTRO_FRAMES),
   closing(POINTS_CONTENT, X, 0, -18, 0, OUTRO_FRAMES),
   closing(STRIP_SLIDE, Y, 0, -STRIP_HEIGHT, 0, 18),

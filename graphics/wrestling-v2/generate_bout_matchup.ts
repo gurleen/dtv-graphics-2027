@@ -16,7 +16,7 @@
  *           record and detail, and a large national rank at the seam end. The weight class
  *           over POUNDS takes the centre cell.
  *   Tab     a title above the weight cell (`UP NEXT`); a blank title hides it.
- *   Strip   DUAL SCORE with each team's colour chip, acronym and score, then PRESENTED BY
+ *   Strip   DUAL SCORE with each team's colour chip, school and score, then PRESENTED BY
  *           and the sponsor logo.
  *
  * The state machine has one layer, Display (Hidden -> Intro -> Hold -> Outro, gated on
@@ -33,12 +33,12 @@ const ARTBOARD_Y = 37400;
 // Test data: #4 Kessler (LEH) v #11 Brooks (DREX) at 157, the dual at 10-3 (see the package spec).
 const AWAY = {
   firstName: 'COLE', lastName: 'KESSLER', rank: '4', record: '16-1', detail: 'JUNIOR  ·  LEHIGH',
-  acronym: 'LEH', dualScore: '10',
+  school: 'LEHIGH', dualScore: '10',
   logoFile: 'assets/images/scorebug/lehigh.png', logoName: 'Lehigh', primary: 'FF6C2B2A', secondary: 'FFB69E70',
 };
 const HOME = {
   firstName: 'DEVIN', lastName: 'BROOKS', rank: '11', record: '13-2', detail: 'DREXEL  ·  SOPHOMORE',
-  acronym: 'DREX', dualScore: '3',
+  school: 'DREXEL', dualScore: '3',
   logoFile: 'assets/images/scorebug/drexel.png', logoName: 'Drexel', primary: 'FF07294D', secondary: 'FFFFC600',
 };
 const TITLE = 'UP NEXT';
@@ -69,7 +69,8 @@ const PANEL_WIDTH = VERSUS_X - GAP;
 const HOME_PANEL_X = VERSUS_X + VERSUS_WIDTH + GAP;
 const TAB_X = SEAM - TAB_WIDTH / 2;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+// Square where the panels meet, so the band reads as one block cut in three (as on the dual scorecard).
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const TEXT_INSET = 24;
@@ -79,6 +80,10 @@ const TEXT_INSET = 24;
 // distance of the logo's centre from the panel's outer edge; the text starts TEXT_START
 // from that edge, clear of the widest mark.
 const LOGO_SCALE = 0.44;
+// The crest sits toward the seam, behind the rank, and fills the inner end when a wrestler is unranked.
+const CREST_FROM_SEAM = 172;
+const CREST_SCALE = 0.7;
+const CREST_OPACITY = 0.18;
 const LOGO_CENTRE = 62;
 const LOGO_DRIFT = 24;
 // The cut-out headshot stands in a frame at the outer end, from just under the band's top
@@ -192,7 +197,7 @@ const P = {
 } as const;
 const SIDE_PROPERTIES = {
   firstName: 0, lastName: 1, rank: 2, record: 3, detail: 4, headshot: 5, logo: 6,
-  primaryColor: 7, secondaryColor: 8, acronym: 9, dualScore: 10,
+  primaryColor: 7, secondaryColor: 8, school: 9, dualScore: 10,
 } as const;
 const SIDE_INTERNAL = { recordGap: 30, rankOpacity: 31, nameWidth: 32, headshotOpacity: 33, logoOpacity: 34 } as const;
 const AWAY_PROPERTIES = 1010;
@@ -253,8 +258,13 @@ const RANGE_AT_REST: Record<Direction, string> = {
 const rise = (name: string, rangeId: string, direction: Direction) =>
   `<TextModifierGroup name="${name} Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="${name} Reveal" id="${rangeId}" unitsValue="1" ${RANGE_AT_REST[direction]}/></TextModifierGroup>`;
 
-const paint = (styleId: string, font: string, size: number, spacing: number, color: string) =>
-  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}"><Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
+// The big numbers' drop shadow, as on the dual scorecard: a feathered copy under the crisp fill.
+const TEXT_SHADOW = '<Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill>';
+// A lighter one under the rest of the text on team colour, so it holds over the crest and a bright tint.
+const TEXT_SHADOW_SOFT = '<Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill>';
+const SHADOWS = { none: '', strong: TEXT_SHADOW, soft: TEXT_SHADOW_SOFT } as const;
+const paint = (styleId: string, font: string, size: number, spacing: number, color: string, shadow: boolean | keyof typeof SHADOWS = false) =>
+  `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}">${SHADOWS[shadow === true ? 'strong' : shadow === false ? 'none' : shadow]}<Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
 
 const run = (name: string, styleId: string, value: string, property?: number) =>
   `<TextValueRun name="${name}" styleId="${styleId}" text="${value}">${property === undefined ? '' : bound(property, TEXT)}</TextValueRun>`;
@@ -354,8 +364,8 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
   ${columnBox(s, {
     name: `${s.label} Name`, y: NAME_BASELINE, height: 66,
     body: [
-      paint(s.ids.firstNameStyle, FONT_REGULAR, 58, 0.5, 'D9FFFFFF'),
-      paint(s.ids.lastNameStyle, FONT_BOLD, 58, 0.5, 'FFFFFFFF'),
+      paint(s.ids.firstNameStyle, FONT_REGULAR, 58, 0.5, 'D9FFFFFF', 'soft'),
+      paint(s.ids.lastNameStyle, FONT_BOLD, 58, 0.5, 'FFFFFFFF', 'soft'),
       run(`${s.label} First Name`, s.ids.firstNameStyle, s.team.firstName, s.p.firstName),
       run(`${s.label} Name Gap`, s.ids.firstNameStyle, ' '),
       run(`${s.label} Last Name`, s.ids.lastNameStyle, s.team.lastName, s.p.lastName),
@@ -366,8 +376,8 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
   ${columnBox(s, {
     name: `${s.label} Record`, y: RECORD_BASELINE, height: 38,
     body: [
-      paint(s.ids.recordStyle, FONT_BOLD, 34, 1, 'FFFFFFFF'),
-      paint(s.ids.detailStyle, FONT_REGULAR, 28, 2, 'B3FFFFFF'),
+      paint(s.ids.recordStyle, FONT_BOLD, 34, 1, 'FFFFFFFF', 'soft'),
+      paint(s.ids.detailStyle, FONT_BOLD, 28, 0.5, '99FFFFFF', 'soft'),
       ...recordRuns(s),
       rise(`${s.label} Record`, s.ids.recordReveal, s.direction),
     ].join('\n    '),
@@ -377,8 +387,8 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
   ${textBox({
     name: `${s.label} Rank Number`, x: s.rankX, y: RANK_BASELINE, width: RANK_WIDTH, height: 96, align: s.rankAlign,
     body: [
-      paint(s.ids.rankSignStyle, FONT_REGULAR, 46, 0, '99FFFFFF'),
-      paint(s.ids.rankStyle, FONT_BOLD, 88, 0, 'FFFFFFFF'),
+      paint(s.ids.rankSignStyle, FONT_REGULAR, 46, 0, '99FFFFFF', true),
+      paint(s.ids.rankStyle, FONT_BOLD, 88, 0, 'FFFFFFFF', true),
       run(`${s.label} Rank Sign`, s.ids.rankSignStyle, '#'),
       run(`${s.label} Rank Value`, s.ids.rankStyle, s.team.rank, s.p.rank),
       rise(`${s.label} Rank Number`, s.ids.rankReveal, s.seamward),
@@ -387,7 +397,7 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
   ${textBox({
     name: `${s.label} Rank Label`, x: s.rankX, y: RANK_LABEL_BASELINE, width: RANK_WIDTH, height: 22, align: s.rankAlign,
     body: [
-      paint(s.ids.rankLabelStyle, FONT_REGULAR, 18, 2, 'A6FFFFFF'),
+      paint(s.ids.rankLabelStyle, FONT_BOLD, 20, 0.5, '99FFFFFF', 'soft'),
       run(`${s.label} Rank Label Value`, s.ids.rankLabelStyle, 'NATIONAL RANK'),
       rise(`${s.label} Rank Label`, s.ids.rankLabelReveal, s.seamward),
     ].join('\n    '),
@@ -423,6 +433,11 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
     <ClippingShape name="${s.label} Logo Bloom Clip" sourceId="${s.ids.panelTint}"/>
   </Shape>
   </Node>
+  <!-- The crest, as on the dual scorecard: the team's logo large and faint, cropped by the band. -->
+  <Node name="${s.label} Crest" x="${s.outward === -1 ? PANEL_WIDTH - CREST_FROM_SEAM : CREST_FROM_SEAM}" y="${BAND_HEIGHT / 2}">
+    <ClippingShape name="${s.label} Crest Clip" sourceId="${s.ids.panelTint}"/>
+    <Image name="${s.label} Crest Image" opacity="${CREST_OPACITY}" scaleX="${CREST_SCALE}" scaleY="${CREST_SCALE}" assetId="${s.logoAsset}">${bound(s.p.logo, IMAGE)}</Image>
+  </Node>
   ${glaze(`${s.label} Panel`, PANEL_WIDTH, BAND_HEIGHT, s.panelRadii)}
   ${tint(`${s.label} Panel Tint`, s.ids.panelTint, PANEL_WIDTH, BAND_HEIGHT, s.panelRadii, s.team.primary, s.p.primaryColor)}
   ${underlay(`${s.label} Panel Underlay`, PANEL_WIDTH, BAND_HEIGHT, s.panelRadii)}
@@ -434,7 +449,7 @@ const weight = `<Node name="Weight Panel" id="${WEIGHT}" x="${VERSUS_X}" y="${BA
   ${textBox({
     name: 'Weight Class', x: 8, y: 86, width: VERSUS_WIDTH - 16, height: 84, align: 'center',
     body: [
-      paint(WEIGHT_STYLE, FONT_BOLD, 78, 0.5, 'FFFFFFFF'),
+      paint(WEIGHT_STYLE, FONT_BOLD, 78, 0.5, 'FFFFFFFF', true),
       run('Weight Class Value', WEIGHT_STYLE, WEIGHT_CLASS, P.weightClass),
       rise('Weight Class', WEIGHT_REVEAL, 'forward'),
     ].join('\n    '),
@@ -442,7 +457,7 @@ const weight = `<Node name="Weight Panel" id="${WEIGHT}" x="${VERSUS_X}" y="${BA
   ${textBox({
     name: 'Pounds', x: 8, y: 116, width: VERSUS_WIDTH - 16, height: 24, align: 'center',
     body: [
-      paint(POUNDS_STYLE, FONT_REGULAR, 20, 3, 'B3FFFFFF'),
+      paint(POUNDS_STYLE, FONT_BOLD, 22, 0.5, '99FFFFFF'),
       run('Pounds Value', POUNDS_STYLE, 'POUNDS'),
       rise('Pounds', POUNDS_REVEAL, 'forward'),
     ].join('\n    '),
@@ -487,8 +502,8 @@ const title = `<Node name="Title" id="${TAB}" x="0" y="0">
 
 // --- strip ----------------------------------------------------------------------------
 
-// DUAL SCORE, then each team's colour chip, acronym and score: a row of boxes, so each
-// chip sits against its acronym whatever the acronym's width.
+// DUAL SCORE, then each team's colour chip, school and score: a row of boxes, so each
+// chip sits against its school whatever the name's width.
 const CHIP_WIDTH = 8;
 const CHIP_HEIGHT = 24;
 const DUAL_ROW_WIDTH = 700;
@@ -506,9 +521,9 @@ const dualTeam = (s: Side, index: number) => `
     </LayoutComponent>
     <Text name="${s.label} Dual Score" wrapValue="noWrap">
       <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-      ${paint(id(462 + index * 10), FONT_REGULAR, 24, 1, 'D9FFFFFF')}
+      ${paint(id(462 + index * 10), FONT_BOLD, 24, 0.5, '99FFFFFF')}
       ${paint(id(463 + index * 10), FONT_BOLD, 30, 0.5, 'FFFFFFFF')}
-      ${run(`${s.label} Acronym Value`, id(462 + index * 10), s.team.acronym, s.p.acronym)}
+      ${run(`${s.label} School Value`, id(462 + index * 10), s.team.school, s.p.school)}
       ${run(`${s.label} Dual Gap`, id(462 + index * 10), ' ')}
       ${run(`${s.label} Dual Score Value`, id(463 + index * 10), s.team.dualScore, s.p.dualScore)}
       ${rise(`${s.label} Dual Score`, id(464 + index * 10), 'forward')}
@@ -519,7 +534,7 @@ const dualRow = `<Node name="Dual Score Anchor" x="${TEXT_INSET}" y="0">
     <LayoutComponentStyle name="Dual Score Style" id="${id(459)}" ${PINNED} flexDirectionValue="row" layoutAlignmentType="centerLeft" gapHorizontal="8" gapHorizontalUnitsValue="points"/>
     <Text name="Dual Score Label" wrapValue="noWrap">
       <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug"/>
-      ${paint(DUAL_LABEL_STYLE, FONT_REGULAR, 22, 2, 'A6FFFFFF')}
+      ${paint(DUAL_LABEL_STYLE, FONT_BOLD, 22, 0.5, '99FFFFFF')}
       ${run('Dual Score Label Value', DUAL_LABEL_STYLE, 'DUAL SCORE')}
       ${rise('Dual Score Label', DUAL_REVEAL, 'forward')}
     </Text>${SIDES.map(dualTeam).join('')}
@@ -748,7 +763,7 @@ const numberValue = (local: number, value: number) => `<ViewModelInstanceNumber 
 const imageValue = (local: number, asset: string) => `<ViewModelInstanceAssetImage viewModelPropertyId="${id(local)}" propertyValue="${asset}"/>`;
 const colorValue = (local: number, value: string) => `<ViewModelInstanceColor viewModelPropertyId="${id(local)}" propertyValue="${value}"/>`;
 
-const SIDE_TEXT = ['firstName', 'lastName', 'rank', 'record', 'detail', 'acronym', 'dualScore'] as const;
+const SIDE_TEXT = ['firstName', 'lastName', 'rank', 'record', 'detail', 'school', 'dualScore'] as const;
 const capitalised = (name: string) => name[0]!.toUpperCase() + name.slice(1);
 
 const viewModelProperties = [

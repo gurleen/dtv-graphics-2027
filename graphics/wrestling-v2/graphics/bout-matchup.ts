@@ -2,7 +2,7 @@ import { type Side, wrestling } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { BoutWeight, classYearName, dualStrip, ranked, rankOf, requireDual, requireWrestler, requireWrestling, SEPARATOR, weightOf, wrestlerRecord } from './shared';
+import { BoutWeight, classYearName, dualScores, ranked, rankOf, requireDual, requireWrestler, requireWrestling, SEPARATOR, weightOf, wrestlerRecord } from './shared';
 
 export const boutMatchup = defineGraphic({
   id: 'wrestling-v2/bout-matchup',
@@ -43,7 +43,10 @@ export const boutMatchup = defineGraphic({
     return {
       title: params.title,
       weightClass: weight,
-      ...dualStrip(game, wrestling.dualScoreAround(live, weight, 'before')),
+      // The strip names each school in full (#14 Rutgers): the matchup has the room the others give to an acronym.
+      ...dualScores(game, wrestling.dualScoreAround(live, weight, 'before')),
+      awaySchool: ranked(game.sides.away, game.sides.away.school.name),
+      homeSchool: ranked(game.sides.home, game.sides.home.school.name),
       awayFirstName: away.firstName,
       awayLastName: away.lastName,
       awayRank: away.rank,

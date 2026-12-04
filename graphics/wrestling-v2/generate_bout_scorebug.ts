@@ -331,8 +331,8 @@ const ridingCell = `<Node name="Riding Cell" x="${RIDING.x}" y="${RIDING.y}">
           <Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0" cornerRadiusTL="3"/>
           <Stroke thickness="3"><SolidColor colorValue="FFFFFFFF"/></Stroke>
         </Shape>
-        <Text name="Riding Label" x="0" y="17" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Label', [C.visible, C.inverse], 0.2))}${paint(id(370), REGULAR, 15, 2, 'E6FFFFFF')}${run('Riding Label Value', id(370), 'RT')}</Text>
-        <Text name="Riding Point Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Point Label', [C.visible], 0.2))}${paint(id(371), REGULAR, 15, 2, 'FFFFFFFF')}${run('Riding Point Label Value', id(371), 'RT +1')}</Text>
+        <Text name="Riding Label" x="0" y="17" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Label', [C.visible, C.inverse], 0.2))}${paint(id(370), REGULAR, 16, 2, 'E6FFFFFF')}${run('Riding Label Value', id(370), 'RT')}</Text>
+        <Text name="Riding Point Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Point Label', [C.visible], 0.2))}${paint(id(371), REGULAR, 16, 2, 'FFFFFFFF')}${run('Riding Point Label Value', id(371), 'RT +1')}</Text>
         <Node name="Riding Value" opacity="1">${bind('_ridingLit', OPACITY)}
           ${tabularText({ name: 'Riding Time', prefix: 'riding', layout: RIDING_LAYOUT, font: REGULAR, size: 30, baseline: 46, width: RIDING.w, styleBase: 380, reveal: RIDING_REVEAL })}
         </Node>

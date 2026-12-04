@@ -68,14 +68,19 @@ export const conferenceRecord = (team: TeamView) => (team.season && team.confere
 /** `#14 Rutgers`: a team's name or acronym with its national rank, as every graphic names a team. */
 export const ranked = (team: TeamView, name: string) => (team.season?.nationalRank ? `#${team.season.nationalRank} ${name}` : name);
 
-/** Each team's colour chip and acronym beside its dual score, as every strip with the dual score shows them. */
-export const dualStrip = ({ sides }: GameView, score: { readonly away: number; readonly home: number }) => ({
-  awayAcronym: ranked(sides.away, sides.away.brand.abbreviation),
-  homeAcronym: ranked(sides.home, sides.home.brand.abbreviation),
+/** Each team's colour chip and dual score, for a strip that names the teams its own way. */
+export const dualScores = ({ sides }: GameView, score: { readonly away: number; readonly home: number }) => ({
   awayDualScore: String(score.away),
   homeDualScore: String(score.home),
   awayPrimaryColor: sides.away.brand.primaryColor,
   homePrimaryColor: sides.home.brand.primaryColor,
+});
+
+/** Each team's colour chip and acronym beside its dual score, as the scorebug and the result show them. */
+export const dualStrip = (game: GameView, score: { readonly away: number; readonly home: number }) => ({
+  awayAcronym: ranked(game.sides.away, game.sides.away.brand.abbreviation),
+  homeAcronym: ranked(game.sides.home, game.sides.home.brand.abbreviation),
+  ...dualScores(game, score),
 });
 
 export const SEPARATOR = '  ·  ';

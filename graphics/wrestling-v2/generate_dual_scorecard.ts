@@ -110,7 +110,8 @@ const STRIP_Y = rowY(BOUTS.length);
 const STRIP_HEIGHT = CARD_HEIGHT - STRIP_Y;
 const SEAM_X = CARD_WIDTH / 2;
 const OUTER_RADIUS = 24;
-const INNER_RADIUS = 6;
+// Square where the panels meet, so the card reads as one block cut in three.
+const INNER_RADIUS = 0;
 // The table's three columns: away cell, weight, home cell.
 const WEIGHT_X = 426;
 const WEIGHT_WIDTH = 140;
@@ -121,9 +122,14 @@ const WEIGHT_CENTRE = WEIGHT_X + WEIGHT_WIDTH / 2;
 // weight, at most NAME_WIDTH wide, and the team points beside the weight.
 const DETAIL_INSET = 24;
 const DETAIL_WIDTH = 112;
-const NAME_WIDTH = 200;
-const AWAY_NAME_RIGHT = 340;
-const HOME_NAME_LEFT = 652;
+const NAME_WIDTH = 180;
+const AWAY_NAME_RIGHT = 304;
+const HOME_NAME_LEFT = COLUMN_WIDTH - AWAY_NAME_RIGHT;
+// The rank stands in its own column between the name and the team points, so every surname
+// starts at the same edge whether or not its wrestler is ranked. The sides mirror on the weight.
+const RANK_WIDTH = 44;
+const AWAY_RANK_X = AWAY_NAME_RIGHT + 10;
+const HOME_RANK_X = COLUMN_WIDTH - AWAY_RANK_X - RANK_WIDTH;
 const AWAY_POINTS_CENTRE = 391;
 const HOME_POINTS_CENTRE = 601;
 const POINTS_WIDTH = 60;
@@ -137,12 +143,17 @@ const MAT_OUTLINE_COLOR = 'BFFFFFFF';
 const STRIPE_HEIGHT = 6;
 const CONTENT_DRIFT = 40;
 const PANEL_CENTRE = TEAM_WIDTH / 2;
-const LOGO_Y = 300;
-// The logo sources are 1024 square and a logo fills about 70% of its padded source,
-// so it draws about 200 across.
-const LOGO_SCALE = 0.28;
-const BLOOM_SIZE = 380;
-const CHIP_INSET = 10;
+// Each team's logo is a crest: about 580 across (the 1024 sources are padded, the logo fills
+// about 70%), faint, pushed toward the panel's outer edge and cropped by it.
+const CREST_X_OFFSET = 70;
+const CREST_Y = 330;
+const CREST_SCALE = 0.8;
+const CREST_OPACITY = 0.24;
+// A record chip: dark glass behind the conference record (lineup) or both records (live).
+const RECORD_CHIP_WIDTH = 224;
+const RECORD_CHIP_HEIGHT = 50;
+const RECORD_CHIP_COLOR = 'D10E1116';
+const CHIP_INSET = 6;
 const CHIP_WIDTH = 200;
 const CHIP_HEIGHT = STRIP_HEIGHT - 2 * CHIP_INSET;
 // The label and chip are centred as a group on the strip.
@@ -150,9 +161,10 @@ const CHIP_X = 476;
 const SPONSOR_LABEL_WIDTH = 200;
 const SPONSOR_LABEL_X = CHIP_X - 20 - SPONSOR_LABEL_WIDTH;
 // A sponsor logo is contained in this box, centred on the chip. Sponsor exports are 1600 wide:
-// Drexel Physical Therapy (1600 x 447) draws 107 x 30 and Independence Blue Cross (1600 x 204) 180 x 23.
+// Drexel Physical Therapy (1600 x 447) draws 136 x 38, tall enough for its lockup's small type to read,
+// and Independence Blue Cross (1600 x 204) 180 x 23.
 const SPONSOR_BOX_WIDTH = 180;
-const SPONSOR_BOX_HEIGHT = 30;
+const SPONSOR_BOX_HEIGHT = 38;
 const SPONSOR_SLIDE = STRIP_HEIGHT + GAP;
 const MASK_WIDTH = CARD_WIDTH + 16;
 const SWEEP_START = -150;
@@ -268,9 +280,9 @@ const teamElements = (side: Side) => {
     x: away ? 0 : HOME_X, radii: away ? AWAY_RADII : HOME_RADII,
     towardSeam: away ? 1 : -1,
     panel: id(base), content: id(base + 1), stripe: id(base + 2), hairline: id(base + 3), tint: id(base + 4),
-    logo: id(base + 5), bloom: id(base + 6), scoreGroup: id(base + 7), recordGroup: id(base + 8),
+    logo: id(base + 5), scoreGroup: id(base + 7), recordGroup: id(base + 8),
     schoolReveal: id(base + 10), mascotReveal: id(base + 11), scoreReveal: id(base + 12), lineReveal: id(base + 13),
-    recordReveal: id(base + 14), conferenceReveal: id(base + 15),
+    recordReveal: id(base + 14), conferenceReveal: id(base + 15), lineupChip: id(base + 16), liveChip: id(base + 17),
     schoolStyle: id(base + 20), mascotStyle: id(base + 21), scoreStyle: id(base + 22), lineStyle: id(base + 23),
     recordStyle: id(base + 24), conferenceStyle: id(base + 25),
     logoAsset: away ? AWAY_LOGO_ASSET : HOME_LOGO_ASSET,
@@ -295,7 +307,7 @@ const rowElements = (index: number) => {
     winNode: id(base + offset + 2), winTint: id(base + offset + 3),
     detailGate: id(base + offset + 4), detail: id(base + offset + 5), name: id(base + offset + 6), points: id(base + offset + 7),
     detailStyle: id(base + offset + 30), rankStyle: id(base + offset + 31), nameStyle: id(base + offset + 32), pointsStyle: id(base + offset + 33),
-    detailReveal: id(base + offset + 50), nameReveal: id(base + offset + 51), pointsReveal: id(base + offset + 52),
+    detailReveal: id(base + offset + 50), nameReveal: id(base + offset + 51), pointsReveal: id(base + offset + 52), rankReveal: id(base + offset + 53),
   });
   return {
     index, name: `Row ${index + 1}`, state: STATES[index]!, property: P.row(index),
@@ -346,20 +358,23 @@ const rise = (name: string, rangeId: string) =>
 
 type Run = {
   styleId: string; font: string; size: number; spacing: number; color: string; value: string;
-  property?: number; converterId?: string;
+  property?: number; converterId?: string; shadow?: boolean;
 };
+// A soft drop shadow under the big numbers, so they stand off the crest behind them: a feathered
+// copy of the glyphs drawn first, the crisp fill over it.
+const TEXT_SHADOW = '<Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill>';
 /** A fixed-width line that shrinks to fit; each run has its own style. */
 const text = (o: {
   name: string; x: number; y: number; width: number; size: number; reveal: string; align?: 'center' | 'right'; runs: Run[];
 }) => `<Text name="${o.name}" x="${o.x}" y="${o.y}" originValue="baseline" wrapValue="noWrap" width="${o.width}" height="${Math.round(o.size * 1.2)}" sizingValue="fixed" overflowValue="fitFontSize"${o.align ? ` alignValue="${o.align}"` : ''}>
-    ${o.runs.filter((r, i) => o.runs.findIndex((q) => q.styleId === r.styleId) === i).map((r) => `<TextStylePaint id="${r.styleId}" fontAssetId="${r.font}" fontSize="${r.size}" letterSpacing="${r.spacing}"><Fill><SolidColor colorValue="${r.color}"/></Fill></TextStylePaint>`).join('')}
+    ${o.runs.filter((r, i) => o.runs.findIndex((q) => q.styleId === r.styleId) === i).map((r) => `<TextStylePaint id="${r.styleId}" fontAssetId="${r.font}" fontSize="${r.size}" letterSpacing="${r.spacing}">${r.shadow ? TEXT_SHADOW : ''}<Fill><SolidColor colorValue="${r.color}"/></Fill></TextStylePaint>`).join('')}
     ${o.runs.map((r, i) => `<TextValueRun name="${o.name} Run ${i + 1}" styleId="${r.styleId}" text="${r.value}">${r.property === undefined ? '' : bound(r.property, TEXT, r.converterId)}</TextValueRun>`).join('')}
     ${rise(o.name, o.reveal)}</Text>`;
 
 const single = (o: {
   name: string; x: number; y: number; width: number; font: string; size: number; spacing: number; color: string;
-  styleId: string; value: string; property?: number; reveal: string; align?: 'center' | 'right';
-}) => text({ ...o, runs: [{ styleId: o.styleId, font: o.font, size: o.size, spacing: o.spacing, color: o.color, value: o.value, property: o.property }] });
+  styleId: string; value: string; property?: number; reveal: string; align?: 'center' | 'right'; shadow?: boolean;
+}) => text({ ...o, runs: [{ styleId: o.styleId, font: o.font, size: o.size, spacing: o.spacing, color: o.color, value: o.value, property: o.property, shadow: o.shadow }] });
 
 /** A node whose opacity follows a boolean through a converter. */
 const gated = (name: string, nodeId: string, property: number, converterId: string, children: string, visible: boolean) =>
@@ -367,12 +382,19 @@ const gated = (name: string, nodeId: string, property: number, converterId: stri
   ${children}
 </Node>`;
 
+
 // --- team panels ----------------------------------------------------------------------
+
+const RECORD_TEXT_WIDTH = RECORD_CHIP_WIDTH - 20;
+const RECORD_TEXT_X = (TEAM_WIDTH - RECORD_TEXT_WIDTH) / 2;
+const recordChip = (t: Team, y: number) => `<Shape name="${t.name} Record Chip Fill" x="${(TEAM_WIDTH - RECORD_CHIP_WIDTH) / 2}" y="${y}">
+      ${rectangle(RECORD_CHIP_WIDTH, RECORD_CHIP_HEIGHT, CHIP_RADII)}
+      <Fill><SolidColor colorValue="${RECORD_CHIP_COLOR}"/></Fill>
+    </Shape>`;
 
 const teamPanel = (t: Team) => {
   const stripeX = t.side === 'away' ? TEAM_WIDTH : 0;
   const stripeOrigin = t.side === 'away' ? 1 : 0;
-  const lineColor = 'B3FFFFFF';
   return `<Node name="${t.name} Panel" id="${t.panel}" x="${t.x}" y="0">
   <ClippingShape name="${t.name} Reveal Clip" sourceId="${REVEAL_MASK}"/>
   <Shape name="${t.name} Stripe" id="${t.stripe}" x="${stripeX}" y="0">
@@ -386,30 +408,29 @@ const teamPanel = (t: Team) => {
     <ClippingShape name="${t.name} Stripe Hairline Clip" sourceId="${t.tint}"/>
   </Shape>
   <Node name="${t.name} Content" id="${t.content}" x="0" y="0">
-    ${single({ name: `${t.name} School`, x: 20, y: 74, width: TEAM_WIDTH - 40, font: FONT_REGULAR, size: 32, spacing: 3, color: 'D9FFFFFF', styleId: t.schoolStyle, value: t.data.school, property: t.property.school, reveal: t.schoolReveal, align: 'center' })}
-    ${single({ name: `${t.name} Mascot`, x: 22, y: 134, width: TEAM_WIDTH - 44, font: FONT_BOLD, size: 62, spacing: 0.5, color: 'FFFFFFFF', styleId: t.mascotStyle, value: t.data.mascot, property: t.property.mascot, reveal: t.mascotReveal, align: 'center' })}
-    <Node name="${t.name} Logo Group" id="${t.logo}" x="${PANEL_CENTRE}" y="${LOGO_Y}">
-      <Image name="${t.name} Logo" x="0" y="0" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${t.logoAsset}">${bound(t.property.logo, IMAGE)}</Image>
-    </Node>
-    <Shape name="${t.name} Logo Bloom" id="${t.bloom}" x="${PANEL_CENTRE}" y="${LOGO_Y}">
-      <Ellipse width="${BLOOM_SIZE}" height="${BLOOM_SIZE}"/>
-      <Fill><RadialGradient startX="0" startY="0" endX="${BLOOM_SIZE / 2}" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-      <ClippingShape name="${t.name} Logo Bloom Clip" sourceId="${t.tint}"/>
-    </Shape>
+    ${single({ name: `${t.name} School`, x: 20, y: 84, width: TEAM_WIDTH - 40, font: FONT_BOLD, size: 46, spacing: 0.5, color: '99FFFFFF', styleId: t.schoolStyle, value: t.data.school, property: t.property.school, reveal: t.schoolReveal, align: 'center' })}
+    ${single({ name: `${t.name} Mascot`, x: 22, y: 142, width: TEAM_WIDTH - 44, font: FONT_BOLD, size: 62, spacing: 0.5, color: 'FFFFFFFF', styleId: t.mascotStyle, value: t.data.mascot, property: t.property.mascot, reveal: t.mascotReveal, align: 'center' })}
     <!-- Live and final: the dual score, with both records on one line under it. -->
     ${gated(`${t.name} Score Group`, t.scoreGroup, P.showScore, TO_NUMBER, `
-    ${single({ name: `${t.name} Score`, x: 16, y: 660, width: TEAM_WIDTH - 32, font: FONT_BOLD, size: 230, spacing: 0.5, color: 'FFFFFFFF', styleId: t.scoreStyle, value: t.score, property: t.property.score, reveal: t.scoreReveal, align: 'center' })}
+    ${single({ name: `${t.name} Score`, x: 16, y: 660, width: TEAM_WIDTH - 32, font: FONT_BOLD, size: 230, spacing: 0.5, color: 'FFFFFFFF', styleId: t.scoreStyle, value: t.score, property: t.property.score, reveal: t.scoreReveal, align: 'center', shadow: true })}
     ${text({
-      name: `${t.name} Record Line`, x: 16, y: 716, width: TEAM_WIDTH - 32, size: 26, reveal: t.lineReveal, align: 'center', runs: [
-        { styleId: t.lineStyle, font: FONT_REGULAR, size: 26, spacing: 2, color: lineColor, value: t.data.record, property: t.property.record },
-        { styleId: t.lineStyle, font: FONT_REGULAR, size: 26, spacing: 2, color: lineColor, value: '  ·  ', property: t.property.conferenceRecord, converterId: RECORD_SEPARATOR },
-        { styleId: t.lineStyle, font: FONT_REGULAR, size: 26, spacing: 2, color: lineColor, value: t.data.conferenceRecord, property: t.property.conferenceRecord },
+      name: `${t.name} Record Line`, x: RECORD_TEXT_X, y: 714, width: RECORD_TEXT_WIDTH, size: 30, reveal: t.lineReveal, align: 'center', runs: [
+        { styleId: t.lineStyle, font: FONT_BOLD, size: 30, spacing: 0.5, color: 'FFFFFFFF', value: t.data.record, property: t.property.record },
+        { styleId: t.lineStyle, font: FONT_BOLD, size: 30, spacing: 0.5, color: 'FFFFFFFF', value: '  ·  ', property: t.property.conferenceRecord, converterId: RECORD_SEPARATOR },
+        { styleId: t.lineStyle, font: FONT_BOLD, size: 30, spacing: 0.5, color: 'FFFFFFFF', value: t.data.conferenceRecord, property: t.property.conferenceRecord },
       ],
     })}`, true)}
     <!-- Lineup: the season record big, the conference record under it. -->
     ${gated(`${t.name} Record Group`, t.recordGroup, P.showScore, WHEN_FALSE, `
-    ${single({ name: `${t.name} Record`, x: 16, y: 610, width: TEAM_WIDTH - 32, font: FONT_BOLD, size: 150, spacing: 0.5, color: 'FFFFFFFF', styleId: t.recordStyle, value: t.data.record, property: t.property.record, reveal: t.recordReveal, align: 'center' })}
-    ${single({ name: `${t.name} Conference Record`, x: 16, y: 668, width: TEAM_WIDTH - 32, font: FONT_REGULAR, size: 30, spacing: 3, color: lineColor, styleId: t.conferenceStyle, value: t.data.conferenceRecord, property: t.property.conferenceRecord, reveal: t.conferenceReveal, align: 'center' })}`, false)}
+    ${single({ name: `${t.name} Record`, x: 16, y: 610, width: TEAM_WIDTH - 32, font: FONT_BOLD, size: 150, spacing: 0.5, color: 'FFFFFFFF', styleId: t.recordStyle, value: t.data.record, property: t.property.record, reveal: t.recordReveal, align: 'center', shadow: true })}
+    ${single({ name: `${t.name} Conference Record`, x: RECORD_TEXT_X, y: 676, width: RECORD_TEXT_WIDTH, font: FONT_BOLD, size: 42, spacing: 0.5, color: 'FFFFFFFF', styleId: t.conferenceStyle, value: t.data.conferenceRecord, property: t.property.conferenceRecord, reveal: t.conferenceReveal, align: 'center' })}`, false)}
+    <!-- Below the text: the record chips, then the crest. -->
+    ${gated(`${t.name} Live Record Chip`, t.liveChip, P.showScore, TO_NUMBER, recordChip(t, 678), true)}
+    ${gated(`${t.name} Lineup Record Chip`, t.lineupChip, P.showScore, WHEN_FALSE, recordChip(t, 639), false)}
+    <Node name="${t.name} Logo Group" id="${t.logo}" x="${PANEL_CENTRE + (t.side === 'away' ? -1 : 1) * CREST_X_OFFSET}" y="${CREST_Y}">
+      <ClippingShape name="${t.name} Crest Clip" sourceId="${t.tint}"/>
+      <Image name="${t.name} Logo" x="0" y="0" opacity="${CREST_OPACITY}" scaleX="${CREST_SCALE}" scaleY="${CREST_SCALE}" assetId="${t.logoAsset}">${bound(t.property.logo, IMAGE)}</Image>
+    </Node>
   </Node>
   ${glaze(t.name, TEAM_WIDTH, CARD_HEIGHT, t.radii)}
   <Shape name="${t.name} Tint" id="${t.tint}" x="0" y="0" opacity="${TINT_OPACITY}">
@@ -449,10 +470,10 @@ const wrestlerCell = (r: Row, side: Side) => {
     ${single({ name: `${label} Detail`, x: detailX, y: 41, width: DETAIL_WIDTH, font: FONT_REGULAR, size: 26, spacing: 2, color: 'FFFFFFFF', styleId: e.detailStyle, value: s.detail, property: p.detail, reveal: e.detailReveal, align: away ? undefined : 'right' })}
   </Node>`, !otherWon)}
   <Node name="${label} Name" id="${e.name}" x="0" y="0" opacity="${otherWon ? 0.5 : 1}">${bound(other.won, OPACITY, DIM)}
+    ${single({ name: `${label} Name`, x: nameX, y: 43, width: NAME_WIDTH, font: FONT_BOLD, size: 34, spacing: 0.5, color: 'FFFFFFFF', styleId: e.nameStyle, value: s.name, property: p.name, reveal: e.nameReveal, align: away ? 'right' : undefined })}
     ${text({
-      name: `${label} Name`, x: nameX, y: 43, width: NAME_WIDTH, size: 34, reveal: e.nameReveal, align: away ? 'right' : undefined, runs: [
-        { styleId: e.rankStyle, font: FONT_REGULAR, size: 26, spacing: 1, color: 'B3FFFFFF', value: s.rank ? `#${s.rank}  ` : '', property: p.rank, converterId: RANK },
-        { styleId: e.nameStyle, font: FONT_BOLD, size: 34, spacing: 0.5, color: 'FFFFFFFF', value: s.name, property: p.name },
+      name: `${label} Rank`, x: away ? AWAY_RANK_X : HOME_RANK_X, y: 43, width: RANK_WIDTH, size: 26, reveal: e.rankReveal, align: away ? undefined : 'right', runs: [
+        { styleId: e.rankStyle, font: FONT_REGULAR, size: 26, spacing: 1, color: 'B3FFFFFF', value: s.rank ? `#${s.rank}` : '', property: p.rank, converterId: RANK },
       ],
     })}
   </Node>
@@ -463,7 +484,7 @@ const wrestlerCell = (r: Row, side: Side) => {
 const weightText = (r: Row, name: string, styleId: string, reveal: string, y: number, size: number) =>
   single({ name: `${r.name} ${name}`, x: WEIGHT_X + 10, y, width: WEIGHT_WIDTH - 20, font: FONT_BOLD, size, spacing: 0.5, color: 'FFFFFFFF', styleId, value: r.state.weight, property: r.property.weight, reveal, align: 'center' });
 const tagText = (r: Row, name: string, value: string, styleId: string, reveal: string) =>
-  single({ name: `${r.name} ${name}`, x: WEIGHT_X + 6, y: 53, width: WEIGHT_WIDTH - 12, font: FONT_REGULAR, size: 14, spacing: 2.5, color: 'D9FFFFFF', styleId, value, reveal, align: 'center' });
+  single({ name: `${r.name} ${name}`, x: WEIGHT_X + 6, y: 53, width: WEIGHT_WIDTH - 12, font: FONT_REGULAR, size: 16, spacing: 2, color: 'D9FFFFFF', styleId, value, reveal, align: 'center' });
 
 /**
  * The weight column. Exactly one of three versions shows: on the mat (weight over
@@ -550,6 +571,7 @@ const labelBand = `<Shape name="Table Weight Band" x="${WEIGHT_X}" y="${LABEL_BA
   <Fill><SolidColor colorValue="${LABEL_BAND_COLOR}"/></Fill>
 </Shape>`;
 
+
 const column = `<Node name="Table" id="${COLUMN}" x="${COLUMN_X}" y="0">
   <ClippingShape name="Table Reveal Clip" sourceId="${REVEAL_MASK}"/>
   ${columnHairlines}
@@ -602,7 +624,7 @@ const closing = (objectId: string, propertyKey: number, from: number, to: number
 
 const teamRanges = (t: Team) => [t.schoolReveal, t.mascotReveal, t.scoreReveal, t.lineReveal, t.recordReveal, t.conferenceReveal];
 const weightRanges = (r: Row) => [r.plainReveal, r.startWeightReveal, r.startTagReveal, r.matWeightReveal, r.matTagReveal];
-const wrestlerRanges = (r: Row) => (['away', 'home'] as const).flatMap((s) => [r[s].detailReveal, r[s].nameReveal, r[s].pointsReveal]);
+const wrestlerRanges = (r: Row) => (['away', 'home'] as const).flatMap((s) => [r[s].detailReveal, r[s].rankReveal, r[s].nameReveal, r[s].pointsReveal]);
 const RANGES = [
   TITLE_REVEAL, SPONSOR_LABEL_REVEAL,
   ...TEAMS.flatMap(teamRanges),
@@ -633,8 +655,6 @@ const intro: Track[] = [
   ...reveal(TITLE_REVEAL, 14, 40),
   ...TEAMS.flatMap((t): Track[] => [
     move(t.content, X, t.towardSeam * CONTENT_DRIFT, 0, 14, 64, EASE_OUT),
-    ...scale(t.bloom, 0.6, 1, 18, 60, EASE_OUT),
-    move(t.bloom, OPACITY, 0, 1, 18, 44, EASE_OUT),
     ...scale(t.logo, 1.12, 1, 22, 70, EASE_OUT),
     move(t.logo, OPACITY, 0, 1, 22, 42, EASE_OUT),
     move(t.stripe, SCALE_X, 0, 1, 24, 50, EASE_WIPE),
@@ -679,7 +699,6 @@ const settled: Track[] = [
   ...EDGE_LIGHTS.flatMap((light) => [hold(light, SCALE_Y, 1), hold(light, OPACITY, 0)]),
   ...TEAMS.flatMap((t) => [
     hold(t.content, X, 0),
-    hold(t.bloom, SCALE_X, 1), hold(t.bloom, SCALE_Y, 1), hold(t.bloom, OPACITY, 1),
     hold(t.logo, SCALE_X, 1), hold(t.logo, SCALE_Y, 1), hold(t.logo, OPACITY, 1),
   ]),
   ...STRIPES.map((stripe) => hold(stripe, SCALE_X, 1)),
@@ -698,8 +717,6 @@ const outro: Track[] = [
   ...EDGE_LIGHTS.flatMap((light): Track[] => [hold(light, SCALE_Y, 1), { objectId: light, propertyKey: OPACITY, keys: edgeClosing }]),
   ...TEAMS.flatMap((t): Track[] => [
     closing(t.content, X, 0, t.towardSeam * 24, 0, OUTRO_FRAMES),
-    hold(t.bloom, SCALE_X, 1), hold(t.bloom, SCALE_Y, 1),
-    closing(t.bloom, OPACITY, 1, 0, 0, 16),
     closing(t.logo, SCALE_X, 1, 1.06, 0, 16), closing(t.logo, SCALE_Y, 1, 1.06, 0, 16),
     closing(t.logo, OPACITY, 1, 0, 0, 16),
   ]),
