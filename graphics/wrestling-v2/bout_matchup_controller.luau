@@ -46,7 +46,7 @@ local IMAGE_SWITCHES = {
 type Eased = { output: Property<number>, target: number }
 type Join = { needs: {Property<string>}, output: Property<string>, text: string }
 type Switch = { needs: {Property<string>}, eased: Eased, shown: number, hidden: number }
-type ImageSwitch = { image: Property<Image>, eased: Eased, shown: number, hidden: number }
+type ImageSwitch = { image: Property<Image?>, eased: Eased, shown: number, hidden: number }
 type Controller = { joins: {Join}, switches: {Switch}, imageSwitches: {ImageSwitch}, eased: {Eased} }
 
 local function isBlank(text: string): boolean

@@ -16,10 +16,10 @@
 local SETTLE_TIME = 0.07
 
 type Eased = { property: Property<number>, target: number }
-type Member = { name: string, color: Property<Color>, logo: Property<Image> }
+type Member = { name: string, color: Property<Color>, logo: Property<Image?> }
 type Row = {
     team: Property<string>,
-    logo: Property<Image>,
+    logo: Property<Image?>,
     color: Property<Color>,
     highlight: Eased,
     logoOpacity: Eased,
