@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { headshotHandler } from './headshots';
@@ -10,7 +10,7 @@ afterEach(() => dirs.splice(0).forEach((dir) => rmSync(dir, { recursive: true, f
 function setup(files: Record<string, string>) {
   const dir = mkdtempSync(join(tmpdir(), 'headshots-'));
   dirs.push(dir);
-  Bun.write(join(dir, 'placeholder.png'), 'PLACEHOLDER');
+  writeFileSync(join(dir, 'placeholder.png'), 'PLACEHOLDER');
   const asked: string[] = [];
   let clock = 0;
   const handle = headshotHandler({

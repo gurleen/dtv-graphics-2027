@@ -126,9 +126,14 @@ function rebuild(db: Db, table: TableSql, reshape: ((row: Row) => Row) | null) {
   db.sqlite.run(table.create.replace(`CREATE TABLE "${table.table}"`, `CREATE TABLE "${staging}"`));
   if (reshape) {
     const insert = db.sqlite.prepare(`INSERT INTO "${staging}" (id, doc, seq, locked) VALUES (?, ?, ?, ?)`);
-    for (const row of db.sqlite.query<Row, []>(`SELECT id, doc, seq, locked FROM "${table.table}"`).all()) {
-      const next = reshape(row);
-      insert.run(next.id, next.doc, next.seq, next.locked);
+    try {
+      for (const row of db.sqlite.query<Row, []>(`SELECT id, doc, seq, locked FROM "${table.table}"`).all()) {
+        const next = reshape(row);
+        insert.run(next.id, next.doc, next.seq, next.locked);
+      }
+    } finally {
+      // An unfinalized statement keeps the file open after close(), which Windows will not delete.
+      insert.finalize();
     }
   } else {
     const kept = new Set(storedColumns(db, table.table));
@@ -194,9 +199,13 @@ export function migrate(
       for (const [table, reshape] of reshapes) {
         if (rebuiltNames.has(table)) continue;
         const update = db.sqlite.prepare(`UPDATE "${table}" SET id = ?, doc = ?, locked = ? WHERE id = ?`);
-        for (const row of db.sqlite.query<Row, []>(`SELECT id, doc, seq, locked FROM "${table}"`).all()) {
-          const next = reshape(row);
-          update.run(next.id, next.doc, next.locked, row.id);
+        try {
+          for (const row of db.sqlite.query<Row, []>(`SELECT id, doc, seq, locked FROM "${table}"`).all()) {
+            const next = reshape(row);
+            update.run(next.id, next.doc, next.locked, row.id);
+          }
+        } finally {
+          update.finalize();
         }
       }
       db.sqlite.run(`PRAGMA user_version = ${latest}`);
