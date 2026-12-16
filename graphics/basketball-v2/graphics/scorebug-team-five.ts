@@ -2,7 +2,7 @@ import { basketball, Side } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { floorOf, headshotOf, requireGame, statKey } from './shared';
+import { floorOf, glassColor, headshotOf, requireGame, statKey } from './shared';
 
 const { PLAYER_GAME_STATS } = basketball;
 
@@ -24,7 +24,7 @@ export const scorebugTeamFive = defineGraphic({
     return {
       teamLogo: brand.logo,
       teamPrimaryColor: brand.primaryColor,
-      teamSecondaryColor: brand.secondaryColor,
+      figureColor: glassColor(brand),
       figureLabel: five.some(({ line }) => line) ? label : '',
       player: five.map(({ player, team, line }) => ({
         headshot: headshotOf(player, team),

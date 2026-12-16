@@ -3,7 +3,7 @@ import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { teamStatsWidth } from '../slider_fit';
-import { brandValues, compared, fail, HALFTIME_STATS, leaderOf, requireBasketball, requireBasketballGame, statKey, teamFigures, teamLinesTonight } from './shared';
+import { brandValues, compared, fail, figureColors, HALFTIME_STATS, leaderOf, requireBasketball, requireBasketballGame, statKey, teamFigures, teamLinesTonight } from './shared';
 
 const { aheadOn, periodLabel, PLAYER_GAME_STATS, pointsByPeriod, StatLine, TEAM_GAME_STATS } = basketball;
 
@@ -69,7 +69,9 @@ export const scorebugTeamStats = defineGraphic({
   site: 'with-scorebug',
   label: (params) => `Slider · ${LABELS[params.kind]}`,
   bind(params, context) {
-    const stat = columnsOf(params, context);
-    return { ...brandValues(requireBasketballGame(context)), slabWidth: teamStatsWidth(stat.length), stat };
+    const game = requireBasketballGame(context);
+    const { away, home } = game.sides;
+    const stat = columnsOf(params, context).map((each) => ({ ...each, ...figureColors(each, away.brand, home.brand) }));
+    return { ...brandValues(game), slabWidth: teamStatsWidth(stat.length), stat };
   },
 });

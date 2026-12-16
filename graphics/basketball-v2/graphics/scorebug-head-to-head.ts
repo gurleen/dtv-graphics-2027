@@ -2,7 +2,7 @@ import { basketball, PlayerId } from '@dtv/domain';
 import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { fail, fullName, headshotOf, lineTonight, playerOf, requireBasketball, seasonStatsOf, statKey } from './shared';
+import { fail, figureColors, fullName, headshotOf, lineTonight, playerOf, requireBasketball, seasonStatsOf, statKey } from './shared';
 
 const { PLAYER_GAME_STATS, PLAYER_SEASON_STATS, positionName } = basketball;
 
@@ -48,8 +48,6 @@ export const scorebugHeadToHead = defineGraphic({
       homeLogo: home.team.brand.logo,
       awayPrimaryColor: away.team.brand.primaryColor,
       homePrimaryColor: home.team.brand.primaryColor,
-      awaySecondaryColor: away.team.brand.secondaryColor,
-      homeSecondaryColor: home.team.brand.secondaryColor,
       awayHeadshot: headshotOf(away.player, away.team),
       homeHeadshot: headshotOf(home.player, home.team),
       awayJersey: away.player.jersey,
@@ -60,7 +58,8 @@ export const scorebugHeadToHead = defineGraphic({
       homeLastName: home.player.lastName,
       stat: awayFigures.map((figure, index) => {
         const other = homeFigures[index]!;
-        return { label: figure.label, awayValue: figure.value, homeValue: other.value, awayLeads: figure.rank > other.rank, homeLeads: figure.rank < other.rank };
+        const leads = { awayLeads: figure.rank > other.rank, homeLeads: figure.rank < other.rank };
+        return { label: figure.label, awayValue: figure.value, homeValue: other.value, ...leads, ...figureColors(leads, away.team.brand, home.team.brand) };
       }),
     };
   },

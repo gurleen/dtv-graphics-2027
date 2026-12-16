@@ -8,8 +8,9 @@
 import { describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 import { loadLive, loadSnapshot, migrate, openDb, seed } from '@dtv/db';
-import { basketball, Game, GameId, GraphicId, indexWorld, PlayerId, Url } from '@dtv/domain';
+import { basketball, Color, Game, GameId, GraphicId, indexWorld, PlayerId, Url } from '@dtv/domain';
 import { type AnyGraphic, bindValues, EMPTY_SHOW, OperatorId, showContext, viewShow } from '@dtv/playout';
+import { figureColors, scoreColor, WHITE } from './graphics/shared';
 import { BASKETBALL_V2, SCENES } from './index';
 
 /** One reason for several properties of one graphic. */
@@ -91,6 +92,22 @@ describe('what the entries do beyond their values', async () => {
 
   test('the free panel holds the scorebug at 1 and Score to Break at 2, nothing else', () => {
     expect(ENTRIES.filter((entry) => entry.free).map((entry) => entry.id)).toEqual(['basketball-v2/scorebug', 'basketball-v2/score-to-break']);
+  });
+
+  test('a score takes the secondary colour, or white where that would not read on the row', () => {
+    const score = (primary: string, secondary: string) => scoreColor({ primaryColor: Color.parse(primary), secondaryColor: Color.parse(secondary) }) as string;
+    expect(score('#07294d', '#ffc600')).toBe('#ffc600');
+    expect(score('#c2071b', '#101010')).toBe('#ffffff');
+    expect(score('#1d2f68', '#00665e')).toBe('#ffffff');
+  });
+
+  test('only the leading figure of a comparison takes the secondary colour', () => {
+    const [drexel, brown] = [
+      { primaryColor: Color.parse('#07294d'), secondaryColor: Color.parse('#ffc600') },
+      { primaryColor: Color.parse('#4e3629'), secondaryColor: Color.parse('#ffffff') },
+    ];
+    expect(figureColors({ awayLeads: false, homeLeads: true }, brown, drexel)).toEqual({ awayColor: WHITE, homeColor: drexel.secondaryColor });
+    expect(figureColors({ awayLeads: true, homeLeads: false }, brown, drexel)).toEqual({ awayColor: brown.secondaryColor, homeColor: WHITE });
   });
 
   test('a talent lower third shows the role the crew has tonight', () => {

@@ -12,7 +12,7 @@
 
 import { join } from 'node:path';
 import { createScene, from, moving } from './rml';
-import { CAP, MAX_WIDTH } from './slider_fit';
+import { MAX_WIDTH } from './slider_fit';
 import { bust, clip, HEIGHT, INTRO, line, logoCell, node, OUTRO, rect, rule, slab, tint, TITLE_HOLD, uncovered, WHITE } from './slider_kit';
 
 const PLAYERS = [
@@ -25,7 +25,7 @@ const PLAYERS = [
 
 const WIDTH = MAX_WIDTH;
 const LOGO_WIDTH = 133;
-const CELL_WIDTH = (WIDTH - LOGO_WIDTH - CAP) / PLAYERS.length;
+const CELL_WIDTH = (WIDTH - LOGO_WIDTH) / PLAYERS.length;
 /** The name's strip along the foot. The headshot ends at its top edge. */
 const STRIP_Y = 86;
 const STRIP_HEIGHT = HEIGHT - STRIP_Y;
@@ -46,7 +46,8 @@ const scene = createScene({
 });
 
 const logo = scene.picture('teamLogo', 'Drexel', 'assets/images/scorebug/drexel.png');
-const team = { primary: scene.color('teamPrimaryColor', 'FF07294D'), secondary: scene.color('teamSecondaryColor', 'FFFFC600') };
+const team = { primary: scene.color('teamPrimaryColor', 'FF07294D') };
+const figureColor = scene.color('figureColor', 'FFFFC600');
 const figureLabel = scene.string('figureLabel', 'PTS');
 const players = PLAYERS.map(({ jersey, name, figure }, index) => ({
   headshot: scene.picture(`player${index + 1}Headshot`, 'Headshot', 'assets/images/headshots/placeholder.png'),
@@ -71,7 +72,7 @@ const cells = players.map(({ jersey, name, figure }, index) => {
       node(
         `${title} Figure Roll`,
         { y: moving(0, { enter: from(STRIP_Y, start + 6, start + 34) }) },
-        line(scene, `${title} Figure Value`, { y: 47, width: FIGURE_WIDTH, align: 'center' }, [figure, { size: 48 }]),
+        line(scene, `${title} Figure Value`, { y: 47, width: FIGURE_WIDTH, align: 'center' }, [figure, { size: 48, color: figureColor }]),
         line(scene, `${title} Figure Label`, { y: 72, width: FIGURE_WIDTH, align: 'center' }, [figureLabel, { size: 23, color: WHITE.label }]),
       ),
     ),

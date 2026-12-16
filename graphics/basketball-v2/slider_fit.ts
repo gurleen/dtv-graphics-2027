@@ -13,8 +13,6 @@ export const BUG_WIDTH = 432;
 export const JOINT_X = SAFE_MARGIN + BUG_WIDTH;
 /** From there to the right margin. */
 export const MAX_WIDTH = 1920 - SAFE_MARGIN - JOINT_X;
-/** The cap in the team's colour at the slab's far end. */
-export const CAP = 8;
 
 /** The widest a line may be for all of them to fit `room`: short lines keep their width, and long ones split what is left. */
 export const shareOf = (widths: readonly number[], room: number): number => {
@@ -30,7 +28,7 @@ export const shareOf = (widths: readonly number[], room: number): number => {
 export const TEAM_STATS = { logoWidth: 96, columnWidth: 196 } as const;
 
 /** The slab's width for `columns` figures. */
-export const teamStatsWidth = (columns: number) => TEAM_STATS.logoWidth + columns * TEAM_STATS.columnWidth + CAP;
+export const teamStatsWidth = (columns: number) => TEAM_STATS.logoWidth + columns * TEAM_STATS.columnWidth;
 
 export const INFO = { logoWidth: 132, padding: 30, headlineSize: 62, detailSize: 32 } as const;
 
@@ -38,7 +36,7 @@ export const INFO = { logoWidth: 132, padding: 30, headlineSize: 62, detailSize:
 export const infoColumnWidth = (columns: readonly { readonly headline: string; readonly detail: string }[], showsLogo: boolean): number =>
   shareOf(
     columns.map(({ headline, detail }) => Math.max(textWidth(headline, INFO.headlineSize), textWidth(detail, INFO.detailSize))),
-    MAX_WIDTH - CAP - (showsLogo ? INFO.logoWidth : 0) - columns.length * 2 * INFO.padding,
+    MAX_WIDTH - (showsLogo ? INFO.logoWidth : 0) - columns.length * 2 * INFO.padding,
   );
 
 export const PLAYER = {
@@ -68,6 +66,6 @@ export const playerFactWidth = (
   const detail = textWidth('#', detailSize, 'regular') + textWidth(`${player.jerseyNumber}${NUMBER_GAP}${player.detail}`, detailSize);
   return shareOf(
     facts.map(({ value, label }) => Math.max(textWidth(value, valueSize), textWidth(label, labelSize), factMinWidth - 2 * factPadding)),
-    MAX_WIDTH - CAP - (bustWidth + nameGap + Math.min(nameMaxWidth, Math.ceil(Math.max(name, detail))) + nameEnd) - facts.length * 2 * factPadding,
+    MAX_WIDTH - (bustWidth + nameGap + Math.min(nameMaxWidth, Math.ceil(Math.max(name, detail))) + nameEnd) - facts.length * 2 * factPadding,
   );
 };

@@ -42,9 +42,11 @@ A stacked corner block at the bottom left of the 1920 x 1080 frame, inside the
 action-safe margin (block origin 96, 890; size 432 x 132).
 
 - **Team rows (234 x 64 each):** away on top, home below. Each row, left to
-  right: a secondary-colour marker strip, the acronym over a large faded team
+  right: the acronym over a large faded team
   logo cropped by the row, up to four timeout pips beneath the acronym, the `BONUS` tag, the possession chevron, and the
-  score, right-aligned.
+  score, right-aligned in the team's secondary colour. A secondary that would not read on the team's own row
+  (contrast under 3, such as Saint Joseph's near-black on red) gives a white score; `scoreColor` in
+  `graphics/shared.ts` decides.
 - **Clock panel (194 x 132, dark glass):** the period centred across the top,
   then the game clock beside the shot clock digits (no label; Regular 41 against the game clock's Bold 62) in their
   own sub-cell at the right, and a sponsor strip along the bottom.
@@ -60,11 +62,10 @@ action-safe margin (block origin 96, 890; size 432 x 132).
 - **Intro (1.1 s, no overshoot):** a light ignites between the team rows and
   clock panel, then splits into leading edges that wipe the block open outward.
   Content drifts behind the edges, the faded logos settle from 112%, and scores,
-  acronyms and clock text rise in letter by letter from the seam outward. The
-  team markers draw upward/downward, a light traces the shot-clock cell, the
+  acronyms and clock text rise in letter by letter from the seam outward. A light traces the shot-clock cell, the
   sponsor rises into place, and one specular sweep finishes the glass. Everything
   reads by about 0.67 s.
-- **Outro (0.4 s):** the markers retract and text sinks away while illuminated
+- **Outro (0.4 s):** text sinks away while illuminated
   edges close both sides of the glass toward the seam. The logos gently enlarge
   and fade, and the sponsor lowers away.
   The joined seam light contracts to the centre and extinguishes last.
@@ -806,13 +807,16 @@ lower third replaces a slider.
   glass with the glaze and the hairline. Its rows are the scorebug's: 64 high, 4 apart.
 - **Colours.** The upper row takes the away team's colours and the lower row the home
   team's. A slider about one team gives both rows that team's.
-- **Caps.** One per row, 8 wide, in the team's secondary colour, at the slab's far end.
-  With the scorebug's own markers at x 96 they are the two ends of one block.
+- **Figures in the secondary colour.** As on the scorebug, the numbers that matter take the
+  team's secondary: the leader's figure in a comparison, a player's facts, the jerseys on the
+  floor and the headline of a line about one team. A secondary that would not read on what is
+  behind it gives white (`scoreColor` on the team's row, `glassColor` on the dark glass, both in
+  `graphics/shared.ts`), and so does a figure that does not lead.
 - **Joint.** The scorebug's right corners are rounded. While a slab is open, two pieces of
   dark glass square them off, so no court shows between the blocks. They assume the
   scorebug: a slider on air without it shows them as two dark nubs at the slab's left.
-- **Intro (84 frames, 1.4 s).** Both caps light on the joint while the scorebug's right
-  edge glows (0 to 12). Each cap runs to the far end with a band of its team's primary
+- **Intro (84 frames, 1.4 s).** Two edges of white light ignite on the joint while the
+  scorebug's right edge glows (0 to 12). Each runs to the far end and goes out there, with a band of its team's primary
   colour behind it (away 8 to 38, home 11 to 41). The band's trailing edge follows 6 frames
   later (14 to 46, 17 to 49) and uncovers the glass. Nothing moves before that edge has
   passed it. Then figures roll out from behind their label or strip, labels rise letter by
@@ -822,7 +826,7 @@ lower third replaces a slider.
   two parts, one on each band (`ON THE` over `FLOOR`, Bold 58). The bands stay closed 26
   frames longer to hold it, so these Intros are 110 frames (1.8 s).
 - **Outro (30 frames, 0.5 s).** The bands flood back over the glass from the far end (0 to
-  17), the caps return (8 to 25) and fold into the scorebug's edge, which glows as they
+  17), the edges return (8 to 25) and fold into the scorebug's edge, which glows as they
   dock. The last frame is empty.
 - **Headshots** stand above the slab's top edge. They rise from behind its foot, and the
   bands pass in front of them, so in the Outro each head ducks behind the edge.
@@ -853,8 +857,7 @@ bun scripts/render_frames.ts graphics/basketball-v2/scorebug_player.rml --frames
   wide, and both rows take its colours.
 
 View model `BasketballScorebugSliderV2`: `isPlaying`, `showsLogo`, `logo`,
-`upperPrimaryColor`, `upperSecondaryColor`, `lowerPrimaryColor`, `lowerSecondaryColor`,
-`columnMaxWidth`, and `columnNHeadline`, `columnNDetail` and `columnNShows` for N = 1 to 3.
+`upperPrimaryColor`, `lowerPrimaryColor`, `headlineColor`, `columnMaxWidth`, and `columnNHeadline`, `columnNDetail` and `columnNShows` for N = 1 to 3.
 The test data is the venue. The registry entry's params are a union on `kind`:
 
 | `kind` | Headline over detail | The cue's error |
@@ -892,7 +895,7 @@ take reads the game afresh.
 ### Scorebug Team Stats (`scorebug_team_stats.rml`)
 
 - **Rows.** Each starts with its team's logo on the team's colour, 96 wide. Then come one
-  to six columns, 196 wide, so the slab is 300 to 1280 wide.
+  to six columns, 196 wide, so the slab is 292 to 1272 wide.
 - **Column.** The label (Bold 23, 70% white) stands in a 32-high rail between the rows, the
   away figure over it and the home figure under it: the value in Bold 44, then a detail in
   Regular 28 (`12-28  43%`).
@@ -902,8 +905,8 @@ take reads the game afresh.
   level, neither cell fills.
 
 View model `BasketballScorebugTeamStatsV2`: `isPlaying`, `slabWidth`, both teams' logos and
-colours (`awayLogo`, `awayPrimaryColor`, `awaySecondaryColor` and the home team's), and
-`statNLabel`, `statNAwayValue`, `statNAwayDetail`, `statNAwayLeads` and the home team's for
+colours (`awayLogo`, `awayPrimaryColor` and the home team's), and `statNLabel`,
+`statNAwayValue`, `statNAwayDetail`, `statNAwayLeads`, `statNAwayColor` and the home team's for
 N = 1 to 6. The bind sends `slabWidth` for the columns it shows. The params are a union on
 `kind`:
 
@@ -926,7 +929,7 @@ come only from a StatCrew file that counts them (`pointsFrom` in the live game).
   white). The slab is as wide as its text.
 
 View model `BasketballScorebugPlayerV2`: `isPlaying`, `firstName`, `lastName`,
-`jerseyNumber`, `detail`, `headshot`, `teamLogo`, `teamPrimaryColor`, `teamSecondaryColor`,
+`jerseyNumber`, `detail`, `headshot`, `teamLogo`, `teamPrimaryColor`, `factColor`,
 `factMaxWidth`, and `factNValue`, `factNLabel` and `factNShows` for N = 1 to 4. The params
 are `player` and `line`, a union on `kind`:
 
@@ -941,7 +944,7 @@ Data page or imported from a roster CSV.
 
 ### Scorebug On the Floor (`scorebug_on_floor.rml`)
 
-Both teams' fives, 1284 wide. Each row is its team's logo (96) and five cells (236): the
+Both teams' fives, 1276 wide. Each row is its team's logo (96) and five cells (236): the
 jersey (Regular 44), the last name (Bold 34) and tonight's points and fouls (Bold 23). At
 four fouls, one from fouling out, the foul count turns amber and an amber bar runs along the
 foot of the cell. Guards come first and centers last, then the order is by jersey.
@@ -951,7 +954,8 @@ Without that feed, the operator picks the five with the dots beside the players 
 Scorebug page. On air, a substitution changes the cell at once. Without a box score a cell
 shows the position in place of points and fouls.
 
-View model `BasketballScorebugOnTheFloorV2`: `isPlaying`, both teams' logos and colours, and
+View model `BasketballScorebugOnTheFloorV2`: `isPlaying`, both teams' logos and colours,
+`awayJerseyColor`, `homeJerseyColor`, and
 `awayPlayerNJersey`, `awayPlayerNName`, `awayPlayerNLine`, `awayPlayerNFouls`,
 `awayPlayerNFoulTrouble` and the home team's for N = 1 to 5. It takes no params. The cue's
 error is `Drexel's five on the floor are not set`.
@@ -959,12 +963,12 @@ error is `Drexel's five on the floor are not set`.
 ### Scorebug Team Five (`scorebug_team_five.rml`)
 
 One team's five from `onCourt`, 1296 wide, in the same order. The logo (133) comes first,
-then five cells (231). In each, a headshot (146 wide, standing 72 above the slab) ends at a
+then five cells (233). In each, a headshot (146 wide, standing 72 above the slab) ends at a
 46-high strip with the jersey and last name (36) on the team's colour. One figure from
 tonight's line stands beside it (Bold 48 over its label).
 
 View model `BasketballScorebugTeamFiveV2`: `isPlaying`, `teamLogo`, `teamPrimaryColor`,
-`teamSecondaryColor`, `figureLabel`, and `playerNHeadshot`, `playerNJersey`, `playerNName`
+`figureColor`, `figureLabel`, and `playerNHeadshot`, `playerNJersey`, `playerNName`
 and `playerNFigure` for N = 1 to 5. The params are `side` and `stat` (points by default).
 Without a box score the figures are blank.
 
@@ -977,9 +981,9 @@ belongs to the player on its side of the label, and the leader's side fills with
 team's colour.
 
 View model `BasketballScorebugHeadToHeadV2`: `isPlaying`, `awayLogo`, `awayPrimaryColor`,
-`awaySecondaryColor`, `awayHeadshot`, `awayJersey`, `awayDetail`, `awayLastName` and the
-home player's, and `statNLabel`, `statNAwayValue`, `statNAwayLeads`, `statNHomeValue` and
-`statNHomeLeads` for N = 1 to 4. The params are `away` and `home` (players) and `line`:
+`awayHeadshot`, `awayJersey`, `awayDetail`, `awayLastName` and the
+home player's, and `statNLabel`, `statNAwayValue`, `statNAwayLeads`, `statNAwayColor`, `statNHomeValue`,
+`statNHomeLeads` and `statNHomeColor` for N = 1 to 4. The params are `away` and `home` (players) and `line`:
 exactly four of tonight's stats (`game`, the default) or of the season's (`season`). Its
 errors are the Player slider's.
 
@@ -1000,7 +1004,7 @@ lead and time in front, as Team Stats columns, then the lead changes and the tie
 View model `BasketballScorebugGameFlowV2`: `isPlaying`, both teams' logos and colours,
 `flowNLead` for N = 1 to 61 (the away team's lead as a share of the chart's half height),
 `markNStart` for N = 1 to 5 (a share of the chart; 0 draws none), `statNLabel`,
-`statNAwayValue`, `statNAwayDetail`, `statNAwayLeads` and the home team's for N = 1 to 2,
+`statNAwayValue`, `statNAwayDetail`, `statNAwayLeads`, `statNAwayColor` and the home team's for N = 1 to 2,
 `leadChanges` and `ties`. It takes no params.
 
 ## Press Conference (`press_conference.rml`)

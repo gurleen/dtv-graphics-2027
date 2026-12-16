@@ -3,7 +3,7 @@ import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { NUMBER_GAP, playerFactWidth } from '../slider_fit';
-import { classYearName, fail, fullName, headshotOf, lineTonight, playerOf, requireBasketball, seasonStatsOf, statKey } from './shared';
+import { classYearName, fail, fullName, glassColor, headshotOf, lineTonight, playerOf, requireBasketball, seasonStatsOf, statKey } from './shared';
 
 const { PLAYER_GAME_STATS, PLAYER_SEASON_STATS, positionName } = basketball;
 
@@ -70,7 +70,7 @@ export const scorebugPlayer = defineGraphic({
       headshot: headshotOf(player, team),
       teamLogo: team.brand.logo,
       teamPrimaryColor: team.brand.primaryColor,
-      teamSecondaryColor: team.brand.secondaryColor,
+      factColor: glassColor(team.brand),
       factMaxWidth: playerFactWidth(name, facts),
       fact: facts.map((fact) => ({ ...fact, shows: true })),
     };

@@ -4,17 +4,17 @@
 <Artboard name="Basketball Scorebug Slider v2" id="47:2" x="0" y="23000" width="1920" height="1080" viewModelId="47:1000" viewModelInstanceId="47:1001" defaultStateMachineId="47:7" styleId="47:5">
   <LayoutComponentStyle name="Scorebug Slider v2 Style" id="47:5"/>
   <Fill><SolidColor colorValue="00000000"/></Fill>
-  <Node id="47:136" name="Slider" x="528" y="890" opacity="1">
+  <Node id="47:139" name="Slider" x="528" y="890" opacity="1">
     <Node name="Slab">
       <ClippingShape name="Glass Mask Clip" sourceId="47:121"/>
-      <LayoutComponent name="Panel" clip="false" width="0" height="132" styleId="47:134">
-        <LayoutComponentStyle id="47:134" name="Panel Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" flexDirectionValue="row" layoutWidthScaleType="hug"/>
-        <LayoutComponent id="47:137" name="Upper Run" clip="false" width="100" height="64" styleId="47:123">
+      <LayoutComponent name="Panel" clip="false" width="0" height="132" styleId="47:137">
+        <LayoutComponentStyle id="47:137" name="Panel Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" flexDirectionValue="row" layoutWidthScaleType="hug"/>
+        <LayoutComponent id="47:140" name="Upper Run" clip="false" width="100" height="64" styleId="47:123">
           <LayoutComponentStyle id="47:123" name="Upper Run Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent"/>
-          <LayoutComponent id="47:138" name="Upper Cap" clip="false" width="8" height="64" scaleY="1" styleId="47:122">
-            <LayoutComponentStyle id="47:122" name="Upper Cap Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="3"/>
+          <LayoutComponent id="47:141" name="Upper Edge" clip="false" width="4" height="64" opacity="0" scaleY="1" styleId="47:122">
+            <LayoutComponentStyle id="47:122" name="Upper Edge Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="3"/>
             <ComponentOrigin originX="0.5" originY="1"/>
-            <Fill><SolidColor colorValue="FF101010"><DataBindContext sourcePathIds="47:1000-47:1013" propertyKey="37"/></SolidColor></Fill>
+            <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
           </LayoutComponent>
         </LayoutComponent>
         <LayoutComponent name="Upper Band" clip="false" width="0" height="64" styleId="47:125">
@@ -32,12 +32,12 @@
             </LinearGradient>
           </Fill>
         </LayoutComponent>
-        <LayoutComponent id="47:139" name="Lower Run" clip="false" width="100" height="64" styleId="47:127">
+        <LayoutComponent id="47:142" name="Lower Run" clip="false" width="100" height="64" styleId="47:127">
           <LayoutComponentStyle id="47:127" name="Lower Run Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="68" positionTopUnitsValue="points" widthUnitsValue="percent"/>
-          <LayoutComponent id="47:140" name="Lower Cap" clip="false" width="8" height="64" scaleY="1" styleId="47:126">
-            <LayoutComponentStyle id="47:126" name="Lower Cap Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="12"/>
+          <LayoutComponent id="47:143" name="Lower Edge" clip="false" width="4" height="64" opacity="0" scaleY="1" styleId="47:126">
+            <LayoutComponentStyle id="47:126" name="Lower Edge Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="12"/>
             <ComponentOrigin originX="0.5" originY="0"/>
-            <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="47:1000-47:1015" propertyKey="37"/></SolidColor></Fill>
+            <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
           </LayoutComponent>
         </LayoutComponent>
         <LayoutComponent name="Lower Band" clip="false" width="0" height="64" styleId="47:129">
@@ -46,7 +46,7 @@
             <LayoutComponentStyle id="47:128" name="Lower Band Light Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="12" maxWidth="260" maxWidthUnitsValue="points"/>
             <Fill><LinearGradient startX="0" startY="0" endX="260" endY="0"><GradientStop colorValue="00FFFFFF" position="0"/><GradientStop colorValue="4DFFFFFF" position="1"/></LinearGradient></Fill>
           </LayoutComponent>
-          <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="47:1000-47:1014" propertyKey="37"/></SolidColor></Fill>
+          <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="47:1000-47:1013" propertyKey="37"/></SolidColor></Fill>
           <Fill>
             <LinearGradient startX="0" startY="0" endX="0" endY="64">
               <GradientStop colorValue="1AFFFFFF" position="0"/>
@@ -59,11 +59,11 @@
           <LayoutComponentStyle id="47:130" name="Band Seam Style" positionTypeValue="absolute" positionTop="64" positionTopUnitsValue="points" positionLeft="100" positionLeftUnitsValue="percent" positionRight="0" positionRightUnitsValue="percent" widthUnitsValue="auto"/>
           <Fill><SolidColor colorValue="FF0E1116"/></Fill>
         </LayoutComponent>
-        <LayoutComponent id="47:141" name="Sheen Run" clip="false" width="100" height="132" styleId="47:132">
+        <LayoutComponent id="47:144" name="Sheen Run" clip="false" width="100" height="132" styleId="47:132">
           <LayoutComponentStyle id="47:132" name="Sheen Run Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent"/>
           <LayoutComponent name="Sheen Anchor" clip="false" width="0" height="132" styleId="47:131">
             <LayoutComponentStyle id="47:131" name="Sheen Anchor Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points"/>
-            <Node id="47:142" name="Sheen" y="66" x="90" opacity="0">
+            <Node id="47:145" name="Sheen" y="66" x="90" opacity="0">
               <Shape name="Sheen Bar" rotation="0.349066">
                 <Rectangle name="Sheen Bar Path" width="120" height="264" originX="0.5" originY="0.5"/>
                 <Fill>
@@ -83,7 +83,7 @@
             <Node name="Logo Cell" y="0">
               <Node name="Logo Cell Content">
                 <ClippingShape name="Logo Cell Window Clip" sourceId="47:100"/>
-                <Image id="47:143" name="Logo" x="66" y="66" assetId="47:910" scaleX="0.14502" scaleY="0.14502"><DataBindContext sourcePathIds="47:1000-47:1011" propertyKey="206"/></Image>
+                <Image id="47:146" name="Logo" x="66" y="66" assetId="47:910" scaleX="0.14502" scaleY="0.14502"><DataBindContext sourcePathIds="47:1000-47:1011" propertyKey="206"/></Image>
                 <Shape name="Logo Shade" x="66" y="66" scaleY="0.7">
                   <Ellipse width="224.4" height="224.4"/>
                   <Fill>
@@ -112,46 +112,48 @@
           </Node>
         </LayoutComponent>
         <LayoutComponent name="Columns" clip="false" width="0" height="132" styleId="47:120">
-          <LayoutComponentStyle id="47:120" name="Columns Style" paddingRight="8" paddingRightUnitsValue="points" layoutWidthScaleType="hug" flexDirectionValue="row"/>
+          <LayoutComponentStyle id="47:120" name="Columns Style" layoutWidthScaleType="hug" flexDirectionValue="row"/>
           <LayoutComponent name="Column 1" clip="false" width="0" height="132" styleId="47:107">
             <LayoutComponentStyle id="47:107" name="Column 1 Style" paddingLeft="30" paddingLeftUnitsValue="points" paddingRight="30" paddingRightUnitsValue="points" layoutWidthScaleType="hug" flexDirectionValue="column" displayValue="0">
-              <DataBindContext sourcePathIds="47:1000-47:1019" propertyKey="596" converterId="47:1102"/>
+              <DataBindContext sourcePathIds="47:1000-47:1018" propertyKey="596" converterId="47:1102"/>
             </LayoutComponentStyle>
             <LayoutComponent name="Column 1 Headline Box" clip="false" width="0" height="86" styleId="47:104">
               <LayoutComponentStyle id="47:104" name="Column 1 Headline Box Style" layoutWidthScaleType="hug" layoutAlignmentType="centerLeft"/>
-              <Node id="47:144" name="Column 1 Headline Roll" y="0">
+              <Node id="47:147" name="Column 1 Headline Roll" y="0">
                 <ClippingShape name="Headline Window Clip" sourceId="47:102"/>
                 <Text name="Column 1 Headline" wrapValue="noWrap" overflowValue="fit">
-                  <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1228" maxWidthUnitsValue="points">
-                    <DataBindContext sourcePathIds="47:1000-47:1016" propertyKey="500"/>
+                  <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1236" maxWidthUnitsValue="points">
+                    <DataBindContext sourcePathIds="47:1000-47:1014" propertyKey="500"/>
                   </LayoutParticipant>
-                  <TextStylePaint id="47:103" name="Column 1 Headline Style 1" fontAssetId="47:900" fontSize="62" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-                  <TextValueRun name="Column 1 Headline Run 1" styleId="47:103" text="DASKALAKIS ATHLETIC CENTER"><DataBindContext sourcePathIds="47:1000-47:1017" propertyKey="268"/></TextValueRun>
+                  <TextStylePaint id="47:103" name="Column 1 Headline Style 1" fontAssetId="47:900" fontSize="62" letterSpacing="0.5">
+                    <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="47:1000-47:1015" propertyKey="37"/></SolidColor></Fill>
+                  </TextStylePaint>
+                  <TextValueRun name="Column 1 Headline Run 1" styleId="47:103" text="DASKALAKIS ATHLETIC CENTER"><DataBindContext sourcePathIds="47:1000-47:1016" propertyKey="268"/></TextValueRun>
                 </Text>
               </Node>
             </LayoutComponent>
             <LayoutComponent name="Column 1 Detail Box" clip="false" width="0" height="46" styleId="47:106">
               <LayoutComponentStyle id="47:106" name="Column 1 Detail Box Style" layoutWidthScaleType="hug" layoutAlignmentType="centerLeft"/>
               <Text name="Column 1 Detail" wrapValue="noWrap" overflowValue="fit">
-                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1228" maxWidthUnitsValue="points">
-                  <DataBindContext sourcePathIds="47:1000-47:1016" propertyKey="500"/>
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1236" maxWidthUnitsValue="points">
+                  <DataBindContext sourcePathIds="47:1000-47:1014" propertyKey="500"/>
                 </LayoutParticipant>
                 <TextStylePaint id="47:105" name="Column 1 Detail Style 1" fontAssetId="47:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
-                <TextValueRun name="Column 1 Detail Run 1" styleId="47:105" text="PHILADELPHIA, PA"><DataBindContext sourcePathIds="47:1000-47:1018" propertyKey="268"/></TextValueRun>
+                <TextValueRun name="Column 1 Detail Run 1" styleId="47:105" text="PHILADELPHIA, PA"><DataBindContext sourcePathIds="47:1000-47:1017" propertyKey="268"/></TextValueRun>
                 <TextModifierGroup name="Column 1 Detail Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="16">
-                  <TextModifierRange id="47:145" name="Column 1 Detail Reveal" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/>
+                  <TextModifierRange id="47:148" name="Column 1 Detail Reveal" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/>
                 </TextModifierGroup>
               </Text>
             </LayoutComponent>
           </LayoutComponent>
           <LayoutComponent name="Column 2" clip="false" width="0" height="132" styleId="47:113">
             <LayoutComponentStyle id="47:113" name="Column 2 Style" paddingLeft="30" paddingLeftUnitsValue="points" paddingRight="30" paddingRightUnitsValue="points" layoutWidthScaleType="hug" flexDirectionValue="column" displayValue="1">
-              <DataBindContext sourcePathIds="47:1000-47:1022" propertyKey="596" converterId="47:1102"/>
+              <DataBindContext sourcePathIds="47:1000-47:1021" propertyKey="596" converterId="47:1102"/>
             </LayoutComponentStyle>
             <LayoutComponent name="Column 2 Edge" clip="false" width="0" height="132" styleId="47:108">
               <LayoutComponentStyle id="47:108" name="Column 2 Edge Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points"/>
               <Node name="Column 2 Rule Place">
-                <Shape id="47:146" name="Column 2 Rule" y="66" scaleY="1">
+                <Shape id="47:149" name="Column 2 Rule" y="66" scaleY="1">
                   <Rectangle name="Column 2 Rule Path" width="1" height="116" originX="0" originY="0.5"/>
                   <Fill><SolidColor colorValue="24FFFFFF"/></Fill>
                 </Shape>
@@ -159,39 +161,41 @@
             </LayoutComponent>
             <LayoutComponent name="Column 2 Headline Box" clip="false" width="0" height="86" styleId="47:110">
               <LayoutComponentStyle id="47:110" name="Column 2 Headline Box Style" layoutWidthScaleType="hug" layoutAlignmentType="centerLeft"/>
-              <Node id="47:147" name="Column 2 Headline Roll" y="0">
+              <Node id="47:150" name="Column 2 Headline Roll" y="0">
                 <ClippingShape name="Headline Window Clip" sourceId="47:102"/>
                 <Text name="Column 2 Headline" wrapValue="noWrap" overflowValue="fit">
-                  <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1228" maxWidthUnitsValue="points">
-                    <DataBindContext sourcePathIds="47:1000-47:1016" propertyKey="500"/>
+                  <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1236" maxWidthUnitsValue="points">
+                    <DataBindContext sourcePathIds="47:1000-47:1014" propertyKey="500"/>
                   </LayoutParticipant>
-                  <TextStylePaint id="47:109" name="Column 2 Headline Style 1" fontAssetId="47:900" fontSize="62" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-                  <TextValueRun name="Column 2 Headline Run 1" styleId="47:109" text=""><DataBindContext sourcePathIds="47:1000-47:1020" propertyKey="268"/></TextValueRun>
+                  <TextStylePaint id="47:109" name="Column 2 Headline Style 1" fontAssetId="47:900" fontSize="62" letterSpacing="0.5">
+                    <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="47:1000-47:1015" propertyKey="37"/></SolidColor></Fill>
+                  </TextStylePaint>
+                  <TextValueRun name="Column 2 Headline Run 1" styleId="47:109" text=""><DataBindContext sourcePathIds="47:1000-47:1019" propertyKey="268"/></TextValueRun>
                 </Text>
               </Node>
             </LayoutComponent>
             <LayoutComponent name="Column 2 Detail Box" clip="false" width="0" height="46" styleId="47:112">
               <LayoutComponentStyle id="47:112" name="Column 2 Detail Box Style" layoutWidthScaleType="hug" layoutAlignmentType="centerLeft"/>
               <Text name="Column 2 Detail" wrapValue="noWrap" overflowValue="fit">
-                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1228" maxWidthUnitsValue="points">
-                  <DataBindContext sourcePathIds="47:1000-47:1016" propertyKey="500"/>
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1236" maxWidthUnitsValue="points">
+                  <DataBindContext sourcePathIds="47:1000-47:1014" propertyKey="500"/>
                 </LayoutParticipant>
                 <TextStylePaint id="47:111" name="Column 2 Detail Style 1" fontAssetId="47:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
-                <TextValueRun name="Column 2 Detail Run 1" styleId="47:111" text=""><DataBindContext sourcePathIds="47:1000-47:1021" propertyKey="268"/></TextValueRun>
+                <TextValueRun name="Column 2 Detail Run 1" styleId="47:111" text=""><DataBindContext sourcePathIds="47:1000-47:1020" propertyKey="268"/></TextValueRun>
                 <TextModifierGroup name="Column 2 Detail Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="16">
-                  <TextModifierRange id="47:148" name="Column 2 Detail Reveal" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/>
+                  <TextModifierRange id="47:151" name="Column 2 Detail Reveal" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/>
                 </TextModifierGroup>
               </Text>
             </LayoutComponent>
           </LayoutComponent>
           <LayoutComponent name="Column 3" clip="false" width="0" height="132" styleId="47:119">
             <LayoutComponentStyle id="47:119" name="Column 3 Style" paddingLeft="30" paddingLeftUnitsValue="points" paddingRight="30" paddingRightUnitsValue="points" layoutWidthScaleType="hug" flexDirectionValue="column" displayValue="1">
-              <DataBindContext sourcePathIds="47:1000-47:1025" propertyKey="596" converterId="47:1102"/>
+              <DataBindContext sourcePathIds="47:1000-47:1024" propertyKey="596" converterId="47:1102"/>
             </LayoutComponentStyle>
             <LayoutComponent name="Column 3 Edge" clip="false" width="0" height="132" styleId="47:114">
               <LayoutComponentStyle id="47:114" name="Column 3 Edge Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points"/>
               <Node name="Column 3 Rule Place">
-                <Shape id="47:149" name="Column 3 Rule" y="66" scaleY="1">
+                <Shape id="47:152" name="Column 3 Rule" y="66" scaleY="1">
                   <Rectangle name="Column 3 Rule Path" width="1" height="116" originX="0" originY="0.5"/>
                   <Fill><SolidColor colorValue="24FFFFFF"/></Fill>
                 </Shape>
@@ -199,27 +203,29 @@
             </LayoutComponent>
             <LayoutComponent name="Column 3 Headline Box" clip="false" width="0" height="86" styleId="47:116">
               <LayoutComponentStyle id="47:116" name="Column 3 Headline Box Style" layoutWidthScaleType="hug" layoutAlignmentType="centerLeft"/>
-              <Node id="47:150" name="Column 3 Headline Roll" y="0">
+              <Node id="47:153" name="Column 3 Headline Roll" y="0">
                 <ClippingShape name="Headline Window Clip" sourceId="47:102"/>
                 <Text name="Column 3 Headline" wrapValue="noWrap" overflowValue="fit">
-                  <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1228" maxWidthUnitsValue="points">
-                    <DataBindContext sourcePathIds="47:1000-47:1016" propertyKey="500"/>
+                  <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1236" maxWidthUnitsValue="points">
+                    <DataBindContext sourcePathIds="47:1000-47:1014" propertyKey="500"/>
                   </LayoutParticipant>
-                  <TextStylePaint id="47:115" name="Column 3 Headline Style 1" fontAssetId="47:900" fontSize="62" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-                  <TextValueRun name="Column 3 Headline Run 1" styleId="47:115" text=""><DataBindContext sourcePathIds="47:1000-47:1023" propertyKey="268"/></TextValueRun>
+                  <TextStylePaint id="47:115" name="Column 3 Headline Style 1" fontAssetId="47:900" fontSize="62" letterSpacing="0.5">
+                    <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="47:1000-47:1015" propertyKey="37"/></SolidColor></Fill>
+                  </TextStylePaint>
+                  <TextValueRun name="Column 3 Headline Run 1" styleId="47:115" text=""><DataBindContext sourcePathIds="47:1000-47:1022" propertyKey="268"/></TextValueRun>
                 </Text>
               </Node>
             </LayoutComponent>
             <LayoutComponent name="Column 3 Detail Box" clip="false" width="0" height="46" styleId="47:118">
               <LayoutComponentStyle id="47:118" name="Column 3 Detail Box Style" layoutWidthScaleType="hug" layoutAlignmentType="centerLeft"/>
               <Text name="Column 3 Detail" wrapValue="noWrap" overflowValue="fit">
-                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1228" maxWidthUnitsValue="points">
-                  <DataBindContext sourcePathIds="47:1000-47:1016" propertyKey="500"/>
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" maxWidth="1236" maxWidthUnitsValue="points">
+                  <DataBindContext sourcePathIds="47:1000-47:1014" propertyKey="500"/>
                 </LayoutParticipant>
                 <TextStylePaint id="47:117" name="Column 3 Detail Style 1" fontAssetId="47:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint>
-                <TextValueRun name="Column 3 Detail Run 1" styleId="47:117" text=""><DataBindContext sourcePathIds="47:1000-47:1024" propertyKey="268"/></TextValueRun>
+                <TextValueRun name="Column 3 Detail Run 1" styleId="47:117" text=""><DataBindContext sourcePathIds="47:1000-47:1023" propertyKey="268"/></TextValueRun>
                 <TextModifierGroup name="Column 3 Detail Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="16">
-                  <TextModifierRange id="47:151" name="Column 3 Detail Reveal" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/>
+                  <TextModifierRange id="47:154" name="Column 3 Detail Reveal" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/>
                 </TextModifierGroup>
               </Text>
             </LayoutComponent>
@@ -229,21 +235,35 @@
           <Shape name="Strip Shade" y="86"><Rectangle name="Strip Shade Path" width="1296" height="46" originX="0" originY="0"/><Fill><SolidColor colorValue="14FFFFFF"/></Fill></Shape>
           <Shape id="47:102" name="Headline Window"><Rectangle name="Headline Window Path" width="1296" height="86" originX="0" originY="0"/></Shape>
         </Node>
-        <LayoutComponent id="47:152" name="Glass" clip="false" width="100" height="132" opacity="1" styleId="47:133">
-          <LayoutComponentStyle id="47:133" name="Glass Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="12"/>
+        <LayoutComponent id="47:155" name="Glass" clip="false" width="100" height="132" opacity="1" styleId="47:136">
+          <LayoutComponentStyle id="47:136" name="Glass Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="12"/>
           <Fill><SolidColor colorValue="D10E1116"/></Fill>
           <Fill><LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
           <Stroke thickness="1">
             <LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient>
           </Stroke>
-          <Shape id="47:121" name="Glass Mask">
-            <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="fill"/>
-            <Rectangle name="Glass Mask Path" width="100" height="132" originX="0" originY="0"/>
-          </Shape>
+          <LayoutComponent id="47:121" name="Glass Mask" clip="false" width="0" height="132" styleId="47:135">
+            <LayoutComponentStyle id="47:135" name="Glass Mask Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="auto"/>
+            <LayoutComponent name="Glass Mask Body" clip="false" width="0" height="132" styleId="47:133">
+              <LayoutComponentStyle id="47:133" name="Glass Mask Body Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionRight="23" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="auto"/>
+              <Shape name="Glass Mask Body Shape">
+                <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="fill"/>
+                <Rectangle name="Glass Mask Body Shape Path" width="100" height="132" originX="0" originY="0"/>
+              </Shape>
+            </LayoutComponent>
+            <LayoutComponent name="Glass Mask End" clip="false" width="0" height="132" styleId="47:134">
+              <LayoutComponentStyle id="47:134" name="Glass Mask End Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points"/>
+              <Node name="Glass Mask End Place" x="-24">
+                <Shape name="Glass Mask End Shape">
+                  <Rectangle name="Glass Mask End Shape Path" width="24" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="12"/>
+                </Shape>
+              </Node>
+            </LayoutComponent>
+          </LayoutComponent>
         </LayoutComponent>
       </LayoutComponent>
     </Node>
-    <Node id="47:153" name="Joint" opacity="1">
+    <Node id="47:156" name="Joint" opacity="1">
       <Shape name="Top Corner" x="-12" y="0">
         <PointsPath isClosed="true">
           <StraightVertex x="12" y="0"/>
@@ -264,8 +284,8 @@
       </Shape>
     </Node>
     <Node name="Bug Light">
-      <ClippingShape name="Bug Silhouette Clip" sourceId="47:135"/>
-      <Node id="47:154" name="Bug Sheen" y="66" x="90">
+      <ClippingShape name="Bug Silhouette Clip" sourceId="47:138"/>
+      <Node id="47:157" name="Bug Sheen" y="66" x="90">
         <Shape name="Bug Sheen Bar" rotation="0.349066">
           <Rectangle name="Bug Sheen Bar Path" width="120" height="264" originX="0.5" originY="0.5"/>
           <Fill>
@@ -277,7 +297,7 @@
           </Fill>
         </Shape>
       </Node>
-      <Shape id="47:155" name="Bug Glow" x="-150" opacity="0">
+      <Shape id="47:158" name="Bug Glow" x="-150" opacity="0">
         <Rectangle name="Bug Glow Path" width="150" height="132" originX="0" originY="0"/>
         <Fill>
           <LinearGradient startX="0" startY="0" endX="150" endY="0">
@@ -287,21 +307,28 @@
           </LinearGradient>
         </Fill>
       </Shape>
-      <Shape id="47:135" name="Bug Silhouette" x="-432">
+      <Shape id="47:138" name="Bug Silhouette" x="-432">
         <Rectangle name="Bug Silhouette Path" width="432" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="12" cornerRadiusBR="12"/>
       </Shape>
     </Node>
   </Node>
   <LinearAnimation name="Intro" id="47:31" fps="60" duration="84" loopValue="oneShot">
-    <KeyedObject objectId="47:136"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:137">
+    <KeyedObject objectId="47:139"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:140">
       <KeyedProperty propertyKey="7">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="8" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.1" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="38" value="100" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:138">
+    <KeyedObject objectId="47:141">
+      <KeyedProperty propertyKey="18">
+        <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+        <KeyFrameDouble frame="34" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+        <KeyFrameDouble frame="50" value="0" interpolationType="hold"/>
+      </KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="47:141">
       <KeyedProperty propertyKey="17">
         <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="12" value="1" interpolationType="hold"/>
@@ -321,14 +348,21 @@
         <KeyFrameDouble frame="38" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:139">
+    <KeyedObject objectId="47:142">
       <KeyedProperty propertyKey="7">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="11" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.1" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="41" value="100" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:140">
+    <KeyedObject objectId="47:143">
+      <KeyedProperty propertyKey="18">
+        <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
+        <KeyFrameDouble frame="37" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+        <KeyFrameDouble frame="53" value="0" interpolationType="hold"/>
+      </KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="47:143">
       <KeyedProperty propertyKey="17">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="2" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -363,14 +397,14 @@
         <KeyFrameDouble frame="41" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:141">
+    <KeyedObject objectId="47:144">
       <KeyedProperty propertyKey="7">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="59" value="0" interpolationType="linear"/>
         <KeyFrameDouble frame="82" value="100" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:142">
+    <KeyedObject objectId="47:145">
       <KeyedProperty propertyKey="13">
         <KeyFrameDouble frame="0" value="-90" interpolationType="hold"/>
         <KeyFrameDouble frame="57" value="-90" interpolationType="linear"/>
@@ -379,121 +413,121 @@
         <KeyFrameDouble frame="84" value="90" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:142">
+    <KeyedObject objectId="47:145">
       <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="84" value="0" interpolationType="hold"/></KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:143">
+    <KeyedObject objectId="47:146">
       <KeyedProperty propertyKey="16">
         <KeyFrameDouble frame="0" value="0.203027" interpolationType="hold"/>
         <KeyFrameDouble frame="14" value="0.203027" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="48" value="0.14502" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:143">
+    <KeyedObject objectId="47:146">
       <KeyedProperty propertyKey="17">
         <KeyFrameDouble frame="0" value="0.203027" interpolationType="hold"/>
         <KeyFrameDouble frame="14" value="0.203027" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="48" value="0.14502" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:144">
+    <KeyedObject objectId="47:147">
       <KeyedProperty propertyKey="14">
         <KeyFrameDouble frame="0" value="86" interpolationType="hold"/>
         <KeyFrameDouble frame="18" value="86" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="48" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:145">
+    <KeyedObject objectId="47:148">
       <KeyedProperty propertyKey="327">
         <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
         <KeyFrameDouble frame="24" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="52" value="1" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:145">
+    <KeyedObject objectId="47:148">
       <KeyedProperty propertyKey="317">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="24" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="52" value="1.4" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:146">
+    <KeyedObject objectId="47:149">
       <KeyedProperty propertyKey="17">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="23" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="47" value="1" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:147">
+    <KeyedObject objectId="47:150">
       <KeyedProperty propertyKey="14">
         <KeyFrameDouble frame="0" value="86" interpolationType="hold"/>
         <KeyFrameDouble frame="23" value="86" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="53" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:148">
+    <KeyedObject objectId="47:151">
       <KeyedProperty propertyKey="327">
         <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
         <KeyFrameDouble frame="29" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="57" value="1" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:148">
+    <KeyedObject objectId="47:151">
       <KeyedProperty propertyKey="317">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="29" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="57" value="1.4" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:149">
+    <KeyedObject objectId="47:152">
       <KeyedProperty propertyKey="17">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="28" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="52" value="1" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:150">
+    <KeyedObject objectId="47:153">
       <KeyedProperty propertyKey="14">
         <KeyFrameDouble frame="0" value="86" interpolationType="hold"/>
         <KeyFrameDouble frame="28" value="86" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="58" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:151">
+    <KeyedObject objectId="47:154">
       <KeyedProperty propertyKey="327">
         <KeyFrameDouble frame="0" value="-0.4" interpolationType="hold"/>
         <KeyFrameDouble frame="34" value="-0.4" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="62" value="1" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:151">
+    <KeyedObject objectId="47:154">
       <KeyedProperty propertyKey="317">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="34" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="62" value="1.4" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:152">
+    <KeyedObject objectId="47:155">
       <KeyedProperty propertyKey="7">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="11" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.1" y2="1"/></KeyFrameDouble>
         <KeyFrameDouble frame="41" value="100" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:152">
+    <KeyedObject objectId="47:155">
       <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="11" value="1" interpolationType="hold"/></KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:153">
+    <KeyedObject objectId="47:156">
       <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/><KeyFrameDouble frame="10" value="1" interpolationType="hold"/></KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:154">
+    <KeyedObject objectId="47:157">
       <KeyedProperty propertyKey="13">
         <KeyFrameDouble frame="0" value="-522" interpolationType="hold"/>
         <KeyFrameDouble frame="46" value="-522" interpolationType="linear"/>
         <KeyFrameDouble frame="61" value="90" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:155">
+    <KeyedObject objectId="47:158">
       <KeyedProperty propertyKey="18">
         <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
         <KeyFrameDouble frame="4" value="1" interpolationType="hold"/>
@@ -503,26 +537,24 @@
     </KeyedObject>
   </LinearAnimation>
   <LinearAnimation name="Hold" id="47:30" fps="60" duration="1" loopValue="loop">
-    <KeyedObject objectId="47:136"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:137"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:138"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:139"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:140"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:141"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:141"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:125"><KeyedProperty propertyKey="516"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:125"><KeyedProperty propertyKey="517"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:139"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:140"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:142"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:143"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:143"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:129"><KeyedProperty propertyKey="516"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:129"><KeyedProperty propertyKey="517"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:130"><KeyedProperty propertyKey="516"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:130"><KeyedProperty propertyKey="517"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:141"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:142"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:142"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:143"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:143"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:144"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:146"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:144"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:146"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:146"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:147"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:148"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:148"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
@@ -530,24 +562,31 @@
     <KeyedObject objectId="47:150"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:151"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:151"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:152"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:152"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:153"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:154"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:155"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:152"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:153"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:154"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:154"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:155"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:155"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:156"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:157"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:158"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
   </LinearAnimation>
   <LinearAnimation name="Outro" id="47:32" fps="60" duration="30" loopValue="oneShot">
-    <KeyedObject objectId="47:136">
+    <KeyedObject objectId="47:139">
       <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="30" value="0" interpolationType="hold"/></KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:137">
+    <KeyedObject objectId="47:140">
       <KeyedProperty propertyKey="7">
         <KeyFrameDouble frame="0" value="100" interpolationType="hold"/>
         <KeyFrameDouble frame="8" value="100" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
         <KeyFrameDouble frame="25" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:138">
+    <KeyedObject objectId="47:141">
+      <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="8" value="1" interpolationType="hold"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="47:141">
       <KeyedProperty propertyKey="17">
         <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
         <KeyFrameDouble frame="23" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
@@ -567,14 +606,17 @@
         <KeyFrameDouble frame="25" value="100" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:139">
+    <KeyedObject objectId="47:142">
       <KeyedProperty propertyKey="7">
         <KeyFrameDouble frame="0" value="100" interpolationType="hold"/>
         <KeyFrameDouble frame="8" value="100" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
         <KeyFrameDouble frame="25" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:140">
+    <KeyedObject objectId="47:143">
+      <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="linear"/><KeyFrameDouble frame="8" value="1" interpolationType="hold"/></KeyedProperty>
+    </KeyedObject>
+    <KeyedObject objectId="47:143">
       <KeyedProperty propertyKey="17">
         <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
         <KeyFrameDouble frame="23" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
@@ -609,15 +651,11 @@
         <KeyFrameDouble frame="25" value="100" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:141"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:142"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:142"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:143"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:143"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:144"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:146"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:144"><KeyedProperty propertyKey="7"><KeyFrameDouble frame="0" value="100" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:145"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:146"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:146"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.14502" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:147"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:148"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:148"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
@@ -625,21 +663,25 @@
     <KeyedObject objectId="47:150"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:151"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
     <KeyedObject objectId="47:151"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:152">
+    <KeyedObject objectId="47:152"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:153"><KeyedProperty propertyKey="14"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:154"><KeyedProperty propertyKey="327"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:154"><KeyedProperty propertyKey="317"><KeyFrameDouble frame="0" value="1.4" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:155">
       <KeyedProperty propertyKey="7">
         <KeyFrameDouble frame="0" value="100" interpolationType="hold"/>
         <KeyFrameDouble frame="8" value="100" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
         <KeyFrameDouble frame="25" value="0" interpolationType="hold"/>
       </KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:152">
+    <KeyedObject objectId="47:155">
       <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="25" value="0" interpolationType="hold"/></KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:153">
+    <KeyedObject objectId="47:156">
       <KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/><KeyFrameDouble frame="24" value="0" interpolationType="hold"/></KeyedProperty>
     </KeyedObject>
-    <KeyedObject objectId="47:154"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
-    <KeyedObject objectId="47:155">
+    <KeyedObject objectId="47:157"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="90" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:158">
       <KeyedProperty propertyKey="18">
         <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
         <KeyFrameDouble frame="20" value="0" interpolationType="linear"/>
@@ -649,7 +691,7 @@
     </KeyedObject>
   </LinearAnimation>
   <LinearAnimation name="Hidden" id="47:33" fps="60" duration="1" loopValue="oneShot">
-    <KeyedObject objectId="47:136"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
+    <KeyedObject objectId="47:139"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
   </LinearAnimation>
   <StateMachine name="Scorebug Slider" id="47:7">
     <StateMachineLayer name="Display">
@@ -698,37 +740,35 @@
   <ViewModelPropertyBoolean name="showsLogo" id="47:1010" componentProps="1"/>
   <ViewModelPropertyAssetImage name="logo" id="47:1011" componentProps="1"/>
   <ViewModelPropertyColor name="upperPrimaryColor" id="47:1012" componentProps="1"/>
-  <ViewModelPropertyColor name="upperSecondaryColor" id="47:1013" componentProps="1"/>
-  <ViewModelPropertyColor name="lowerPrimaryColor" id="47:1014" componentProps="1"/>
-  <ViewModelPropertyColor name="lowerSecondaryColor" id="47:1015" componentProps="1"/>
-  <ViewModelPropertyNumber name="columnMaxWidth" id="47:1016" componentProps="1"/>
-  <ViewModelPropertyString name="column1Headline" id="47:1017" componentProps="1"/>
-  <ViewModelPropertyString name="column1Detail" id="47:1018" componentProps="1"/>
-  <ViewModelPropertyBoolean name="column1Shows" id="47:1019" componentProps="1"/>
-  <ViewModelPropertyString name="column2Headline" id="47:1020" componentProps="1"/>
-  <ViewModelPropertyString name="column2Detail" id="47:1021" componentProps="1"/>
-  <ViewModelPropertyBoolean name="column2Shows" id="47:1022" componentProps="1"/>
-  <ViewModelPropertyString name="column3Headline" id="47:1023" componentProps="1"/>
-  <ViewModelPropertyString name="column3Detail" id="47:1024" componentProps="1"/>
-  <ViewModelPropertyBoolean name="column3Shows" id="47:1025" componentProps="1"/>
+  <ViewModelPropertyColor name="lowerPrimaryColor" id="47:1013" componentProps="1"/>
+  <ViewModelPropertyNumber name="columnMaxWidth" id="47:1014" componentProps="1"/>
+  <ViewModelPropertyColor name="headlineColor" id="47:1015" componentProps="1"/>
+  <ViewModelPropertyString name="column1Headline" id="47:1016" componentProps="1"/>
+  <ViewModelPropertyString name="column1Detail" id="47:1017" componentProps="1"/>
+  <ViewModelPropertyBoolean name="column1Shows" id="47:1018" componentProps="1"/>
+  <ViewModelPropertyString name="column2Headline" id="47:1019" componentProps="1"/>
+  <ViewModelPropertyString name="column2Detail" id="47:1020" componentProps="1"/>
+  <ViewModelPropertyBoolean name="column2Shows" id="47:1021" componentProps="1"/>
+  <ViewModelPropertyString name="column3Headline" id="47:1022" componentProps="1"/>
+  <ViewModelPropertyString name="column3Detail" id="47:1023" componentProps="1"/>
+  <ViewModelPropertyBoolean name="column3Shows" id="47:1024" componentProps="1"/>
   <ViewModelInstance name="Default" id="47:1001" exports="true">
     <ViewModelInstanceBoolean viewModelPropertyId="47:1002" propertyValue="false"/>
     <ViewModelInstanceBoolean viewModelPropertyId="47:1010" propertyValue="false"/>
     <ViewModelInstanceAssetImage viewModelPropertyId="47:1011" propertyValue="47:910"/>
     <ViewModelInstanceColor viewModelPropertyId="47:1012" propertyValue="FFC2071B"/>
-    <ViewModelInstanceColor viewModelPropertyId="47:1013" propertyValue="FF101010"/>
-    <ViewModelInstanceColor viewModelPropertyId="47:1014" propertyValue="FF07294D"/>
-    <ViewModelInstanceColor viewModelPropertyId="47:1015" propertyValue="FFFFC600"/>
-    <ViewModelInstanceNumber viewModelPropertyId="47:1016" propertyValue="1228"/>
-    <ViewModelInstanceString viewModelPropertyId="47:1017" propertyValue="DASKALAKIS ATHLETIC CENTER"/>
-    <ViewModelInstanceString viewModelPropertyId="47:1018" propertyValue="PHILADELPHIA, PA"/>
-    <ViewModelInstanceBoolean viewModelPropertyId="47:1019" propertyValue="true"/>
+    <ViewModelInstanceColor viewModelPropertyId="47:1013" propertyValue="FF07294D"/>
+    <ViewModelInstanceNumber viewModelPropertyId="47:1014" propertyValue="1236"/>
+    <ViewModelInstanceColor viewModelPropertyId="47:1015" propertyValue="FFFFFFFF"/>
+    <ViewModelInstanceString viewModelPropertyId="47:1016" propertyValue="DASKALAKIS ATHLETIC CENTER"/>
+    <ViewModelInstanceString viewModelPropertyId="47:1017" propertyValue="PHILADELPHIA, PA"/>
+    <ViewModelInstanceBoolean viewModelPropertyId="47:1018" propertyValue="true"/>
+    <ViewModelInstanceString viewModelPropertyId="47:1019" propertyValue=""/>
     <ViewModelInstanceString viewModelPropertyId="47:1020" propertyValue=""/>
-    <ViewModelInstanceString viewModelPropertyId="47:1021" propertyValue=""/>
-    <ViewModelInstanceBoolean viewModelPropertyId="47:1022" propertyValue="false"/>
+    <ViewModelInstanceBoolean viewModelPropertyId="47:1021" propertyValue="false"/>
+    <ViewModelInstanceString viewModelPropertyId="47:1022" propertyValue=""/>
     <ViewModelInstanceString viewModelPropertyId="47:1023" propertyValue=""/>
-    <ViewModelInstanceString viewModelPropertyId="47:1024" propertyValue=""/>
-    <ViewModelInstanceBoolean viewModelPropertyId="47:1025" propertyValue="false"/>
+    <ViewModelInstanceBoolean viewModelPropertyId="47:1024" propertyValue="false"/>
   </ViewModelInstance>
 </ViewModel>
 </Rive>

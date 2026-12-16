@@ -1,6 +1,6 @@
 /** What several basketball binds read the same way. Each throws a message an operator can act on. */
 
-import { basketball, type Game, type GameView, headshotUrl, isProgramOf, type Player, PlayerId, type ProgramOf, resolveTeam, type Side, type Sides, type Staff, type StaffId, type TeamId, type TeamView, type WinLoss, type World } from '@dtv/domain';
+import { basketball, Color, type Game, type GameView, headshotUrl, isProgramOf, type Player, PlayerId, type ProgramOf, resolveTeam, type Side, type Sides, type Staff, type StaffId, type TeamId, type TeamView, type WinLoss, type World } from '@dtv/domain';
 import { FALLBACK_IMAGES, type ShowContext } from '@dtv/playout';
 import { z } from 'zod';
 
@@ -106,14 +106,47 @@ export const overallRecord = (team: TeamView) => (team.season ? record(team.seas
 /** `6-3 CAA`; empty when the team has no conference. */
 export const conferenceRecord = (team: TeamView) => (team.season && team.conference ? `${record(team.season.conference)} ${team.conference.shortName}` : '');
 
-/** Both teams' logos and colours, as most scenes name them. */
+/** Both teams' logos and primary colours, as most scenes name them. */
 export const brandValues = ({ sides: { away, home } }: GameView) => ({
   awayLogo: away.brand.logo,
   homeLogo: home.brand.logo,
   awayPrimaryColor: away.brand.primaryColor,
   homePrimaryColor: home.brand.primaryColor,
-  awaySecondaryColor: away.brand.secondaryColor,
-  homeSecondaryColor: home.brand.secondaryColor,
+});
+
+/** WCAG relative luminance, 0 to 1, of a colour whose channels are scaled by `shade`. */
+const luminance = (color: string, shade = 1) => {
+  const channel = (at: number) => {
+    const value = (parseInt(color.slice(at, at + 2), 16) / 255) * shade;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+};
+
+/** A team row is its primary colour at 78% over dark glass. */
+const ROW_SHADE = 0.78;
+/** WCAG's minimum for large text. */
+const MIN_CONTRAST = 3;
+
+export const WHITE = Color.parse('#ffffff');
+
+type TeamColors = Pick<TeamView['brand'], 'primaryColor' | 'secondaryColor'>;
+
+const orWhite = (color: Color, behind: number): Color => {
+  const own = luminance(color);
+  return (Math.max(behind, own) + 0.05) / (Math.min(behind, own) + 0.05) >= MIN_CONTRAST ? color : WHITE;
+};
+
+/** A figure's colour on its team's row: the team's secondary, or white where the secondary would not read. */
+export const scoreColor = ({ primaryColor, secondaryColor }: TeamColors): Color => orWhite(secondaryColor, luminance(primaryColor, ROW_SHADE));
+
+/** The same for a figure on a slider's dark glass. */
+export const glassColor = ({ secondaryColor }: TeamColors): Color => orWhite(secondaryColor, luminance('#0e1116'));
+
+/** The colours of two figures compared: the leader's cell fills with its team's primary, so its figure takes the secondary. */
+export const figureColors = ({ awayLeads, homeLeads }: { readonly awayLeads: boolean; readonly homeLeads: boolean }, away: TeamColors, home: TeamColors) => ({
+  awayColor: awayLeads ? scoreColor(away) : WHITE,
+  homeColor: homeLeads ? scoreColor(home) : WHITE,
 });
 
 /** What both matchup graphics show: the two teams' names, records, brands and the venue. */
@@ -121,6 +154,8 @@ export const matchupValues = (game: GameView) => {
   const { sides, venue } = game;
   return {
     ...brandValues(game),
+    awaySecondaryColor: sides.away.brand.secondaryColor,
+    homeSecondaryColor: sides.home.brand.secondaryColor,
     awaySchool: sides.away.school.name,
     homeSchool: sides.home.school.name,
     awayOverallRecord: overallRecord(sides.away),

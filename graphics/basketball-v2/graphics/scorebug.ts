@@ -2,7 +2,7 @@ import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { requireBasketball, requireBasketballGame } from './shared';
+import { requireBasketball, requireBasketballGame, scoreColor } from './shared';
 
 const { bugPeriod, formatGameClock, formatShotClock, remainingAt, shotClockAt } = basketball;
 
@@ -32,8 +32,8 @@ export const scorebug = defineGraphic({
       homeLogo: home.brand.logo,
       awayPrimaryColor: away.brand.primaryColor,
       homePrimaryColor: home.brand.primaryColor,
-      awaySecondaryColor: away.brand.secondaryColor,
-      homeSecondaryColor: home.brand.secondaryColor,
+      awayScoreColor: scoreColor(away.brand),
+      homeScoreColor: scoreColor(home.brand),
       awayTimeouts: live.timeouts.away,
       homeTimeouts: live.timeouts.home,
       awayBonus: live.bonus.away,

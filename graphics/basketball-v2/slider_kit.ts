@@ -2,11 +2,10 @@
  * What every Scorebug Slider shares: the slab and how it opens. A slider is the scorebug made
  * longer, not a panel beside it.
  *
- * The scorebug's right edge is pulled out like a drawer. A cap in each team's secondary colour
- * lights up on that edge, one half per row, and runs out to the right with a band of the team's
- * primary colour behind it. The band's trailing edge uncovers the glass and what is on it. At
- * rest the caps stand at the far end, so the scorebug's own markers and the caps are the two ends
- * of one block. The Outro pushes the drawer back in.
+ * The scorebug's right edge is pulled out like a drawer. An edge of light ignites there, one half
+ * per row, and runs out to the right with a band of the team's primary colour behind it. The
+ * band's trailing edge uncovers the glass and what is on it, and the light goes out at the far
+ * end. The Outro pushes the drawer back in.
  *
  * Coordinates are the slab's own: x 0 is the scorebug's right edge and y 0 its top. The rows are
  * the scorebug's rows: `upper` beside the away team and `lower` beside the home team. A slider
@@ -17,7 +16,7 @@
  */
 
 import { type Attributes, type Child, EASE, type Ease, type Element, from, h, type Moving, moving, type Property, type Scene, through, to } from './rml';
-import { BUG_WIDTH, CAP, JOINT_X } from './slider_fit';
+import { BUG_WIDTH, JOINT_X } from './slider_fit';
 
 // --- geometry -------------------------------------------------------------------------
 
@@ -35,18 +34,18 @@ const CORNER = 12;
 export const INTRO = 84;
 export const OUTRO = 30;
 
-/** The cap leaves, and how long its run takes. The lower row follows the upper. */
+/** The edge leaves, and how long its run takes. The lower row follows the upper. */
 const PULL = 8;
 const RUN = 30;
 const ROW_LAG = 3;
-/** The band's trailing edge follows its cap. */
+/** The band's trailing edge follows its leading one. */
 const TRAIL = 6;
 const TRAIL_RUN = 32;
 
 /** On a slab with a title the bands stay closed this much longer. Add it to `uncovered` and to INTRO. */
 export const TITLE_HOLD = 26;
 
-/** In the Outro the bands flood back over what they uncovered, by FLOOD, and then the caps return. */
+/** In the Outro the bands flood back over what they uncovered, by FLOOD, and then the edges return. */
 const FLOOD = 17;
 const CLOSE = 8;
 const CLOSED = 25;
@@ -170,7 +169,7 @@ export const logoCell = (scene: Scene, name: string, { logo, color, y = 0, width
 export interface Style {
   readonly size: number;
   readonly regular?: boolean;
-  readonly color?: string;
+  readonly color?: string | Property<'color'>;
   readonly spacing?: number;
 }
 /** Text alphas, from DESIGN_SYSTEM.md. */
@@ -235,6 +234,8 @@ interface Contender {
   readonly value: Text;
   readonly detail: Text;
   readonly leads: Property<'boolean'>;
+  /** The figure's: a leader's takes its team's secondary. */
+  readonly color: Property<'color'>;
 }
 /** One thing both teams have a figure for. */
 export interface Comparison {
@@ -242,6 +243,9 @@ export interface Comparison {
   readonly away: Contender;
   readonly home: Contender;
 }
+
+/** A leading figure's colour in the test data. Saint Joseph's near-black secondary would not read on its red, so its figures stay white. */
+export const figurePreview = (side: 'away' | 'home', leads: boolean) => (leads && side === 'home' ? 'FFFFC600' : WHITE.full);
 
 /** The properties of one comparison, `stat1Label` to `stat1HomeLeads`, and what they show by default. */
 export const comparison = (
@@ -252,7 +256,7 @@ export const comparison = (
   const contender = (side: 'away' | 'home'): Contender => {
     const prefix = `${name}${side === 'away' ? 'Away' : 'Home'}`;
     const [value, detail = ''] = shows[side];
-    return { value: scene.string(`${prefix}Value`, value), detail: scene.string(`${prefix}Detail`, detail), leads: scene.boolean(`${prefix}Leads`, shows.lead === side) };
+    return { value: scene.string(`${prefix}Value`, value), detail: scene.string(`${prefix}Detail`, detail), leads: scene.boolean(`${prefix}Leads`, shows.lead === side), color: scene.color(`${prefix}Color`, figurePreview(side, shows.lead === side)) };
   };
   return { label: scene.string(`${name}Label`, shows.label), away: contender('away'), home: contender('home') };
 };
@@ -276,7 +280,7 @@ export const versus = (scene: Scene, name: string, { label, ...figures }: Compar
     const away = side === 'away';
     const title = `${name} ${away ? 'Away' : 'Home'}`;
     const opens = start[away ? 'upper' : 'lower'];
-    const { value, detail, leads } = figures[side];
+    const { value, detail, leads, color } = figures[side];
     return node(
       title,
       { y: away ? 0 : RAIL_Y + RAIL_HEIGHT },
@@ -284,7 +288,7 @@ export const versus = (scene: Scene, name: string, { label, ...figures }: Compar
       node(
         `${title} Roll`,
         { y: moving(0, { enter: from(away ? RAIL_Y : -RAIL_Y, opens, opens + 26) }) },
-        line(scene, `${title} Figure`, { y: 40, width, align: 'center' }, [value, { size: 44 }], ['  ', { size: 22 }], [detail, { size: 28, regular: true, color: WHITE.first }]),
+        line(scene, `${title} Figure`, { y: 40, width, align: 'center' }, [value, { size: 44, color }], ['  ', { size: 22 }], [detail, { size: 28, regular: true, color: WHITE.first }]),
       ),
       node(
         `${title} Lead`,
@@ -410,6 +414,8 @@ export const bust = (scene: Scene, name: string, { headshot, x = 0, width, above
 /** The room above the slab for what stands in front of it. */
 const FRONT_ROOM = 120;
 const BAND_LIGHT = 260;
+/** The light on a band's leading edge. */
+const EDGE = 4;
 const TITLE_X = 34;
 const SHEEN = 120;
 /** How far the sheen's slanted footprint reaches to each side of its centre. */
@@ -430,7 +436,6 @@ const HANDLE = CORNER * 0.5523;
 
 export interface Row {
   readonly primary: Property<'color'>;
-  readonly secondary: Property<'color'>;
 }
 
 interface Slab {
@@ -454,12 +459,12 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
     const clear = PULL + LAG[side] + TRAIL + hold;
     return { percent: moving(100, { enter: from(0, clear, clear + TRAIL_RUN, EASE.split), exit: to(0, LAG[side], FLOOD, EASE.split) }) };
   };
-  /** The space between a cap and the trailing edge that follows it, where the team's colour runs. */
-  const behindCap = (side: Side) => {
+  /** The space between a row's leading edge and the trailing edge that follows it, where the team's colour runs. */
+  const behindEdge = (side: Side) => {
     const start = PULL + LAG[side];
     return { left: trailingEdge(side), right: { percent: moving(0, { enter: from(100, start, start + RUN, EASE.split), exit: to(100, CLOSE, CLOSED) }) } };
   };
-  /** One row's cap, at the end of a run as wide as the slab has opened, and the band behind it. */
+  /** One row's edge of light, at the end of a run as wide as the slab has opened, and the band behind it. */
   const drawer = (side: Side) => {
     const row = side === 'upper' ? 'Upper' : 'Lower';
     const top = side === 'upper' ? 0 : LOWER_Y;
@@ -484,16 +489,23 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
         { width: { percent: moving(100, { enter: from(0, start, start + RUN, EASE.split), exit: to(0, CLOSE, CLOSED) }) }, height: ROW, pin: { left: 0, top } },
         box(
           scene,
-          `${row} Cap`,
-          { width: CAP, height: ROW, pin: { right: 0, top: 0 }, round, scaleY: moving(1, { enter: from(0, side === 'upper' ? 0 : 2, PULL + 4), exit: to(0, CLOSED - 2, OUTRO - 1) }) },
+          `${row} Edge`,
+          {
+            width: EDGE,
+            height: ROW,
+            pin: { right: 0, top: 0 },
+            round,
+            scaleY: moving(1, { enter: from(0, side === 'upper' ? 0 : 2, PULL + 4), exit: to(0, CLOSED - 2, OUTRO - 1) }),
+            opacity: moving(0, { enter: through([0, 1], [start + RUN - 4, 1, EASE.out], [start + RUN + 12, 0]), exit: through([0, 0, 'linear'], [CLOSE, 1]) }),
+          },
           h('ComponentOrigin', { originX: 0.5, originY: side === 'upper' ? 1 : 0 }),
-          solid(rows[side].secondary),
+          solid('F2FFFFFF'),
         ),
       ),
       box(
         scene,
         `${row} Band`,
-        { height: ROW, pin: { top, ...behindCap(side) }, round },
+        { height: ROW, pin: { top, ...behindEdge(side) }, round },
         box(
           scene,
           `${row} Band Light`,
@@ -537,7 +549,7 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
         drawer('upper'),
         drawer('lower'),
         // The seam between the bands is glass too: neither the court nor the labels show through it.
-        box(scene, 'Band Seam', { height: LOWER_Y - ROW, pin: { top: ROW, ...behindCap('lower') } }, solid('FF0E1116')),
+        box(scene, 'Band Seam', { height: LOWER_Y - ROW, pin: { top: ROW, ...behindEdge('lower') } }, solid('FF0E1116')),
         box(
           scene,
           'Sheen Run',
@@ -550,7 +562,7 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
               'Sheen',
               {
                 y: HEIGHT / 2,
-                x: moving(SHEEN_REACH, { enter: through([0, -SHEEN_REACH], [frame(onSlab - SHEEN_REACH / speed), -SHEEN_REACH, 'linear'], [frame(onSlab), 0], [frame(offSlab), 0, 'linear'], [end, SHEEN_REACH]) }),
+                x: moving(SHEEN_REACH, { enter: through([0, -SHEEN_REACH], [Math.min(frame(onSlab - SHEEN_REACH / speed), frame(onSlab) - 2), -SHEEN_REACH, 'linear'], [frame(onSlab), 0], [frame(offSlab), 0, 'linear'], [end, SHEEN_REACH]) }),
                 opacity: moving(0, { enter: through([0, 1], [end, 0]) }),
               },
               sheenBar('Sheen'),
@@ -581,8 +593,14 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
           },
           solid('D10E1116'),
           glazePaint(HEIGHT, '40000000', '59FFFFFF'),
-          // Square: the caps cover the glass's rounded corners.
-          filled('Glass Mask'),
+          // In two parts: a filled shape is stretched to its box, and its corners with it.
+          box(
+            scene,
+            'Glass Mask',
+            { height: HEIGHT, pin: { left: 0, right: 0, top: 0 } },
+            box(scene, 'Glass Mask Body', { height: HEIGHT, pin: { left: 0, right: 2 * CORNER - 1, top: 0 } }, filled('Glass Mask Body Shape')),
+            box(scene, 'Glass Mask End', { height: HEIGHT, pin: { right: 0, top: 0 } }, node('Glass Mask End Place', { x: -2 * CORNER }, rect('Glass Mask End Shape', { width: 2 * CORNER, height: HEIGHT }, null, { tr: CORNER, br: CORNER }))),
+          ),
         ),
       ),
     ),
@@ -592,7 +610,7 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
       squaredCorner('Top Corner', 0, [point(CORNER, 0), curve(CORNER, CORNER, 0, 0, -Math.PI / 2, HANDLE), curve(0, 0, 0, HANDLE, 0, 0)], '04000000'),
       squaredCorner('Bottom Corner', HEIGHT - CORNER, [point(CORNER, CORNER), curve(0, CORNER, 0, 0, 0, HANDLE), curve(CORNER, 0, Math.PI / 2, HANDLE, 0, 0)], '3D000000'),
     ),
-    // The scorebug answers: its right edge glows as the caps light and again as they dock, and the
+    // The scorebug answers: its right edge glows as the edges light and again as they dock, and the
     // sheen crosses it on the way to the slab.
     node(
       'Bug Light',

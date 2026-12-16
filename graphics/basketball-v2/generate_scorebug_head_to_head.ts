@@ -13,8 +13,8 @@
 
 import { join } from 'node:path';
 import { createScene, from, h, moving } from './rml';
-import { CAP, MAX_WIDTH } from './slider_fit';
-import { bust, clip, HEIGHT, INTRO, line, LOWER_Y, node, OUTRO, rect, ROW, slab, solid, tint, TITLE_HOLD, uncovered, WHITE } from './slider_kit';
+import { MAX_WIDTH } from './slider_fit';
+import { bust, clip, figurePreview, HEIGHT, INTRO, line, LOWER_Y, node, OUTRO, rect, ROW, slab, solid, tint, TITLE_HOLD, uncovered, WHITE } from './slider_kit';
 
 const STATS = [
   { label: 'POINTS', away: '16', home: '18' },
@@ -32,7 +32,7 @@ const NAME_WIDTH = PLATE_WIDTH - NAME_X - 16;
 const DUELS_X = PLATE_WIDTH;
 /** Without it, one stat's home figure would read with the next one's away figure. */
 const GAP = 20;
-const DUEL_WIDTH = (WIDTH - CAP - 2 * PLATE_WIDTH - GAP) / PER_ROW;
+const DUEL_WIDTH = (WIDTH - 2 * PLATE_WIDTH - GAP) / PER_ROW;
 const LABEL_WIDTH = 108;
 const FIGURE_WIDTH = (DUEL_WIDTH - LABEL_WIDTH) / 2;
 
@@ -47,22 +47,21 @@ const scene = createScene({
 });
 
 type Team = 'away' | 'home';
-const team = (side: Team, shows: { logo: [string, string]; primary: string; secondary: string; jersey: string; detail: string; lastName: string }) => ({
+const team = (side: Team, shows: { logo: [string, string]; primary: string; jersey: string; detail: string; lastName: string }) => ({
   logo: scene.picture(`${side}Logo`, ...shows.logo),
   primary: scene.color(`${side}PrimaryColor`, shows.primary),
-  secondary: scene.color(`${side}SecondaryColor`, shows.secondary),
   headshot: scene.picture(`${side}Headshot`, 'Headshot', 'assets/images/headshots/placeholder.png'),
   jersey: scene.string(`${side}Jersey`, shows.jersey),
   detail: scene.string(`${side}Detail`, shows.detail),
   lastName: scene.string(`${side}LastName`, shows.lastName),
 });
 const teams = {
-  away: team('away', { logo: ["Saint Joseph's", 'assets/images/scorebug/saint-josephs.png'], primary: 'FFC2071B', secondary: 'FF101010', jersey: '0', detail: 'GUARD', lastName: 'CAREY' }),
-  home: team('home', { logo: ['Drexel', 'assets/images/scorebug/drexel.png'], primary: 'FF07294D', secondary: 'FFFFC600', jersey: '5', detail: 'GUARD', lastName: 'REED' }),
+  away: team('away', { logo: ["Saint Joseph's", 'assets/images/scorebug/saint-josephs.png'], primary: 'FFC2071B', jersey: '0', detail: 'GUARD', lastName: 'CAREY' }),
+  home: team('home', { logo: ['Drexel', 'assets/images/scorebug/drexel.png'], primary: 'FF07294D', jersey: '5', detail: 'GUARD', lastName: 'REED' }),
 };
 const contender = (stat: number, side: Team, value: string, leads: boolean) => {
   const name = `stat${stat + 1}${side === 'away' ? 'Away' : 'Home'}`;
-  return { value: scene.string(`${name}Value`, value), leads: scene.boolean(`${name}Leads`, leads) };
+  return { value: scene.string(`${name}Value`, value), leads: scene.boolean(`${name}Leads`, leads), color: scene.color(`${name}Color`, figurePreview(side, leads)) };
 };
 const stats = STATS.map(({ label, away, home }, index) => ({
   label: scene.string(`stat${index + 1}Label`, label),
@@ -75,14 +74,14 @@ const opens = (x: number, row?: 'upper' | 'lower') => uncovered(x, WIDTH, row) +
 /** A player's end of the slab: the headshot to the outside, the name beside it on the team's colour. */
 const plate = (side: Team) => {
   const away = side === 'away';
-  const x = away ? 0 : WIDTH - CAP - PLATE_WIDTH;
+  const x = away ? 0 : WIDTH - PLATE_WIDTH;
   const start = opens(x + 40);
   const { logo, primary, jersey, detail, lastName, headshot } = teams[side];
   const title = away ? 'Away' : 'Home';
   const text = { x: away ? NAME_X : PLATE_WIDTH - NAME_X - NAME_WIDTH, width: NAME_WIDTH, align: away ? ('left' as const) : ('right' as const) };
   const crest = moving(0.36, { enter: from(0.46, start, start + 44) });
   return {
-    front: bust(scene, `${title} Bust`, { headshot, x: x + (away ? 4 : PLATE_WIDTH - BUST_WIDTH - 4), width: BUST_WIDTH, above: 76, start: start + 2, exit: away ? 6 : 0 }),
+    front: bust(scene, `${title} Bust`, { headshot, x: x + (away ? 4 : PLATE_WIDTH - BUST_WIDTH - 12), width: BUST_WIDTH, above: 76, start: start + 2, exit: away ? 6 : 0 }),
     content: node(
       `${title} Plate`,
       { x },
@@ -118,7 +117,7 @@ const duel = (index: number) => {
   const cell = (side: Team) => {
     const away = side === 'away';
     const title = `${name} ${away ? 'Away' : 'Home'}`;
-    const { value, leads } = figures[side];
+    const { value, leads, color } = figures[side];
     return node(
       title,
       { x: away ? 0 : FIGURE_WIDTH + LABEL_WIDTH },
@@ -126,7 +125,7 @@ const duel = (index: number) => {
       node(
         `${title} Slide`,
         { x: moving(0, { enter: from(away ? FIGURE_WIDTH : -FIGURE_WIDTH, start, start + 26) }) },
-        line(scene, `${title} Figure`, { y: 48, width: FIGURE_WIDTH, align: 'center' }, [value, { size: 46 }]),
+        line(scene, `${title} Figure`, { y: 48, width: FIGURE_WIDTH, align: 'center' }, [value, { size: 46, color }]),
       ),
       node(
         `${title} Lead`,
@@ -154,7 +153,7 @@ const [away, home] = [plate('away'), plate('home')];
 const ruleStart = opens(WIDTH / 2);
 const gapRule = rect(
   'Gap Rule',
-  { x: WIDTH / 2 - CAP / 2, y: HEIGHT / 2, width: 2, height: HEIGHT - 24, originX: 0.5, originY: 0.5, scaleY: moving(1, { enter: from(0, ruleStart, ruleStart + 24) }) },
+  { x: WIDTH / 2, y: HEIGHT / 2, width: 2, height: HEIGHT - 24, originX: 0.5, originY: 0.5, scaleY: moving(1, { enter: from(0, ruleStart, ruleStart + 24) }) },
   solid('33FFFFFF'),
 );
 const root = slab(scene, {

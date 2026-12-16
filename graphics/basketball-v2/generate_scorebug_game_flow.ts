@@ -13,7 +13,7 @@
 
 import { join } from 'node:path';
 import { createScene, type Ease, EASE, from, h, moving, scaled, through } from './rml';
-import { CAP, MAX_WIDTH } from './slider_fit';
+import { MAX_WIDTH } from './slider_fit';
 import { clip, comparison, HEIGHT, INTRO, line, logoCell, LOWER_Y, node, OUTRO, ramp, rect, ROW, rule, slab, solid, TITLE_HOLD, uncovered, versus, WHITE } from './slider_kit';
 
 /** The away team's lead at each moment, as a share of the chart's half height. graphics/scorebug-game-flow.ts sends as many. */
@@ -28,7 +28,7 @@ const WIDTH = MAX_WIDTH;
 const LOGO_WIDTH = 96;
 const FIGURE_WIDTH = 176;
 const TALLY_WIDTH = 196;
-const CHART_WIDTH = WIDTH - CAP - LOGO_WIDTH - 2 * FIGURE_WIDTH - TALLY_WIDTH;
+const CHART_WIDTH = WIDTH - LOGO_WIDTH - 2 * FIGURE_WIDTH - TALLY_WIDTH;
 const CHART_INSET = 16;
 const PLOT_WIDTH = CHART_WIDTH - 2 * CHART_INSET - 10;
 const MIDDLE = HEIGHT / 2;
@@ -49,12 +49,10 @@ const teams = {
   away: {
     logo: scene.picture('awayLogo', "Saint Joseph's", 'assets/images/scorebug/saint-josephs.png'),
     primary: scene.color('awayPrimaryColor', 'FFC2071B'),
-    secondary: scene.color('awaySecondaryColor', 'FF101010'),
   },
   home: {
     logo: scene.picture('homeLogo', 'Drexel', 'assets/images/scorebug/drexel.png'),
     primary: scene.color('homePrimaryColor', 'FF07294D'),
-    secondary: scene.color('homeSecondaryColor', 'FFFFC600'),
   },
 };
 const figures = [

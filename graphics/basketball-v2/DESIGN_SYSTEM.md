@@ -43,7 +43,7 @@ Colours are written `AARRGGBB` in RML.
 | Hairline stroke | linear `73FFFFFF` at 0 → `0FFFFFFF` at 0.6, thickness 1 | The glaze's stroke; light from above |
 | No block shadow | none | Never stroke or feather round the block: it reads as a grey ring over bright video, though it barely shows on a dark preview |
 | No `Feather` | none | `/renderer` draws with Canvas 2D, which ignores the blur. A feathered shape airs as a hard copy, though `rive --screenshot` shows it soft. Fade with a gradient |
-| Marker | team secondary, 8 wide (6 on neutral graphics, white) | Left edge of the first panel; the outer (right) edge on a bottom-right block |
+| Marker | team secondary, 8 wide (6 on neutral graphics, white) | Left edge of the first panel; the outer (right) edge on a bottom-right block. The scorebug and its sliders have none: their figures carry the secondary |
 | Edge light | line `E6FFFFFF`, 2 wide; glow `30FFFFFF` → clear, 44 wide, trailing the edge | The ignition and leading edges (the scorebug's: `F2FFFFFF`, glow `38FFFFFF`, 32 wide). The Burning Question alone burns ember (`F2FFB066`, glow `4DFF7A1F`) |
 | Alert | `FFE5322D` | Shot clock at 5 or fewer |
 | Warning | `FFFFB020` | A player at four fouls, on the Scorebug On the Floor |
@@ -213,7 +213,7 @@ width it does not know. The Scorebug Slider does it this way:
 - The glass is an absolute child box of the panel with `widthUnitsValue="percent"` and its
   fills, stroke and corner radii on the box itself. The Intro keys its width
   (`LayoutComponent` width, key 7) from 0 to 100, which wipes it open with its rounded
-  edge leading. The sheen and whatever leads the wipe (an edge light, a slider's cap) sit
+  edge leading. The sheen and whatever leads the wipe (an edge light) sit
   on percentage boxes keyed the same way, each pinned to its box's right end. Keep them
   out of the glass box: a box's opacity reaches its children, so hiding the glass would
   hide the light too.

@@ -13,7 +13,6 @@
 
 import { join } from 'node:path';
 import { createScene, from, moving, not } from './rml';
-import { CAP } from './slider_fit';
 import { clip, INTRO, line, logoCell, LOWER_Y, node, OUTRO, rect, ROW, rule, slab, solid, tint, TITLE_HOLD, uncovered, WHITE } from './slider_kit';
 
 const PLAYERS = {
@@ -36,7 +35,7 @@ const FIVE = 5;
 
 const LOGO_WIDTH = 96;
 const CELL_WIDTH = 236;
-const WIDTH = LOGO_WIDTH + FIVE * CELL_WIDTH + CAP;
+const WIDTH = LOGO_WIDTH + FIVE * CELL_WIDTH;
 const JERSEY_WIDTH = 58;
 const NAME_X = 66;
 const AMBER = 'FFFFB020';
@@ -71,7 +70,7 @@ const teams = {
     y: 0,
     logo: scene.picture('awayLogo', "Saint Joseph's", 'assets/images/scorebug/saint-josephs.png'),
     primary: scene.color('awayPrimaryColor', 'FFC2071B'),
-    secondary: scene.color('awaySecondaryColor', 'FF101010'),
+    figure: scene.color('awayJerseyColor', WHITE.full),
     players: five('away'),
   },
   home: {
@@ -80,14 +79,14 @@ const teams = {
     y: LOWER_Y,
     logo: scene.picture('homeLogo', 'Drexel', 'assets/images/scorebug/drexel.png'),
     primary: scene.color('homePrimaryColor', 'FF07294D'),
-    secondary: scene.color('homeSecondaryColor', 'FFFFC600'),
+    figure: scene.color('homeJerseyColor', 'FFFFC600'),
     players: five('home'),
   },
 } as const;
 
 /** One team's five on its colour. They roll out from the seam between the rows. */
 const row = (side: 'away' | 'home') => {
-  const { title, row, y, logo, primary, players } = teams[side];
+  const { title, row, y, logo, primary, figure, players } = teams[side];
   return [
     logoCell(scene, `${title} Logo`, { logo, color: primary, y, width: LOGO_WIDTH, height: ROW, start: uncovered(0, WIDTH, row) + TITLE_HOLD }),
     node(
@@ -112,7 +111,7 @@ const row = (side: 'away' | 'home') => {
           node(
             `${name} Roll`,
             { y: moving(0, { enter: from(side === 'away' ? ROW : -ROW, start, start + 26) }) },
-            line(scene, `${name} Jersey`, { y: 46, width: JERSEY_WIDTH, align: 'right' }, [each.jersey, { size: 44, regular: true, color: WHITE.first }]),
+            line(scene, `${name} Jersey`, { y: 46, width: JERSEY_WIDTH, align: 'right' }, [each.jersey, { size: 44, regular: true, color: figure }]),
             line(scene, `${name} Name`, { x: NAME_X, y: 31, width: CELL_WIDTH - NAME_X - 12, align: 'left' }, [each.name, { size: 34 }]),
             node(`${name} Clear`, { opacity: not(each.foulTrouble) }, tonight('Line', WHITE.label)),
             node(`${name} In Trouble`, { opacity: each.foulTrouble }, tonight('Line In Trouble', AMBER)),

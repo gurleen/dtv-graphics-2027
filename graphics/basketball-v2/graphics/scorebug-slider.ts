@@ -3,7 +3,7 @@ import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { infoColumnWidth } from '../slider_fit';
-import { fail, nextGameOf, requireBasketball, requireBasketballGame, requireGame, teamLinesTonight } from './shared';
+import { fail, glassColor, nextGameOf, requireBasketball, requireBasketballGame, requireGame, teamLinesTonight, WHITE } from './shared';
 import { talentRows } from './talent';
 
 const COLUMNS = 3;
@@ -120,9 +120,8 @@ export const scorebugSlider = defineGraphic({
       showsLogo: about !== undefined,
       logo: (about ?? home).brand.logo,
       upperPrimaryColor: upper.brand.primaryColor,
-      upperSecondaryColor: upper.brand.secondaryColor,
       lowerPrimaryColor: lower.brand.primaryColor,
-      lowerSecondaryColor: lower.brand.secondaryColor,
+      headlineColor: about ? glassColor(about.brand) : WHITE,
       columnMaxWidth: infoColumnWidth(columns, about !== undefined),
       column: columns.map(({ headline, detail }) => ({ headline, detail, shows: true })),
     };

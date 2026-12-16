@@ -45,12 +45,10 @@ const teams = {
   away: {
     logo: scene.picture('awayLogo', "Saint Joseph's", 'assets/images/scorebug/saint-josephs.png'),
     primary: scene.color('awayPrimaryColor', 'FFC2071B'),
-    secondary: scene.color('awaySecondaryColor', 'FF101010'),
   },
   home: {
     logo: scene.picture('homeLogo', 'Drexel', 'assets/images/scorebug/drexel.png'),
     primary: scene.color('homePrimaryColor', 'FF07294D'),
-    secondary: scene.color('homeSecondaryColor', 'FFFFC600'),
   },
 };
 

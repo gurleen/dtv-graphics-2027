@@ -2,7 +2,7 @@ import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { brandValues, compared, fail, requireBasketball, requireBasketballGame } from './shared';
+import { brandValues, compared, fail, figureColors, requireBasketball, requireBasketballGame } from './shared';
 
 const { formatSpan, gameFlow } = basketball;
 
@@ -34,7 +34,10 @@ export const scorebugGameFlow = defineGraphic({
       ...brandValues(game),
       flow: flow.leads.map((lead) => ({ lead: thousandths(lead / reach) })),
       mark: flow.periods.slice(0, MARKS).map((start) => ({ start: thousandths(start) })),
-      stat: [compared('Largest lead', flow.largestLead), compared('Time leading', flow.leadingMs, formatSpan)],
+      stat: [compared('Largest lead', flow.largestLead), compared('Time leading', flow.leadingMs, formatSpan)].map((each) => ({
+        ...each,
+        ...figureColors(each, game.sides.away.brand, game.sides.home.brand),
+      })),
       leadChanges: String(flow.leadChanges),
       ties: String(flow.ties),
     };

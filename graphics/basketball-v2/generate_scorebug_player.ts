@@ -13,7 +13,7 @@
 
 import { join } from 'node:path';
 import { createScene, from, h, moving, not } from './rml';
-import { CAP, MAX_WIDTH, NUMBER_GAP, PLAYER, playerFactWidth } from './slider_fit';
+import { MAX_WIDTH, NUMBER_GAP, PLAYER, playerFactWidth } from './slider_fit';
 import { box, bust, clip, filled, HEIGHT, INTRO, line, node, OUTRO, ramp, rect, rule, slab, solid, WHITE } from './slider_kit';
 
 const FACTS = [
@@ -44,7 +44,8 @@ const jerseyNumber = scene.string('jerseyNumber', REED.jerseyNumber);
 const detail = scene.string('detail', REED.detail);
 const headshot = scene.picture('headshot', 'Headshot', 'assets/images/headshots/placeholder.png');
 const teamLogo = scene.picture('teamLogo', 'Drexel', 'assets/images/scorebug/drexel.png');
-const team = { primary: scene.color('teamPrimaryColor', 'FF07294D'), secondary: scene.color('teamSecondaryColor', 'FFFFC600') };
+const team = { primary: scene.color('teamPrimaryColor', 'FF07294D') };
+const factColor = scene.color('factColor', 'FFFFC600');
 /** A longer value shrinks to this. graphics/scorebug-player.ts shares what the name leaves among the facts it shows. */
 const factMaxWidth = scene.number('factMaxWidth', playerFactWidth(REED, FACTS));
 const facts = FACTS.map((fact, index) => ({
@@ -146,7 +147,7 @@ const fact = (index: number) => {
         `${name} Value Roll`,
         { y: moving(0, { enter: from(STRIP_Y, start, start + 30) }) },
         clip(scene, 'Headline Window'),
-        line(scene, `${name} Value`, { participant: hugging(factMaxWidth) }, [value, { size: PLAYER.valueSize }]),
+        line(scene, `${name} Value`, { participant: hugging(factMaxWidth) }, [value, { size: PLAYER.valueSize, color: factColor }]),
       ),
     ),
     box(
@@ -164,7 +165,7 @@ const root = slab(scene, {
   front: bust(scene, 'Bust', { headshot, width: PLAYER.bustWidth, above: BUST_ABOVE, start: 22, exit: 6 }),
   content: [
     plate,
-    box(scene, 'Facts', { height: HEIGHT, pad: { right: CAP }, style: { layoutWidthScaleType: 'hug', flexDirectionValue: 'row' } }, facts.map((_, index) => fact(index))),
+    box(scene, 'Facts', { height: HEIGHT, style: { layoutWidthScaleType: 'hug', flexDirectionValue: 'row' } }, facts.map((_, index) => fact(index))),
     node(
       'Strip',
       {},

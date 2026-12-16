@@ -1,5 +1,5 @@
 <Rive version="1" kind="fragment">
-<!-- Basketball scorebug v2: a stacked tinted-glass corner block, 430 x 132, at the
+<!-- Basketball scorebug v2: a stacked tinted-glass corner block, 432 x 132, at the
      bottom left of a transparent 1920 x 1080 canvas (origin 96, 890). Away row on
      top, home row below, dark glass clock panel on the right. Sibling draw order
      is front to back; within one shape the last paint declared is on top. -->
@@ -62,12 +62,6 @@
 
 <!-- ============================== Away row ============================== -->
 <Node name="Away Row" id="30:100" x="0" y="0">
-  <!-- The marker sits outside the reveal mask, so the intro can draw it upward
-       from the seam between the rows once the leading edge has passed. -->
-  <Shape name="Away Marker" id="30:101" x="0" y="64">
-    <Rectangle width="8" height="64" originX="0" originY="1" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusBL="3"/>
-    <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill>
-  </Shape>
   <!-- Everything else in the row is revealed by the rows leading edge. -->
   <Node name="Away Panel" id="30:102" x="0" y="0">
     <ClippingShape name="Away Reveal Clip" sourceId="30:501"/>
@@ -78,7 +72,7 @@
       <Node name="Away Score Window" id="30:110" x="112" y="0">
         <ClippingShape name="Away Score Clip" sourceId="30:111"/>
         <Node name="Away Score Reel" id="30:112"><DataBindContext sourcePathIds="30:1000-30:1052" propertyKey="14"/>
-          <Text name="Away Score" x="0" y="52" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:120" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Score Value" styleId="30:120" text="68"><DataBindContext sourcePathIds="30:1000-30:1050" propertyKey="268"/></TextValueRun>
+          <Text name="Away Score" x="0" y="52" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:120" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill></TextStylePaint><TextValueRun name="Away Score Value" styleId="30:120" text="68"><DataBindContext sourcePathIds="30:1000-30:1050" propertyKey="268"/></TextValueRun>
             <!-- Fully modified glyphs are transparent and 24 below the baseline.
                  The intro sweeps the range from the seam end to the start of the
                  text, so the digits rise in one at a time, outward from the seam.
@@ -89,7 +83,7 @@
               </TextModifierRange>
             </TextModifierGroup>
           </Text>
-          <Text name="Away Incoming Score" x="0" y="116" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:125" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Incoming Score Value" styleId="30:125" text="68"><DataBindContext sourcePathIds="30:1000-30:1051" propertyKey="268"/></TextValueRun></Text>
+          <Text name="Away Incoming Score" x="0" y="116" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:125" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill></TextStylePaint><TextValueRun name="Away Incoming Score Value" styleId="30:125" text="68"><DataBindContext sourcePathIds="30:1000-30:1051" propertyKey="268"/></TextValueRun></Text>
         </Node>
         <Shape name="Away Score Clip Area" id="30:111" x="0" y="0"><Rectangle width="122" height="64" originX="0" originY="0"/></Shape>
       </Node>
@@ -141,11 +135,6 @@
 
 <!-- ============================== Home row ============================== -->
 <Node name="Home Row" id="30:200" x="0" y="68">
-  <!-- Drawn downward from the seam between the rows, the mirror of the away marker. -->
-  <Shape name="Home Marker" id="30:201" x="0" y="0">
-    <Rectangle width="8" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusBL="12"/>
-    <Fill><SolidColor colorValue="FFFFD966"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill>
-  </Shape>
   <Node name="Home Panel" id="30:202" x="0" y="0">
     <ClippingShape name="Home Reveal Clip" sourceId="30:501"/>
     <Node name="Home Content" id="30:250" x="0" y="0">
@@ -153,14 +142,14 @@
       <Node name="Home Score Window" id="30:210" x="112" y="0">
         <ClippingShape name="Home Score Clip" sourceId="30:211"/>
         <Node name="Home Score Reel" id="30:212"><DataBindContext sourcePathIds="30:1000-30:1056" propertyKey="14"/>
-          <Text name="Home Score" x="0" y="52" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:220" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Score Value" styleId="30:220" text="72"><DataBindContext sourcePathIds="30:1000-30:1054" propertyKey="268"/></TextValueRun>
+          <Text name="Home Score" x="0" y="52" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:220" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill></TextStylePaint><TextValueRun name="Home Score Value" styleId="30:220" text="72"><DataBindContext sourcePathIds="30:1000-30:1054" propertyKey="268"/></TextValueRun>
             <TextModifierGroup name="Home Score Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24">
               <TextModifierRange name="Home Score Cascade Range" id="30:252" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0">
                 <CubicInterpolatorComponent name="Home Score Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/>
               </TextModifierRange>
             </TextModifierGroup>
           </Text>
-          <Text name="Home Incoming Score" x="0" y="116" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:225" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Incoming Score Value" styleId="30:225" text="72"><DataBindContext sourcePathIds="30:1000-30:1055" propertyKey="268"/></TextValueRun></Text>
+          <Text name="Home Incoming Score" x="0" y="116" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:225" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill></TextStylePaint><TextValueRun name="Home Incoming Score Value" styleId="30:225" text="72"><DataBindContext sourcePathIds="30:1000-30:1055" propertyKey="268"/></TextValueRun></Text>
         </Node>
         <Shape name="Home Score Clip Area" id="30:211" x="0" y="0"><Rectangle width="122" height="64" originX="0" originY="0"/></Shape>
       </Node>
@@ -320,8 +309,7 @@
      edges that wipe the block open outward (in-out, 0.47 s): the rows to the
      left, the clock panel to the right. The content drifts outward behind the
      edges, the faded logos settle from 112%, and the scores, acronyms and clock
-     text rise in letter by letter, outward from the seam. The team markers draw
-     outward from the seam between the rows once the edge has passed, a trace
+     text rise in letter by letter, outward from the seam. A trace
      is drawn round the shot clock cell and fades, the sponsor rises into its
      strip, and one specular sweep crosses the glass to finish. Everything reads
      by about 0.67 s. Every ease decelerates without overshoot. The first block
@@ -385,18 +373,6 @@
     <KeyFrameDouble frame="46" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
 
-  <!-- The markers draw outward from the seam between the rows, away upward and
-       home downward, as the edge clears the outer end of the rows. -->
-  <KeyedObject objectId="30:101"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="40" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="30:201"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    <KeyFrameDouble frame="22" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="40" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
 
   <!-- The faded logo marks settle from 112% as they fade in. -->
   <KeyedObject objectId="30:131"><KeyedProperty propertyKey="16">
@@ -567,8 +543,6 @@
   <KeyedObject objectId="30:150"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
   <KeyedObject objectId="30:250"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
   <KeyedObject objectId="30:350"><KeyedProperty propertyKey="13"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
-  <KeyedObject objectId="30:101"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
-  <KeyedObject objectId="30:201"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="1" interpolationType="hold"/></KeyedProperty></KeyedObject>
   <KeyedObject objectId="30:131"><KeyedProperty propertyKey="16"><KeyFrameDouble frame="0" value="0.18" interpolationType="hold"/></KeyedProperty></KeyedObject>
   <KeyedObject objectId="30:131"><KeyedProperty propertyKey="17"><KeyFrameDouble frame="0" value="0.18" interpolationType="hold"/></KeyedProperty></KeyedObject>
   <KeyedObject objectId="30:131"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0.22" interpolationType="hold"/></KeyedProperty></KeyedObject>
@@ -598,7 +572,7 @@
   <KeyedObject objectId="30:600"><KeyedProperty propertyKey="18"><KeyFrameDouble frame="0" value="0" interpolationType="hold"/></KeyedProperty></KeyedObject>
 </LinearAnimation>
 
-<!-- Outro, 0.4 s: markers retract and type sinks away as illuminated edges
+<!-- Outro, 0.4 s: type sinks away as illuminated edges
      close the glass toward the seam. The joined light contracts and extinguishes.
      Every intro property is keyed, including effects disabled during the exit. -->
 <LinearAnimation name="Outro" id="30:32" fps="60" duration="24" loopValue="oneShot">
@@ -664,14 +638,6 @@
   <KeyedObject objectId="30:350"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
     <KeyFrameDouble frame="20" value="-12" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="30:101"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
-    <KeyFrameDouble frame="9" value="0" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="30:201"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
-    <KeyFrameDouble frame="9" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="30:131"><KeyedProperty propertyKey="16">
     <KeyFrameDouble frame="0" value="0.18" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
@@ -833,8 +799,8 @@
 <ViewModelPropertyAssetImage name="homeLogo" id="30:1015" componentProps="1"/>
 <ViewModelPropertyColor name="awayPrimaryColor" id="30:1022" componentProps="1"/>
 <ViewModelPropertyColor name="homePrimaryColor" id="30:1023" componentProps="1"/>
-<ViewModelPropertyColor name="awaySecondaryColor" id="30:1024" componentProps="1"/>
-<ViewModelPropertyColor name="homeSecondaryColor" id="30:1025" componentProps="1"/>
+<ViewModelPropertyColor name="awayScoreColor" id="30:1024" componentProps="1"/>
+<ViewModelPropertyColor name="homeScoreColor" id="30:1025" componentProps="1"/>
 <ViewModelPropertyNumber name="awayTimeouts" id="30:1030" componentProps="1"/>
 <ViewModelPropertyNumber name="homeTimeouts" id="30:1031" componentProps="1"/>
 <ViewModelPropertyBoolean name="awayBonus" id="30:1032" componentProps="1"/>
@@ -881,7 +847,7 @@
 <ViewModelInstanceAssetImage viewModelPropertyId="30:1015" propertyValue="30:911"/>
 <ViewModelInstanceColor viewModelPropertyId="30:1022" propertyValue="FFC2071B"/>
 <ViewModelInstanceColor viewModelPropertyId="30:1023" propertyValue="FF07294D"/>
-<ViewModelInstanceColor viewModelPropertyId="30:1024" propertyValue="FF101010"/>
+<ViewModelInstanceColor viewModelPropertyId="30:1024" propertyValue="FFFFFFFF"/>
 <ViewModelInstanceColor viewModelPropertyId="30:1025" propertyValue="FFFFC600"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1030" propertyValue="3"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1031" propertyValue="4"/>

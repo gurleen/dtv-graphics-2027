@@ -2,7 +2,7 @@ import { basketball, type Side } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { brandValues, floorOf, requireGame } from './shared';
+import { brandValues, floorOf, requireGame, scoreColor } from './shared';
 
 const { inFoulTrouble, positionName } = basketball;
 
@@ -26,6 +26,7 @@ export const scorebugOnFloor = defineGraphic({
         fouls: line ? `${line.pf} PF` : '',
         foulTrouble: line !== undefined && inFoulTrouble(line),
       }));
-    return { ...brandValues(requireGame(context)), awayPlayer: five('away'), homePlayer: five('home') };
+    const game = requireGame(context);
+    return { ...brandValues(game), awayJerseyColor: scoreColor(game.sides.away.brand), homeJerseyColor: scoreColor(game.sides.home.brand), awayPlayer: five('away'), homePlayer: five('home') };
   },
 });

@@ -14,7 +14,7 @@
 
 import { join } from 'node:path';
 import { createScene, from, h, moving, not } from './rml';
-import { CAP, INFO, infoColumnWidth, MAX_WIDTH } from './slider_fit';
+import { INFO, infoColumnWidth, MAX_WIDTH } from './slider_fit';
 import { box, clip, HEIGHT, INTRO, line, logoCell, node, OUTRO, rect, rule, slab, solid, WHITE } from './slider_kit';
 
 const COLUMNS = 3;
@@ -36,11 +36,12 @@ const scene = createScene({
 const showsLogo = scene.boolean('showsLogo', false);
 const logo = scene.picture('logo', 'Drexel', 'assets/images/scorebug/drexel.png');
 const rows = {
-  upper: { primary: scene.color('upperPrimaryColor', 'FFC2071B'), secondary: scene.color('upperSecondaryColor', 'FF101010') },
-  lower: { primary: scene.color('lowerPrimaryColor', 'FF07294D'), secondary: scene.color('lowerSecondaryColor', 'FFFFC600') },
+  upper: { primary: scene.color('upperPrimaryColor', 'FFC2071B') },
+  lower: { primary: scene.color('lowerPrimaryColor', 'FF07294D') },
 };
 /** A longer line shrinks to this. graphics/scorebug-slider.ts shares the slab among the columns it shows. */
 const columnMaxWidth = scene.number('columnMaxWidth', infoColumnWidth([VENUE], false));
+const headlineColor = scene.color('headlineColor', WHITE.full);
 const columns = Array.from({ length: COLUMNS }, (_, index) => ({
   headline: scene.string(`column${index + 1}Headline`, index === 0 ? VENUE.headline : ''),
   detail: scene.string(`column${index + 1}Detail`, index === 0 ? VENUE.detail : ''),
@@ -78,7 +79,7 @@ const column = (index: number) => {
         `${name} Headline Roll`,
         { y: moving(0, { enter: from(STRIP_Y, start, start + 30) }) },
         clip(scene, 'Headline Window'),
-        line(scene, `${name} Headline`, { participant: hugging() }, [headline, { size: INFO.headlineSize }]),
+        line(scene, `${name} Headline`, { participant: hugging() }, [headline, { size: INFO.headlineSize, color: headlineColor }]),
       ),
     ),
     box(
@@ -100,7 +101,7 @@ const root = slab(scene, {
       { width: INFO.logoWidth, height: HEIGHT, style: { displayValue: not(showsLogo) } },
       node('Logo Place', {}, logoCell(scene, 'Logo', { logo, color: rows.upper.primary, width: INFO.logoWidth, height: HEIGHT, start: 14 })),
     ),
-    box(scene, 'Columns', { height: HEIGHT, pad: { right: CAP }, style: { layoutWidthScaleType: 'hug', flexDirectionValue: 'row' } }, columns.map((_, index) => column(index))),
+    box(scene, 'Columns', { height: HEIGHT, style: { layoutWidthScaleType: 'hug', flexDirectionValue: 'row' } }, columns.map((_, index) => column(index))),
     node(
       'Strip',
       {},
