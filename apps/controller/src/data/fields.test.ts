@@ -30,6 +30,12 @@ describe('writeField', () => {
     expect(write('player', player, 'jersey', '123')).toMatchObject({ ok: false, errors: { jersey: 'one or two digits' } });
   });
 
+  test('a height reads the ways people write one, and anything else is refused with the hint', () => {
+    for (const typed of ['6-4', `6'4"`, `6' 4`, '6’4”']) expect(write('player', player, 'height', typed)).toMatchObject({ ok: true, doc: { height: '6-4' } });
+    expect(write('player', player, 'height', '')).toMatchObject({ ok: true, doc: { height: null } });
+    for (const typed of ['tall', '6-12', '64']) expect(write('player', player, 'height', typed)).toMatchObject({ ok: false, error: 'feet and inches, such as 6-4' });
+  });
+
   test('a colour gains its # and lower case, and a bad one fails with the hint', () => {
     const school = { id: 'drexel', name: 'Drexel', shortName: 'Drexel', mascot: 'Dragons', abbreviation: 'DREX', primaryColor: '#07294d', secondaryColor: '#fdc300', logo: null, website: null, espnId: null };
     expect(write('school', school, 'primaryColor', 'C2071B')).toMatchObject({ ok: true, doc: { primaryColor: '#c2071b' } });

@@ -54,7 +54,7 @@ await s.run(async () => {
   await alex.keyboard.press('1');
   await s.waitRendered(program, { bug: SCOREBUG }, 'key 1 puts the scorebug on program');
 
-  await slateRow.click();
+  await s.pick(slateRow);
   await cue.click();
   await s.waitMonitor(alex, 'preview', { card: SLATE }, "alex's preview monitor draws the slate");
   await take.click();
@@ -85,7 +85,7 @@ await s.run(async () => {
   const cleared = await pixels(program);
   s.check(alphaAt(cleared, 960, 100) === 0 && alphaAt(cleared, 1600, 700) === 0, 'and the frame is fully transparent again');
 
-  await slateRow.click();
+  await s.pick(slateRow);
   await cue.click();
   await take.click();
   const secondTake = Date.now();
@@ -98,7 +98,7 @@ await s.run(async () => {
   await clearCard.click();
   await s.waitRendered(program, { card: 'empty' }, 'cleared again');
 
-  await slateRow.click();
+  await s.pick(slateRow);
   await alex.getByRole('button', { name: /window/i }).click();
   await alex.getByRole('option', { name: 'Highlights window', exact: true }).click();
   await s.shoot(alex, 'inspector-window-chosen');

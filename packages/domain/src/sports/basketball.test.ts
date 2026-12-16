@@ -78,11 +78,19 @@ describe('applyBasketball: each command is an absolute write', () => {
     ['possession', BASE, { type: 'possession', side: 'home' }, { possession: 'home' }],
     ['possession can be cleared', { ...BASE, possession: 'away' }, { type: 'possession', side: null }, { possession: null }],
     ['starters', BASE, { type: 'starters', side: 'away', players: five('saint-josephs-mbb') }, { starters: { away: five('saint-josephs-mbb'), home: [] } }],
+    ['onCourt names one side’s five', BASE, { type: 'onCourt', side: 'home', players: five('drexel-mbb') }, { onCourt: { away: [], home: five('drexel-mbb') } }],
+    ['onCourt can be cleared', { ...BASE, onCourt: { away: five('saint-josephs-mbb'), home: five('drexel-mbb') } }, { type: 'onCourt', side: 'away', players: [] }, { onCourt: { away: [], home: five('drexel-mbb') } }],
     [
       'teamLine writes only the counts it names',
       BASE,
       { type: 'teamLine', side: 'home', line: { fgm: 21, fga: 40 } },
       { team: { away: StatLine.parse({}), home: StatLine.parse({ pts: 72, fgm: 21, fga: 40 }) } },
+    ],
+    [
+      'pointsFrom writes one side',
+      BASE,
+      { type: 'pointsFrom', side: 'home', points: { paint: 30, turnovers: 12, secondChance: 8, fastBreak: 4, bench: 21 } },
+      { pointsFrom: { away: null, home: { paint: 30, turnovers: 12, secondChance: 8, fastBreak: 4, bench: 21 } } },
     ],
     ['playerLine writes over an existing line', BASE, { type: 'playerLine', player: REED, line: { ast: 4 } }, { players: { [REED]: StatLine.parse({ pts: 18, reb: 7, ast: 4 }) } }],
     [
@@ -290,6 +298,44 @@ describe('broadcast formatting', () => {
   });
 });
 
+describe('two teams compared', () => {
+  const { aheadOn, figureText, TEAM_GAME_STATS } = basketball;
+  const tonight = (away: object, home: object): BasketballLive => ({ ...BASE, team: { away: StatLine.parse(away), home: StatLine.parse(home) } });
+
+  test('a count goes to the higher, except that fewer turnovers and fouls lead', () => {
+    const live = tonight({ reb: 31, to: 9, pf: 14 }, { reb: 28, to: 12, pf: 14 });
+    expect(aheadOn(live, 'reb')).toBe('away');
+    expect(aheadOn(live, 'to')).toBe('away');
+    expect(aheadOn(live, 'pf')).toBeNull();
+  });
+
+  test('shooting goes by percentage, not makes', () => {
+    expect(aheadOn(tonight({ fgm: 12, fga: 30 }, { fgm: 11, fga: 20 }), 'fg')).toBe('home');
+  });
+
+  test('two teams whose percentages print the same are level', () => {
+    expect(aheadOn(tonight({ fgm: 12, fga: 28 }, { fgm: 13, fga: 30 }), 'fg')).toBeNull();
+  });
+
+  test('a team with no attempts has nothing to compare', () => {
+    expect(aheadOn(tonight({}, { ftm: 3, fta: 4 }), 'ft')).toBeNull();
+  });
+
+  test('where points came from is unknown until a feed counts it', () => {
+    expect(TEAM_GAME_STATS.bench.figure(BASE, 'home')).toBeNull();
+    expect(aheadOn(BASE, 'bench')).toBeNull();
+    const counted = { paint: 30, turnovers: 12, secondChance: 8, fastBreak: 4, bench: 0 };
+    const live: BasketballLive = { ...BASE, pointsFrom: { away: counted, home: { ...counted, bench: 21 } } };
+    expect(TEAM_GAME_STATS.bench.figure(live, 'away')).toBe(0);
+    expect(aheadOn(live, 'bench')).toBe('home');
+  });
+
+  test('figures as they print', () => {
+    expect(figureText(17)).toBe('17');
+    expect(figureText({ made: 12, attempted: 28 })).toBe('12-28');
+  });
+});
+
 describe('the shot clock stops when the game clock expires', () => {
   const lastSeconds: BasketballLive = { ...BASE, clock: running(5_000), shotClock: running(24_000) };
 
@@ -316,19 +362,21 @@ describe('the shot clock stops when the game clock expires', () => {
   });
 });
 
+type Shot = basketball.Shot;
+/** A shot at `clock` (`m:ss`) in `period`. */
+const shot = (side: Shot['side'], clock: string, value: Shot['value'], made: boolean, period = 1): Shot => {
+  const [minutes, seconds] = clock.split(':').map(Number);
+  return { period, remainingMs: (minutes! * 60 + seconds!) * 1000, side, value, made };
+};
+const at = (clock: string, shots: Shot[], period = 1): BasketballLive => {
+  const [minutes, seconds] = clock.split(':').map(Number);
+  return { ...BASE, period, clock: stopped((minutes! * 60 + seconds!) * 1000), shots };
+};
+
 describe('insights', () => {
   const { insights, playedMs, formatSpan } = basketball;
-  type Shot = basketball.Shot;
-  /** A shot at `clock` (`m:ss`) in `period`. */
-  const shot = (side: Shot['side'], clock: string, value: Shot['value'], made: boolean, period = 1): Shot => {
-    const [minutes, seconds] = clock.split(':').map(Number);
-    return { period, remainingMs: (minutes! * 60 + seconds!) * 1000, side, value, made };
-  };
-  const at = (clock: string, shots: Shot[], period = 1): BasketballLive => {
-    const [minutes, seconds] = clock.split(':').map(Number);
-    return { ...BASE, period, clock: stopped((minutes! * 60 + seconds!) * 1000), shots };
-  };
-  const texts = (live: BasketballLive, side: Shot['side'] = 'home') => insights('mbb', live, side, NOW).map((insight) => insight.text);
+  const said = (found: readonly basketball.Insight[]) => found.map(({ headline, detail }) => `${headline} ${detail}`);
+  const texts = (live: BasketballLive, side: Shot['side'] = 'home') => said(insights('mbb', live, side, NOW));
 
   test('game time runs on through periods and overtime', () => {
     expect(playedMs('mbb', 1, 20 * 60_000)).toBe(0);
@@ -352,12 +400,12 @@ describe('insights', () => {
       shot('home', '10:30', 3, true),
     ];
     expect(texts(at('10:00', shots))).toEqual(['11-2 run over 2:31']);
-    expect(texts(at('10:00', shots), 'away')).toEqual(['Scoring drought 2:00']);
+    expect(texts(at('10:00', shots), 'away')).toEqual(['2:00 scoring drought']);
   });
 
   test('a run ends with a scoring drought, and spans at most 8:00', () => {
     const shots = [shot('home', '19:00', 3, true), shot('home', '18:30', 3, true), shot('home', '18:00', 2, true)];
-    expect(texts(at('16:00', shots))).toEqual(['Scoring drought 2:00']);
+    expect(texts(at('16:00', shots))).toEqual(['2:00 scoring drought']);
     const slow = [shot('home', '19:00', 3, true), shot('home', '15:00', 3, true), shot('home', '11:30', 2, true)];
     // 8-0 from 19:00 spans 8:30; from 15:00 it is only 5-0.
     expect(texts(at('10:30', slow))).toEqual([]);
@@ -370,24 +418,24 @@ describe('insights', () => {
 
   test('a scoring drought, and a field goal drought free throws broke', () => {
     const shots = [shot('home', '18:00', 2, true), shot('away', '17:00', 2, false), shot('home', '15:00', 1, true), shot('home', '14:00', 2, false)];
-    expect(texts(at('12:00', shots))).toEqual(['Scoring drought 3:00', 'No FGs last 6:00']);
+    expect(texts(at('12:00', shots))).toEqual(['3:00 scoring drought', '6:00 without a field goal']);
     // With no free throws since the basket, the field goal drought is the scoring drought and is not repeated.
-    expect(texts(at('15:30', [shot('home', '18:00', 2, true)]))).toEqual(['Scoring drought 2:30']);
+    expect(texts(at('15:30', [shot('home', '18:00', 2, true)]))).toEqual(['2:30 scoring drought']);
   });
 
   test('a drought pauses at halftime', () => {
-    expect(texts(at('19:00', [shot('home', '1:00', 2, true)], 2))).toEqual(['Scoring drought 2:00']);
+    expect(texts(at('19:00', [shot('home', '1:00', 2, true)], 2))).toEqual(['2:00 scoring drought']);
   });
 
   test('field goal streaks: in a row, then a near-empty or near-full window', () => {
     const misses = [...Array(8)].map((_, index) => shot('home', `${19 - index}:30`, 2, false));
-    expect(texts(at('11:30', [shot('home', '19:50', 2, true), ...misses]))).toContain('FGs: 0 of last 8');
+    expect(texts(at('11:30', [shot('home', '19:50', 2, true), ...misses]))).toContain('0 of last 8 field goals');
     const hot = [shot('home', '19:50', 2, false), ...[...Array(7)].map((_, index) => shot('home', `${19 - index}:00`, 2, true))];
-    expect(texts(at('12:59', hot))).toContain('FGs: 7 of last 7');
+    expect(texts(at('12:59', hot))).toContain('7 of last 7 field goals');
     const even = [1, 0, 1, 0, 1, 1, 0, 1, 0, 1].map((made, index) => shot('home', `${19 - index}:00`, 2, made > 0));
-    expect(texts(at('10:00', even)).filter((text) => text.startsWith('FGs'))).toEqual([]);
+    expect(texts(at('10:00', even)).filter((text) => text.endsWith('field goals'))).toEqual([]);
     const cold = [true, false, false, true, false, false, false, false, false].map((made, index) => shot('home', `${19 - index}:00`, 2, made));
-    expect(texts(at('11:00', cold))).toContain('FGs: 1 of last 8');
+    expect(texts(at('11:00', cold))).toContain('1 of last 8 field goals');
   });
 
   test('the clock behind the last play reads as the last play', () => {
@@ -396,31 +444,31 @@ describe('insights', () => {
 
   test('spans count up with the running game clock', () => {
     const live = { ...BASE, period: 1, clock: running(12 * 60_000), shots: [shot('home', '15:00', 2, true)] };
-    expect(insights('mbb', live, 'home', NOW).map((insight) => insight.text)).toEqual(['Scoring drought 3:00']);
-    expect(insights('mbb', live, 'home', NOW + 11_000).map((insight) => insight.text)).toEqual(['Scoring drought 3:11']);
+    expect(said(insights('mbb', live, 'home', NOW))).toEqual(['3:00 scoring drought']);
+    expect(said(insights('mbb', live, 'home', NOW + 11_000))).toEqual(['3:11 scoring drought']);
   });
 
   test('spans tick with the displayed game clock, not a beat after it', () => {
     const live = { ...BASE, period: 1, clock: running(12 * 60_000), shots: [shot('home', '15:00', 2, true)] };
     const read = (after: number) => [
       basketball.formatGameClock(basketball.remainingAt(live.clock, NOW + after)),
-      ...insights('mbb', live, 'home', NOW + after).map((insight) => insight.text),
+      ...said(insights('mbb', live, 'home', NOW + after)),
     ];
-    expect(read(1)).toEqual(['11:59', 'Scoring drought 3:01']);
-    expect(read(999)).toEqual(['11:59', 'Scoring drought 3:01']);
-    expect(read(1_001)).toEqual(['11:58', 'Scoring drought 3:02']);
+    expect(read(1)).toEqual(['11:59', '3:01 scoring drought']);
+    expect(read(999)).toEqual(['11:59', '3:01 scoring drought']);
+    expect(read(1_001)).toEqual(['11:58', '3:02 scoring drought']);
   });
 
   test('after the cue, the basket that ends a span stops it instead of dropping it', () => {
     const cued = [shot('home', '15:00', 2, true), shot('away', '14:00', 2, true)];
     const after = [...cued, shot('home', '11:49', 3, true)];
     // Cued with two shots: the drought ran from 15:00 to the basket at 11:49.
-    expect(insights('mbb', at('11:00', after), 'home', NOW, 2).map((insight) => insight.text)).toEqual(['Scoring drought 3:11']);
+    expect(said(insights('mbb', at('11:00', after), 'home', NOW, 2))).toEqual(['3:11 scoring drought']);
     expect(texts(at('11:00', after))).toEqual([]);
     const run = [shot('home', '13:00', 3, true), shot('home', '12:30', 2, true), shot('home', '12:00', 2, true)];
     const broken = [...run, shot('home', '11:00', 2, true), shot('away', '10:15', 2, true)];
     // The home basket after the cue joins the run; the away basket ends it at 10:15.
-    expect(insights('mbb', at('9:00', broken), 'home', NOW, 3).map((insight) => insight.text)).toEqual(['9-0 run over 2:45']);
+    expect(said(insights('mbb', at('9:00', broken), 'home', NOW, 3))).toEqual(['9-0 run over 2:45']);
   });
 
   test('shots is an absolute write in the stats group', () => {
@@ -428,4 +476,68 @@ describe('insights', () => {
     expect(applied(BASE, { type: 'shots', shots }).shots).toEqual(shots);
     expect(apply({ ...BASE, authority: { ...BASE.authority, stats: STATCREW } }, { type: 'shots', shots })).toEqual({ ok: false, reason: 'not-authority', group: 'stats' });
   });
+});
+
+describe('game flow', () => {
+  const { gameFlow, pointsByPeriod } = basketball;
+  /** Away by 2, home by 1, level, home by 2, away by 1: a minute each, then a minute more. */
+  const seesaw = [
+    shot('away', '19:00', 2, true),
+    shot('home', '18:00', 3, true),
+    shot('home', '17:30', 3, false),
+    shot('away', '17:00', 1, true),
+    shot('home', '16:00', 2, true),
+    shot('away', '15:00', 3, true),
+  ];
+  const minutes = (count: number) => count * 60_000;
+
+  test('nothing to show before a basket', () => {
+    expect(gameFlow('mbb', at('19:00', []), NOW, 7)).toBeNull();
+    expect(gameFlow('mbb', at('19:00', [shot('home', '19:30', 2, false)]), NOW, 7)).toBeNull();
+  });
+
+  test('each moment shows the widest lead since the one before, and the last the lead now', () => {
+    expect(gameFlow('mbb', at('14:00', seesaw), NOW, 7)!.leads).toEqual([0, 2, 2, -1, -2, -2, 1]);
+    // Three minutes apart, the middle moment still shows the early 2 the home team had erased by then.
+    expect(gameFlow('mbb', at('14:00', seesaw), NOW, 3)!.leads).toEqual([0, 2, 1]);
+  });
+
+  test('largest leads, time in front, lead changes and ties', () => {
+    expect(gameFlow('mbb', at('14:00', seesaw), NOW, 7)).toMatchObject({
+      largestLead: { away: 2, home: 2 },
+      leadingMs: { away: minutes(2), home: minutes(2) },
+      leadChanges: 2,
+      ties: 1,
+    });
+  });
+
+  test('a lead regained after a tie is not a lead change', () => {
+    const shots = [shot('home', '19:00', 2, true), shot('away', '18:00', 2, true), shot('home', '17:00', 2, true)];
+    expect(gameFlow('mbb', at('16:00', shots), NOW, 5)).toMatchObject({ leadChanges: 0, ties: 1, largestLead: { away: 0, home: 2 } });
+  });
+
+  test('the team in front gains time with the running clock', () => {
+    const live = { ...at('14:00', seesaw), clock: running(minutes(14)) };
+    expect(gameFlow('mbb', live, NOW + 30_000, 7)!.leadingMs).toEqual({ away: minutes(2.5), home: minutes(2) });
+  });
+
+  test('marks where each later period began, as a share of the time played', () => {
+    expect(gameFlow('mbb', at('14:00', seesaw), NOW, 7)!.periods).toEqual([]);
+    expect(gameFlow('mbb', at('15:00', seesaw, 2), NOW, 7)!.periods).toEqual([0.8]);
+    expect(gameFlow('wbb', at('5:00', seesaw.map((each) => ({ ...each, remainingMs: each.remainingMs / 2 })), 3), NOW, 7)!.periods).toEqual([0.4, 0.8]);
+  });
+
+  test('points by period, with a period still without one', () => {
+    const shots = [...seesaw, shot('home', '19:00', 3, true, 2), shot('home', '18:00', 2, false, 2)];
+    expect(pointsByPeriod(at('15:00', shots, 3))).toEqual({ away: [6, 0, 0], home: [5, 3, 0] });
+  });
+});
+
+test('foul trouble is one foul from fouling out', () => {
+  expect([3, 4, 5].map((pf) => basketball.inFoulTrouble(StatLine.parse({ pf })))).toEqual([false, true, false]);
+});
+
+test('a game stored before on-court players, shots and point sources existed reads as having none', () => {
+  const { onCourt: _onCourt, shots: _shots, pointsFrom: _pointsFrom, ...stored } = BASE;
+  expect(GameLive.parse(stored)).toEqual({ ...BASE, onCourt: { away: [], home: [] }, shots: [], pointsFrom: { away: null, home: null } });
 });

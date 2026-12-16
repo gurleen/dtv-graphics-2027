@@ -21,7 +21,7 @@ last one sent is skipped.
 
 | Group | Commands |
 |---|---|
-| `stats` | `teamLine` for each side, from `<totals>`; `playerLine` for each player; `starters` for a side when exactly five matched players have `gs="1"`; `shots`, below; `timeouts` and `bonus` for each side, below |
+| `stats` | `teamLine` for each side, from `<totals>`; `playerLine` for each player; `starters` for a side when exactly five matched players have `gs="1"`; `onCourt`, `pointsFrom`, `shots`, `timeouts` and `bonus`, all below |
 
 A StatCrew player joins a roster spot by jersey: the `uni` attribute against `Player.jersey`, both strings, so `0`
 and `00` differ. Rosters come from the server's data and follow edits made while the tool runs. A player with no
@@ -42,6 +42,19 @@ goes by the game's program. With neither a status nor a play, the tool leaves bo
 
 These are NCAA rules. A different timeout allotment would be a change to `commands.ts`.
 
+## The five on the floor
+
+`onCourt` is the players marked `oncourt="Y"`, for each side. When the file marks any number but five, or marks a
+player who is not on the roster, the tool sends nobody instead of leaving the last five up. A file with no `oncourt` at
+all leaves the game's five alone. When the tool stops it sends nobody for both sides, because no one follows the
+substitutions any more. The operator can then pick the five on the Scorebug page.
+
+## Points by kind
+
+`pointsFrom` is each side's points in the paint, off turnovers, on second chances, on the fast break and from the bench,
+from `<totals><special>`. LiveStats files carry it. Without all five counts the tool sends none of them, and the cue
+that asks for one says that no feed has counted it.
+
 ## What it does not write
 
 Anything AllSport writes: the score and possession (the `score` group) and the clock, shot clock, period and phase
@@ -52,8 +65,8 @@ without contending. The plays themselves do not reach the game, only the shots b
 
 `shots` is every `GOOD` and `MISS` play with a side and a `m:ss` time, in the file's order: its period, its clock, its
 side, its value (`FT` is 1, `3PTR` is 3, any other type 2) and whether it went in. The made shots add up to the
-file's score. The Scorebug Slider's `insights` cue reads its runs, droughts and field goal streaks from them, against
-the game clock.
+file's score. Three sliders read them against the game clock: the Scorebug Slider's `insights` (runs, droughts and field
+goal streaks), Scorebug Team Stats' `periods`, and Scorebug Game Flow.
 
 ## Plays
 
@@ -67,7 +80,7 @@ own screen. Run by hand, the line goes to the terminal.
 Every game starts with its operator as the writer of every group, and the controller has no control to hand a group
 to a feed. On start the tool sends an `authority` command as source `operator` that gives `stats` to `--source`, and
 logs the handover. On SIGINT, SIGTERM or a `stop` line on stdin (how the server stops it, since Windows cannot send a
-child SIGINT) it hands `stats` back to `operator`. If the operator takes it back while the tool runs, the next push
+child SIGINT) it clears the five on the floor and hands `stats` back to `operator`. If the operator takes it back while the tool runs, the next push
 logs `the operator took stats back` and the tool keeps watching.
 
 ## Prove it

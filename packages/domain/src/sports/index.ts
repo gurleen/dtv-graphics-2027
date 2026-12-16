@@ -47,7 +47,7 @@ export const SPORT_MODULES = {
         basketball.nextShotClockChange(live, now),
       ]),
     players: (command) => {
-      if (command.type === 'starters') return command.players.map((player) => ({ player, side: command.side }));
+      if (command.type === 'starters' || command.type === 'onCourt') return command.players.map((player) => ({ player, side: command.side }));
       if (command.type === 'playerLine') return [{ player: command.player, side: null }];
       return [];
     },

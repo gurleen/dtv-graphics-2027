@@ -1,10 +1,10 @@
-import { basketball, type Player } from '@dtv/domain';
+import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { fullName, initialedName, requireBasketball, requireGame, TEAM_STAT_ROWS, teamLinesTonight } from './shared';
+import { HALFTIME_STATS, initialedName, leaderOf, requireBasketball, requireGame, teamFigures, teamLinesTonight } from './shared';
 
-const { formatGameClock, remainingAt } = basketball;
+const { formatGameClock, remainingAt, TEAM_GAME_STATS } = basketball;
 
 /** The leader rows, in order: the figure each ranks by. */
 const LEADS = [
@@ -15,10 +15,10 @@ const LEADS = [
 
 const BLANK = { label: '', name: '', value: '' };
 
-/** The team's leader in each figure tonight, ties by name; a row is blank when nobody has one. */
-const leaders = (lines: readonly { player: Player; line: basketball.StatLine }[]) =>
+/** The team's leader in each figure tonight; a row is blank when nobody has one. */
+const leaders = (lines: ReturnType<typeof teamLinesTonight>) =>
   LEADS.map(({ label, stat }) => {
-    const [top] = lines.filter(({ line }) => line[stat] > 0).sort((a, b) => b.line[stat] - a.line[stat] || fullName(a.player).localeCompare(fullName(b.player)));
+    const top = leaderOf(lines, stat);
     return top ? { label, name: initialedName(top.player), value: String(top.line[stat]) } : BLANK;
   });
 
@@ -59,7 +59,10 @@ export const halftimeSlate = defineGraphic({
       homePrimaryColor: home.brand.primaryColor,
       awaySecondaryColor: away.brand.secondaryColor,
       homeSecondaryColor: home.brand.secondaryColor,
-      row: TEAM_STAT_ROWS.map((row) => ({ label: row.label, awayValue: row.value(live.team.away), homeValue: row.value(live.team.home) })),
+      row: HALFTIME_STATS.map((key) => {
+        const { awayValue, homeValue } = teamFigures(live, key);
+        return { label: TEAM_GAME_STATS[key].label, awayValue, homeValue };
+      }),
       awayLeader: leaders(teamLinesTonight(context.world, live, away.team.id)),
       homeLeader: leaders(teamLinesTonight(context.world, live, home.team.id)),
     };

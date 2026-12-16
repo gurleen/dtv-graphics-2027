@@ -25,7 +25,13 @@ import { pressConference } from './graphics/press-conference';
 import { playerOfTheGame } from './graphics/player-of-the-game';
 import { playerToWatch } from './graphics/player-to-watch';
 import { scoreToBreak } from './graphics/score-to-break';
+import { scorebugGameFlow } from './graphics/scorebug-game-flow';
+import { scorebugHeadToHead } from './graphics/scorebug-head-to-head';
+import { scorebugOnFloor } from './graphics/scorebug-on-floor';
+import { scorebugPlayer } from './graphics/scorebug-player';
 import { scorebugSlider } from './graphics/scorebug-slider';
+import { scorebugTeamFive } from './graphics/scorebug-team-five';
+import { scorebugTeamStats } from './graphics/scorebug-team-stats';
 import { startingFive } from './graphics/starting-five';
 import { staffLowerThird } from './graphics/staff-lower-third';
 import { talentLowerThirdDouble } from './graphics/talent-lower-third-double';
@@ -33,7 +39,7 @@ import { talentLowerThirdSingle } from './graphics/talent-lower-third-single';
 import { talentLowerThirdTriple } from './graphics/talent-lower-third-triple';
 import { teamLowerThird } from './graphics/team-lower-third';
 
-const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, burningQuestion, startingFive, halftimeAdjustments, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext] as const;
+const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, scorebugTeamStats, scorebugPlayer, scorebugOnFloor, scorebugTeamFive, scorebugHeadToHead, scorebugGameFlow, burningQuestion, startingFive, halftimeAdjustments, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext] as const;
 
 type Entry = (typeof ENTRIES)[number];
 

@@ -18,7 +18,7 @@ import { isProgramOf, PROGRAMS, type ProgramCode, type ProgramOf } from '../prog
 import type { BasketballTeamSeasonStats } from '../sports/basketball';
 import type { World } from '../world';
 import { FALLBACK_PRIMARY, FALLBACK_SECONDARY, toColor } from './espn';
-import { parseClass, parsePosition, planRoster, type RosterRow } from './roster';
+import { parseClass, parseHeight, parsePosition, parseWeight, planRoster, type RosterRow } from './roster';
 import { type Result, standings } from './standings';
 
 /** ESPN ids arrive as numbers in some files and strings in others. */
@@ -42,6 +42,10 @@ const rosterRow = z.object({
   jersey: text,
   position_abbreviation: text,
   experience_display_value: text,
+  /** `6' 4"`. */
+  height: text,
+  /** `200 lbs`. */
+  weight: text,
   birth_place_city: text,
   birth_place_state: text,
   birth_place_country: text,
@@ -523,6 +527,9 @@ function rosterEdits(
         classYear: classOf(row.experience_display_value),
         // The files never mark a redshirt, so they leave the player's flag alone.
         redshirt: null,
+        // A few rows hold nonsense, such as a 4 lb player; those read as unknown.
+        height: parseHeight(row.height ?? ''),
+        weight: parseWeight(row.weight ?? ''),
         hometown: hometown(row),
         // Headshots come from the R2 bucket by school, program and jersey; ESPN's photos keep their backgrounds.
         headshot: null,

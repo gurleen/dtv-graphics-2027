@@ -5,13 +5,13 @@
  *
  * Our header, in data/seed/rosters/ and documented in data/seed/README.md:
  *
- *   jersey,first_name,last_name,position,class_year,redshirt,hometown,headshot,motion_headshot,source_key
+ *   jersey,first_name,last_name,position,class_year,redshirt,height,weight,hometown,headshot,motion_headshot,source_key
  *
  * Other exports are read through the aliases in ROSTER_COLUMNS.
  */
 
 import { type ImportEdit, mergePut } from '../edits';
-import { ClassYear, parseEntity, Player } from '../entities';
+import { ClassYear, parseEntity, Player, PlayerHeight, PlayerWeight } from '../entities';
 import { idFor, personSlug, type PlayerId, type SeasonId, type TeamId } from '../ids';
 import { Url } from '../primitives';
 import { type CsvError, csvRecords } from './csv';
@@ -27,6 +27,10 @@ export interface RosterRow {
   readonly classYear: ClassYear | null;
   /** Null when the file does not say. */
   readonly redshirt: boolean | null;
+  /** `6-4`. */
+  readonly height: string | null;
+  /** In pounds. */
+  readonly weight: number | null;
   readonly hometown: string | null;
   readonly headshot: Url | null;
   readonly motionHeadshot: Url | null;
@@ -46,6 +50,8 @@ export const ROSTER_COLUMNS = {
   position: ['position', 'pos'],
   classYear: ['class year', 'class', 'cl', 'year', 'yr', 'academic year'],
   redshirt: ['redshirt', 'rs'],
+  height: ['height', 'ht'],
+  weight: ['weight', 'wt'],
   hometown: ['hometown', 'home town'],
   headshot: ['headshot', 'photo', 'image', 'headshot url'],
   motionHeadshot: ['motion headshot', 'motion'],
@@ -98,6 +104,12 @@ export function parsePosition(text: string): string | { error: string } {
   return codes.join('/');
 }
 
+/** `6' 4"`, `6'4"` and `6-4` as `6-4`; null for what is not a player's height. */
+export const parseHeight = (text: string): string | null => PlayerHeight.safeParse(text.trim().replace(/^(\d)\s*['’′-]\s*(\d{1,2})\s*(?:["”″]|'')?$/, '$1-$2')).data ?? null;
+
+/** `200 lbs` and `200` as 200; null for what is not a player's weight. */
+export const parseWeight = (text: string): number | null => PlayerWeight.safeParse(Number(text.trim().replace(/\s*lbs?\.?$/i, ''))).data ?? null;
+
 const TRUE = ['true', 'yes', 'y', '1', 'x'];
 const FALSE = ['false', 'no', 'n', '0'];
 
@@ -118,6 +130,8 @@ export function parseRosterCsv(text: string): RosterParse {
     position: columnOf('position'),
     classYear: columnOf('classYear'),
     redshirt: columnOf('redshirt'),
+    height: columnOf('height'),
+    weight: columnOf('weight'),
     hometown: columnOf('hometown'),
     headshot: columnOf('headshot'),
     motionHeadshot: columnOf('motionHeadshot'),
@@ -171,6 +185,11 @@ export function parseRosterCsv(text: string): RosterParse {
     else if (redshirtCell) problems.push(`redshirt "${cell('redshirt')}" is not yes or no`);
     else if (typeof parsedClass !== 'string' && parsedClass.classYear) redshirt = parsedClass.redshirt;
 
+    const height = parseHeight(cell('height'));
+    if (cell('height') && height === null) problems.push(`height "${cell('height')}" is not feet and inches, such as 6-4`);
+    const weight = parseWeight(cell('weight'));
+    if (cell('weight') && weight === null) problems.push(`weight "${cell('weight')}" is not a weight in pounds`);
+
     const headshot = url('headshot');
     const motionHeadshot = url('motionHeadshot');
     if (problems.length) {
@@ -184,6 +203,8 @@ export function parseRosterCsv(text: string): RosterParse {
       position: typeof position === 'string' ? position : '',
       classYear: typeof parsedClass === 'string' ? null : parsedClass.classYear,
       redshirt,
+      height,
+      weight,
       hometown: cell('hometown') || null,
       headshot,
       motionHeadshot,
@@ -213,6 +234,8 @@ const applyRow = (player: Player, row: RosterRow): Player => ({
   position: row.position || player.position,
   classYear: row.classYear ?? player.classYear,
   redshirt: row.redshirt ?? player.redshirt,
+  height: row.height ?? player.height,
+  weight: row.weight ?? player.weight,
   hometown: row.hometown ?? player.hometown,
   headshot: row.headshot ?? player.headshot,
   motionHeadshot: row.motionHeadshot ?? player.motionHeadshot,

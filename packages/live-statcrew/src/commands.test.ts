@@ -22,6 +22,15 @@ test('writes each side team line, a line per matched player, and the five starte
   expect(unmatched).toEqual(['home #99 SMITH,JOHN']);
 });
 
+test('a LiveStats file gives where each team\'s points came from; a file without the counts leaves them alone', () => {
+  const pointsFrom = (game: StatcrewGame) => commandsFor(game, NO_ROSTERS).commands.filter((command) => command.type === 'pointsFrom');
+  expect(pointsFrom(LIVESTATS)).toEqual([
+    { type: 'pointsFrom', side: 'away', points: { paint: 8, turnovers: 6, secondChance: 6, fastBreak: 2, bench: 6 } },
+    { type: 'pointsFrom', side: 'home', points: { paint: 8, turnovers: 7, secondChance: 5, fastBreak: 0, bench: 7 } },
+  ]);
+  expect(pointsFrom(GAME)).toEqual([]);
+});
+
 test('a player off the roster gets no command', () => {
   const { commands } = commandsFor(GAME, ROSTERS);
   expect(JSON.stringify(commands)).not.toContain('99');
@@ -56,6 +65,34 @@ const stateOf = (game: StatcrewGame, program: 'mbb' | 'wbb' = 'mbb') => {
   };
   return { timeouts: { away: value('timeouts', 'away'), home: value('timeouts', 'home') }, bonus: { away: value('bonus', 'away'), home: value('bonus', 'home') } };
 };
+
+const LIVESTATS_ROSTERS = {
+  away: roster('away', LIVESTATS.teams.away.players.map((player) => player.uni)),
+  home: roster('home', LIVESTATS.teams.home.players.map((player) => player.uni)),
+};
+const floor = (game: StatcrewGame, rosters = LIVESTATS_ROSTERS) =>
+  Object.fromEntries(commandsFor(game, rosters).commands.flatMap((command) => (command.type === 'onCourt' ? [[command.side, command.players as string[]]] : [])));
+
+test('a LiveStats file names the five each side has on the floor', () => {
+  expect(floor(LIVESTATS)).toEqual({
+    away: ['away-3', 'away-5', 'away-10', 'away-11', 'away-14'],
+    home: ['home-1', 'home-2', 'home-4', 'home-5', 'home-13'],
+  });
+});
+
+test('the floor reads as nobody when one of the five is off the roster or the file marks six', () => {
+  const without = new Map([...LIVESTATS_ROSTERS.away].filter(([jersey]) => jersey !== '14'));
+  expect(floor(LIVESTATS, { ...LIVESTATS_ROSTERS, away: without }).away).toEqual([]);
+  const { away } = LIVESTATS.teams;
+  const six = { ...away, players: away.players.map((player) => (player.uni === '1' ? { ...player, onCourt: true } : player)) };
+  expect(floor({ ...LIVESTATS, teams: { ...LIVESTATS.teams, away: six } }).away).toEqual([]);
+  // Five matched out of six marked is still six.
+  expect(floor({ ...LIVESTATS, teams: { ...LIVESTATS.teams, away: six } }, { ...LIVESTATS_ROSTERS, away: without }).away).toEqual([]);
+});
+
+test('a file that does not mark the floor leaves it alone', () => {
+  expect(floor(GAME, ROSTERS)).toEqual({});
+});
 
 const play = (period: number, side: 'away' | 'home', action: string, type = '') =>
   ({ period, time: '10:00', side, team: '', uni: 'TM', name: 'TEAM', action, type, score: null }) as const;

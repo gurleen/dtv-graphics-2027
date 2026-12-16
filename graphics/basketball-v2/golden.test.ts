@@ -39,11 +39,6 @@ const KNOWN_DRIFT: Readonly<Record<string, string>> = Object.fromEntries([
     'The scene’s placeholder game is Campbell at Drexel, 58-61 with 8:42 left; the demo game is Saint Joseph’s at Drexel, 68-72 with 13:59 left.',
   ),
   ...drift('press-conference', ['nextGameLabel', 'nextGameOpponent', 'nextGameDate'], 'The scene shows a sample next game so the design previews full; the seed holds only the demo game, so the bind blanks all three.'),
-  ...drift(
-    'halftime-slate',
-    [...[1, 2, 3].flatMap((n) => ['Label', 'Name', 'Value'].map((field) => `awayLeader${n}${field}`)), 'homeLeader2Name', 'homeLeader2Value', 'homeLeader3Name', 'homeLeader3Value'],
-    'The seed has a box score line only for Josh Reed (18 PTS, 7 REB, 4 AST), so the bind leaves Saint Joseph’s rows blank and names Reed for every Drexel row; the scene shows full leader rows for both teams.',
-  ),
   ...drift('team-lower-third', ['stat1Value', 'stat2Value'], 'The scene’s placeholder record (14-3, 8-1) is not the 14-6, 6-3 the matchup scenes and the seed agree on.'),
   ...drift('team-lower-third', ['bodyText'], 'Placeholder copy; the bind blanks it in stats mode.'),
 ]);
@@ -104,23 +99,29 @@ describe('what the entries do beyond their values', async () => {
     expect(values.talent1Role).toBe('HOST');
   });
 
-  test('the scorebug slider joins the commentators, takes custom text, and needs a venue', () => {
+  const demoLive = context.live?.sport === 'basketball' ? context.live : undefined;
+  if (!demoLive) throw new Error('The demo game has no live state');
+  const during = (changes: Partial<basketball.BasketballLive>) => ({ ...context, live: { ...demoLive, ...changes } });
+  const player = (id: string) => PlayerId.parse(id);
+  /** What a slider's columns say, headline over detail, without the empty ones. */
+  const columnsOf = (values: Record<string, unknown>) => [1, 2, 3].filter((n) => values[`column${n}Shows`]).map((n) => [values[`column${n}Headline`], values[`column${n}Detail`]]);
+
+  test('the scorebug slider gives each commentator a column, takes custom text, and needs a venue', () => {
     const slider = BASKETBALL_V2['basketball-v2/scorebug-slider'];
-    const said = (params: unknown, at = context) => {
-      const { title, subtitle } = bound(slider, params, 0, at);
-      return [title, subtitle];
-    };
-    expect(said({ kind: 'commentators', talents: ['rob-brooks'] })).toEqual(['COMMENTATORS', 'ROB BROOKS']);
-    expect(said({ kind: 'commentators', talents: ['rob-brooks', 'mike-tuberosa', 'tessa-peloso'] })).toEqual(['COMMENTATORS', 'ROB BROOKS, MIKE TUBEROSA AND TESSA PELOSO']);
-    expect(said({ kind: 'custom', title: 'Attendance', subtitle: '4,212' })).toEqual(['ATTENDANCE', '4,212']);
+    const said = (params: unknown, at = context) => columnsOf(bound(slider, params, 0, at));
+    expect(said({ kind: 'commentators', talents: ['rob-brooks'] })).toEqual([['ROB BROOKS', 'PLAY-BY-PLAY']]);
+    expect(said({ kind: 'commentators', talents: ['rob-brooks', 'mike-tuberosa', 'tessa-peloso'] })).toEqual([
+      ['ROB BROOKS', 'PLAY-BY-PLAY'],
+      ['MIKE TUBEROSA', 'COLOR ANALYST'],
+      ['TESSA PELOSO', 'SIDELINE REPORTER'],
+    ]);
+    expect(said({ kind: 'custom', title: 'Attendance', subtitle: '4,212' })).toEqual([['ATTENDANCE', '4,212']]);
     expect(() => said({ kind: 'venue' }, { ...context, game: { ...context.game!, venue: undefined } })).toThrow('The game has no venue');
     expect(slider.label(slider.params.parse({ kind: 'commentators', talents: ['rob-brooks', 'mike-tuberosa'] }), { ...context, sponsor: undefined })).toBe('Slider · Rob Brooks and Mike Tuberosa');
   });
 
   test('the scorebug slider reads a team’s insights off the play by play', () => {
     const slider = BASKETBALL_V2['basketball-v2/scorebug-slider'];
-    const live = context.live?.sport === 'basketball' ? context.live : undefined;
-    if (!live) throw new Error('The demo game has no live state');
     // The demo game is at 13:59 of the 2nd half: Drexel on a 10-0 run from 16:30, Saint Joseph's missing five straight.
     const shot = (side: 'away' | 'home', seconds: number, value: 1 | 2 | 3, made: boolean) => ({ period: 2, remainingMs: seconds * 1000, side, value, made });
     const shots = [
@@ -131,30 +132,149 @@ describe('what the entries do beyond their values', async () => {
       shot('home', 930, 3, true),
       shot('home', 870, 2, true),
     ];
-    const at = { ...context, live: { ...live, shots } };
-    const said = (params: unknown) => {
-      const { title, subtitle } = bound(slider, params, 0, at);
-      return [title, subtitle];
-    };
-    expect(said({ kind: 'insights', side: 'home' })).toEqual(['DREXEL', '10-0 RUN OVER 2:31']);
-    expect(said({ kind: 'insights', side: 'away' })).toEqual(["SAINT JOSEPH'S", 'SCORING DROUGHT 3:31 · FGS: 0 OF LAST 5']);
-    expect(said({ kind: 'insights', side: 'away', insights: ['fgStreak'] })).toEqual(["SAINT JOSEPH'S", 'FGS: 0 OF LAST 5']);
+    const at = during({ shots });
+    const said = (params: unknown) => columnsOf(bound(slider, params, 0, at));
+    expect(said({ kind: 'insights', side: 'home' })).toEqual([['10-0 RUN', 'OVER 2:31']]);
+    expect(said({ kind: 'insights', side: 'away' })).toEqual([['3:31', 'SCORING DROUGHT'], ['0 OF LAST 5', 'FIELD GOALS']]);
+    expect(said({ kind: 'insights', side: 'away', insights: ['fgStreak'] })).toEqual([['0 OF LAST 5', 'FIELD GOALS']]);
     expect(() => said({ kind: 'insights', side: 'home', insights: ['scoringDrought'] })).toThrow('Nothing stands out about Drexel right now');
-    expect(() => bound(slider, { kind: 'insights', side: 'home' }, 0)).toThrow('The game has no play by play yet');
+    expect(() => bound(slider, { kind: 'insights', side: 'home' }, 0, during({ shots: [] }))).toThrow('The game has no play by play yet');
     expect(slider.label(slider.params.parse({ kind: 'insights', side: 'home' }), { ...at, sponsor: undefined })).toBe('Slider · Drexel insights');
- 
+
     // Cued, it keeps what held and the shots there were; on air the clock runs, then Drexel scores.
     const pinned = slider.pin!(slider.params.parse({ kind: 'insights', side: 'away' }), at);
     expect(pinned).toEqual({ kind: 'insights', side: 'away', insights: ['scoringDrought', 'fgStreak'], asOf: shots.length });
     const clock = { running: true as const, remainingMs: 839_000, since: at.now };
-    const onAir = (seconds: number, more: typeof shots = []) => {
-      const { subtitle } = bound(slider, pinned, 0, { ...at, now: at.now + seconds * 1000, live: { ...live, clock, shots: [...shots, ...more] } });
-      return subtitle;
+    const onAir = (seconds: number, more: typeof shots = []) => columnsOf(bound(slider, pinned, 0, { ...during({ clock, shots: [...shots, ...more] }), now: at.now + seconds * 1000 }));
+    expect(onAir(9)).toEqual([['3:40', 'SCORING DROUGHT'], ['0 OF LAST 5', 'FIELD GOALS']]);
+    expect(onAir(9, [shot('home', 832, 2, true), shot('away', 832, 2, false)])).toEqual([['3:40', 'SCORING DROUGHT'], ['0 OF LAST 5', 'FIELD GOALS']]);
+    expect(onAir(30, [shot('away', 829, 3, true)])).toEqual([['3:41', 'SCORING DROUGHT'], ['0 OF LAST 5', 'FIELD GOALS']]);
+  });
+
+  test('the scorebug slider wears one team’s colours when the line is about that team, and both teams’ otherwise', () => {
+    const slider = BASKETBALL_V2['basketball-v2/scorebug-slider'];
+    const rows = (params: unknown) => {
+      const values = bound(slider, params, 0);
+      return [values.showsLogo, values.upperPrimaryColor, values.lowerPrimaryColor];
     };
-    expect(onAir(9)).toBe('SCORING DROUGHT 3:40 · FGS: 0 OF LAST 5');
-    expect(onAir(9, [shot('home', 832, 2, true), shot('away', 832, 2, false)])).toBe('SCORING DROUGHT 3:40 · FGS: 0 OF LAST 5');
-    expect(onAir(30, [shot('away', 829, 3, true)])).toBe('SCORING DROUGHT 3:41 · FGS: 0 OF LAST 5');
-    expect(slider.frozenOnAir).toEqual(['title']);
+    const [away, home] = [context.game!.sides.away.brand.primaryColor, context.game!.sides.home.brand.primaryColor];
+    expect(rows({ kind: 'venue' })).toEqual([false, away, home]);
+    expect(rows({ kind: 'insights', side: 'home' })).toEqual([true, home, home]);
+    expect(rows({ kind: 'fouls', side: 'away' })).toEqual([true, away, away]);
+  });
+
+  test('the scorebug slider lists a team’s players in foul trouble, the most fouls first', () => {
+    const slider = BASKETBALL_V2['basketball-v2/scorebug-slider'];
+    const said = (at = context) => columnsOf(bound(slider, { kind: 'fouls', side: 'home' }, 0, at));
+    expect(said()).toEqual([['EDOMWONYIN', '4 FOULS'], ['TINGLER', '3 FOULS'], ['DE LAPORTERIE', '2 FOULS']]);
+    expect(() => said(during({ players: { [REED]: basketball.StatLine.parse({ pf: 1 }) } }))).toThrow('Nobody on Drexel has 2 fouls yet');
+  });
+
+  test('the scorebug slider names the next home game and its day, and never a time', () => {
+    const slider = BASKETBALL_V2['basketball-v2/scorebug-slider'];
+    const game = (id: string, startsAt: string, away: string, home: string) =>
+      Game.parse({ id: `2026-27/${id}`, seasonId: '2026-27', program: 'mbb', awayTeamId: away, homeTeamId: home, startsAt });
+    const later = [
+      game('2026-12-02/drexel-mbb.at.saint-josephs-mbb', '2026-12-02T19:00:00-05:00', 'drexel-mbb', 'saint-josephs-mbb'),
+      game('2026-12-19/saint-josephs-mbb.at.drexel-mbb', '2026-12-19T19:00:00-05:00', 'saint-josephs-mbb', 'drexel-mbb'),
+    ];
+    const world = indexWorld({ ...context.world.snapshot, entities: { ...context.world.snapshot.entities, game: [...context.world.snapshot.entities.game, ...later] } });
+    expect(columnsOf(bound(slider, { kind: 'nextHomeGame' }, 0, { ...context, world }))).toEqual([["VS SAINT JOSEPH'S", 'NEXT HOME GAME  ·  SATURDAY, DECEMBER 19']]);
+    expect(() => bound(slider, { kind: 'nextHomeGame' }, 0)).toThrow('The data has no later home game for Drexel');
+  });
+
+  test('the team stats slider compares any stat the feeds count and floods the team ahead', () => {
+    const entry = BASKETBALL_V2['basketball-v2/scorebug-team-stats'];
+    const stat = (params: unknown, n: number, at = context) => {
+      const values = bound(entry, params, 0, at);
+      return ['Label', 'AwayValue', 'AwayDetail', 'HomeValue', 'HomeDetail', 'AwayLeads', 'HomeLeads'].map((field) => values[`stat${n}${field}`]);
+    };
+    expect(stat({ kind: 'stats' }, 1)).toEqual(['FIELD GOALS', '12-28', '43%', '13-27', '48%', false, true]);
+    // Turnovers: the fewer the better.
+    expect(stat({ kind: 'stats', stats: ['to'] }, 1)).toEqual(['TURNOVERS', '5', '', '7', '', true, false]);
+    expect(stat({ kind: 'stats', stats: ['paint', 'bench'] }, 2)).toEqual(['BENCH POINTS', '12', '', '9', '', true, false]);
+    expect(bound(entry, { kind: 'stats', stats: ['to'] }, 0).slabWidth).toBeLessThan(bound(entry, { kind: 'stats' }, 0).slabWidth as number);
+    expect(() => bound(entry, { kind: 'stats', stats: ['bench'] }, 0, during({ pointsFrom: { away: null, home: null } }))).toThrow('No feed has counted bench points yet');
+    const none = basketball.StatLine.parse({});
+    expect(() => bound(entry, { kind: 'stats' }, 0, during({ team: { away: none, home: none } }))).toThrow('The game has no team stats yet');
+  });
+
+  test('the team stats slider shows the scoring by period and each team’s leaders', () => {
+    const entry = BASKETBALL_V2['basketball-v2/scorebug-team-stats'];
+    const periods = bound(entry, { kind: 'periods' }, 0);
+    expect([1, 2].map((n) => [periods[`stat${n}Label`], periods[`stat${n}AwayValue`], periods[`stat${n}HomeValue`]])).toEqual([['1ST HALF', '59', '56'], ['2ND HALF', '9', '16']]);
+    expect([periods.stat3Label, periods.stat3AwayLeads]).toEqual(['', false]);
+    const leaders = bound(entry, { kind: 'leaders' }, 0);
+    expect([1, 2, 3].map((n) => [leaders[`stat${n}Label`], leaders[`stat${n}AwayDetail`], leaders[`stat${n}AwayValue`], leaders[`stat${n}HomeDetail`], leaders[`stat${n}HomeValue`]])).toEqual([
+      ['POINTS', 'CAREY', '16', 'REED', '18'],
+      ['REBOUNDS', 'MARRS', '6', 'EDOMWONYIN', '8'],
+      ['ASSISTS', 'JOHNSON', '4', 'HIPPS', '5'],
+    ]);
+    expect(() => bound(entry, { kind: 'leaders' }, 0, during({ players: {} }))).toThrow('The game has no box score yet');
+    expect(() => bound(entry, { kind: 'periods' }, 0, during({ shots: [] }))).toThrow('The game has no play by play yet');
+  });
+
+  test('the player slider lists what the roster holds, tonight’s line or the season', () => {
+    const entry = BASKETBALL_V2['basketball-v2/scorebug-player'];
+    const withBio = context.world.snapshot.entities.player.map((row) => (row.id === REED ? { ...row, height: '6-4', weight: 200, hometown: 'Sample City, Pa.' } : { ...row, hometown: null }));
+    const world = indexWorld({ ...context.world.snapshot, entities: { ...context.world.snapshot.entities, player: withBio } });
+    const facts = (params: unknown, at = context) => {
+      const values = bound(entry, params, 0, at);
+      return [1, 2, 3, 4].filter((n) => values[`fact${n}Shows`]).map((n) => [values[`fact${n}Value`], values[`fact${n}Label`]]);
+    };
+    expect(facts({ player: REED }, { ...context, world })).toEqual([[`6'4"`, 'HEIGHT'], ['200 LBS', 'WEIGHT'], ['SAMPLE CITY, PA.', 'HOMETOWN']]);
+    expect(() => facts({ player: 'drexel-mbb@2026-27/hipps' }, { ...context, world })).toThrow(/The roster has no height, weight or hometown for .*Hipps/);
+    expect(facts({ player: REED, line: { kind: 'game', stats: ['pts', 'fg'] } })).toEqual([['18', 'PTS'], ['6-11', 'FG']]);
+    // A player the box score has no line for has done nothing yet; with no box score nobody's line is known.
+    const onlyReed = during({ players: { [REED]: demoLive.players[REED]! } });
+    expect(facts({ player: 'drexel-mbb@2026-27/hipps', line: { kind: 'game', stats: ['pts'] } }, onlyReed)).toEqual([['0', 'PTS']]);
+    expect(() => facts({ player: REED, line: { kind: 'game' } }, during({ players: {} }))).toThrow('The game has no box score yet');
+  });
+
+  test('the sliders for the five on the floor follow a substitution and say when nobody is set', () => {
+    const five = BASKETBALL_V2['basketball-v2/scorebug-team-five'];
+    const ten = BASKETBALL_V2['basketball-v2/scorebug-on-floor'];
+    const roster = context.world.snapshot.entities.player;
+    const sub = { ...roster.find((row) => row.id === REED)!, id: player('drexel-mbb@2026-27/sample'), lastName: 'Sample', jersey: '44' };
+    const world = indexWorld({ ...context.world.snapshot, entities: { ...context.world.snapshot.entities, player: [...roster, sub] } });
+    const subbed = { ...during({ onCourt: { ...demoLive.onCourt, home: [...demoLive.onCourt.home.filter((id) => id !== REED), sub.id] } }), world };
+    const names = (entry: AnyGraphic, params: unknown, prefix: string, at = context) => {
+      const values = bound(entry, params, 0, at);
+      return [1, 2, 3, 4, 5].map((n) => values[`${prefix}${n}Name`]);
+    };
+    expect(names(five, { side: 'home' }, 'player')).toContain('REED');
+    for (const [entry, params, prefix] of [[five, { side: 'home' }, 'player'], [ten, {}, 'homePlayer']] as const) {
+      const after = names(entry, params, prefix, subbed);
+      expect(after).toContain('SAMPLE');
+      expect(after).not.toContain('REED');
+    }
+    const unset = during({ onCourt: { away: demoLive.onCourt.away, home: [] } });
+    expect(() => names(five, { side: 'home' }, 'player', unset)).toThrow("Drexel's five on the floor are not set");
+    expect(() => names(ten, {}, 'homePlayer', unset)).toThrow("Drexel's five on the floor are not set");
+    // Without a box score a cell shows the position, not a false nought.
+    expect(bound(ten, {}, 0, during({ players: {} })).homePlayer1Line).toBe('GUARD');
+    expect(bound(five, { side: 'home' }, 0, during({ players: {} })).player1Figure).toBe('');
+    expect(bound(five, { side: 'home', stat: 'reb' }, 0).figureLabel).toBe('REB');
+  });
+
+  test('the head to head floods the better figure and neither when they are level', () => {
+    const entry = BASKETBALL_V2['basketball-v2/scorebug-head-to-head'];
+    const [carey, reed] = [player('saint-josephs-mbb@2026-27/carey'), REED];
+    const line = (pts: number, reb: number) => basketball.StatLine.parse({ pts, reb });
+    const values = bound(entry, { away: carey, home: reed }, 0, during({ players: { [carey]: line(20, 5), [reed]: line(18, 5) } }));
+    expect([1, 2].map((n) => [values[`stat${n}AwayLeads`], values[`stat${n}HomeLeads`]])).toEqual([[true, false], [false, false]]);
+    expect(entry.params.safeParse({ away: carey, home: reed, line: { kind: 'game', stats: ['pts'] } }).success).toBe(false);
+  });
+
+  test('the game flow scales its chart to the largest lead and marks each later period', () => {
+    const entry = BASKETBALL_V2['basketball-v2/scorebug-game-flow'];
+    const values = bound(entry, {}, 0);
+    const leads = Array.from({ length: 61 }, (_, index) => values[`flow${index + 1}Lead`] as number);
+    expect(Math.max(...leads.map(Math.abs))).toBeLessThanOrEqual(1);
+    // The home team's lead hangs below the line: Drexel is up 4, and the largest lead of the night was 12.
+    expect(leads.at(-1)).toBe(-0.333);
+    expect([values.mark1Start, values.mark2Start]).toEqual([0.769, 0]);
+    expect(() => bound(entry, {}, 0, during({ shots: [] }))).toThrow('The game has no play by play yet');
   });
 
   test('the press conference lists the featured side’s top two scorers, or the players named', () => {

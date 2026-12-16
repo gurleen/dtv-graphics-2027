@@ -130,7 +130,7 @@ const teamBox: SdvRow<'teamBox'>[] = GAMES.flatMap(([game_id, , away, home, away
 
 const athlete = (athlete_id: string, team_id: string, first_name: string, last_name: string, jersey: string | null, experience: string): SdvRow<'rosters'> => ({
   athlete_id, team_id, first_name, last_name, jersey, position_abbreviation: 'G', experience_display_value: experience,
-  birth_place_city: 'Wyndmoor', birth_place_state: 'PA', birth_place_country: 'USA',
+  height: `6' 7"`, weight: '215 lbs', birth_place_city: 'Wyndmoor', birth_place_state: 'PA', birth_place_country: 'USA',
 });
 
 const line = (game_id: string, values: readonly number[], did_not_play = false): SdvRow<'playerBox'> => {
@@ -202,7 +202,7 @@ describe('sportsdataverseEdits', () => {
     expect(putValues(plan.edits, 'player')).toEqual([
       {
         id: 'drexel-mbb@2025-26/reed-josh', teamId: 'drexel-mbb', seasonId: '2025-26', firstName: 'Josh', lastName: 'Reed', jersey: '5', position: 'G',
-        classYear: 'SO', redshirt: false, hometown: 'Wyndmoor, PA',
+        classYear: 'SO', redshirt: false, height: '6-7', weight: 215, hometown: 'Wyndmoor, PA',
         headshot: null, motionHeadshot: null, sourceKey: 'espn:5239623', weightClass: null, rank: null,
       },
     ] as never);
@@ -212,6 +212,11 @@ describe('sportsdataverseEdits', () => {
         stats: { sport: 'basketball', gp: 2, totals: { min: 56, pts: 30, fgm: 12, fga: 24, tpm: 2, tpa: 6, ftm: 4, fta: 6, reb: 11, ast: 8, stl: 3, blk: 1, to: 3, pf: 5 } },
       },
     ] as never);
+  });
+
+  test('a height or weight ESPN has wrong reads as unknown, and the player still loads', () => {
+    const rosters = [{ ...athlete('5239623', '2182', 'Josh', 'Reed', '5', 'Sophomore'), height: `0' 5"`, weight: '4 lbs' }];
+    expect(putValues(sportsdataverseEdits(world, { ...SOURCES, rosters }, OPTIONS).edits, 'player')).toMatchObject([{ lastName: 'Reed', height: null, weight: null }]);
   });
 
   test("each Drexel home game starts at its New York time on its New York day, or 7 pm when ESPN has no time; neutral and postponed games are not home games", () => {

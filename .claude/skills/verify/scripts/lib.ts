@@ -142,6 +142,16 @@ export async function session(journey: string) {
           [layer, s.phase === 'empty' ? { phase: 'empty' } : { phase: s.phase, graphic: s.frame.graphic, slot: s.frame.slot, step: s.frame.step }]));
       })()`),
 
+    /**
+     * Clicks a rundown row that may be below the fold. A list that gains focus goes back to where
+     * its last scroll event left it, so a row scrolled and clicked in one instant jumps from under the pointer.
+     */
+    async pick(row: Playwright.Locator) {
+      await row.scrollIntoViewIfNeeded();
+      await row.page().evaluate('new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))');
+      await row.click();
+    },
+
     waitMonitor: (page: Playwright.Page, name: string, want: Want, what: string) => until(what, () => s.monitor(page, name), (drawn) => matches(drawn, want)),
     waitRendered: (page: Playwright.Page, want: Want, what: string) => until(what, () => s.rendered(page), (drawn) => matches(drawn, want)),
 

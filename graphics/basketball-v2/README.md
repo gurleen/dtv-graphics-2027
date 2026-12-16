@@ -7,7 +7,7 @@ follows the design language below. The earlier ports (`graphics/10_*`,
 
 **Building a new graphic?** Read [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) first:
 exact colour and type values, the layout grid, the intro/outro frame recipe,
-the id namespace registry (next free: 58), naming, and a five-step checklist
+the id namespace registry, naming, and a five-step checklist
 from scene to registry entry. This README describes the finished graphics.
 Intro and outro lengths are not kept by hand: `bun run codegen` reads every
 timeline's length from the scene into `scenes.gen.ts`, and the renderer waits
@@ -39,7 +39,7 @@ A summary; `DESIGN_SYSTEM.md` has the values.
 ## Scorebug (`basketball_scorebug.rml`)
 
 A stacked corner block at the bottom left of the 1920 x 1080 frame, inside the
-action-safe margin (block origin 96, 890; size 430 x 132).
+action-safe margin (block origin 96, 890; size 432 x 132).
 
 - **Team rows (234 x 64 each):** away on top, home below. Each row, left to
   right: a secondary-colour marker strip, the acronym over a large faded team
@@ -777,92 +777,231 @@ on air is held until the scene reports through `_onScreen` (its `exitSignal`)
 that the outro has ended. If the graphic is taken again before then, the side
 waits for the following outro.
 
-## Scorebug Slider (`scorebug_slider.rml`)
+## Scorebug Sliders
 
-A one-line strip of dark glass that slides out of the scorebug's right edge, beside its
-home row: a title, then a subtitle (`VENUE  DASKALAKIS ATHLETIC CENTER · PHILADELPHIA, PA`,
-`COMMENTATORS  ROB BROOKS AND MIKE TUBEROSA`). It is 64 high, from (530, 958) to the home
-row's foot at y 1022, 4 from the scorebug's right edge (x 526). It takes the lower-third
-layer, so it replaces a lower third on air and a lower third replaces it.
+Seven scenes that make the scorebug longer. Its right edge is pulled out like a drawer:
+the glass that opens is as tall as the scorebug, its two rows run on in the teams'
+colours, and one sheen crosses both blocks. The scorebug scene itself does not change.
+All seven take the lower-third layer, so a slider replaces a lower third on air and a
+lower third replaces a slider.
 
-- **Generated.** `generate_scorebug_slider.ts` writes the `.rml`. Edit the generator, then
-  run `bun graphics/basketball-v2/generate_scorebug_slider.ts`. Never edit the `.rml`
-  output by hand.
-- **Glass:** neutral dark glass (`D10E1116`) with the glaze fill and the hairline
-  stroke. There is no team colour and no marker: the left edge is the seam with
-  the scorebug. The corners are 3 on the left (the seam) and 12 on the right.
-- **Width:** the glass is as wide as its text plus 24 on the left and 28 on the right, up
-  to 1294, so its right edge never passes the action-safe margin (x 1824). The venue line
-  is about 700 wide.
-- **Text:** one line, centred in the 64. The title is Zuume Bold 36 (letter spacing 1,
-  white), then a gap of three spaces, then the subtitle in Zuume Regular 34 (letter
-  spacing 2, 85% white). Its caps centre on y 989, level with the scorebug's scores. A
-  line wider than 1242 scales down to fit, so a 120-character subtitle stays inside the
-  margin at about 80% size.
-- **How the glass follows the text.** A timeline keys values fixed in advance, and the
-  width of the text is not one of them, so the width comes from layout. A `Panel` box hugs
-  a `Content` box, which holds the line and its padding. The glass is an absolute child
-  box of the panel whose width is a percentage of the panel, and the Intro keys that
-  percentage from 0 to 100 (`LayoutComponent` width, key 7). The glass therefore wipes
-  open from the seam with its rounded edge leading, at any text length. The
-  runs that carry the sheen and the edge light are percentage boxes keyed the same way,
-  and the light is pinned to its run's right end. Two layout rules set the structure. A
-  percentage resolves against the parent's content box, so the padding is on `Content`,
-  not on the panel. A box's own fill and stroke ignore an ancestor's `ClippingShape`,
-  while `Text` and `Shape` obey it. So a square mask inside the glass clips the text and
-  the sheen, and the edge light is a box: it shows in the seam gap
-  before any glass opens.
-- **Intro (1.2 s):** a white edge light ignites in the gap at the seam (frames 0 to 12).
-  The glass wipes open left to right with the ignition-split ease (frames 6 to 40), with
-  the light on its leading edge and the glow trailing over the glass. The text drifts in
-  22 behind the edge and rises in letter by letter (frames 18 to 46). The
-  light fades out (frames 24 to 44), and one sheen crosses the glass (frames 34 to
-  72). The whole line reads by about 0.6 s (frame 36).
-- **Outro (0.4 s):** the text sinks 10 and fades as it drifts toward the seam (gone by
-  frame 16). The glass closes right to left back into the scorebug with a brief edge
-  light (frames 2 to 22). The last frame is empty.
-- **Motion maintenance:** Hold and Outro key every property the Intro animates at its
-  resting value, so a second take matches the first. Hidden sets the glass, text, edge
-  light and sheen to opacity 0. The glass shows from frame 6: at zero width its
-  stroke would draw a hairline at the seam.
+| Slider | Scene | Shows |
+|---|---|---|
+| Scorebug Slider | `scorebug_slider.rml` | One to three columns of words: the venue, the commentators, a team's runs and droughts, its fouls, its next home game, or typed text |
+| Scorebug Team Stats | `scorebug_team_stats.rml` | One to six team stats, the scoring by period, or each team's leaders |
+| Scorebug Player | `scorebug_player.rml` | One player's bio, line tonight or season averages |
+| Scorebug On the Floor | `scorebug_on_floor.rml` | The ten players on the floor, away over home |
+| Scorebug Team Five | `scorebug_team_five.rml` | One team's five on the floor, with headshots |
+| Scorebug Head to Head | `scorebug_head_to_head.rml` | Two players and four figures between them |
+| Scorebug Game Flow | `scorebug_game_flow.rml` | How the lead has moved from the tip to now |
+
+### What they share (`slider_kit.ts`)
+
+- **Generated.** Each `generate_scorebug_<name>.ts` writes its `.rml` from the slab in
+  `slider_kit.ts` and the markup writer in `rml.ts`. After a change to the kit, write all
+  seven: `for f in graphics/basketball-v2/generate_scorebug_*.ts; do bun $f; done`. Never
+  edit an `.rml` output by hand.
+- **Slab.** Origin 528, 890, the scorebug's right edge and top. It is 132 high, and at
+  most 1296 wide, which reaches the action-safe margin (x 1824). It is the neutral dark
+  glass with the glaze and the hairline. Its rows are the scorebug's: 64 high, 4 apart.
+- **Colours.** The upper row takes the away team's colours and the lower row the home
+  team's. A slider about one team gives both rows that team's.
+- **Caps.** One per row, 8 wide, in the team's secondary colour, at the slab's far end.
+  With the scorebug's own markers at x 96 they are the two ends of one block.
+- **Joint.** The scorebug's right corners are rounded. While a slab is open, two pieces of
+  dark glass square them off, so no court shows between the blocks. They assume the
+  scorebug: a slider on air without it shows them as two dark nubs at the slab's left.
+- **Intro (84 frames, 1.4 s).** Both caps light on the joint while the scorebug's right
+  edge glows (0 to 12). Each cap runs to the far end with a band of its team's primary
+  colour behind it (away 8 to 38, home 11 to 41). The band's trailing edge follows 6 frames
+  later (14 to 46, 17 to 49) and uncovers the glass. Nothing moves before that edge has
+  passed it. Then figures roll out from behind their label or strip, labels rise letter by
+  letter, logos settle and headshots rise. The leaders' cells fill last. The sheen crosses
+  the scorebug and the slab at one speed (46 to 84).
+- **Title.** On the Floor, Team Five, Head to Head and Game Flow open with their name in
+  two parts, one on each band (`ON THE` over `FLOOR`, Bold 58). The bands stay closed 26
+  frames longer to hold it, so these Intros are 110 frames (1.8 s).
+- **Outro (30 frames, 0.5 s).** The bands flood back over the glass from the far end (0 to
+  17), the caps return (8 to 25) and fold into the scorebug's edge, which glows as they
+  dock. The last frame is empty.
+- **Headshots** stand above the slab's top edge. They rise from behind its foot, and the
+  bands pass in front of them, so in the Outro each head ducks behind the edge.
+- **On air** a figure changes at once, with no animation.
+- **Text that fits.** A slab stops at the safe margin, and Rive cuts what does not fit
+  there. So the binds measure their lines (`zuume.ts` holds the font's advance widths),
+  share the room out (`slider_fit.ts`) and send the width a line may take. A longer line
+  shrinks to it.
 - **State machine:** one layer, Display (Hidden → Intro → Hold → Outro), gated on
-  `isPlaying`.
+  `isPlaying`. `rml.ts` keys every animated value in Intro, Hold and Outro, so a second
+  take matches the first.
 
-View model `BasketballScorebugSliderV2`, public properties: `isPlaying`, `title`,
-`subtitle`. Send text in capitals. The test data is the venue line. The registry entry's
-params are a union on `kind`: `venue` (the game's venue as `<name> · <city>, <state>`, and
-the cue's error when the game has none), `commentators` (one to three talents, joined
-`A and B` or `A, B and C`), `insights` or `custom` (a title and a subtitle). It has no
-free-panel button. `title` is frozen on air; `subtitle` is not, so an insight's time counts
-up on screen.
+Send text in capitals. The Scorebug page in the controller airs every slider and shows what
+each would say. To review one, render the hold pose and both animations:
 
-`insights` takes a side and, optionally, the kinds to show. The title is the team's short
-name (`DREXEL`) and the subtitle each insight that holds, joined with ` · `:
-`11-2 RUN OVER 2:31 · SCORING DROUGHT 3:00 · FGS: 0 OF LAST 8`. They come from
-`basketball.insights` in `@dtv/domain`, which reads the live game's `shots` (written by the
-StatCrew feed) against the game clock, in game time, so a drought pauses at halftime:
+```sh
+rive . --artboard="Basketball Scorebug Player v2" --data=isPlaying=true --advance=130 --screenshot=build/scorebug_player.png
+bun scripts/render_frames.ts graphics/basketball-v2/scorebug_player.rml --frames=0-84:6 --out=build/frames/scorebug_player/intro --sheet=5
+bun scripts/render_frames.ts graphics/basketball-v2/scorebug_player.rml --frames=0-30:3 --out=build/frames/scorebug_player/outro --outro --sheet=6
+```
+
+### Scorebug Slider (`scorebug_slider.rml`)
+
+- **Columns.** One to three, each a headline (Bold 62, in the upper 86) over a detail (Bold
+  32, 85% white, in a strip along the foot). Each has 30 of padding on both sides, with a
+  hairline between columns. The slab is as wide as its text.
+- **Team.** A line about one team starts with that team's logo on its primary colour, 132
+  wide, and both rows take its colours.
+
+View model `BasketballScorebugSliderV2`: `isPlaying`, `showsLogo`, `logo`,
+`upperPrimaryColor`, `upperSecondaryColor`, `lowerPrimaryColor`, `lowerSecondaryColor`,
+`columnMaxWidth`, and `columnNHeadline`, `columnNDetail` and `columnNShows` for N = 1 to 3.
+The test data is the venue. The registry entry's params are a union on `kind`:
+
+| `kind` | Headline over detail | The cue's error |
+|---|---|---|
+| `venue` | The venue over its city and state | `The game has no venue` |
+| `commentators` | One to three talents, each name over the role | |
+| `insights` | What the play by play says about `side`, below | `The game has no play by play yet`, or `Nothing stands out about Drexel right now` |
+| `fouls` | Up to three of `side`'s players with two fouls or more, most first: `EDOMWONYIN` over `4 FOULS` | `Nobody on Drexel has 2 fouls yet` |
+| `nextHomeGame` | `VS PENN` over `NEXT HOME GAME · SATURDAY, DECEMBER 19`. No time, because an unconfirmed one is stored as 7:00 | `The data has no later home game for Drexel` |
+| `custom` | `title` over `subtitle` | |
+
+`insights` takes a side and, optionally, the kinds to show. Each insight that holds is a
+column. They come from `basketball.insights` in `@dtv/domain`, which reads the live game's
+`shots` (written by the StatCrew feed) against the game clock, in game time, so a drought
+pauses at halftime:
 
 | Kind | Holds when | Reads |
 |---|---|---|
-| Run | From one of the team's baskets to now, within 8:00, the team has 7 or more and the opponent a third of that or less; the widest margin wins. Not while the team is in a scoring drought | `11-2 RUN OVER 2:31` |
-| Scoring drought | 2:00 or more since the team last scored | `SCORING DROUGHT 3:00` |
-| Field goal drought | 3:00 or more since the team's last field goal, and at least 0:30 longer than its scoring drought (free throws broke it) | `NO FGS LAST 5:11` |
-| Field goal streak | 5 or more made or missed in a row, or 6 to 12 attempts with one or none made, or all but one made | `FGS: 0 OF LAST 8`, `FGS: 7 OF LAST 8` |
+| Run | From one of the team's baskets to now, within 8:00, the team has 7 or more and the opponent a third of that or less; the widest margin wins. Not while the team is in a scoring drought | `11-2 RUN` over `OVER 2:31` |
+| Scoring drought | 2:00 or more since the team last scored | `3:00` over `SCORING DROUGHT` |
+| Field goal drought | 3:00 or more since the team's last field goal, and at least 0:30 longer than its scoring drought (free throws broke it) | `5:11` over `WITHOUT A FIELD GOAL` |
+| Field goal streak | 5 or more made or missed in a row, or 6 to 12 attempts with one or none made, or all but one made | `0 OF LAST 8` or `7 OF LAST 8` over `FIELD GOALS` |
 
 Times count up with the game clock: the server re-projects program as the clock's display
-changes, so on air the subtitle ticks every second while the clock runs and holds while it
-is stopped. When the cue is cued (or aired, or refreshed), its `pin` fixes two things in the
-slot: the kinds that held, and `asOf`, the number of shots there were. On air the line
-therefore never gains or loses an insight, and each time runs on until a later shot ends
-it, then holds: the team's next basket ends a scoring drought, its next field goal a field
-goal drought, the opponent's next basket a run (the team's own baskets meanwhile join the
-run). The streak stays as it was cued. The rundown cue keeps its params as written, so the
-next take reads the game afresh.
+changes, so on air a time ticks every second while the clock runs and holds while it is
+stopped. The words in that column are wider than the time, so the slab's edge stands still.
+When the cue is cued (or aired, or refreshed), its `pin` fixes two things in the slot: the
+kinds that held, and `asOf`, the number of shots there were. On air the line therefore
+never gains or loses an insight, and each time runs on until a later shot ends it, then
+holds: the team's next basket ends a scoring drought, its next field goal a field goal
+drought, the opponent's next basket a run (the team's own baskets meanwhile join the run).
+The streak stays as it was cued. The rundown cue keeps its params as written, so the next
+take reads the game afresh.
 
-The cue's error is `The game has no play by play yet` without shots, and `Nothing stands
-out about <team> right now` when no picked kind holds. To review long text, render the hold pose with a long subtitle, and pass the same
-`--data` to `render_frames.ts` for the wipe:
-`rive . --artboard="Basketball Scorebug Slider v2" --data=isPlaying=true --data=title=NOTE "--data=subtitle=A VERY LONG SUBTITLE THAT KEEPS GOING · WELL PAST THE ACTION SAFE MARGIN OF THE FRAME · ONE HUNDRED AND TWENTY CHARACTERS" --advance=120 --screenshot=build/scorebug_slider_long.png`.
+### Scorebug Team Stats (`scorebug_team_stats.rml`)
+
+- **Rows.** Each starts with its team's logo on the team's colour, 96 wide. Then come one
+  to six columns, 196 wide, so the slab is 300 to 1280 wide.
+- **Column.** The label (Bold 23, 70% white) stands in a 32-high rail between the rows, the
+  away figure over it and the home figure under it: the value in Bold 44, then a detail in
+  Regular 28 (`12-28  43%`).
+- **Leader.** The cell of the team that is ahead fills with its colour, from the label
+  outward. What the column prints decides. Shooting goes by whole percentages, so two teams
+  that both show 43% are level, and fewer turnovers or fouls is ahead. When the teams are
+  level, neither cell fills.
+
+View model `BasketballScorebugTeamStatsV2`: `isPlaying`, `slabWidth`, both teams' logos and
+colours (`awayLogo`, `awayPrimaryColor`, `awaySecondaryColor` and the home team's), and
+`statNLabel`, `statNAwayValue`, `statNAwayDetail`, `statNAwayLeads` and the home team's for
+N = 1 to 6. The bind sends `slabWidth` for the columns it shows. The params are a union on
+`kind`:
+
+| `kind` | Shows | The cue's error |
+|---|---|---|
+| `stats` | One to six of `TEAM_GAME_STATS`, in the order picked; the halftime card's six by default | `The game has no team stats yet`, or `No feed has counted bench points yet` |
+| `periods` | Each team's points in every period so far, at most the last six | `The game has no play by play yet` |
+| `leaders` | Each team's best tonight in one to six player stats, the last name beside the figure; points, rebounds and assists by default | `The game has no box score yet` |
+
+Points in the paint, off turnovers, on second chances, on the fast break and from the bench
+come only from a StatCrew file that counts them (`pointsFrom` in the live game).
+
+### Scorebug Player (`scorebug_player.rml`)
+
+- **Headshot.** 156 wide, standing 76 above the slab. It is the player's own, else the one
+  in the image bucket for their school, program and jersey.
+- **Name plate, on the team's colour.** The first name in Regular 62 and the last name in
+  Bold 62, at most 460 wide, over `#5 · GUARD · JUNIOR` (32) and a faint crest.
+- **Facts.** One to four columns, each a value (Bold 62) over its label (Bold 30, 70%
+  white). The slab is as wide as its text.
+
+View model `BasketballScorebugPlayerV2`: `isPlaying`, `firstName`, `lastName`,
+`jerseyNumber`, `detail`, `headshot`, `teamLogo`, `teamPrimaryColor`, `teamSecondaryColor`,
+`factMaxWidth`, and `factNValue`, `factNLabel` and `factNShows` for N = 1 to 4. The params
+are `player` and `line`, a union on `kind`:
+
+| `kind` | Facts | The cue's error |
+|---|---|---|
+| `bio` | Height, weight and hometown, whichever the roster has | `The roster has no height, weight or hometown for Josh Reed` |
+| `game` | One to four of tonight's stats | `The game has no box score yet` |
+| `season` | One to four season averages | `Josh Reed has no season stats` |
+
+A sportsdataverse load writes height, weight and hometown. They can also be typed on the
+Data page or imported from a roster CSV.
+
+### Scorebug On the Floor (`scorebug_on_floor.rml`)
+
+Both teams' fives, 1284 wide. Each row is its team's logo (96) and five cells (236): the
+jersey (Regular 44), the last name (Bold 34) and tonight's points and fouls (Bold 23). At
+four fouls, one from fouling out, the foul count turns amber and an amber bar runs along the
+foot of the cell. Guards come first and centers last, then the order is by jersey.
+
+The five come from the live game's `onCourt`. The StatCrew feed writes it while it runs.
+Without that feed, the operator picks the five with the dots beside the players on the
+Scorebug page. On air, a substitution changes the cell at once. Without a box score a cell
+shows the position in place of points and fouls.
+
+View model `BasketballScorebugOnTheFloorV2`: `isPlaying`, both teams' logos and colours, and
+`awayPlayerNJersey`, `awayPlayerNName`, `awayPlayerNLine`, `awayPlayerNFouls`,
+`awayPlayerNFoulTrouble` and the home team's for N = 1 to 5. It takes no params. The cue's
+error is `Drexel's five on the floor are not set`.
+
+### Scorebug Team Five (`scorebug_team_five.rml`)
+
+One team's five from `onCourt`, 1296 wide, in the same order. The logo (133) comes first,
+then five cells (231). In each, a headshot (146 wide, standing 72 above the slab) ends at a
+46-high strip with the jersey and last name (36) on the team's colour. One figure from
+tonight's line stands beside it (Bold 48 over its label).
+
+View model `BasketballScorebugTeamFiveV2`: `isPlaying`, `teamLogo`, `teamPrimaryColor`,
+`teamSecondaryColor`, `figureLabel`, and `playerNHeadshot`, `playerNJersey`, `playerNName`
+and `playerNFigure` for N = 1 to 5. The params are `side` and `stat` (points by default).
+Without a box score the figures are blank.
+
+### Scorebug Head to Head (`scorebug_head_to_head.rml`)
+
+Two players, 1296 wide. Each has a plate in their team's colour at their end of the slab
+(344 wide): a headshot to the outside (150 wide, standing 76 above), the jersey and position
+(30), and the last name (Bold 64). Four figures stand between them, two to a row. A figure
+belongs to the player on its side of the label, and the leader's side fills with their
+team's colour.
+
+View model `BasketballScorebugHeadToHeadV2`: `isPlaying`, `awayLogo`, `awayPrimaryColor`,
+`awaySecondaryColor`, `awayHeadshot`, `awayJersey`, `awayDetail`, `awayLastName` and the
+home player's, and `statNLabel`, `statNAwayValue`, `statNAwayLeads`, `statNHomeValue` and
+`statNHomeLeads` for N = 1 to 4. The params are `away` and `home` (players) and `line`:
+exactly four of tonight's stats (`game`, the default) or of the season's (`season`). Its
+errors are the Player slider's.
+
+### Scorebug Game Flow (`scorebug_game_flow.rml`)
+
+How the lead has moved, 1296 wide. The line between the scorebug's rows is a tied game: the
+lead rises into the away team's row and sinks into the home team's, in their colours. The
+line draws from the tip to now and ends in a dot. Beside the chart stand each team's largest
+lead and time in front, as Team Stats columns, then the lead changes and the ties.
+
+- **Chart.** 61 moments, evenly spaced over the time played, each the widest lead since the
+  moment before. The widest lead of the night reaches the chart's edge, but a lead under 10
+  never does, so a close game looks close. A mark shows where each later period began.
+- **Data.** `basketball.gameFlow` reads the live game's `shots` against the clock, so it
+  needs the StatCrew feed. Without shots the cue's error is `The game has no play by play
+  yet`.
+
+View model `BasketballScorebugGameFlowV2`: `isPlaying`, both teams' logos and colours,
+`flowNLead` for N = 1 to 61 (the away team's lead as a share of the chart's half height),
+`markNStart` for N = 1 to 5 (a share of the chart; 0 draws none), `statNLabel`,
+`statNAwayValue`, `statNAwayDetail`, `statNAwayLeads` and the home team's for N = 1 to 2,
+`leadChanges` and `ties`. It takes no params.
 
 ## Press Conference (`press_conference.rml`)
 
@@ -1314,8 +1453,8 @@ name, logo and colours from the game's sides. To review:
 ## Big 5 Champions lower third (`big5_champions.rml`)
 
 The Big 5 Classic's past champions, oldest first, in three cells beside the
-scorebug. Block origin 550, 842; size 1274 x 180, so it keeps 24 clear of the
-scorebug's right edge (x 526), ends on the right action-safe margin and shares
+scorebug. Block origin 550, 842; size 1274 x 180, so it keeps 22 clear of the
+scorebug's right edge (x 528), ends on the right action-safe margin and shares
 the scorebug's foot (y 1022). Namespace 56, artboard y 33800.
 
 - **Generated.** `generate_big5_champions.ts` writes the `.rml`; edit the

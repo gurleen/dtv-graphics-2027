@@ -81,6 +81,11 @@ export const TeamSeason = z.object({
 export const ClassYear = z.enum(['FR', 'SO', 'JR', 'SR', 'GR']);
 export type ClassYear = z.infer<typeof ClassYear>;
 
+/** `6-4`, in feet and inches. */
+export const PlayerHeight = z.string().regex(/^[4-7]-(\d|1[01])$/, 'feet and inches, such as 6-4');
+/** In pounds. */
+export const PlayerWeight = z.number().int().min(100).max(399);
+
 /** A roster spot: one person on one team in one season. A returning player is a new row next season. */
 export const Player = z.object({
   id: PlayerId,
@@ -96,6 +101,9 @@ export const Player = z.object({
   classYear: ClassYear.nullable().default(null),
   redshirt: z.boolean().default(false),
   hometown: z.string().nullable().default(null),
+  /** Height and weight as the roster lists them. Women's rosters list no weight, and wrestling has `weightClass`. */
+  height: PlayerHeight.nullable().default(null),
+  weight: PlayerWeight.nullable().default(null),
   headshot: Url.nullable().default(null),
   /** MP4, WebM or GIF played over the still on the feature lower thirds. */
   motionHeadshot: Url.nullable().default(null),

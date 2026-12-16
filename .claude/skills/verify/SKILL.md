@@ -28,7 +28,7 @@ Read [features/README.md](features/README.md) before you drive anything. It is t
 ```bash
 bun install
 rive whoami             # signing needs `rive login`; an unsigned .riv never loads and logs nothing
-bun run riv:build       # 18 signed scenes into build/riv/; about 2 minutes
+bun run riv:build       # signs every scene into build/riv/; several minutes
 ```
 
 The doctor fails when `build/riv/` lacks a scene or holds a `.riv` that is older than its `.rml`. Without the scenes, the controller's monitors and `/renderer` stay blank, and nothing reports an error. Chromium comes from the controller's Playwright. If it is missing, run `cd apps/controller && bunx playwright install chromium`.
@@ -61,6 +61,7 @@ Use two harnesses. Both use Playwright from `apps/controller`.
 
 - `operator(id, 'show' | 'data')` opens a 1440 x 900 controller page. It sets localStorage `dtv.operator` to `id` first, so the page skips the name dialog.
 - `renderer(path)` opens a 1920 x 1080 `/renderer` page. It returns once `document.body.dataset.status === 'live'`.
+- `pick(row)` clicks a rundown row that may be below the fold. A plain click there can miss, because the list jumps as it gains focus.
 - `monitor(page, 'preview' | 'program')` and `rendered(page)` read layer states.
 - `waitMonitor` and `waitRendered` take a want such as `{ lower: '<graphic id>', bug: 'empty' }`.
 - `view(operator)` and `world()` read back the show view and the World over `@dtv/api`.
@@ -133,5 +134,6 @@ lsof -nP -iTCP:8998 -sTCP:LISTEN     # prints nothing once it is down
 - `journeys/score.ts` airs the scorebug with key 1, checks the score bar's only control is the period dropdown, adds 3 to Drexel's score over `game.apply`, and checks the score bar, the live game over the API and the scorebug's bound score on `/renderer`. Then it sets 2nd Half and Halftime from the dropdown and reads the period and phase back over the API.
 - `journeys/period-override.ts` hands the clock to AllSport over `game.apply`, picks Halftime from the period dropdown, and checks the `overridden` tag and `live.overridden` over the API. A feed write waits under the override, and Clear returns the feed's period.
 - `journeys/halftime-slate.ts` takes the Halftime Slate over the scorebug, and checks on `/renderer` that the scorebug clears, the stat column pages after 8 s, the ticker scrolls, a second take starts on page 1, and a take with the highlights window chosen in the inspector leaves the 16:9 window fully transparent. It takes about 40 s.
+- `journeys/scorebug-sliders.ts`, `journeys/scorebug-page.ts` and `journeys/scorebug-slider.ts` drive basketball's Scorebug page and the slider's rundown form. See [features/scorebug-page.md](features/scorebug-page.md).
 - `journeys/wrestling-console.ts` activates the seeded Lehigh at Drexel dual and drives the wrestling console end to end: start weight, a wrestler and rank that survive a reload, a held change called by key, one that airs when its hold runs out, Direct, bands, riding time, a result, its cue rows and Next bout, then the Show page's dual score bar.
 - `journeys/rundown-csv.ts` exports the rundown, imports it back into the same game (it doubles), then imports a bad CSV and checks the error and that nothing was written.

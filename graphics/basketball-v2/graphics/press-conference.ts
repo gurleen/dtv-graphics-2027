@@ -2,7 +2,7 @@ import { basketball, type GameView, type Player, PlayerId, resolveTeam, Side, ty
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { fail, fullName, initialedName, requireBasketball, requireGame, teamLinesTonight } from './shared';
+import { fail, fullName, initialedName, nextGameOf, requireBasketball, requireGame, teamLinesTonight } from './shared';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const;
 
@@ -43,12 +43,8 @@ const playerLines = (params: { players?: readonly PlayerId[] | undefined }, worl
 };
 
 /** The featured team's earliest game after this one: `at Penn` or `vs Penn`, and its date. Blank without one. */
-const nextGame = ({ game }: GameView, world: World, teamId: string) => {
-  const after = Date.parse(game.startsAt);
-  const next = world
-    .all('game')
-    .filter((other) => other.id !== game.id && (other.awayTeamId === teamId || other.homeTeamId === teamId) && Date.parse(other.startsAt) > after)
-    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0];
+const nextGame = ({ game }: GameView, world: World, teamId: TeamId) => {
+  const next = nextGameOf(world, game, teamId);
   if (!next) return { nextGameLabel: '', nextGameOpponent: '', nextGameDate: '' };
   const away = next.awayTeamId === teamId;
   const opponent = resolveTeam(world, away ? next.homeTeamId : next.awayTeamId, next.seasonId) ?? fail('The next opponent is gone');

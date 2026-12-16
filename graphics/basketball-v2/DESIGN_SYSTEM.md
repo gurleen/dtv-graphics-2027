@@ -21,7 +21,7 @@ renumber it (see [Building a new graphic](#building-a-new-graphic)):
 | A bottom-right lower third, or a panel a toggle opens on air | `generate_burning_question.ts` output |
 | A persistent corner bug | `basketball_scorebug.rml` |
 | A corner block the operator can stand on either side | `generate_score_to_break.ts` output |
-| A strip as wide as its text (the venue, the commentators) | `generate_scorebug_slider.ts` output |
+| Anything that opens out of the scorebug | a new generator on `slider_kit.ts`; see [Opening from the scorebug](#opening-from-the-scorebug) |
 | A full-frame slate, or a scene that pages through content on its own | `generate_halftime_slate.ts` output |
 | A full-frame pattern that cuts in, with a ticking clock | `generate_bars_slate.ts` output |
 
@@ -42,9 +42,11 @@ Colours are written `AARRGGBB` in RML.
 | Glaze fill | linear `00000000` → `4D000000`, top to bottom | Over every panel |
 | Hairline stroke | linear `73FFFFFF` at 0 → `0FFFFFFF` at 0.6, thickness 1 | The glaze's stroke; light from above |
 | No block shadow | none | Never stroke or feather round the block: it reads as a grey ring over bright video, though it barely shows on a dark preview |
+| No `Feather` | none | `/renderer` draws with Canvas 2D, which ignores the blur. A feathered shape airs as a hard copy, though `rive --screenshot` shows it soft. Fade with a gradient |
 | Marker | team secondary, 8 wide (6 on neutral graphics, white) | Left edge of the first panel; the outer (right) edge on a bottom-right block |
 | Edge light | line `E6FFFFFF`, 2 wide; glow `30FFFFFF` → clear, 44 wide, trailing the edge | The ignition and leading edges (the scorebug's: `F2FFFFFF`, glow `38FFFFFF`, 32 wide). The Burning Question alone burns ember (`F2FFB066`, glow `4DFF7A1F`) |
 | Alert | `FFE5322D` | Shot clock at 5 or fewer |
+| Warning | `FFFFB020` | A player at four fouls, on the Scorebug On the Floor |
 | Default team | primary `FF07294D`, secondary `FFFFC600` | Drexel; view model defaults |
 
 Text colours are white at stepped alphas:
@@ -122,9 +124,11 @@ Every scene with more than one panel has it; the scorebug was the first.
   A part that overhangs the block (a headshot, a title tab) is backed only
   across its own 4-unit gap.
 
-A `ClippingShape` on a `Shape` inside a node that is already clipped can make
-the renderer drop that whole node, with no error. Give the piece a node of its
-own and put the clips on the node.
+Nested clips can drop what they clip, with no error, in `rive` and in the browser
+alike. A `ClippingShape` on a `Shape` inside a node that is already clipped can
+drop that whole node. A clip on the parent of several nodes that clip themselves
+draws only one of them. Put every clip that a node needs on that node, side by
+side: they intersect.
 
 ### Tables
 
@@ -184,14 +188,14 @@ can be on air together.
 | Lower-third block height | 132 = 84 panel + 4 gap + 44 strip |
 | Centred origin x | 960 − width / 2 |
 | Gap between panels | 4, filled by [the block backing](#the-block-backing) (no rules or dividers; a table's rows take hairlines, see [Tables](#tables)) |
-| Gap between blocks | 24 (talent blocks; also the minimum clearance from the scorebug, whose right edge is x 526) |
+| Gap between blocks | 24 (talent blocks; also the minimum clearance from the scorebug, whose right edge is x 528) |
 | Outer corner radius | 12 (24 on the locator and halftime cards) |
 | Inner seam radius | 3 (6 on the locator and halftime cards) |
 | Text inset from panel edge | 20–26 |
 | Square logo panel | 132 × 132 (logo box 118, `Image` scale 0.115 of a 1024 source) |
 
-A centred block up to 820 wide keeps 24 clear of the scorebug; one wider than
-868 overlaps it. Say so in the README if it does, as the talent double and
+A centred block up to 816 wide keeps 24 clear of the scorebug; one wider than
+864 overlaps it. Say so in the README if it does, as the talent double and
 triple do.
 
 `Image` anchors at its centre; `Text` and `Shape` anchor at their origin
@@ -202,14 +206,17 @@ triple do.
 A panel as wide as its text is built from layout boxes, because a timeline cannot key a
 width it does not know. The Scorebug Slider does it this way:
 
-- A hug `Panel` box, pinned absolute at its node's origin, holds a hug `Content` box. The
-  padding is on `Content`, which holds the `Text` with a hug `LayoutParticipant`.
+- A hug `Panel` box, pinned absolute at its node's origin, holds hug boxes for what stands
+  on the glass. The padding is on those boxes, and each `Text` in them has a hug
+  `LayoutParticipant`. A `Shape` or `Text` right inside a box is stretched to fill it; put
+  a `Node` between the two to keep its size.
 - The glass is an absolute child box of the panel with `widthUnitsValue="percent"` and its
   fills, stroke and corner radii on the box itself. The Intro keys its width
   (`LayoutComponent` width, key 7) from 0 to 100, which wipes it open with its rounded
-  edge leading. The sheen and the edge light sit on percentage boxes keyed
-  the same way, each pinned to its box's right end. Keep them out of the glass box: a
-  box's opacity reaches its children, so hiding the glass would hide the light too.
+  edge leading. The sheen and whatever leads the wipe (an edge light, a slider's cap) sit
+  on percentage boxes keyed the same way, each pinned to its box's right end. Keep them
+  out of the glass box: a box's opacity reaches its children, so hiding the glass would
+  hide the light too.
 - A percent width resolves against the parent's content box, padding excluded. Put the
   padding on the text's own box, never on the panel, or the glass stops short of it.
 - A box's own fill and stroke ignore an ancestor's `ClippingShape`. `Text` and `Shape`
@@ -225,6 +232,10 @@ width it does not know. The Scorebug Slider does it this way:
   the participant (`maxWidth` with `maxWidthUnitsValue="points"`) at the width the panel
   may reach less its padding, and set `overflowValue="fit"`: a longer line scales down and
   stays centred. `fitFontSize` with the cap also fits, but sits the line high.
+- Several lines that share one panel need a cap each, and Rive will not share the room
+  out: what passes the panel's end is cut. `slider_fit.ts` measures the lines with the
+  font's advance widths (`zuume.ts`), and the bind sends the cap as a number property bound
+  to `maxWidth` (key 500).
 - A box style's `linkCornerRadius` defaults to true, which applies the top-left radius to
   every corner. Set it false for a 3 and 12 pair. Paddings and insets need their
   `*UnitsValue="points"`, or they do nothing.
@@ -248,6 +259,32 @@ transform. The Score to Break does it this way:
   aligned for each side, and the side pose keys which twin shows by opacity. A twin can
   also carry its own reveal direction, so text builds from the same end on both sides.
 
+### Opening from the scorebug
+
+A graphic that belongs to the scorebug opens out of its right edge. `slider_kit.ts` draws
+the part every slider shares, and the README's [Scorebug Sliders](README.md#scorebug-sliders)
+describes it. A new one is a generator that says what stands on the glass:
+
+```ts
+const scene = createScene({ namespace: 72, name: 'Scorebug Bench', artboardY: 53000, generator: 'generate_scorebug_bench.ts', about: '…', introFrames: INTRO, outroFrames: OUTRO });
+const root = slab(scene, { width: WIDTH, rows: { upper: away, lower: home }, content: [/* … */] });
+await Bun.write(file, scene.document(root));
+```
+
+- **Values.** An attribute is a literal, a property (`text: title`), or a value that moves
+  (`y: moving(0, { enter: from(40, start, start + 26) })`). `rml.ts` writes the four
+  timelines from these and keys every resting value, so the [keying rules](#keying-rules)
+  hold without further work.
+- **Timing.** Start what stands at `x` at `uncovered(x, WIDTH, row)`, the frame the band
+  passes it. On a slab with a `title`, add `TITLE_HOLD` to that frame and to the Intro.
+- **Width.** A number, a property the bind sends, or `'hug'` for text of any length. Nothing
+  may pass `MAX_WIDTH`.
+- **Parts.** `logoCell`, `tint`, `rule` and `line` draw what their names say. `comparison`
+  and `versus` make a column that compares the teams. A headshot is a `bust`, and goes in
+  `front`, not in `content`.
+- **Keys.** `rml.ts` throws on an attribute whose property key it lacks. Find the key with
+  `rive schema` and add it to `KEYS`.
+
 ## Motion
 
 60 fps throughout. The scene has four animations and a state machine with one
@@ -255,9 +292,9 @@ layer. Durations in frames:
 
 | Animation | Frames | Seconds | Loop |
 |---|---|---|---|
-| Intro | 72 (66 scorebug, 84 matchup lower third, 86 locator, 90 standings) | 1.2 | oneShot |
+| Intro | 72 (66 scorebug, 84 matchup lower third and the sliders, 86 locator, 90 standings, 110 a slider with a title) | 1.2 | oneShot |
 | Hold | 1 | — | loop |
-| Outro | 24 | 0.4 | oneShot |
+| Outro | 24 (30 the sliders) | 0.4 | oneShot |
 | Hidden | 1 | — | oneShot |
 
 ### Eases
@@ -387,6 +424,9 @@ for the same roles.
 | `NN:1002` | `isPlaying` |
 | `NN:1010`+ | Text properties; `NN:1020`+ assets and colours |
 
+A scene that `rml.ts` writes numbers its named elements from 100 up, in the order
+something first refers to them. The other roles hold.
+
 Namespaces in use:
 
 | Namespace | Scene | Artboard y |
@@ -426,7 +466,13 @@ Namespaces in use:
 | 63 | Wrestling Wrestler Bio | 42200 |
 | 64 | Wrestling Bout Pop | 43400 |
 | 65 | Wrestling Tale of the Tape | 44600 |
-| **66** | **Next free** | **45800** |
+| 66 | Scorebug Team Stats | 45800 |
+| 67 | Scorebug Player | 47000 |
+| 68 | Scorebug On the Floor | 48200 |
+| 69 | Scorebug Team Five | 49400 |
+| 70 | Scorebug Game Flow | 50600 |
+| 71 | Scorebug Head to Head | 51800 |
+| **72** | **Next free** | **53000** |
 
 Artboards sit at x 0 and step 1200 in y. Update this table when you take a
 namespace.
@@ -446,8 +492,8 @@ namespace.
 
 ### Property keys
 
-The numeric keys used in `KeyedProperty` and `DataBindContext`. Confirm any
-other with `rive schema <Type>`.
+The numeric keys used in `KeyedProperty` and `DataBindContext`. `KEYS` in `rml.ts`
+has the rest of the sliders' keys. Confirm any other with `rive schema <Type>`.
 
 | Key | Property |
 |---|---|
@@ -455,14 +501,18 @@ other with `rive schema <Type>`.
 | 15 | rotation |
 | 16 / 17 | scaleX / scaleY |
 | 18 | opacity |
-| 37 | `SolidColor` colour (bind team colours here) |
+| 37 / 38 | `SolidColor` / `GradientStop` colour (bind team colours here) |
 | 268 | `TextValueRun` text |
 | 206 | `Image` asset |
 | 634 | Bindable boolean (state machine conditions) |
 | 327 / 317 | `TextModifierRange` modifyFrom / falloffFrom |
 | 336 / 318 | `TextModifierRange` modifyTo / falloffTo (a backward reveal) |
 | 25 | `StraightVertex` y (a path vertex that follows moving panels) |
-| 7 | `LayoutComponent` width (a percentage-width wipe, as on the Scorebug Slider) |
+| 114 / 115 | `TrimPath` start / end (a line that draws itself) |
+| 7 | `LayoutComponent` width (a percentage-width wipe, as on the Scorebug Sliders) |
+| 516 / 517 | `LayoutComponentStyle` positionLeft / positionRight (a box pinned to both edges) |
+| 500 | `LayoutParticipant` maxWidth |
+| 596 | `displayValue` (1 takes the box out of the layout) |
 
 ## Building a new graphic
 

@@ -77,3 +77,9 @@ test('a file without <status>, <rules> or <statsbyprd> has no period, periods or
   const game = parseStatcrew(FIXTURE);
   expect([game.period, game.periods, game.teams.home.fouls.size]).toEqual([null, null, 0]);
 });
+
+test('a <special> that lacks one of its counts is unknown, not zero', () => {
+  expect(parseStatcrew(LIVESTATS).teams.away.pointsFrom).toEqual({ paint: 8, turnovers: 6, secondChance: 6, fastBreak: 2, bench: 6 });
+  expect(parseStatcrew(LIVESTATS.replace(' pts_bench="6"', '')).teams.away.pointsFrom).toBeNull();
+  expect(parseStatcrew(FIXTURE).teams.away.pointsFrom).toBeNull();
+});

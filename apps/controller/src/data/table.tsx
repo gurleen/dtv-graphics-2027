@@ -34,13 +34,14 @@ function Swatch({ color }: { readonly color: string }) {
   return /^#[0-9a-f]{6}$/i.test(color) ? <span className="swatch" style={{ background: color }} /> : null;
 }
 
-function CellInput({ initial, mono, error, onSave, onCancel, label }: { initial: string; mono: boolean; error: string | null; onSave(text: string): void; onCancel(): void; label: string }) {
+/** `onSave` resolves to false when the text is refused, and the input stays open for another try. */
+function CellInput({ initial, mono, error, onSave, onCancel, label }: { initial: string; mono: boolean; error: string | null; onSave(text: string): Promise<boolean>; onCancel(): void; label: string }) {
   const [text, setText] = useState(initial);
   const done = useRef(false);
-  const finish = (save: boolean) => {
+  const finish = async (save: boolean) => {
     if (done.current) return;
     done.current = true;
-    if (save && text !== initial) onSave(text);
+    if (save && text !== initial) done.current = await onSave(text);
     else onCancel();
   };
   return (
@@ -52,10 +53,10 @@ function CellInput({ initial, mono, error, onSave, onCancel, label }: { initial:
         onKeyDown={(event) => {
           // The table's own keys (arrows, Enter on a row) must not act while a cell is being typed in.
           event.stopPropagation();
-          if (event.key === 'Enter') finish(true);
-          else if (event.key === 'Escape') finish(false);
+          if (event.key === 'Enter') void finish(true);
+          else if (event.key === 'Escape') void finish(false);
         }}
-        onBlur={() => finish(true)}
+        onBlur={() => void finish(true)}
       />
       {error && (
         <span className="cell-error" role="alert">
@@ -87,11 +88,12 @@ export function EditableCell({ target, field, cell, editing, onSelect }: { targe
     const outcome = await edits.commit(target.kind, doc, field, text);
     if (outcome.status === 'refused') {
       setError(outcome.message);
-      return;
+      return false;
     }
     setError(null);
     editing.stop();
     if (outcome.status === 'conflict') onSelect(target);
+    return true;
   };
 
   if (field.type === 'bool') {
@@ -114,7 +116,7 @@ export function EditableCell({ target, field, cell, editing, onSelect }: { targe
         mono={!!field.mono}
         error={error}
         label={field.label}
-        onSave={(text) => void save(text)}
+        onSave={save}
         onCancel={() => {
           setError(null);
           editing.stop();

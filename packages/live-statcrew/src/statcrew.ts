@@ -12,6 +12,8 @@ export interface StatcrewPlayer {
   readonly uni: string;
   readonly name: string;
   readonly starter: boolean;
+  /** On the floor now. Null on a file that does not say. */
+  readonly onCourt: boolean | null;
   readonly line: basketball.StatLine;
 }
 
@@ -20,6 +22,8 @@ export interface StatcrewTeam {
   readonly name: string;
   readonly score: number;
   readonly line: basketball.StatLine;
+  /** From `<special>`, which LiveStats files carry. Null on a file without it. */
+  readonly pointsFrom: basketball.PointsFrom | null;
   /** Team fouls by period number, from `<statsbyprd>`; a period with none recorded is absent. */
   readonly fouls: ReadonlyMap<number, number>;
   readonly players: readonly StatcrewPlayer[];
@@ -81,15 +85,28 @@ const RawPlayer = z.object({
   name: z.string().default(''),
   checkname: z.string().default(''),
   gs: z.string().optional(),
+  oncourt: z.string().optional(),
   stats: RawStats,
 });
+
+const counted = z.coerce.number().int().nonnegative();
+/** Every count or none of them: a missing one is unknown, not zero. */
+const RawSpecial = z
+  .object({ pts_paint: counted, pts_to: counted, pts_ch2: counted, pts_fastb: counted, pts_bench: counted })
+  .transform((raw): basketball.PointsFrom => ({ paint: raw.pts_paint, turnovers: raw.pts_to, secondChance: raw.pts_ch2, fastBreak: raw.pts_fastb, bench: raw.pts_bench }));
 
 const RawTeam = z.object({
   vh: z.string(),
   id: z.string().default(''),
   name: z.string().default(''),
   linescore: z.object({ score: z.string().optional() }).optional(),
-  totals: z.object({ stats: RawStats, statsbyprd: z.array(z.object({ prd: z.coerce.number().int().positive(), pf: count })).catch([]).default([]) }).optional(),
+  totals: z
+    .object({
+      stats: RawStats,
+      special: RawSpecial.nullable().catch(null).default(null),
+      statsbyprd: z.array(z.object({ prd: z.coerce.number().int().positive(), pf: count })).catch([]).default([]),
+    })
+    .optional(),
   player: z.array(RawPlayer).default([]),
 });
 
@@ -135,6 +152,7 @@ const teamOf = (raw: z.infer<typeof RawTeam>): StatcrewTeam => {
     name: raw.name,
     score: raw.linescore?.score && Number.isInteger(linescore) && linescore >= 0 ? linescore : line.pts,
     line,
+    pointsFrom: raw.totals?.special ?? null,
     fouls: new Map(raw.totals?.statsbyprd.map((period) => [period.prd, period.pf])),
     players: raw.player
       .filter((player) => player.uni !== 'TM')
@@ -142,6 +160,7 @@ const teamOf = (raw: z.infer<typeof RawTeam>): StatcrewTeam => {
         uni: player.uni,
         name: player.name || player.checkname,
         starter: player.gs === '1',
+        onCourt: player.oncourt === undefined ? null : player.oncourt === 'Y',
         line: lineOf(player.stats),
       })),
   };

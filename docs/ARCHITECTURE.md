@@ -74,7 +74,7 @@ transform.
 | Team | `drexel-mbb` | one sport program of a school: `schoolId`, `program`, optional `branding` overrides | teams.json, one per program |
 | Season | `2026-27` | name | fixtures |
 | TeamSeason | `drexel-mbb@2026-27` | conference that season, overall and conference W-L, streak, standings rank, season team stats | teams.json, fixtures |
-| Player | `drexel-mbb@2026-27/reed-josh` | one roster spot: names, jersey (a string, so `0` and `00` differ), position code, class, redshirt, hometown, headshot, motion headshot, the importer's `sourceKey` | rosters/*.csv, fixtures |
+| Player | `drexel-mbb@2026-27/reed-josh` | one roster spot: names, jersey (a string, so `0` and `00` differ), position code, class, redshirt, height (`6-4`), weight, hometown, headshot, motion headshot, the importer's `sourceKey` | rosters/*.csv, fixtures |
 | PlayerSeasonStats | the player's id | games played and stat totals, a union on `sport` | fixtures, later a feed |
 | Staff | `drexel-mbb@2026-27/spiker-zach` | names, title, detail (`11th season`) | fixtures |
 | Talent | `rob-brooks` | names, default role | fixtures |
@@ -107,7 +107,8 @@ That keeps a cue's single `PlayerId` enough to resolve the jersey, class, and he
 2. Stored lines. Season totals live in `PlayerSeasonStats` and `TeamSeason.stats`. Tonight's lines live in the
    game's live state, per player and per team.
 3. The stat catalogue. `PLAYER_SEASON_STATS` and `PLAYER_GAME_STATS` map a key to a label and a formatter (`ppg`
-   is `PPG`, the points total over games played). A cue picks stats by key, so a graphic never hard-codes a stat.
+   is `PPG`, the points total over games played). `TEAM_GAME_STATS` does the same for a team tonight, and `aheadOn`
+   says which team is ahead on one. A cue picks stats by key, so a graphic never hard-codes a stat.
 
 Stat unions are discriminated on `sport`, and the store checks that a stored line has its team's sport (see "Checks
 SQLite cannot make" below).
@@ -130,13 +131,16 @@ build. Every game has live state. The transaction that inserts a game also inser
 deleting the game deletes it.
 
 `BasketballLive` holds the phase, period, game clock, shot clock, score, timeouts, bonus, possession, starters,
-team and player stat lines, `shots` (every field goal and free throw attempt from a play-by-play feed, in the stats
-group, which the Scorebug Slider's insights read), and `authority`. Commands set absolute values (`score home 74`), never deltas, so a
-resent packet changes nothing and two operators who press +2 for one basket agree on 74.
+`onCourt` (each side's five on the floor, or nobody while no one has said), team and player stat lines, `pointsFrom`
+(points in the paint, off turnovers and the like, null until a feed counts them), `shots` (every field goal and free
+throw attempt from a play-by-play feed, which the insights, scoring by period and game flow sliders read), and
+`authority`. Commands set absolute values (`score home 74`), never deltas, so a
+resent packet changes nothing and two operators who press +2 for one basket agree on 74. `onCourt` takes all five or
+none, so a substitution is never half made on air.
 
 `authority` names one writer per field group: `clock` (game clock, shot clock, period, phase) and `score` (score,
-possession) for AllSport, `stats` (box score, shots, timeouts, bonus) for StatCrew. A feed and an operator never both
-write the score. Only the `operator` source can hand a group to a feed or take it back.
+possession) for AllSport, `stats` (box score, starters, the five on the floor, shots, timeouts, bonus) for StatCrew. A
+feed and an operator never both write the score. Only the `operator` source can hand a group to a feed or take it back.
 
 A running clock is `{ running: true, remainingMs, since }`, anchored on the server's time. Nothing ticks it.
 Every display is computed from `now` at projection time, so a restart cannot lose time. A clock command is
@@ -179,7 +183,7 @@ The sportsdataverse loader fills a program-season from the ESPN parquet files th
 groups (each Division I team's conference), the schedule, team and player box scores, and this season's and last
 season's rosters. `data.load` downloads them (`@dtv/sportsdataverse`), `sportsdataverseEdits` plans the edits on
 the current World, and the store commits them as one import batch, so locked fields stay as people set them. It
-writes each team's conference, record, streak, rank and season stats, every roster with jerseys, headshots and
+writes each team's conference, record, streak, rank and season stats, every roster with jerseys, heights, weights, headshots and
 season stats, and Drexel's home games. Every file keys a team by ESPN id, which is `School.espnId`, and a player
 by ESPN athlete id, which becomes `sourceKey: 'espn:<id>'`. A player the retired stats.ncaa.org loader keyed `ncaa:`
 takes the ESPN key of the row that is him: the same name once diacritics and suffixes like Jr. fold away, or the same
@@ -266,8 +270,8 @@ on every write and refuses the batch with `INCONSISTENT`.
 - Both teams of a game play in the game's program.
 - `TeamSeason.stats` and `PlayerSeasonStats.stats` have the sport of their team's program.
 - A `game.apply` names the sport of its game.
-- A `game.apply` names only players of the game's teams that season, and starters only of their side's team. It
-  fails with `NOT_IN_GAME` otherwise, so a typo cannot grow the live player lines.
+- A `game.apply` names only players of the game's teams that season, and starters and the five on the floor only of
+  their side's team. It fails with `NOT_IN_GAME` otherwise, so a typo cannot grow the live player lines.
 - Every rundown cue names a graphic in the registry, and its params and overrides fit that graphic.
 - The active game is not deleted. The store holds the active game, so it refuses the batch with `INCONSISTENT` and
   names the game. Another game must be activated first. Deleting any other game deletes its show and live state.
@@ -371,7 +375,7 @@ graphics that would overlap are never on air together.
 | Layer | Graphics |
 |---|---|
 | `bug` | Scorebug, Score to Break, Halftime Adjustments; for wrestling, Bout Scorebug and its Score to Break |
-| `lower` | Player, staff, team, and talent lower thirds, Starting Five, Player To Watch, Player Of The Game, Matchup Locator lower third, Burning Question, Scorebug Slider; for wrestling, Bout Matchup, Wrestler Lower Third, Bout Result |
+| `lower` | Player, staff, team, and talent lower thirds, Starting Five, Player To Watch, Player Of The Game, Matchup Locator lower third, Burning Question, the Scorebug Sliders; for wrestling, Bout Matchup, Wrestler Lower Third, Bout Result |
 | `card` | Matchup Locator, Halftime Statistics, Conference Standings, Press Conference, Halftime Slate, Bars Slate; for wrestling, Probable Lineups and Dual Scorecard |
 
 An entry can name layers it covers in `clears`. The double and triple talent lower thirds clear `bug`, because they

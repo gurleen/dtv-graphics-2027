@@ -40,9 +40,9 @@ const ROSTER = [
 describe('parseRosterCsv', () => {
   test('reads our header, with quoted commas and unknown first names', () => {
     expect(parsed(ROSTER)).toEqual([
-      { jersey: '5', firstName: 'Josh', lastName: 'Reed', position: 'G', classYear: 'JR', redshirt: false, hometown: 'Philadelphia, PA', headshot: null, motionHeadshot: null, sourceKey: null },
-      { jersey: '0', firstName: '', lastName: 'Hipps', position: 'G', classYear: null, redshirt: null, hometown: null, headshot: null, motionHeadshot: null, sourceKey: null },
-      { jersey: '11', firstName: '', lastName: 'De Laporterie', position: 'F', classYear: null, redshirt: null, hometown: null, headshot: null, motionHeadshot: null, sourceKey: null },
+      { jersey: '5', firstName: 'Josh', lastName: 'Reed', position: 'G', classYear: 'JR', redshirt: false, height: null, weight: null, hometown: 'Philadelphia, PA', headshot: null, motionHeadshot: null, sourceKey: null },
+      { jersey: '0', firstName: '', lastName: 'Hipps', position: 'G', classYear: null, redshirt: null, height: null, weight: null, hometown: null, headshot: null, motionHeadshot: null, sourceKey: null },
+      { jersey: '11', firstName: '', lastName: 'De Laporterie', position: 'F', classYear: null, redshirt: null, height: null, weight: null, hometown: null, headshot: null, motionHeadshot: null, sourceKey: null },
     ]);
   });
 
@@ -59,6 +59,21 @@ describe('parseRosterCsv', () => {
   test('a blank redshirt cell falls back to the class prefix, and to unknown with no class', () => {
     const rows = parsed('jersey,last_name,class_year,redshirt\n1,A,R-JR,\n2,B,JR,\n3,C,,\n4,D,SO,yes');
     expect(rows.map((row) => [row.classYear, row.redshirt])).toEqual([['JR', true], ['JR', false], [null, null], ['SO', true]]);
+  });
+
+  test('reads height and weight as rosters write them', () => {
+    const rows = parsed(`jersey,last_name,ht.,wt.\n1,A,"6' 4""",200 lbs\n2,B,"5'10""",175\n3,C,6-11,225 lb.\n4,D,,`);
+    expect(rows.map((row) => [row.height, row.weight])).toEqual([['6-4', 200], ['5-10', 175], ['6-11', 225], [null, null]]);
+  });
+
+  test('a height or weight no player has is a bad row', () => {
+    expect(parseRosterCsv('jersey,last_name,height,weight\n1,A,193 cm,\n2,B,6-12,4')).toEqual({
+      ok: false,
+      errors: [
+        { line: 2, message: 'height "193 cm" is not feet and inches, such as 6-4' },
+        { line: 3, message: 'height "6-12" is not feet and inches, such as 6-4; weight "4" is not a weight in pounds' },
+      ],
+    });
   });
 
   test('reports every bad row with its line, not only the first', () => {
@@ -140,6 +155,12 @@ describe('planRoster', () => {
       player.lastName === 'Reed' ? { ...player, motionHeadshot: '/assets/motion/reed.mp4' as Player['motionHeadshot'], hometown: 'Philadelphia, PA' } : player,
     );
     expect(plan(players, ROSTER.replace('"Philadelphia, PA"', '')).update).toEqual([]);
+  });
+
+  test('a file without height and weight leaves the ones a player has', () => {
+    const players = committed([], plan([], 'jersey,last_name,height,weight\n5,Reed,6-7,215').edits);
+    expect(players[0]).toMatchObject({ height: '6-7', weight: 215 });
+    expect(plan(players, 'jersey,last_name\n5,Reed')).toMatchObject({ update: [], unchanged: 1 });
   });
 
   test('a difference only in a field a person locked is no change', () => {

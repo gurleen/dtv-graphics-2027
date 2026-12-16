@@ -8,7 +8,7 @@
 
 import { z } from 'zod';
 import { GameId, PlayerId, SourceId } from '../ids';
-import { type EpochMs, Side, sides } from '../primitives';
+import { type EpochMs, Side, type Sides, sides } from '../primitives';
 import type { ProgramOf } from '../programs';
 import { type ApplyResult, Clock, expiresAt, OPERATOR, remainingAt, setClock, startClock, stopClock, type StatDef } from './shared';
 
@@ -123,6 +123,10 @@ export const Shot = z.object({
 });
 export type Shot = z.infer<typeof Shot>;
 
+/** Where a team's points came from, as a stats feed counts them. A basket can count under more than one. */
+export const PointsFrom = z.object({ paint: count, turnovers: count, secondChance: count, fastBreak: count, bench: count });
+export type PointsFrom = z.infer<typeof PointsFrom>;
+
 /** Where the game stands: a phase and its period. */
 export const Stage = z.object({ period: z.number().int().min(1), phase: Phase });
 export type Stage = z.infer<typeof Stage>;
@@ -141,7 +145,11 @@ export const BasketballLive = z.object({
   bonus: sides(z.boolean()),
   possession: Side.nullable(),
   starters: sides(z.array(PlayerId).max(5)),
+  /** Each side's five on the floor; empty while no one has said who they are. A game stored before it existed reads as empty. */
+  onCourt: sides(z.array(PlayerId).max(5)).default({ away: [], home: [] }),
   team: sides(StatLine),
+  /** Null until a feed counts them. A game stored before it existed reads as null. */
+  pointsFrom: sides(PointsFrom.nullable()).default({ away: null, home: null }),
   players: z.record(PlayerId, StatLine),
   /** Every attempt in the game's order. Empty without a play-by-play feed; a game stored before it existed reads as empty. */
   shots: z.array(Shot).default([]),
@@ -171,7 +179,10 @@ export const BasketballCommand = z.discriminatedUnion('type', [
   z.object({ type: z.literal('bonus'), side: Side, value: z.boolean() }),
   z.object({ type: z.literal('possession'), side: Side.nullable() }),
   z.object({ type: z.literal('starters'), side: Side, players: z.array(PlayerId).length(5) }),
+  /** All five, so a substitution is never half made on air; an empty list says they are not known. */
+  z.object({ type: z.literal('onCourt'), side: Side, players: z.union([z.array(PlayerId).length(5), z.array(PlayerId).length(0)]) }),
   z.object({ type: z.literal('teamLine'), side: Side, line: StatLinePatch }),
+  z.object({ type: z.literal('pointsFrom'), side: Side, points: PointsFrom }),
   z.object({ type: z.literal('playerLine'), player: PlayerId, line: StatLinePatch }),
   z.object({ type: z.literal('shots'), shots: z.array(Shot) }),
   /** With `from`, the group moves only while `from` holds it: a feed hands back what it still writes, never what another feed took. */
@@ -193,7 +204,9 @@ const COMMAND_GROUP: Record<BasketballCommand['type'], FieldGroup | 'operator'> 
   timeouts: 'stats',
   bonus: 'stats',
   starters: 'stats',
+  onCourt: 'stats',
   teamLine: 'stats',
+  pointsFrom: 'stats',
   playerLine: 'stats',
   shots: 'stats',
   authority: 'operator',
@@ -247,8 +260,12 @@ function nextLive(live: BasketballLive, command: BasketballCommand, now: EpochMs
       return { ...live, possession: command.side };
     case 'starters':
       return { ...live, starters: { ...live.starters, [command.side]: command.players } };
+    case 'onCourt':
+      return { ...live, onCourt: { ...live.onCourt, [command.side]: command.players } };
     case 'teamLine':
       return { ...live, team: { ...live.team, [command.side]: { ...live.team[command.side], ...command.line } } };
+    case 'pointsFrom':
+      return { ...live, pointsFrom: { ...live.pointsFrom, [command.side]: command.points } };
     case 'playerLine':
       return { ...live, players: { ...live.players, [command.player]: { ...(live.players[command.player] ?? EMPTY_LINE), ...command.line } } };
     case 'shots':
@@ -280,7 +297,9 @@ export const initialBasketball = (gameId: GameId, program: BasketballProgram): B
   bonus: { away: false, home: false },
   possession: null,
   starters: { away: [], home: [] },
+  onCourt: { away: [], home: [] },
   team: { away: EMPTY_LINE, home: EMPTY_LINE },
+  pointsFrom: { away: null, home: null },
   players: {},
   shots: [],
   overridden: null,
@@ -340,34 +359,96 @@ export const positionName = (code: string): string =>
     .join('/');
 
 export const avg = (total: number, games: number): string => (games > 0 ? (total / games).toFixed(1) : '0.0');
-export const pct = (made: number, attempted: number): string =>
-  attempted > 0 ? `${((made / attempted) * 100).toFixed(1)}%` : '-';
+export const pct = (made: number, attempted: number, digits = 1): string =>
+  attempted > 0 ? `${((made / attempted) * 100).toFixed(digits)}%` : '-';
+
+const FOUL_OUT = 5;
+/** One foul from fouling out. */
+export const inFoulTrouble = (line: StatLine): boolean => line.pf === FOUL_OUT - 1;
+
+const ratio = (made: number, attempted: number) => (attempted > 0 ? made / attempted : 0);
+
+/** `rank` is what two players are compared by, the higher ahead. */
+type PlayerStat<T> = StatDef<T> & { readonly rank: (stats: T) => number };
 
 /** The stats a cue can pick for a player's season, by key, most important first. */
 export const PLAYER_SEASON_STATS = {
-  ppg: { label: 'PPG', value: (s) => avg(s.totals.pts, s.gp), holds: (s) => s.gp > 0 && s.totals.pts > 0 },
-  rpg: { label: 'RPG', value: (s) => avg(s.totals.reb, s.gp), holds: (s) => s.gp > 0 && s.totals.reb > 0 },
-  apg: { label: 'APG', value: (s) => avg(s.totals.ast, s.gp), holds: (s) => s.gp > 0 && s.totals.ast > 0 },
-  bpg: { label: 'BPG', value: (s) => avg(s.totals.blk, s.gp), holds: (s) => s.gp > 0 && s.totals.blk > 0 },
-  spg: { label: 'SPG', value: (s) => avg(s.totals.stl, s.gp), holds: (s) => s.gp > 0 && s.totals.stl > 0 },
-  fgPct: { label: 'FG%', value: (s) => pct(s.totals.fgm, s.totals.fga), holds: (s) => s.totals.fgm > 0 },
-  tpPct: { label: '3PT%', value: (s) => pct(s.totals.tpm, s.totals.tpa), holds: (s) => s.totals.tpm > 0 },
-  ftPct: { label: 'FT%', value: (s) => pct(s.totals.ftm, s.totals.fta), holds: (s) => s.totals.ftm > 0 },
-} as const satisfies Record<string, StatDef<BasketballPlayerSeasonStats>>;
+  ppg: { label: 'PPG', value: (s) => avg(s.totals.pts, s.gp), holds: (s) => s.gp > 0 && s.totals.pts > 0, rank: (s) => ratio(s.totals.pts, s.gp) },
+  rpg: { label: 'RPG', value: (s) => avg(s.totals.reb, s.gp), holds: (s) => s.gp > 0 && s.totals.reb > 0, rank: (s) => ratio(s.totals.reb, s.gp) },
+  apg: { label: 'APG', value: (s) => avg(s.totals.ast, s.gp), holds: (s) => s.gp > 0 && s.totals.ast > 0, rank: (s) => ratio(s.totals.ast, s.gp) },
+  bpg: { label: 'BPG', value: (s) => avg(s.totals.blk, s.gp), holds: (s) => s.gp > 0 && s.totals.blk > 0, rank: (s) => ratio(s.totals.blk, s.gp) },
+  spg: { label: 'SPG', value: (s) => avg(s.totals.stl, s.gp), holds: (s) => s.gp > 0 && s.totals.stl > 0, rank: (s) => ratio(s.totals.stl, s.gp) },
+  fgPct: { label: 'FG%', value: (s) => pct(s.totals.fgm, s.totals.fga), holds: (s) => s.totals.fgm > 0, rank: (s) => ratio(s.totals.fgm, s.totals.fga) },
+  tpPct: { label: '3PT%', value: (s) => pct(s.totals.tpm, s.totals.tpa), holds: (s) => s.totals.tpm > 0, rank: (s) => ratio(s.totals.tpm, s.totals.tpa) },
+  ftPct: { label: 'FT%', value: (s) => pct(s.totals.ftm, s.totals.fta), holds: (s) => s.totals.ftm > 0, rank: (s) => ratio(s.totals.ftm, s.totals.fta) },
+} as const satisfies Record<string, PlayerStat<BasketballPlayerSeasonStats>>;
 export type PlayerSeasonStatKey = keyof typeof PLAYER_SEASON_STATS;
 
-/** The stats a cue can pick from tonight's line, most important first. */
+/** The stats a cue can pick from tonight's line, most important first. `name` is the label in full. */
 export const PLAYER_GAME_STATS = {
-  pts: { label: 'PTS', value: (l) => String(l.pts), holds: (l) => l.pts > 0 },
-  reb: { label: 'REB', value: (l) => String(l.reb), holds: (l) => l.reb > 0 },
-  ast: { label: 'AST', value: (l) => String(l.ast), holds: (l) => l.ast > 0 },
-  blk: { label: 'BLK', value: (l) => String(l.blk), holds: (l) => l.blk > 0 },
-  stl: { label: 'STL', value: (l) => String(l.stl), holds: (l) => l.stl > 0 },
-  threes: { label: '3PT', value: (l) => `${l.tpm}-${l.tpa}`, holds: (l) => l.tpm > 0 },
-  fg: { label: 'FG', value: (l) => `${l.fgm}-${l.fga}`, holds: (l) => l.fgm > 0 },
-  ft: { label: 'FT', value: (l) => `${l.ftm}-${l.fta}`, holds: (l) => l.ftm > 0 },
-} as const satisfies Record<string, StatDef<StatLine>>;
+  pts: { label: 'PTS', name: 'Points', value: (l) => String(l.pts), holds: (l) => l.pts > 0, rank: (l) => l.pts },
+  reb: { label: 'REB', name: 'Rebounds', value: (l) => String(l.reb), holds: (l) => l.reb > 0, rank: (l) => l.reb },
+  ast: { label: 'AST', name: 'Assists', value: (l) => String(l.ast), holds: (l) => l.ast > 0, rank: (l) => l.ast },
+  blk: { label: 'BLK', name: 'Blocks', value: (l) => String(l.blk), holds: (l) => l.blk > 0, rank: (l) => l.blk },
+  stl: { label: 'STL', name: 'Steals', value: (l) => String(l.stl), holds: (l) => l.stl > 0, rank: (l) => l.stl },
+  threes: { label: '3PT', name: '3-pointers', value: (l) => `${l.tpm}-${l.tpa}`, holds: (l) => l.tpm > 0, rank: (l) => l.tpm },
+  fg: { label: 'FG', name: 'Field goals', value: (l) => `${l.fgm}-${l.fga}`, holds: (l) => l.fgm > 0, rank: (l) => l.fgm },
+  ft: { label: 'FT', name: 'Free throws', value: (l) => `${l.ftm}-${l.fta}`, holds: (l) => l.ftm > 0, rank: (l) => l.ftm },
+} as const satisfies Record<string, PlayerStat<StatLine> & { readonly name: string }>;
 export type PlayerGameStatKey = keyof typeof PLAYER_GAME_STATS;
+
+/** A team's figure for a stat: a count, or makes of attempts. */
+export type TeamFigure = number | { readonly made: number; readonly attempted: number };
+
+interface TeamStat {
+  readonly label: string;
+  readonly name: string;
+  /** The team with fewer is ahead. */
+  readonly fewer?: true;
+  /** Null until a feed counts it. */
+  readonly figure: (live: BasketballLive, side: Side) => TeamFigure | null;
+}
+
+const ofLine = (figure: (line: StatLine) => TeamFigure) => (live: BasketballLive, side: Side) => figure(live.team[side]);
+const ofPoints = (from: keyof PointsFrom) => (live: BasketballLive, side: Side) => live.pointsFrom[side]?.[from] ?? null;
+
+/** The stats two teams are compared by tonight, most important first. */
+export const TEAM_GAME_STATS = {
+  fg: { label: 'FG', name: 'Field goals', figure: ofLine((l) => ({ made: l.fgm, attempted: l.fga })) },
+  threes: { label: '3PT', name: '3-pointers', figure: ofLine((l) => ({ made: l.tpm, attempted: l.tpa })) },
+  ft: { label: 'FT', name: 'Free throws', figure: ofLine((l) => ({ made: l.ftm, attempted: l.fta })) },
+  reb: { label: 'REB', name: 'Rebounds', figure: ofLine((l) => l.reb) },
+  ast: { label: 'AST', name: 'Assists', figure: ofLine((l) => l.ast) },
+  to: { label: 'TO', name: 'Turnovers', fewer: true, figure: ofLine((l) => l.to) },
+  stl: { label: 'STL', name: 'Steals', figure: ofLine((l) => l.stl) },
+  blk: { label: 'BLK', name: 'Blocks', figure: ofLine((l) => l.blk) },
+  pf: { label: 'PF', name: 'Fouls', fewer: true, figure: ofLine((l) => l.pf) },
+  paint: { label: 'PAINT', name: 'Points in the paint', figure: ofPoints('paint') },
+  offTurnovers: { label: 'OFF TO', name: 'Points off turnovers', figure: ofPoints('turnovers') },
+  secondChance: { label: '2ND CH', name: 'Second-chance points', figure: ofPoints('secondChance') },
+  fastBreak: { label: 'FAST BRK', name: 'Fast-break points', figure: ofPoints('fastBreak') },
+  bench: { label: 'BENCH', name: 'Bench points', figure: ofPoints('bench') },
+} as const satisfies Record<string, TeamStat>;
+export type TeamGameStatKey = keyof typeof TEAM_GAME_STATS;
+
+/** `17`, or `12-28` for makes of attempts. */
+export const figureText = (figure: TeamFigure): string => (typeof figure === 'number' ? String(figure) : `${figure.made}-${figure.attempted}`);
+
+/**
+ * The side ahead on a stat, or null when they are level or one has nothing to compare. Shooting goes by whole
+ * percentages, so two teams that both show 43% are level.
+ */
+export const aheadOn = (live: BasketballLive, stat: TeamGameStatKey): Side | null => {
+  const { figure, fewer }: TeamStat = TEAM_GAME_STATS[stat];
+  const worth = (side: Side) => {
+    const own = figure(live, side);
+    if (own === null || typeof own === 'number') return own;
+    return own.attempted > 0 ? Math.round((own.made / own.attempted) * 100) : null;
+  };
+  const [away, home] = [worth('away'), worth('home')];
+  if (away === null || home === null || away === home) return null;
+  return away > home !== (fewer ?? false) ? 'away' : 'home';
+};
 
 // Insights: what the run of play says about one team, from `shots` and the game clock.
 
@@ -409,15 +490,25 @@ export const INSIGHTS = {
 } as const;
 export type InsightKind = keyof typeof INSIGHTS;
 
+/** Natural case, in two parts that read on from each other: `11-2 run` `over 2:31`, `3:31` `scoring drought`. */
 export interface Insight {
   readonly kind: InsightKind;
-  /** Natural case, such as `11-2 run over 2:31`. */
-  readonly text: string;
+  readonly headline: string;
+  readonly detail: string;
 }
 
 const OPPONENT = { away: 'home', home: 'away' } as const;
 
 type Timed = Shot & { readonly at: number };
+
+/** Every attempt with the game time it came at, and game time now. */
+const timeline = (program: BasketballProgram, live: BasketballLive, now: EpochMs) => {
+  const shots: Timed[] = live.shots.map((shot) => ({ ...shot, at: playedMs(program, shot.period, shot.remainingMs) }));
+  // Now is the clock's whole second, as the scorebug shows it, so a span ticks with the clock's digits. A clock the
+  // operator has not caught up yet must not put now before the last play.
+  const shown = Math.floor(remainingAt(live.clock, now) / 1000) * 1000;
+  return { shots, at: Math.max(playedMs(program, live.period, shown), ...shots.map((shot) => shot.at)) };
+};
 
 /**
  * The best run `side` is on: from one of its baskets in `pinned` to now, the widest margin, the shortest span on a tie.
@@ -436,7 +527,7 @@ function runOf(pinned: readonly Timed[], later: readonly Timed[], side: Side, at
     if (run.for < RUN_MIN_POINTS || run.against > run.for * RUN_MAX_SHARE) continue;
     if (!best || run.for - run.against >= best.for - best.against) best = run;
   }
-  return best && { kind: 'run', text: `${best.for}-${best.against} run over ${formatSpan(end - best.from)}` };
+  return best && { kind: 'run', headline: `${best.for}-${best.against} run`, detail: `over ${formatSpan(end - best.from)}` };
 }
 
 /**
@@ -473,11 +564,7 @@ function streakOf(fieldGoals: readonly Shot[]): string | null {
  */
 export function insights(program: BasketballProgram, live: BasketballLive, side: Side, now: EpochMs, asOf = live.shots.length): readonly Insight[] {
   if (live.shots.length === 0) return [];
-  const shots: Timed[] = live.shots.map((shot) => ({ ...shot, at: playedMs(program, shot.period, shot.remainingMs) }));
-  // Now is the clock's whole second, as the scorebug shows it, so a span ticks with the clock's digits. A clock the
-  // operator has not caught up yet must not put now before the last play.
-  const shown = Math.floor(remainingAt(live.clock, now) / 1000) * 1000;
-  const at = Math.max(playedMs(program, live.period, shown), ...shots.map((shot) => shot.at));
+  const { shots, at } = timeline(program, live, now);
   const pinned = shots.slice(0, asOf);
   const later = shots.slice(asOf);
   const own = pinned.filter((shot) => shot.side === side);
@@ -490,9 +577,65 @@ export function insights(program: BasketballProgram, live: BasketballLive, side:
   const streak = streakOf(fieldGoals);
   const found: (Insight | null)[] = [
     scoringDrought < SCORING_DROUGHT_MS ? runOf(pinned, later, side, at) : null,
-    scoringDrought >= SCORING_DROUGHT_MS ? { kind: 'scoringDrought', text: `Scoring drought ${formatSpan(scoringDrought)}` } : null,
-    fgDrought >= FG_DROUGHT_MS && fgDrought - scoringDrought >= FG_DROUGHT_LEAD_MS ? { kind: 'fgDrought', text: `No FGs last ${formatSpan(fgDrought)}` } : null,
-    streak ? { kind: 'fgStreak', text: `FGs: ${streak}` } : null,
+    scoringDrought >= SCORING_DROUGHT_MS ? { kind: 'scoringDrought', headline: formatSpan(scoringDrought), detail: 'scoring drought' } : null,
+    fgDrought >= FG_DROUGHT_MS && fgDrought - scoringDrought >= FG_DROUGHT_LEAD_MS ? { kind: 'fgDrought', headline: formatSpan(fgDrought), detail: 'without a field goal' } : null,
+    streak ? { kind: 'fgStreak', headline: streak, detail: 'field goals' } : null,
   ];
   return found.filter((insight) => insight !== null);
 }
+
+export interface GameFlow {
+  /** The away team's lead at evenly spaced moments, from the tip to now. Below zero the home team leads. */
+  readonly leads: readonly number[];
+  /** When each period after the first began, as a share of the time played. */
+  readonly periods: readonly number[];
+  readonly largestLead: Sides<number>;
+  readonly leadingMs: Sides<number>;
+  /** Times the lead passed from one team to the other, through a tie or not. */
+  readonly leadChanges: number;
+  /** Times a basket levelled the score. */
+  readonly ties: number;
+}
+
+/**
+ * How the lead has moved, or null before a basket. Each moment gives the widest lead since the moment before it, so a
+ * short peak still shows; the last gives the lead now.
+ */
+export function gameFlow(program: BasketballProgram, live: BasketballLive, now: EpochMs, moments: number): GameFlow | null {
+  const { shots, at } = timeline(program, live, now);
+  const baskets = shots.filter((shot) => shot.made).toSorted((a, b) => a.at - b.at);
+  if (baskets.length === 0) return null;
+
+  /** Each lead and how long it held. The first is the 0-0 from the tip. */
+  const stretches: { lead: number; from: number; to: number }[] = [{ lead: 0, from: 0, to: at }];
+  for (const basket of baskets) {
+    const held = stretches.at(-1)!;
+    held.to = basket.at;
+    stretches.push({ lead: held.lead + (basket.side === 'away' ? basket.value : -basket.value), from: basket.at, to: at });
+  }
+
+  const time = (moment: number) => (moment / (moments - 1)) * at;
+  const widest = (from: number, to: number) =>
+    stretches.reduce((lead, each) => (each.from <= to && each.to > from && Math.abs(each.lead) > Math.abs(lead) ? each.lead : lead), 0);
+  const leads = Array.from({ length: moments }, (_, moment) => (moment === moments - 1 ? stretches.at(-1)!.lead : widest(time(moment - 1), time(moment))));
+
+  const led = { away: stretches.filter((each) => each.lead > 0), home: stretches.filter((each) => each.lead < 0) };
+  const largest = (side: Side) => Math.max(0, ...led[side].map((each) => Math.abs(each.lead)));
+  const leading = (side: Side) => led[side].reduce((sum, each) => sum + each.to - each.from, 0);
+  const ahead = stretches.filter((each) => each.lead !== 0).map((each) => Math.sign(each.lead));
+  return {
+    leads,
+    periods: Array.from({ length: live.period - 1 }, (_, index) => playedMs(program, index + 1, 0) / at),
+    largestLead: { away: largest('away'), home: largest('home') },
+    leadingMs: { away: leading('away'), home: leading('home') },
+    leadChanges: ahead.filter((sign, index) => index > 0 && sign !== ahead[index - 1]).length,
+    ties: stretches.slice(1).filter((each) => each.lead === 0).length,
+  };
+}
+
+/** Each team's points in every period so far. */
+export const pointsByPeriod = (live: BasketballLive): Sides<readonly number[]> => {
+  const points = (side: Side) =>
+    Array.from({ length: live.period }, (_, index) => live.shots.reduce((sum, shot) => (shot.made && shot.side === side && shot.period === index + 1 ? sum + shot.value : sum), 0));
+  return { away: points('away'), home: points('home') };
+};

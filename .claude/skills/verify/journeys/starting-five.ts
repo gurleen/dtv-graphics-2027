@@ -49,7 +49,6 @@ await s.run(async () => {
   const beforeIds = (await s.view('alex')).rundown.map((cue) => JSON.stringify(cue.ref));
   const before = beforeIds.length;
 
-  await rows.last().click();
   await alex.getByRole('button', { name: 'Add cue' }).click();
   const dialog = alex.getByRole('dialog', { name: 'Add a cue' });
   await dialog.locator('.select-button').first().click();
@@ -81,6 +80,7 @@ await s.run(async () => {
   s.log(`     the new cue ${cueId} landed at rundown row ${index + 1} of ${before + 1}`);
   s.check(added.graphic === STARTING_FIVE && added.error === null, `the new cue is Starting Five with no error (${added.graphic}, ${added.error})`);
 
+  await rows.nth(before).waitFor();
   const newRow = alex.locator('.cue-row').nth(index);
   await newRow.click();
   const inspector = alex.getByRole('region', { name: 'Selected cue' });

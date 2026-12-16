@@ -1,7 +1,10 @@
+import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { requireBasketball, requireGame, TEAM_STAT_ROWS } from './shared';
+import { HALFTIME_STATS, requireBasketball, requireGame, teamFigures } from './shared';
+
+const { TEAM_GAME_STATS } = basketball;
 
 export const halftimeStatistics = defineGraphic({
   id: 'basketball-v2/halftime-statistics',
@@ -25,13 +28,10 @@ export const halftimeStatistics = defineGraphic({
       homeMascot: home.school.mascot,
       awayScore: String(live.score.away),
       homeScore: String(live.score.home),
-      row: TEAM_STAT_ROWS.map((row) => ({
-        label: row.label,
-        awayValue: row.value(live.team.away),
-        awayDetail: row.detail?.(live.team.away) ?? '',
-        homeValue: row.value(live.team.home),
-        homeDetail: row.detail?.(live.team.home) ?? '',
-        leadingValue: row.leading,
+      row: HALFTIME_STATS.map((key) => ({
+        label: TEAM_GAME_STATS[key].label,
+        ...teamFigures(live, key),
+        leadingValue: 'fewer' in TEAM_GAME_STATS[key] ? 'LOWER' : 'HIGHER',
       })),
       awayLogo: away.brand.logo,
       homeLogo: home.brand.logo,

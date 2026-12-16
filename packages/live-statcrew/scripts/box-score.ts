@@ -8,16 +8,18 @@ const stats = (jersey: number, bonus: number) => {
 };
 
 /**
- * A box score whose jerseys are the rosters', the first five of each starting, plus one player no roster has. It is
- * the first half, with seven home team fouls, so away is in the bonus and neither side has taken a timeout.
+ * A box score whose jerseys are the rosters', the first five of each starting and on the floor, plus one player no
+ * roster has. It is the first half, with seven home team fouls, so away is in the bonus and neither side has taken a
+ * timeout. With `strangerOn`, the player no roster has is on the floor for the fifth starter.
  */
-export function boxScore(rosters: Record<Side, readonly Player[]>, scores: Record<Side, number>, bonus: number) {
+export function boxScore(rosters: Record<Side, readonly Player[]>, scores: Record<Side, number>, bonus: number, strangerOn = false) {
+  const oncourt = (on: boolean) => `oncourt="${on ? 'Y' : 'N'}"`;
   const team = (side: Side, vh: string) => {
     const players = rosters[side].map((player, index) => {
       const jersey = Number(player.jersey);
-      return `<player uni="${player.jersey}" name="${player.lastName.toUpperCase()},${player.firstName.toUpperCase()}"${index < 5 ? ' gs="1"' : ''}><stats ${stats(jersey, bonus)}/></player>`;
+      return `<player uni="${player.jersey}" name="${player.lastName.toUpperCase()},${player.firstName.toUpperCase()}"${index < 5 ? ' gs="1"' : ''} ${oncourt(index < (strangerOn ? 4 : 5))}><stats ${stats(jersey, bonus)}/></player>`;
     });
-    return `<team vh="${vh}" id="${side}" name="${side}"><linescore score="${scores[side]}"/><totals><stats ${stats(50, bonus)} />${side === 'home' ? '<statsbyprd prd="1" pf="7"/>' : ''}</totals><player uni="TM" name="TEAM"><stats treb="2"/></player>${players.join('')}<player uni="98" name="NOBODY,UNKNOWN"><stats tp="2"/></player></team>`;
+    return `<team vh="${vh}" id="${side}" name="${side}"><linescore score="${scores[side]}"/><totals><stats ${stats(50, bonus)} /><special pts_paint="${20 + bonus}" pts_to="9" pts_ch2="8" pts_fastb="6" pts_bench="4"/>${side === 'home' ? '<statsbyprd prd="1" pf="7"/>' : ''}</totals><player uni="TM" name="TEAM"><stats treb="2"/></player>${players.join('')}<player uni="98" name="NOBODY,UNKNOWN" ${oncourt(strangerOn)}><stats tp="2"/></player></team>`;
   };
   return `<?xml version="1.0"?><bbgame><status period="1"/>${team('away', 'V')}${team('home', 'H')}</bbgame>`;
 }

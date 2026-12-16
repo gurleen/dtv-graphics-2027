@@ -45,7 +45,8 @@ The values come from the generators and hand-written scenes in `graphics/basketb
 | Rob Brooks, Mike Tuberosa and Tessa Peloso | `generate_talent_lower_thirds.ts` |
 | The five sponsors and the graphics they present | Every scene that shows a sponsor |
 | Daskalakis Athletic Center, Philadelphia, PA | `matchup_locator.rml` |
-| The live state: 68-72, 13:59 in the 2nd half, shot clock 24, timeouts 3 and 4, home bonus and possession, both starting fives, both teams' halftime shooting, rebounds, assists and turnovers, Reed's line tonight | `basketball_scorebug.rml`, `generate_starting_five_lower_third.ts`, `halftime_statistics.rml`, `player_lower_third.rml` |
+| The live state: 68-72, 13:59 in the 2nd half, shot clock 24, timeouts 3 and 4, home bonus and possession, both starting fives, both teams' halftime shooting, rebounds, assists and turnovers, Reed's points, rebounds, assists and threes tonight | `basketball_scorebug.rml`, `generate_starting_five_lower_third.ts`, `halftime_statistics.rml`, `player_lower_third.rml` |
+| The rest of the live state, which the Scorebug Sliders read: the other starters' lines, who is on the floor, the points in the paint and the like, and 113 shots. Invented. The shots add up to 68-72, and the last is at 14:20, before the clock's 13:59. The team lines stay the halftime card's, so the players' lines add up to more than them. | none |
 | The Lehigh at Drexel wrestling dual (`lehigh-wr`, `drexel-wr`, both EIWA), its ten-weight lineup starting at 133, and twenty wrestlers with weight classes, ranks, records and season falls, tech falls and majors. Invented placeholders: names and ranks from the approved wireframe's `BOUTS`, the rest made up. Each wrestler's `sourceKey` starts `placeholder:` so a real roster import never matches one. | wrestling-v2 wireframe (`page.src.html`) |
 
 The games played (20) come from Drexel's 14-6 record, because the scenes give only averages. The date and time of the demo game are placeholders.
@@ -55,7 +56,7 @@ The games played (20) come from Drexel's 14-6 record, because the scenes give on
 Name each file `<team id>@<season>.csv`, as in `drexel-mbb@2026-27.csv`. Our header is:
 
 ```csv
-jersey,first_name,last_name,position,class_year,redshirt,hometown,headshot,motion_headshot,source_key
+jersey,first_name,last_name,position,class_year,redshirt,height,weight,hometown,headshot,motion_headshot,source_key
 ```
 
 | Column | Required | Values |
@@ -66,6 +67,8 @@ jersey,first_name,last_name,position,class_year,redshirt,hometown,headshot,motio
 | `position` | No | `G`, `F`, `C` or a combination such as `G/F`. `Guard`, `PG` and the like are read as their codes. |
 | `class_year` | No | `FR`, `SO`, `JR`, `SR` or `GR`. `Fr.`, `Sophomore`, `R-Jr.`, `Gr.` and `5th` are read too. |
 | `redshirt` | No | `yes` or `no`. When blank, an `R-` class prefix decides it. |
+| `height` | No | Feet and inches: `6-4`, `6'4"` or `6' 4"` |
+| `weight` | No | Pounds: `200` or `200 lbs` |
 | `hometown` | No | Free text. Quote a value that has a comma: `"Philadelphia, PA"`. |
 | `headshot`, `motion_headshot` | No | An `http(s)` URL or a `/assets/...` path |
 | `source_key` | No | The source's id for the player, such as a roster page URL. A re-import matches on it first. |

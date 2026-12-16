@@ -26,6 +26,8 @@ const ROSTER_COLUMNS = [
   column('player', 'position', { width: 48 }),
   column('player', 'classYear', { label: 'Class', width: 56 }),
   column('player', 'redshirt', { label: 'RS', width: 36 }),
+  column('player', 'height', { label: 'Ht', width: 48 }),
+  column('player', 'weight', { label: 'Wt', width: 48 }),
   column('player', 'hometown'),
   column('player', 'headshot', { label: 'Image' }),
 ];

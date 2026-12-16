@@ -183,6 +183,13 @@
           { "id": "talent-triple", "graphic": "basketball-v2/talent-lower-third-triple", "params": { "talents": ["rob-brooks", "mike-tuberosa", "tessa-peloso"] } },
           { "id": "slider-venue", "graphic": "basketball-v2/scorebug-slider", "params": { "kind": "venue" } },
           { "id": "slider-commentators", "graphic": "basketball-v2/scorebug-slider", "params": { "kind": "commentators", "talents": ["rob-brooks", "mike-tuberosa"] } },
+          { "id": "slider-insights", "graphic": "basketball-v2/scorebug-slider", "params": { "kind": "insights", "side": "home" } },
+          { "id": "slider-team-stats", "graphic": "basketball-v2/scorebug-team-stats", "params": { "kind": "stats" } },
+          { "id": "slider-player", "graphic": "basketball-v2/scorebug-player", "params": { "player": "drexel-mbb@2026-27/reed-josh", "line": { "kind": "game" } } },
+          { "id": "slider-on-floor", "graphic": "basketball-v2/scorebug-on-floor", "params": {} },
+          { "id": "slider-team-five", "graphic": "basketball-v2/scorebug-team-five", "params": { "side": "home" } },
+          { "id": "slider-head-to-head", "graphic": "basketball-v2/scorebug-head-to-head", "params": { "away": "saint-josephs-mbb@2026-27/carey", "home": "drexel-mbb@2026-27/reed-josh" } },
+          { "id": "slider-game-flow", "graphic": "basketball-v2/scorebug-game-flow", "params": {} },
           { "id": "matchup-locator-lower-third", "graphic": "basketball-v2/matchup-locator-lower-third", "params": {} },
           { "id": "player-to-watch", "graphic": "basketball-v2/player-to-watch", "params": { "player": "drexel-mbb@2026-27/reed-josh" } },
           {
@@ -257,13 +264,73 @@
           "drexel-mbb@2026-27/de-laporterie"
         ]
       },
+      "onCourt": {
+        "away": [
+          "saint-josephs-mbb@2026-27/carey",
+          "saint-josephs-mbb@2026-27/johnson",
+          "saint-josephs-mbb@2026-27/glover-toscano",
+          "saint-josephs-mbb@2026-27/logan",
+          "saint-josephs-mbb@2026-27/marrs"
+        ],
+        "home": [
+          "drexel-mbb@2026-27/reed-josh",
+          "drexel-mbb@2026-27/hipps",
+          "drexel-mbb@2026-27/tingler",
+          "drexel-mbb@2026-27/edomwonyin",
+          "drexel-mbb@2026-27/de-laporterie"
+        ]
+      },
       "team": {
         "away": { "fgm": 12, "fga": 28, "tpm": 4, "tpa": 11, "ftm": 3, "fta": 4, "reb": 17, "ast": 8, "to": 5 },
         "home": { "fgm": 13, "fga": 27, "tpm": 5, "tpa": 12, "ftm": 3, "fta": 5, "reb": 15, "ast": 10, "to": 7 }
       },
-      "players": {
-        "drexel-mbb@2026-27/reed-josh": { "pts": 18, "reb": 7, "ast": 4, "tpm": 3, "tpa": 5 }
+      "pointsFrom": {
+        "away": { "paint": 30, "turnovers": 9, "secondChance": 8, "fastBreak": 6, "bench": 12 },
+        "home": { "paint": 34, "turnovers": 14, "secondChance": 6, "fastBreak": 10, "bench": 9 }
       },
+      "players": {
+        "saint-josephs-mbb@2026-27/carey": { "pts": 16, "reb": 3, "ast": 3, "fgm": 6, "fga": 14, "tpm": 2, "tpa": 6, "ftm": 2, "fta": 2, "pf": 2 },
+        "saint-josephs-mbb@2026-27/johnson": { "pts": 12, "reb": 2, "ast": 4, "fgm": 5, "fga": 11, "tpm": 1, "tpa": 4, "ftm": 1, "fta": 2, "stl": 1, "pf": 3 },
+        "saint-josephs-mbb@2026-27/glover-toscano": { "pts": 11, "reb": 4, "ast": 2, "fgm": 4, "fga": 9, "tpm": 3, "tpa": 6, "pf": 1 },
+        "saint-josephs-mbb@2026-27/logan": { "pts": 9, "reb": 5, "ast": 1, "fgm": 4, "fga": 7, "tpm": 0, "tpa": 1, "ftm": 1, "fta": 2, "pf": 2 },
+        "saint-josephs-mbb@2026-27/marrs": { "pts": 8, "reb": 6, "fgm": 3, "fga": 6, "ftm": 2, "fta": 4, "blk": 1, "pf": 3 },
+        "drexel-mbb@2026-27/reed-josh": { "pts": 18, "reb": 7, "ast": 4, "fgm": 6, "fga": 11, "tpm": 3, "tpa": 5, "ftm": 3, "fta": 4, "pf": 2 },
+        "drexel-mbb@2026-27/hipps": { "pts": 14, "reb": 3, "ast": 5, "fgm": 5, "fga": 9, "tpm": 2, "tpa": 4, "ftm": 2, "fta": 2, "stl": 2, "pf": 1 },
+        "drexel-mbb@2026-27/tingler": { "pts": 11, "reb": 2, "ast": 2, "fgm": 4, "fga": 10, "tpm": 3, "tpa": 7, "pf": 3 },
+        "drexel-mbb@2026-27/edomwonyin": { "pts": 12, "reb": 8, "ast": 1, "fgm": 5, "fga": 8, "ftm": 2, "fta": 4, "blk": 2, "pf": 4 },
+        "drexel-mbb@2026-27/de-laporterie": { "pts": 8, "reb": 5, "ast": 1, "fgm": 3, "fga": 6, "tpm": 1, "tpa": 3, "ftm": 1, "fta": 2, "pf": 2 }
+      },
+      "shots": [
+        { "period": 1, "remainingMs": 1190000, "side": "home", "value": 1, "made": true }, { "period": 1, "remainingMs": 1176000, "side": "away", "value": 3, "made": true }, { "period": 1, "remainingMs": 1162000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 1146000, "side": "away", "value": 2, "made": true },
+        { "period": 1, "remainingMs": 1136000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 1123000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 1109000, "side": "away", "value": 1, "made": true }, { "period": 1, "remainingMs": 1097000, "side": "home", "value": 3, "made": true },
+        { "period": 1, "remainingMs": 1079000, "side": "away", "value": 3, "made": true }, { "period": 1, "remainingMs": 1064000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 1049000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 1035000, "side": "home", "value": 3, "made": false },
+        { "period": 1, "remainingMs": 1027000, "side": "away", "value": 3, "made": true }, { "period": 1, "remainingMs": 1018000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 1002000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 984000, "side": "home", "value": 2, "made": true },
+        { "period": 1, "remainingMs": 975000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 960000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 942000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 932000, "side": "away", "value": 2, "made": true },
+        { "period": 1, "remainingMs": 914000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 903000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 887000, "side": "home", "value": 2, "made": false }, { "period": 1, "remainingMs": 879000, "side": "home", "value": 3, "made": true },
+        { "period": 1, "remainingMs": 871000, "side": "home", "value": 3, "made": false }, { "period": 1, "remainingMs": 855000, "side": "home", "value": 1, "made": true }, { "period": 1, "remainingMs": 846000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 838000, "side": "home", "value": 3, "made": true },
+        { "period": 1, "remainingMs": 826000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 817000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 807000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 789000, "side": "home", "value": 2, "made": false },
+        { "period": 1, "remainingMs": 771000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 755000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 745000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 731000, "side": "away", "value": 2, "made": false },
+        { "period": 1, "remainingMs": 713000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 699000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 685000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 675000, "side": "home", "value": 2, "made": false },
+        { "period": 1, "remainingMs": 661000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 646000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 633000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 619000, "side": "away", "value": 3, "made": true },
+        { "period": 1, "remainingMs": 601000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 586000, "side": "home", "value": 2, "made": false }, { "period": 1, "remainingMs": 575000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 557000, "side": "home", "value": 2, "made": false },
+        { "period": 1, "remainingMs": 546000, "side": "home", "value": 1, "made": true }, { "period": 1, "remainingMs": 528000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 515000, "side": "home", "value": 3, "made": true }, { "period": 1, "remainingMs": 504000, "side": "home", "value": 2, "made": true },
+        { "period": 1, "remainingMs": 494000, "side": "away", "value": 3, "made": true }, { "period": 1, "remainingMs": 479000, "side": "home", "value": 3, "made": true }, { "period": 1, "remainingMs": 470000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 458000, "side": "home", "value": 3, "made": true },
+        { "period": 1, "remainingMs": 446000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 438000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 422000, "side": "home", "value": 3, "made": false }, { "period": 1, "remainingMs": 410000, "side": "home", "value": 2, "made": false },
+        { "period": 1, "remainingMs": 400000, "side": "home", "value": 1, "made": true }, { "period": 1, "remainingMs": 383000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 371000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 353000, "side": "away", "value": 1, "made": true },
+        { "period": 1, "remainingMs": 345000, "side": "away", "value": 3, "made": true }, { "period": 1, "remainingMs": 334000, "side": "home", "value": 3, "made": false }, { "period": 1, "remainingMs": 318000, "side": "home", "value": 2, "made": false }, { "period": 1, "remainingMs": 306000, "side": "home", "value": 3, "made": true },
+        { "period": 1, "remainingMs": 294000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 281000, "side": "home", "value": 2, "made": false }, { "period": 1, "remainingMs": 273000, "side": "away", "value": 3, "made": true }, { "period": 1, "remainingMs": 256000, "side": "away", "value": 1, "made": true },
+        { "period": 1, "remainingMs": 241000, "side": "home", "value": 2, "made": false }, { "period": 1, "remainingMs": 225000, "side": "away", "value": 3, "made": false }, { "period": 1, "remainingMs": 215000, "side": "away", "value": 1, "made": true }, { "period": 1, "remainingMs": 203000, "side": "away", "value": 2, "made": true },
+        { "period": 1, "remainingMs": 193000, "side": "away", "value": 3, "made": true }, { "period": 1, "remainingMs": 177000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 159000, "side": "away", "value": 2, "made": false }, { "period": 1, "remainingMs": 147000, "side": "home", "value": 2, "made": true },
+        { "period": 1, "remainingMs": 139000, "side": "home", "value": 3, "made": false }, { "period": 1, "remainingMs": 124000, "side": "away", "value": 1, "made": true }, { "period": 1, "remainingMs": 114000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 98000, "side": "away", "value": 2, "made": true },
+        { "period": 1, "remainingMs": 86000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 75000, "side": "home", "value": 2, "made": false }, { "period": 1, "remainingMs": 57000, "side": "home", "value": 2, "made": true }, { "period": 1, "remainingMs": 42000, "side": "away", "value": 3, "made": false },
+        { "period": 1, "remainingMs": 24000, "side": "home", "value": 2, "made": false }, { "period": 1, "remainingMs": 7000, "side": "away", "value": 2, "made": true }, { "period": 1, "remainingMs": 2000, "side": "home", "value": 1, "made": true }, { "period": 2, "remainingMs": 1186000, "side": "away", "value": 3, "made": true },
+        { "period": 2, "remainingMs": 1171000, "side": "away", "value": 2, "made": false }, { "period": 2, "remainingMs": 1158000, "side": "home", "value": 3, "made": true }, { "period": 2, "remainingMs": 1150000, "side": "home", "value": 2, "made": false }, { "period": 2, "remainingMs": 1135000, "side": "away", "value": 3, "made": false },
+        { "period": 2, "remainingMs": 1119000, "side": "home", "value": 2, "made": true }, { "period": 2, "remainingMs": 1111000, "side": "away", "value": 2, "made": false }, { "period": 2, "remainingMs": 1097000, "side": "away", "value": 3, "made": true }, { "period": 2, "remainingMs": 1089000, "side": "home", "value": 1, "made": true },
+        { "period": 2, "remainingMs": 1082000, "side": "home", "value": 2, "made": false }, { "period": 2, "remainingMs": 1067000, "side": "away", "value": 2, "made": true }, { "period": 2, "remainingMs": 1054000, "side": "away", "value": 2, "made": false }, { "period": 2, "remainingMs": 1042000, "side": "away", "value": 1, "made": true },
+        { "period": 2, "remainingMs": 990000, "side": "home", "value": 3, "made": true }, { "period": 2, "remainingMs": 980000, "side": "away", "value": 2, "made": false }, { "period": 2, "remainingMs": 970000, "side": "home", "value": 2, "made": true }, { "period": 2, "remainingMs": 940000, "side": "away", "value": 3, "made": false },
+        { "period": 2, "remainingMs": 930000, "side": "home", "value": 3, "made": true }, { "period": 2, "remainingMs": 900000, "side": "away", "value": 2, "made": false }, { "period": 2, "remainingMs": 880000, "side": "away", "value": 2, "made": false }, { "period": 2, "remainingMs": 870000, "side": "home", "value": 2, "made": true },
+        { "period": 2, "remainingMs": 860000, "side": "away", "value": 3, "made": false }
+      ],
       "authority": { "clock": "operator", "score": "operator", "stats": "operator" }
     },
     {"sport": "wrestling", "gameId": "2026-27/2026-12-05/lehigh-wr.at.drexel-wr", "phase": "pregame", "startWeight": "133", "current": null, "bouts": {"125": {"away": "lehigh-wr@2026-27/dela-cruz-mateo", "home": "drexel-wr@2026-27/okafor-chidi", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "133": {"away": "lehigh-wr@2026-27/brandt-luke", "home": "drexel-wr@2026-27/whitlock-owen", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "141": {"away": "lehigh-wr@2026-27/maddox-jace", "home": "drexel-wr@2026-27/rivera-nico", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "149": {"away": "lehigh-wr@2026-27/pruitt-caleb", "home": "drexel-wr@2026-27/hartman-ryan", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "157": {"away": "lehigh-wr@2026-27/kessler-cole", "home": "drexel-wr@2026-27/brooks-devin", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "165": {"away": "lehigh-wr@2026-27/voss-erik", "home": "drexel-wr@2026-27/santoro-marco", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "174": {"away": "lehigh-wr@2026-27/halloran-sean", "home": "drexel-wr@2026-27/adeyemi-tobi", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "184": {"away": "lehigh-wr@2026-27/lindqvist-anders", "home": "drexel-wr@2026-27/grant-isaiah", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "197": {"away": "lehigh-wr@2026-27/colburn-wyatt", "home": "drexel-wr@2026-27/feld-eli", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}, "285": {"away": "lehigh-wr@2026-27/dombrowski-adam", "home": "drexel-wr@2026-27/marsh-trey", "started": false, "score": {"away": 0, "home": 0}, "held": [], "stalls": {"away": 0, "home": 0}, "riding": {"ms": {"away": 0, "home": 0}, "top": null, "mark": null}, "result": null}}, "period": 1, "clock": {"running": false, "remainingMs": 180000}, "redSide": "away", "scoring": {"mode": "call", "holdMs": 5000}, "deductions": {"away": 0, "home": 0}, "lastAired": null, "authority": {"clock": "operator", "score": "operator", "riding": "operator"}}

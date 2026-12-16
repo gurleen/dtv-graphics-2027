@@ -1,10 +1,10 @@
 /** What several basketball binds read the same way. Each throws a message an operator can act on. */
 
-import { basketball, type GameView, headshotUrl, isProgramOf, type Player, PlayerId, type ProgramOf, resolveTeam, type Staff, type StaffId, type TeamId, type TeamView, type WinLoss, type World } from '@dtv/domain';
+import { basketball, type Game, type GameView, headshotUrl, isProgramOf, type Player, PlayerId, type ProgramOf, resolveTeam, type Side, type Sides, type Staff, type StaffId, type TeamId, type TeamView, type WinLoss, type World } from '@dtv/domain';
 import { FALLBACK_IMAGES, type ShowContext } from '@dtv/playout';
 import { z } from 'zod';
 
-const { pct } = basketball;
+const { figureText, pct, PLAYER_GAME_STATS, StatLine, TEAM_GAME_STATS } = basketball;
 
 export const fail = (message: string): never => {
   throw new Error(message);
@@ -52,20 +52,36 @@ export const teamLinesTonight = (world: World, live: basketball.BasketballLive, 
     return player?.teamId === teamId ? [{ player, line }] : [];
   });
 
-/** The team rows both halftime graphics show, in order; `value` formats a team's line. Turnovers lead when lower. */
-export const TEAM_STAT_ROWS: readonly {
-  readonly label: string;
-  readonly leading: 'HIGHER' | 'LOWER';
-  readonly value: (line: basketball.StatLine) => string;
-  readonly detail?: (line: basketball.StatLine) => string;
-}[] = [
-  { label: 'FG', leading: 'HIGHER', value: (l) => `${l.fgm}-${l.fga}`, detail: (l) => pct(l.fgm, l.fga) },
-  { label: '3PT', leading: 'HIGHER', value: (l) => `${l.tpm}-${l.tpa}`, detail: (l) => pct(l.tpm, l.tpa) },
-  { label: 'FT', leading: 'HIGHER', value: (l) => `${l.ftm}-${l.fta}`, detail: (l) => pct(l.ftm, l.fta) },
-  { label: 'REB', leading: 'HIGHER', value: (l) => String(l.reb) },
-  { label: 'AST', leading: 'HIGHER', value: (l) => String(l.ast) },
-  { label: 'TO', leading: 'LOWER', value: (l) => String(l.to) },
-];
+/** Whoever has the most of a stat tonight, ties by name; undefined while nobody has any. */
+export const leaderOf = (lines: ReturnType<typeof teamLinesTonight>, stat: basketball.PlayerGameStatKey) => {
+  const { rank } = PLAYER_GAME_STATS[stat];
+  return lines.filter(({ line }) => rank(line) > 0).sort((a, b) => rank(b.line) - rank(a.line) || fullName(a.player).localeCompare(fullName(b.player)))[0];
+};
+
+/** The team stats both halftime graphics show, in order. */
+export const HALFTIME_STATS: readonly basketball.TeamGameStatKey[] = ['fg', 'threes', 'ft', 'reb', 'ast', 'to'];
+
+/** Both teams' figures for a stat, each with the percentage of makes to `digits` places. */
+export const teamFigures = (live: basketball.BasketballLive, key: basketball.TeamGameStatKey, digits = 1) => {
+  const { name, figure } = TEAM_GAME_STATS[key];
+  const printed = (side: Side) => {
+    const own = figure(live, side) ?? fail(`No feed has counted ${name.toLowerCase()} yet`);
+    return { value: figureText(own), detail: typeof own === 'number' ? '' : pct(own.made, own.attempted, digits) };
+  };
+  const [away, home] = [printed('away'), printed('home')];
+  return { awayValue: away.value, awayDetail: away.detail, homeValue: home.value, homeDetail: home.detail };
+};
+
+/** Two numbers as a slider compares them, the higher ahead. */
+export const compared = (label: string, figures: Sides<number>, print: (figure: number) => string = String) => ({
+  label,
+  awayValue: print(figures.away),
+  awayDetail: '',
+  homeValue: print(figures.home),
+  homeDetail: '',
+  awayLeads: figures.away > figures.home,
+  homeLeads: figures.away < figures.home,
+});
 
 const CLASS_NAMES = { FR: 'Freshman', SO: 'Sophomore', JR: 'Junior', SR: 'Senior', GR: 'Graduate' } as const;
 
@@ -75,6 +91,13 @@ export const classYearName = (player: Player) => (player.classYear ? `${player.r
 /** A team as the active show's game season sees it, for a graphic that names a team by id. */
 export const teamOf = (context: ShowContext, id: TeamId): TeamView => resolveTeam(context.world, id, requireGame(context).season.id) ?? fail(`Team ${id} is gone`);
 
+/** A team's earliest game after `after`; with `at: 'home'`, its earliest at home. */
+export const nextGameOf = (world: World, after: Game, teamId: TeamId, at?: 'home'): Game | undefined =>
+  world
+    .all('game')
+    .filter((game) => game.id !== after.id && (game.homeTeamId === teamId || (at !== 'home' && game.awayTeamId === teamId)) && Date.parse(game.startsAt) > Date.parse(after.startsAt))
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0];
+
 export const record = ({ wins, losses }: WinLoss) => `${wins}-${losses}`;
 
 /** `14-6`; empty when the team has no season row. */
@@ -83,23 +106,31 @@ export const overallRecord = (team: TeamView) => (team.season ? record(team.seas
 /** `6-3 CAA`; empty when the team has no conference. */
 export const conferenceRecord = (team: TeamView) => (team.season && team.conference ? `${record(team.season.conference)} ${team.conference.shortName}` : '');
 
-/** What both matchup graphics show: the two teams' names, records, brands and the venue. */
-export const matchupValues = ({ sides, venue }: GameView) => ({
-  awaySchool: sides.away.school.name,
-  homeSchool: sides.home.school.name,
-  awayOverallRecord: overallRecord(sides.away),
-  homeOverallRecord: overallRecord(sides.home),
-  awayConferenceRecord: conferenceRecord(sides.away),
-  homeConferenceRecord: conferenceRecord(sides.home),
-  awayLogo: sides.away.brand.logo,
-  homeLogo: sides.home.brand.logo,
-  awayPrimaryColor: sides.away.brand.primaryColor,
-  homePrimaryColor: sides.home.brand.primaryColor,
-  awaySecondaryColor: sides.away.brand.secondaryColor,
-  homeSecondaryColor: sides.home.brand.secondaryColor,
-  venueName: venue?.name ?? '',
-  venueLocation: venue ? `${venue.city}, ${venue.state}` : '',
+/** Both teams' logos and colours, as most scenes name them. */
+export const brandValues = ({ sides: { away, home } }: GameView) => ({
+  awayLogo: away.brand.logo,
+  homeLogo: home.brand.logo,
+  awayPrimaryColor: away.brand.primaryColor,
+  homePrimaryColor: home.brand.primaryColor,
+  awaySecondaryColor: away.brand.secondaryColor,
+  homeSecondaryColor: home.brand.secondaryColor,
 });
+
+/** What both matchup graphics show: the two teams' names, records, brands and the venue. */
+export const matchupValues = (game: GameView) => {
+  const { sides, venue } = game;
+  return {
+    ...brandValues(game),
+    awaySchool: sides.away.school.name,
+    homeSchool: sides.home.school.name,
+    awayOverallRecord: overallRecord(sides.away),
+    homeOverallRecord: overallRecord(sides.home),
+    awayConferenceRecord: conferenceRecord(sides.away),
+    homeConferenceRecord: conferenceRecord(sides.home),
+    venueName: venue?.name ?? '',
+    venueLocation: venue ? `${venue.city}, ${venue.state}` : '',
+  };
+};
 
 /** A pick from a stat catalogue: its keys, labelled as the graphic prints them, so a form offers `FG%` and not `fgPct`. */
 export const statKey = <K extends string>(stats: Record<K, { readonly label: string }>) =>
@@ -113,6 +144,29 @@ export const seasonStatsOf = (world: World, id: PlayerId) => {
 
 /** The player's line in tonight's game, if there is one. */
 export const tonightOf = (context: ShowContext, id: PlayerId) => (context.live?.sport === 'basketball' ? context.live.players[id] : undefined);
+
+/**
+ * The player's line while the game has a box score: one it has no line for has done nothing yet. Undefined without one,
+ * when nothing is known of anybody.
+ */
+export const lineTonight = (live: basketball.BasketballLive, id: PlayerId): basketball.StatLine | undefined =>
+  live.players[id] ?? (Object.keys(live.players).length > 0 ? StatLine.parse({}) : undefined);
+
+const DEPTH: Readonly<Record<string, number>> = { G: 0, F: 1, C: 2 };
+/** Guards first, centers last; a `G/F` stands between guards and forwards. */
+const depthOf = (player: Player) => {
+  const positions = player.position.split('/').map((code) => DEPTH[code.trim().toUpperCase()] ?? 1);
+  return positions.reduce((sum, depth) => sum + depth, 0) / positions.length;
+};
+
+/** A side's five on the floor, guards first and then by jersey, each with their line tonight. */
+export const floorOf = (context: ShowContext, side: Side) => {
+  const live = requireBasketball(context);
+  if (live.onCourt[side].length === 0) fail(`${requireGame(context).sides[side].school.shortName}'s five on the floor are not set`);
+  return live.onCourt[side]
+    .map((id) => ({ ...playerOf(context.world, id), line: lineTonight(live, id) }))
+    .sort((a, b) => depthOf(a.player) - depthOf(b.player) || Number(a.player.jersey) - Number(b.player.jersey) || a.player.jersey.localeCompare(b.player.jersey));
+};
 
 /** The other side of the game from `team`, or undefined when `team` is not playing in it. */
 export const opponentOf = ({ game, sides }: GameView, team: TeamId): TeamView | undefined =>

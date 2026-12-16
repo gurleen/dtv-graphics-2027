@@ -36,7 +36,7 @@ export function CueRow(props: {
   readonly name: string;
   readonly cueRef: CueRef;
   readonly bound: Bound;
-  readonly text: (values: Readonly<Record<string, unknown>>) => string;
+  readonly text: (values: Readonly<Record<string, unknown>>) => ReactNode;
   readonly layer?: LayerId;
 }) {
   const { operator } = useController();

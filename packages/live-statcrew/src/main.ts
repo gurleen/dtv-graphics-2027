@@ -70,6 +70,10 @@ const hand = (to: SourceId, from?: SourceId) =>
     { withinMs: SEND_WITHIN_MS },
   ).then(() => log(from ? `handed back whichever of ${GROUPS.join(' and ')} it still held` : `handed ${GROUPS.join(' and ')} to ${to}`));
 
+/** Nobody follows the substitutions once the tool stops, so the game must not go on naming a five. */
+const clearFloor = () =>
+  untilAnswered((signal) => api.game.apply({ sport: 'basketball', gameId, source, commands: SIDES.map((side) => ({ type: 'onCourt', side, players: [] })) }, { signal }), { withinMs: SEND_WITHIN_MS });
+
 let lastSent = '';
 let lastPlays = '';
 const reported = new Set<string>();
@@ -147,6 +151,8 @@ async function shutdown() {
   clearTimeout(retry);
   unwatchFile(file);
   await queue;
+  // Refused when the operator has taken the stats back, and then the five are the operator's.
+  await clearFloor().catch((error) => log(`left the players on the floor as they are: ${refusal(error).code ?? refusal(error).message}`));
   await hand(basketball.OPERATOR, source).catch((error) => log(`could not hand back: ${refusal(error).message}`));
   stop.abort();
   close();

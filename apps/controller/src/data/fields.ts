@@ -7,7 +7,7 @@
  * domain's own schema, so a rule is never restated in the UI.
  */
 
-import { ClassYear, ENTITIES, type EntityKind, parseEntity } from '@dtv/domain';
+import { ClassYear, ENTITIES, type EntityKind, parseEntity, parseHeight } from '@dtv/domain';
 import { type Doc, getPath, type Path, setPath } from './paths';
 
 export type FieldType = 'text' | 'int' | 'bool' | 'choice' | 'color' | 'image' | 'ref';
@@ -25,6 +25,8 @@ export interface Field {
   readonly refTo?: EntityKind;
   /** The message for a value the schema refuses, where the schema's own is unhelpful. */
   readonly hint?: string;
+  /** Reads a value people write in more than one way. Null refuses the text with the hint. */
+  readonly read?: (text: string) => string | null;
   readonly mono?: boolean;
   /** Makes the parent object when the row has none, such as a team season without stats yet. */
   readonly ensure?: (doc: Doc) => Doc;
@@ -68,6 +70,8 @@ export const FIELDS = {
     text('position', 'Pos', { mono: true }),
     field('classYear', 'Class', 'choice', { empty: 'null', choices: ClassYear.options, mono: true }),
     field('redshirt', 'Redshirt', 'bool'),
+    text('height', 'Height', { empty: 'null', mono: true, hint: 'feet and inches, such as 6-4', read: parseHeight }),
+    int('weight', 'Weight', { empty: 'null', hint: 'pounds, 100 to 399' }),
     text('hometown', 'Hometown', { empty: 'null' }),
     image('headshot', 'Headshot', { empty: 'null' }),
     image('motionHeadshot', 'Motion headshot', { empty: 'null' }),
@@ -163,8 +167,11 @@ export function writeField(doc: Doc, spec: Field, input: string): Written {
       const lower = trimmed.toLowerCase();
       return put(/^[0-9a-f]{6}$/.test(lower) ? `#${lower}` : lower);
     }
-    default:
-      return trimmed ? put(trimmed) : empty();
+    default: {
+      if (!trimmed) return empty();
+      const value = spec.read ? spec.read(trimmed) : trimmed;
+      return value === null ? refuse(spec.hint ?? 'not a value this field reads') : put(value);
+    }
   }
 }
 

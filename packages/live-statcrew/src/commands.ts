@@ -9,7 +9,7 @@ export interface Commands {
   readonly unmatched: string[];
 }
 
-const STARTERS = 5;
+const FIVE = 5;
 
 /** NCAA: four a game, at most three carried into the second half, and one more for each overtime. */
 const TIMEOUTS = 4;
@@ -81,12 +81,18 @@ export function commandsFor(game: StatcrewGame, rosters: Sides<ReadonlyMap<strin
       return id ? [{ id, player }] : [];
     });
     const starters = matched.filter(({ player }) => player.starter).map(({ id }) => id);
+    const marksFloor = team.players.some((player) => player.onCourt !== null);
+    const floor = matched.filter(({ player }) => player.onCourt).map(({ id }) => id);
+    const known = floor.length === FIVE && team.players.filter((player) => player.onCourt).length === FIVE;
     commands.push(
       ...(timeouts ? [{ type: 'timeouts' as const, side, remaining: timeouts[side] }] : []),
       ...(bonus ? [{ type: 'bonus' as const, side, value: bonus[side] }] : []),
       { type: 'teamLine', side, line: team.line },
+      ...(team.pointsFrom ? [{ type: 'pointsFrom' as const, side, points: team.pointsFrom }] : []),
       ...matched.map(({ id, player }) => ({ type: 'playerLine' as const, player: id, line: player.line })),
-      ...(starters.length === STARTERS ? [{ type: 'starters' as const, side, players: starters }] : []),
+      ...(starters.length === FIVE ? [{ type: 'starters' as const, side, players: starters }] : []),
+      // Nobody, rather than the last five, when the file marks another number or one of them is off the roster.
+      ...(marksFloor ? [{ type: 'onCourt' as const, side, players: known ? floor : [] }] : []),
     );
   }
   commands.push({ type: 'shots', shots: shotsOf(game) });

@@ -1424,8 +1424,8 @@ export const SCENES = {
       "awayLogo": "asset:Press Conference v2 Saint Joseph's",
       "homeScore": "72",
       "awayScore": "68",
-      "playerLine1": "J. REED 18 PTS, 0-0 FG, 0-0 FT",
-      "playerLine2": "",
+      "playerLine1": "J. REED 18 PTS, 6-11 FG, 3-4 FT",
+      "playerLine2": "HIPPS 14 PTS, 5-9 FG, 2-2 FT",
       "playerLine3": "",
       "nextGameLabel": "NEXT GAME",
       "nextGameOpponent": "AT PENN",
@@ -1484,6 +1484,400 @@ export const SCENES = {
       "sponsorLogo": "asset:Score to Break v2 Independence Blue Cross"
     }
   },
+  "scorebug_game_flow": {
+    "file": "scorebug_game_flow.rml",
+    "artboard": "Basketball Scorebug Game Flow v2",
+    "stateMachine": "Scorebug Game Flow",
+    "viewModel": "BasketballScorebugGameFlowV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1833,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17
+    },
+    "props": {
+      "leadChanges": "string",
+      "ties": "string",
+      "isPlaying": "boolean",
+      "awayPrimaryColor": "color",
+      "awaySecondaryColor": "color",
+      "homePrimaryColor": "color",
+      "homeSecondaryColor": "color",
+      "awayLogo": "image",
+      "homeLogo": "image"
+    },
+    "groups": {
+      "stat": {
+        "count": 2,
+        "fields": {
+          "label": "string",
+          "awayValue": "string",
+          "awayDetail": "string",
+          "homeValue": "string",
+          "homeDetail": "string",
+          "awayLeads": "boolean",
+          "homeLeads": "boolean"
+        }
+      },
+      "flow": {
+        "count": 61,
+        "fields": {
+          "lead": "number"
+        }
+      },
+      "mark": {
+        "count": 5,
+        "fields": {
+          "start": "number"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "awayLogo": "asset:Scorebug Game Flow v2 Saint Joseph's",
+      "awayPrimaryColor": "#c2071b",
+      "awaySecondaryColor": "#101010",
+      "homeLogo": "asset:Scorebug Game Flow v2 Drexel",
+      "homePrimaryColor": "#07294d",
+      "homeSecondaryColor": "#ffc600",
+      "stat1Label": "LARGEST LEAD",
+      "stat1AwayValue": "10",
+      "stat1AwayDetail": "",
+      "stat1AwayLeads": false,
+      "stat1HomeValue": "12",
+      "stat1HomeDetail": "",
+      "stat1HomeLeads": true,
+      "stat2Label": "TIME LEADING",
+      "stat2AwayValue": "15:00",
+      "stat2AwayDetail": "",
+      "stat2AwayLeads": true,
+      "stat2HomeValue": "9:53",
+      "stat2HomeDetail": "",
+      "stat2HomeLeads": false,
+      "leadChanges": "6",
+      "ties": "3",
+      "flow1Lead": 0,
+      "flow2Lead": 0.167,
+      "flow3Lead": 0.167,
+      "flow4Lead": 0.333,
+      "flow5Lead": 0.417,
+      "flow6Lead": 0.417,
+      "flow7Lead": 0.583,
+      "flow8Lead": 0.667,
+      "flow9Lead": 0.667,
+      "flow10Lead": 0.667,
+      "flow11Lead": 0.667,
+      "flow12Lead": 0.833,
+      "flow13Lead": 0.833,
+      "flow14Lead": 0.833,
+      "flow15Lead": 0.667,
+      "flow16Lead": 0.417,
+      "flow17Lead": 0.25,
+      "flow18Lead": 0.417,
+      "flow19Lead": 0.417,
+      "flow20Lead": 0.25,
+      "flow21Lead": 0.417,
+      "flow22Lead": 0.25,
+      "flow23Lead": 0.083,
+      "flow24Lead": 0.167,
+      "flow25Lead": 0.167,
+      "flow26Lead": -0.167,
+      "flow27Lead": -0.25,
+      "flow28Lead": -0.667,
+      "flow29Lead": -0.667,
+      "flow30Lead": -0.917,
+      "flow31Lead": -0.917,
+      "flow32Lead": -0.833,
+      "flow33Lead": -1,
+      "flow34Lead": -1,
+      "flow35Lead": -0.667,
+      "flow36Lead": -0.917,
+      "flow37Lead": -0.917,
+      "flow38Lead": -0.667,
+      "flow39Lead": -0.583,
+      "flow40Lead": -0.5,
+      "flow41Lead": -0.083,
+      "flow42Lead": -0.25,
+      "flow43Lead": -0.25,
+      "flow44Lead": 0.333,
+      "flow45Lead": 0.333,
+      "flow46Lead": 0.167,
+      "flow47Lead": 0.333,
+      "flow48Lead": 0.5,
+      "flow49Lead": 0.5,
+      "flow50Lead": 0.25,
+      "flow51Lead": 0.25,
+      "flow52Lead": 0.333,
+      "flow53Lead": 0.417,
+      "flow54Lead": 0.5,
+      "flow55Lead": 0.5,
+      "flow56Lead": 0.5,
+      "flow57Lead": 0.083,
+      "flow58Lead": -0.167,
+      "flow59Lead": -0.167,
+      "flow60Lead": -0.333,
+      "flow61Lead": -0.333,
+      "mark1Start": 0.769,
+      "mark2Start": 0,
+      "mark3Start": 0,
+      "mark4Start": 0,
+      "mark5Start": 0
+    }
+  },
+  "scorebug_head_to_head": {
+    "file": "scorebug_head_to_head.rml",
+    "artboard": "Basketball Scorebug Head to Head v2",
+    "stateMachine": "Scorebug Head to Head",
+    "viewModel": "BasketballScorebugHeadToHeadV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1833,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17
+    },
+    "props": {
+      "awayJersey": "string",
+      "awayDetail": "string",
+      "awayLastName": "string",
+      "homeJersey": "string",
+      "homeDetail": "string",
+      "homeLastName": "string",
+      "isPlaying": "boolean",
+      "awayPrimaryColor": "color",
+      "awaySecondaryColor": "color",
+      "homePrimaryColor": "color",
+      "homeSecondaryColor": "color",
+      "awayLogo": "image",
+      "awayHeadshot": "image",
+      "homeLogo": "image",
+      "homeHeadshot": "image"
+    },
+    "groups": {
+      "stat": {
+        "count": 4,
+        "fields": {
+          "label": "string",
+          "awayValue": "string",
+          "homeValue": "string",
+          "awayLeads": "boolean",
+          "homeLeads": "boolean"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "awayLogo": "asset:Scorebug Head to Head v2 Saint Joseph's",
+      "awayPrimaryColor": "#c2071b",
+      "awaySecondaryColor": "#101010",
+      "awayHeadshot": "asset:Scorebug Head to Head v2 Headshot",
+      "awayJersey": "0",
+      "awayDetail": "GUARD",
+      "awayLastName": "CAREY",
+      "homeLogo": "asset:Scorebug Head to Head v2 Drexel",
+      "homePrimaryColor": "#07294d",
+      "homeSecondaryColor": "#ffc600",
+      "homeHeadshot": "asset:Scorebug Head to Head v2 Headshot",
+      "homeJersey": "5",
+      "homeDetail": "GUARD",
+      "homeLastName": "REED",
+      "stat1Label": "POINTS",
+      "stat1AwayValue": "16",
+      "stat1AwayLeads": false,
+      "stat1HomeValue": "18",
+      "stat1HomeLeads": true,
+      "stat2Label": "REBOUNDS",
+      "stat2AwayValue": "3",
+      "stat2AwayLeads": false,
+      "stat2HomeValue": "7",
+      "stat2HomeLeads": true,
+      "stat3Label": "ASSISTS",
+      "stat3AwayValue": "3",
+      "stat3AwayLeads": false,
+      "stat3HomeValue": "4",
+      "stat3HomeLeads": true,
+      "stat4Label": "3-POINTERS",
+      "stat4AwayValue": "2-6",
+      "stat4AwayLeads": false,
+      "stat4HomeValue": "3-5",
+      "stat4HomeLeads": true
+    }
+  },
+  "scorebug_on_floor": {
+    "file": "scorebug_on_floor.rml",
+    "artboard": "Basketball Scorebug On the Floor v2",
+    "stateMachine": "Scorebug On the Floor",
+    "viewModel": "BasketballScorebugOnTheFloorV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1833,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17
+    },
+    "props": {
+      "isPlaying": "boolean",
+      "awayPrimaryColor": "color",
+      "awaySecondaryColor": "color",
+      "homePrimaryColor": "color",
+      "homeSecondaryColor": "color",
+      "awayLogo": "image",
+      "homeLogo": "image"
+    },
+    "groups": {
+      "awayPlayer": {
+        "count": 5,
+        "fields": {
+          "jersey": "string",
+          "name": "string",
+          "line": "string",
+          "fouls": "string",
+          "foulTrouble": "boolean"
+        }
+      },
+      "homePlayer": {
+        "count": 5,
+        "fields": {
+          "jersey": "string",
+          "name": "string",
+          "line": "string",
+          "fouls": "string",
+          "foulTrouble": "boolean"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "awayLogo": "asset:Scorebug On the Floor v2 Saint Joseph's",
+      "awayPrimaryColor": "#c2071b",
+      "awaySecondaryColor": "#101010",
+      "awayPlayer1Jersey": "0",
+      "awayPlayer1Name": "CAREY",
+      "awayPlayer1Line": "16 PTS",
+      "awayPlayer1Fouls": "2 PF",
+      "awayPlayer1FoulTrouble": false,
+      "awayPlayer2Jersey": "1",
+      "awayPlayer2Name": "JOHNSON",
+      "awayPlayer2Line": "12 PTS",
+      "awayPlayer2Fouls": "3 PF",
+      "awayPlayer2FoulTrouble": false,
+      "awayPlayer3Jersey": "11",
+      "awayPlayer3Name": "GLOVER-TOSCANO",
+      "awayPlayer3Line": "11 PTS",
+      "awayPlayer3Fouls": "1 PF",
+      "awayPlayer3FoulTrouble": false,
+      "awayPlayer4Jersey": "15",
+      "awayPlayer4Name": "LOGAN",
+      "awayPlayer4Line": "9 PTS",
+      "awayPlayer4Fouls": "2 PF",
+      "awayPlayer4FoulTrouble": false,
+      "awayPlayer5Jersey": "23",
+      "awayPlayer5Name": "MARRS",
+      "awayPlayer5Line": "8 PTS",
+      "awayPlayer5Fouls": "3 PF",
+      "awayPlayer5FoulTrouble": false,
+      "homeLogo": "asset:Scorebug On the Floor v2 Drexel",
+      "homePrimaryColor": "#07294d",
+      "homeSecondaryColor": "#ffc600",
+      "homePlayer1Jersey": "0",
+      "homePlayer1Name": "HIPPS",
+      "homePlayer1Line": "14 PTS",
+      "homePlayer1Fouls": "1 PF",
+      "homePlayer1FoulTrouble": false,
+      "homePlayer2Jersey": "5",
+      "homePlayer2Name": "REED",
+      "homePlayer2Line": "18 PTS",
+      "homePlayer2Fouls": "2 PF",
+      "homePlayer2FoulTrouble": false,
+      "homePlayer3Jersey": "23",
+      "homePlayer3Name": "TINGLER",
+      "homePlayer3Line": "11 PTS",
+      "homePlayer3Fouls": "3 PF",
+      "homePlayer3FoulTrouble": false,
+      "homePlayer4Jersey": "6",
+      "homePlayer4Name": "EDOMWONYIN",
+      "homePlayer4Line": "12 PTS",
+      "homePlayer4Fouls": "4 PF",
+      "homePlayer4FoulTrouble": true,
+      "homePlayer5Jersey": "11",
+      "homePlayer5Name": "DE LAPORTERIE",
+      "homePlayer5Line": "8 PTS",
+      "homePlayer5Fouls": "2 PF",
+      "homePlayer5FoulTrouble": false
+    }
+  },
+  "scorebug_player": {
+    "file": "scorebug_player.rml",
+    "artboard": "Basketball Scorebug Player v2",
+    "stateMachine": "Scorebug Player",
+    "viewModel": "BasketballScorebugPlayerV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1400,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17
+    },
+    "props": {
+      "firstName": "string",
+      "lastName": "string",
+      "jerseyNumber": "string",
+      "detail": "string",
+      "factMaxWidth": "number",
+      "isPlaying": "boolean",
+      "teamPrimaryColor": "color",
+      "teamSecondaryColor": "color",
+      "headshot": "image",
+      "teamLogo": "image"
+    },
+    "groups": {
+      "fact": {
+        "count": 4,
+        "fields": {
+          "value": "string",
+          "label": "string",
+          "shows": "boolean"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "firstName": "JOSH",
+      "lastName": "REED",
+      "jerseyNumber": "5",
+      "detail": "GUARD  ·  JUNIOR",
+      "headshot": "asset:Scorebug Player v2 Headshot",
+      "teamLogo": "asset:Scorebug Player v2 Drexel",
+      "teamPrimaryColor": "#07294d",
+      "teamSecondaryColor": "#ffc600",
+      "factMaxWidth": 653,
+      "fact1Value": "18",
+      "fact1Label": "PTS",
+      "fact1Shows": true,
+      "fact2Value": "7",
+      "fact2Label": "REB",
+      "fact2Shows": true,
+      "fact3Value": "4",
+      "fact3Label": "AST",
+      "fact3Shows": true,
+      "fact4Value": "3-5",
+      "fact4Label": "3PT",
+      "fact4Shows": true
+    }
+  },
   "scorebug_slider": {
     "file": "scorebug_slider.rml",
     "artboard": "Basketball Scorebug Slider v2",
@@ -1493,22 +1887,203 @@ export const SCENES = {
       "Display"
     ],
     "animations": {
-      "Intro": 1200,
+      "Intro": 1400,
       "Hold": 17,
-      "Outro": 400,
+      "Outro": 500,
       "Hidden": 17
     },
     "props": {
-      "title": "string",
-      "subtitle": "string",
-      "isPlaying": "boolean"
+      "columnMaxWidth": "number",
+      "isPlaying": "boolean",
+      "showsLogo": "boolean",
+      "upperPrimaryColor": "color",
+      "upperSecondaryColor": "color",
+      "lowerPrimaryColor": "color",
+      "lowerSecondaryColor": "color",
+      "logo": "image"
     },
-    "groups": {},
+    "groups": {
+      "column": {
+        "count": 3,
+        "fields": {
+          "headline": "string",
+          "detail": "string",
+          "shows": "boolean"
+        }
+      }
+    },
     "internal": {},
     "defaults": {
       "isPlaying": false,
-      "title": "VENUE",
-      "subtitle": "DASKALAKIS ATHLETIC CENTER · PHILADELPHIA, PA"
+      "showsLogo": false,
+      "logo": "asset:Scorebug Slider v2 Drexel",
+      "upperPrimaryColor": "#c2071b",
+      "upperSecondaryColor": "#101010",
+      "lowerPrimaryColor": "#07294d",
+      "lowerSecondaryColor": "#ffc600",
+      "columnMaxWidth": 1228,
+      "column1Headline": "DASKALAKIS ATHLETIC CENTER",
+      "column1Detail": "PHILADELPHIA, PA",
+      "column1Shows": true,
+      "column2Headline": "",
+      "column2Detail": "",
+      "column2Shows": false,
+      "column3Headline": "",
+      "column3Detail": "",
+      "column3Shows": false
+    }
+  },
+  "scorebug_team_five": {
+    "file": "scorebug_team_five.rml",
+    "artboard": "Basketball Scorebug Team Five v2",
+    "stateMachine": "Scorebug Team Five",
+    "viewModel": "BasketballScorebugTeamFiveV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1833,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17
+    },
+    "props": {
+      "figureLabel": "string",
+      "isPlaying": "boolean",
+      "teamPrimaryColor": "color",
+      "teamSecondaryColor": "color",
+      "teamLogo": "image"
+    },
+    "groups": {
+      "player": {
+        "count": 5,
+        "fields": {
+          "jersey": "string",
+          "name": "string",
+          "figure": "string",
+          "headshot": "image"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "teamLogo": "asset:Scorebug Team Five v2 Drexel",
+      "teamPrimaryColor": "#07294d",
+      "teamSecondaryColor": "#ffc600",
+      "figureLabel": "PTS",
+      "player1Headshot": "asset:Scorebug Team Five v2 Headshot",
+      "player1Jersey": "0",
+      "player1Name": "HIPPS",
+      "player1Figure": "14",
+      "player2Headshot": "asset:Scorebug Team Five v2 Headshot",
+      "player2Jersey": "5",
+      "player2Name": "REED",
+      "player2Figure": "18",
+      "player3Headshot": "asset:Scorebug Team Five v2 Headshot",
+      "player3Jersey": "23",
+      "player3Name": "TINGLER",
+      "player3Figure": "11",
+      "player4Headshot": "asset:Scorebug Team Five v2 Headshot",
+      "player4Jersey": "6",
+      "player4Name": "EDOMWONYIN",
+      "player4Figure": "12",
+      "player5Headshot": "asset:Scorebug Team Five v2 Headshot",
+      "player5Jersey": "11",
+      "player5Name": "DE LAPORTERIE",
+      "player5Figure": "8"
+    }
+  },
+  "scorebug_team_stats": {
+    "file": "scorebug_team_stats.rml",
+    "artboard": "Basketball Scorebug Team Stats v2",
+    "stateMachine": "Scorebug Team Stats",
+    "viewModel": "BasketballScorebugTeamStatsV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1400,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17
+    },
+    "props": {
+      "slabWidth": "number",
+      "isPlaying": "boolean",
+      "awayPrimaryColor": "color",
+      "awaySecondaryColor": "color",
+      "homePrimaryColor": "color",
+      "homeSecondaryColor": "color",
+      "awayLogo": "image",
+      "homeLogo": "image"
+    },
+    "groups": {
+      "stat": {
+        "count": 6,
+        "fields": {
+          "label": "string",
+          "awayValue": "string",
+          "awayDetail": "string",
+          "homeValue": "string",
+          "homeDetail": "string",
+          "awayLeads": "boolean",
+          "homeLeads": "boolean"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "slabWidth": 1280,
+      "awayLogo": "asset:Scorebug Team Stats v2 Saint Joseph's",
+      "awayPrimaryColor": "#c2071b",
+      "awaySecondaryColor": "#101010",
+      "homeLogo": "asset:Scorebug Team Stats v2 Drexel",
+      "homePrimaryColor": "#07294d",
+      "homeSecondaryColor": "#ffc600",
+      "stat1Label": "FIELD GOALS",
+      "stat1AwayValue": "12-28",
+      "stat1AwayDetail": "43%",
+      "stat1AwayLeads": false,
+      "stat1HomeValue": "13-27",
+      "stat1HomeDetail": "48%",
+      "stat1HomeLeads": true,
+      "stat2Label": "3-POINTERS",
+      "stat2AwayValue": "4-11",
+      "stat2AwayDetail": "36%",
+      "stat2AwayLeads": false,
+      "stat2HomeValue": "5-12",
+      "stat2HomeDetail": "42%",
+      "stat2HomeLeads": true,
+      "stat3Label": "FREE THROWS",
+      "stat3AwayValue": "3-4",
+      "stat3AwayDetail": "75%",
+      "stat3AwayLeads": true,
+      "stat3HomeValue": "3-5",
+      "stat3HomeDetail": "60%",
+      "stat3HomeLeads": false,
+      "stat4Label": "REBOUNDS",
+      "stat4AwayValue": "17",
+      "stat4AwayDetail": "",
+      "stat4AwayLeads": true,
+      "stat4HomeValue": "15",
+      "stat4HomeDetail": "",
+      "stat4HomeLeads": false,
+      "stat5Label": "ASSISTS",
+      "stat5AwayValue": "8",
+      "stat5AwayDetail": "",
+      "stat5AwayLeads": false,
+      "stat5HomeValue": "10",
+      "stat5HomeDetail": "",
+      "stat5HomeLeads": true,
+      "stat6Label": "TURNOVERS",
+      "stat6AwayValue": "5",
+      "stat6AwayDetail": "",
+      "stat6AwayLeads": true,
+      "stat6HomeValue": "7",
+      "stat6HomeDetail": "",
+      "stat6HomeLeads": false
     }
   },
   "series_history": {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * The Scorebug Slider's params are a union at the root (venue, commentators or custom text):
+ * The Scorebug Slider's params are a union at the root (venue, commentators, custom text and more):
  * alex selects the seeded commentators cue and its form holds a Kind picker and two talent
  * pickers, switches Kind to Custom, fills a title and subtitle, saves and cues it, then adds
  * a new slider cue, which starts as Venue. Each step is read in the inspector, in the World
@@ -61,13 +61,13 @@ await s.run(async () => {
   const bound = () =>
     alex.evaluate(() => {
       const layer = (window as unknown as { dtvMonitors: Record<string, { frame?: { layers: { layer: string; values: Record<string, unknown> }[] } }> }).dtvMonitors.preview.frame?.layers.find((each) => each.layer === 'lower');
-      return layer ? [layer.values.title, layer.values.subtitle] : null;
+      return layer ? [layer.values.column1Headline, layer.values.column1Detail] : null;
     });
   await s.until('the preview monitor binds the custom text', bound, (values) => values?.[0] === 'ATTENDANCE');
   s.check(JSON.stringify(await bound()) === JSON.stringify(['ATTENDANCE', '4,212']), `the preview frame binds ${JSON.stringify(await bound())}`);
 
-  const before = (await s.view('alex')).rundown.length;
-  await rows.last().click();
+  const cueIds = async () => (await s.view('alex')).rundown.map((cue) => (cue.ref as { cue: string }).cue);
+  const before = await cueIds();
   await alex.getByRole('button', { name: 'Add cue' }).click();
   const dialog = alex.getByRole('dialog', { name: 'Add a cue' });
   await dialog.locator('.select-button').first().click();
@@ -78,9 +78,10 @@ await s.run(async () => {
   s.check(await dialog.getByRole('button', { name: 'Add to rundown' }).isEnabled(), 'and Add to rundown is enabled: the blank params parse');
   await s.shoot(alex, 'add-slider', '[role="dialog"]');
   await dialog.getByRole('button', { name: 'Add to rundown' }).click();
-  await s.until('the rundown has one more cue', async () => (await s.view('alex')).rundown.length, (length) => length === before + 1);
-  const added = (await s.view('alex')).rundown.at(-1)!;
-  const addedId = (added.ref as { cue: string }).cue;
+  await s.until('the rundown has one more cue', cueIds, (ids) => ids.length === before.length + 1);
+  const after = await cueIds();
+  const addedId = after.find((id) => !before.includes(id))!;
+  const added = (await s.view('alex')).rundown[after.indexOf(addedId)]!;
   s.check(added.graphic === SLIDER && added.error === null && added.label === 'Slider · Venue', `the new cue is ${added.label} with no error (${added.error})`);
   s.check(JSON.stringify((await storedCue(addedId)).params) === JSON.stringify({ kind: 'venue' }), 'the World stores its params as { kind: venue }');
   await s.shoot(alex, 'added');

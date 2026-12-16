@@ -4,7 +4,7 @@ The data page (`#/data`) is where an operator corrects reference data before or 
 
 ## Sub-features
 
-- `data-edit-cell` edits a table cell in place. Enter saves and Esc cancels. A bad value is refused in place (`.cell-error`).
+- `data-edit-cell` edits a table cell in place. Enter saves and Esc cancels. A bad value is refused in place (`.cell-error`), and the cell stays open for another try.
 - `data-lock` locks the edited field. A lock mark shows in the row and the record, hovering it shows `Locked by <who>, <when>`, and the `Unlock <field>` dialog clears it.
 - `data-import` imports a roster CSV with `Import CSV`. A diff shows added, updated, unchanged, locked-skipped, missing and bad rows. `Apply` writes it, removing missing players only when that box is ticked. A second import of the same file says `Nothing to do`.
 - `data-conflict` shows a conflict panel for a refused save, with `Keep theirs`, `Use yours`, and `Pick per field` then `Save picks`.
@@ -39,7 +39,7 @@ Preconditions:
 
 ## Gotchas
 
-- The CSV header is fixed: `jersey,first_name,last_name,position,class_year,redshirt,hometown,headshot,motion_headshot,source_key`. See `data/seed/README.md`.
+- The CSV header is fixed: `jersey,first_name,last_name,position,class_year,redshirt,height,weight,hometown,headshot,motion_headshot,source_key`. See `data/seed/README.md`.
 - Tooltips open on mouse movement, not on a jump. Move in from outside the element in steps, as `data-proofs.ts`'s `hover` does.
 - The suite deletes the `*.png` files in its `--out` folder when it starts. Give each run its own folder.
 - Lock state is per field. A test that expects one lock after an edit fails if the edit also touched a second field through the record panel.

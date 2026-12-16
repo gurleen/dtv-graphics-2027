@@ -137,6 +137,8 @@ async function main() {
     const player = firstPlayer(side);
     assert.equal(seen.players[player.id]?.pts, Number(player.jersey) + 2, `${side} player line written`);
     assert.equal(seen.starters[side].length, 5, `${side} five starters`);
+    assert.deepEqual(seen.onCourt[side], seen.starters[side], `${side} starters are on the floor`);
+    assert.deepEqual(seen.pointsFrom[side], { paint: 20, turnovers: 9, secondChance: 8, fastBreak: 6, bench: 4 }, `${side} points in the paint and the rest`);
   }
   assert.equal(Object.keys(seen.players).length, rosters.away.length + rosters.home.length, 'the unknown player is not written');
   log(`first push: score ${seen.score.away}-${seen.score.home}, authority ${JSON.stringify(seen.authority)}`);
@@ -157,9 +159,16 @@ async function main() {
   assert.deepEqual(updated.timeouts, { away: 4, home: 3 }, 'the home timeout play is charged');
   assert.deepEqual(updated.score, before.score, 'the score is still untouched');
   assert.equal(updated.players[firstPlayer('home').id]?.pts, Number(firstPlayer('home').jersey) + 2 + 3);
+  assert.equal(updated.pointsFrom.home?.paint, 20 + 3, 'points in the paint follow the file');
   log(`replaced file: score ${updated.score.away}-${updated.score.home}, timeouts ${updated.timeouts.away}-${updated.timeouts.home}, ${firstPlayer('home').lastName} ${updated.players[firstPlayer('home').id]!.pts} pts`);
   const onAir = await lowerThirdUntil(api, 'the lower third to follow the file', (values) => values.statLine === tonightLine(featured, 3));
   log(`still on program: ${featured.lastName} ${onAir.statLabel} ${onAir.statLine}`);
+
+  replaceFile(boxScore(rosters, { away: 61, home: 73 }, 3, true));
+  await until(game.id, api, 'nobody on the floor', (live) => live.sport === 'basketball' && live.onCourt.away.length === 0 && live.onCourt.home.length === 0);
+  log('a player no roster has came on: the floor reads as nobody, not as the last five');
+  replaceFile(boxScore(rosters, { away: 61, home: 73 }, 3));
+  await until(game.id, api, 'the five back on the floor', (live) => live.sport === 'basketball' && live.onCourt.away.length === 5 && live.onCourt.home.length === 5);
 
   // How the server stops a feed: Windows has no SIGINT to send a child.
   tool.stdin.write('stop\n');
@@ -168,6 +177,7 @@ async function main() {
   const after = await until(game.id, api, 'authority handed back', (live) => live.sport === 'basketball' && live.authority.stats === 'operator');
   assert.equal(code, 0, 'the tool exits 0 on stop');
   assert.equal(after.team.home.pts, 50 + 2 + 3, 'handing back keeps the data');
+  assert.deepEqual(after.onCourt, { away: [], home: [] }, 'nobody is left on the floor, since nobody follows the substitutions now');
   log(`after stop: authority ${JSON.stringify(after.authority)}`);
 
   await Bun.sleep(100);
