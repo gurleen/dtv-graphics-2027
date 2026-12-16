@@ -119,6 +119,9 @@ const CENTER_REVEAL = id(354);
 const TRACE_SHAPE = id(360);
 // The riding point: a flash, a +1 that pops out of the cell, a trace round it, and the labels held back until it lands.
 const POINT_FLASH = id(390), POINT_BURST = id(391), POINT_TRACE = id(393), POINT_TRACE_TRIM = id(394), RIDING_LABELS = id(395);
+// The point secured: a shine across the cell and a ring that closes in from its edge, then the label reads SECURED.
+// The ring stays inside the cell: the clock panel clips anything past its foot.
+const SECURE_SHINE = id(396), SECURE_RING = id(397), RIDING_CELL_CLIP = id(398);
 const TRACE_TRIM = id(361);
 const SPONSOR = id(362);
 const DIVIDER = id(363);
@@ -139,7 +142,7 @@ const P = {
   awayDimmed: 1030, homeDimmed: 1031, awayRiding: 1032, homeRiding: 1033,
   ridingTime: 1034, ridingPoint: 1035, label: 1036, clock: 1037, centerText: 1038, sponsorLogo: 1039,
   awayLogo: 1040, homeLogo: 1041, weightClass: 1042,
-  periodPips: 1043, period1: 1044, period2: 1045, period3: 1046,
+  periodPips: 1043, period1: 1044, period2: 1045, period3: 1046, ridingSecured: 1047,
   _awayShown: 1050, _awayIncoming: 1051, _awayRoll: 1052, _awayFlash: 1053,
   _awayRankText: 1054, _awayCallText: 1055, _awayCallLevel: 1056,
   _homeShown: 1060, _homeIncoming: 1061, _homeRoll: 1062, _homeFlash: 1063,
@@ -179,7 +182,6 @@ const glaze = (name: string, width: number, height: number, radii: Radii, bottom
   </Shape>`;
 
 // The wrestling graphics' shadows: strong under the bout scores, light under the rest of the text on colour.
-const TEXT_SHADOW = '<Fill fillRule="clockwise"><SolidColor colorValue="CC000000"/><Feather strength="28" offsetY="12"/></Fill>';
 const TEXT_SHADOW_SOFT = '<Fill fillRule="clockwise"><SolidColor colorValue="99000000"/><Feather strength="10" offsetY="4"/></Fill>';
 const paint = (styleId: string, font: string, size: number, spacing: number, color = 'FFFFFFFF', binding = '', shadow = '') =>
   `<TextStylePaint id="${styleId}" fontAssetId="${font}" fontSize="${size}" letterSpacing="${spacing}">${binding}${shadow}<Fill><SolidColor colorValue="${color}"/></Fill></TextStylePaint>`;
@@ -299,7 +301,7 @@ const row = (side: 'away' | 'home') => {
   const pips = [0, 1].map((n) => `<Shape name="${L} Stall ${n + 1}" x="${n * 20}" y="0" opacity="0">${bind(p('Stalls'), OPACITY, eased(`${L} Stall Pip ${n + 1}`, [n === 0 ? C.stallPip1 : C.stallPip2], 0.3))}
           <Rectangle width="16" height="4" originX="0" originY="0" cornerRadiusTL="2"/>${solid('FFFFFFFF')}</Shape>`).join('\n        ');
   const scoreText = (name: string, styleId: string, baseline: number, property: Prop, extra = '') =>
-    `<Text name="${name}" x="0" y="${baseline}" originValue="baseline" wrapValue="noWrap" width="${CELL_W}" sizingValue="fixed" alignValue="center">${paint(styleId, BOLD, 54, 0, 'FFFFFFFF', '', TEXT_SHADOW)}${run(`${name} Value`, styleId, DEFAULTS[p('Score') as 'awayScore'], property)}${extra}</Text>`;
+    `<Text name="${name}" x="0" y="${baseline}" originValue="baseline" wrapValue="noWrap" width="${CELL_W}" sizingValue="fixed" alignValue="center">${paint(styleId, BOLD, 54, 0, 'FFFFFFFF')}${run(`${name} Value`, styleId, DEFAULTS[p('Score') as 'awayScore'], property)}${extra}</Text>`;
   return `<Node name="${L} Row" id="${id(base)}" x="0" y="${y}">
   <Shape name="${L} Dim" opacity="0">${bind(p('Dimmed'), OPACITY, eased(`${L} Dim`, [C.visible], 0.35))}
     <ClippingShape name="${L} Dim Clip" sourceId="${ROWS_MASK}"/>
@@ -365,6 +367,11 @@ const ridingCell = `<Node name="Riding Cell" x="${RIDING.x}" y="${RIDING.y}">
         <Node name="Riding Point Burst" id="${POINT_BURST}" x="${RIDING.w / 2}" y="${RIDING.h / 2}" opacity="0">
           <Text name="Riding Point Burst Text" x="${-RIDING.w}" y="14" originValue="baseline" wrapValue="noWrap" width="${2 * RIDING.w}" sizingValue="fixed" alignValue="center">${paint(id(392), BOLD, 40, 0.5, 'FFFFFFFF', '', TEXT_SHADOW_SOFT)}${run('Riding Point Burst Value', id(392), '+1')}</Text>
         </Node>
+        <Shape name="Riding Secured Shine" id="${SECURE_SHINE}" x="-24" y="${RIDING.h / 2}" rotation="0.35" opacity="0">
+          <Rectangle width="22" height="${RIDING.h * 2}" originX="0.5" originY="0.5"/>
+          <Fill><LinearGradient startX="-11" startY="0" endX="11" endY="0"><GradientStop colorValue="00FFFFFF" position="0"/><GradientStop colorValue="CCFFFFFF" position="0.5"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill>
+          <ClippingShape name="Riding Secured Shine Clip" sourceId="${RIDING_CELL_CLIP}"/>
+        </Shape>
         <Shape name="Riding Point Flash" id="${POINT_FLASH}" opacity="0">
           <Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0"/>${solid('FFFFFFFF')}
         </Shape>
@@ -378,11 +385,19 @@ const ridingCell = `<Node name="Riding Cell" x="${RIDING.x}" y="${RIDING.y}">
         </Shape>
         <Node name="Riding Labels" id="${RIDING_LABELS}">
         <Text name="Riding Label" x="0" y="17" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Label', [C.visible, C.inverse], 0.2))}${paint(id(370), BOLD, 16, 0.5, 'E6FFFFFF')}${run('Riding Label Value', id(370), 'RT')}</Text>
+        <Node name="Riding Point Label Until Secured" opacity="1">${bind('ridingSecured', OPACITY, eased('Riding Point Label Until Secured', [C.visible, C.inverse], 0.2))}
         <Text name="Riding Point Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" sizingValue="fixed" alignValue="center">${bind('ridingPoint', OPACITY, eased('Riding Point Label', [C.visible], 0.2))}${paint(id(371), BOLD, 16, 0.5, 'FFFFFFFF')}${run('Riding Point Label Value', id(371), 'RT +1')}</Text>
+        </Node>
+        <Text name="Riding Secured Label" x="0" y="17" opacity="0" originValue="baseline" wrapValue="noWrap" width="${RIDING.w}" height="20" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">${bind('ridingSecured', OPACITY, eased('Riding Secured Label', [C.visible], 0.2))}${paint(id(374), BOLD, 16, 0.5, 'FFFFFFFF')}${run('Riding Secured Label Value', id(374), 'SECURED')}</Text>
         </Node>
         <Node name="Riding Value" opacity="1">${bind('_ridingLit', OPACITY)}
           ${tabularText({ name: 'Riding Time', prefix: 'riding', layout: RIDING_LAYOUT, font: REGULAR, size: 30, baseline: 46, width: RIDING.w, styleBase: 380, reveal: RIDING_REVEAL })}
         </Node>
+        <!-- Behind the label and time, so it passes under them. -->
+        <Shape name="Riding Secured Ring" id="${SECURE_RING}" x="${RIDING.w / 2}" y="${RIDING.h / 2}" opacity="0">
+          <Rectangle width="${RIDING.w - 6}" height="${RIDING.h - 6}" originX="0.5" originY="0.5" cornerRadiusTL="2"/>
+          <Stroke thickness="2"><SolidColor colorValue="FFFFFFFF"/></Stroke>
+        </Shape>
         <Shape name="Riding Cell Glaze">
           <Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0" cornerRadiusTL="3"/>
           <Fill><LinearGradient startX="0" startY="0" endX="0" endY="${RIDING.h}"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="33000000" position="1"/></LinearGradient></Fill>
@@ -394,6 +409,7 @@ const ridingCell = `<Node name="Riding Cell" x="${RIDING.x}" y="${RIDING.y}">
         <Shape name="Riding Home Band" opacity="0">${bind('homeRiding', OPACITY, eased('Riding Home Band', [C.visible], 0.3))}
           <Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0" cornerRadiusTL="3"/>${solid(DEFAULTS.homeBandColor, bind('homeBandColor', COLOR))}
         </Shape>
+        <Shape name="Riding Cell Clip Source" id="${RIDING_CELL_CLIP}"><Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0" cornerRadiusTL="3"/></Shape>
         <Shape name="Riding Neutral">
           <Rectangle width="${RIDING.w}" height="${RIDING.h}" originX="0" originY="0" cornerRadiusTL="3"/>${solid('14FFFFFF')}
         </Shape>
@@ -574,6 +590,22 @@ const earn = animation('Riding Point Earned', 34, POINT_FRAMES, 'oneShot', [
 const pointRest = (name: string, local: number) => animation(name, local, 1, 'loop', [
   keyed(POINT_FLASH, OPACITY, [[0, 0]]), keyed(POINT_BURST, OPACITY, [[0, 0]]), keyed(POINT_TRACE, OPACITY, [[0, 0]]), keyed(RIDING_LABELS, OPACITY, [[0, 1]]),
 ]);
+// Riding point secured: its own layer too, for the moment the point can no longer be lost.
+const SECURE_FRAMES = 48;
+const secure = animation('Riding Point Secured', 37, SECURE_FRAMES, 'oneShot', [
+  keyed(SECURE_SHINE, X, [[0, -24, FADE], [26, RIDING.w + 24]]),
+  keyed(SECURE_SHINE, OPACITY, [[0, 0, FADE], [4, 1], [22, 1, FADE], [26, 0]]),
+  keyed(SECURE_RING, OPACITY, [[0, 0], [6, 1, TRACE_FADE], [36, 0]]),
+  keyed(SECURE_RING, SCALE_X, [[0, 1], [6, 1, EASE_OUT], [36, 0.55]]),
+  keyed(SECURE_RING, SCALE_Y, [[0, 1], [6, 1, EASE_OUT], [36, 0.45]]),
+]);
+const secureRest = (name: string, local: number) => animation(name, local, 1, 'loop', [
+  keyed(SECURE_SHINE, OPACITY, [[0, 0]]), keyed(SECURE_RING, OPACITY, [[0, 0]]), keyed(SECURE_RING, SCALE_X, [[0, 1]]), keyed(SECURE_RING, SCALE_Y, [[0, 1]]),
+]);
+const secureHeld = secureRest('Riding Point Secured Held', 38);
+const secureNone = secureRest('Riding Point Not Secured', 39);
+const secured = (op: 'equal' | 'notEqual') =>
+  `<TransitionViewModelCondition opValue="${op}"><TransitionPropertyViewModelComparator><BindablePropertyBoolean>${bind('ridingSecured', BOOL)}</BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition>`;
 const pointHeld = pointRest('Riding Point Held', 35);
 const pointNone = pointRest('Riding Point None', 36);
 const riding = (op: 'equal' | 'notEqual') =>
@@ -601,6 +633,15 @@ const stateMachine = `<StateMachine name="Bout Scorebug" id="${id(7)}"><StateMac
     <StateTransition stateToId="${id(46)}" duration="0">${riding('notEqual')}</StateTransition>
   </AnimationState>
   <AnimationState x="660" y="300" id="${id(45)}" animationId="${id(35)}"><StateTransition stateToId="${id(46)}" duration="0">${riding('notEqual')}</StateTransition></AnimationState>
+</StateMachineLayer><StateMachineLayer name="Riding Secured">
+  <AnyState x="820" y="500"/><ExitState x="940" y="500"/>
+  <EntryState x="0" y="600"><StateTransition stateToId="${id(49)}"/></EntryState>
+  <AnimationState x="180" y="600" id="${id(49)}" animationId="${id(39)}"><StateTransition stateToId="${id(47)}" duration="0">${secured('equal')}</StateTransition></AnimationState>
+  <AnimationState x="420" y="600" id="${id(47)}" animationId="${id(37)}" reset="true">
+    <StateTransition stateToId="${id(48)}" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" duration="0"/>
+    <StateTransition stateToId="${id(49)}" duration="0">${secured('notEqual')}</StateTransition>
+  </AnimationState>
+  <AnimationState x="660" y="600" id="${id(48)}" animationId="${id(38)}"><StateTransition stateToId="${id(49)}" duration="0">${secured('notEqual')}</StateTransition></AnimationState>
 </StateMachineLayer></StateMachine>`;
 
 // --- view model -----------------------------------------------------------------------
@@ -620,7 +661,7 @@ const VALUES: Record<Prop, Value> = {
   ...DEFAULTS,
   awayCall: '', homeCall: '', awayStalls: 0, homeStalls: 0,
   awayDimmed: false, homeDimmed: false, awayRiding: false, homeRiding: true,
-  ridingPoint: false, centerText: '', sponsorLogo: '', awayLogo: '', homeLogo: '',
+  ridingPoint: false, ridingSecured: false, centerText: '', sponsorLogo: '', awayLogo: '', homeLogo: '',
   periodPips: true, period1: PIP_PAST, period2: PIP_CURRENT, period3: 0,
   _awayShown: DEFAULTS.awayScore, _awayIncoming: DEFAULTS.awayScore, _awayRoll: 0, _awayFlash: 0,
   _awayRankText: ` #${DEFAULTS.awayRank}`, _awayCallText: '', _awayCallLevel: 0,
@@ -677,6 +718,9 @@ ${hidden}
 ${earn}
 ${pointHeld}
 ${pointNone}
+${secure}
+${secureHeld}
+${secureNone}
 ${stateMachine}
 </Artboard>
 <FontAsset name="Bout Scorebug v2 Zuume Bold" id="${BOLD}" file="assets/fonts/Zuume-Bold.ttf"/>

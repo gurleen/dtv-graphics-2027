@@ -540,6 +540,25 @@ export const ridingPointAt = (live: WrestlingLive, weight: Weight, now: EpochMs)
   return ms >= RIDING_POINT_MS ? leader : null;
 };
 
+/** Regulation time left in the bout on the mat at `now`: the clock and the regulation periods after it. None in overtime. */
+const regulationLeftMs = (live: WrestlingLive, now: EpochMs): number => {
+  const period = live.period;
+  if (typeof period !== 'number') return 0;
+  const later = PERIODS.filter((each): each is 1 | 2 | 3 => typeof each === 'number' && each > period).reduce((sum, each) => sum + PERIOD_MS[each], 0);
+  return remainingAt(live.clock, now) + later;
+};
+
+/**
+ * The side whose riding-time point can no longer be lost at `now`: its advantage would still be a minute if the
+ * other wrestler rode every second of regulation that is left. A bout not on the mat has none left.
+ */
+export const ridingSecuredAt = (live: WrestlingLive, weight: Weight, now: EpochMs): Side | null => {
+  const { leader, ms } = ridingAt(live, weight, now);
+  if (leader === null) return null;
+  const left = weight === live.current ? regulationLeftMs(live, now) : 0;
+  return ms - left >= RIDING_POINT_MS ? leader : null;
+};
+
 /** Match time wrestled in the bout on the mat at `now`, across periods: the time a fall is recorded at. */
 export const boutElapsedMs = (live: WrestlingLive, now: EpochMs): number => {
   const index = PERIODS.indexOf(live.period);

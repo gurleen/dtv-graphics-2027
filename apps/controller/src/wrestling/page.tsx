@@ -19,6 +19,7 @@ import '../scorebug/scorebug.css';
 import '../show/show.css';
 import { keyOfCall, useCallKeys } from './keys';
 import { moving, useApply, useNow, useWrestling } from './live';
+import { PopsPanel } from './pops';
 import { nextBoutCommands, offMatCommands, onMatCommands, parseBoutClock, parseRank, periodCommands, pickerOrder, scoreCommand } from './rules';
 import './wrestling.css';
 
@@ -59,6 +60,8 @@ export function WrestlingConsole(props: { readonly view: ShowView; readonly game
     abbr: (side) => props.game.sides[side].brand.abbreviation,
     wrestler: (id) => (id ? world.get('player', id) : undefined),
   };
+  const onMat = live.current === null ? null : live.bouts[live.current];
+  const sideLabel = (side: Side) => [dual.abbr(side), onMat?.[side] ? lastName(dual.wrestler(onMat[side])) : ''].filter(Boolean).join(' ');
   return (
     <div className="wrestling-page show-portal">
       <div className="lineup-column">
@@ -70,7 +73,10 @@ export function WrestlingConsole(props: { readonly view: ShowView; readonly game
           <Cues dual={dual} view={props.view} />
         </section>
       </div>
-      <BoutPanel dual={dual} held={held} />
+      <div className="bout-column">
+        <BoutPanel dual={dual} held={held} />
+        <PopsPanel view={props.view} live={live} sideLabel={sideLabel} />
+      </div>
       <Rail view={props.view} />
     </div>
   );

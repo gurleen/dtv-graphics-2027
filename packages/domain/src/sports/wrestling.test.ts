@@ -184,6 +184,17 @@ describe('riding time', () => {
     expect(wrestling.ridingPointAt(live, '157', NOW + 59_999)).toBeNull();
     expect(wrestling.ridingPointAt(live, '157', NOW + 60_000)).toBe('home');
   });
+
+  test('is secured once the other wrestler could not ride it back under a minute in the regulation left', () => {
+    const third = run(BASE, [[{ type: 'period', period: 3 }], [{ type: 'clockSet', remainingMs: 40_000, running: false }], [{ type: 'riding', ms: { away: 0, home: 95_000 } }]]);
+    expect(wrestling.ridingPointAt(third, '157', NOW)).toBe('home');
+    expect(wrestling.ridingSecuredAt(third, '157', NOW)).toBeNull();
+    expect(wrestling.ridingSecuredAt(run(third, [[{ type: 'clockSet', remainingMs: 35_000, running: false }]]), '157', NOW)).toBe('home');
+    const second = run(third, [[{ type: 'period', period: 2 }], [{ type: 'clockSet', remainingMs: 1_000, running: false }]]);
+    expect(wrestling.ridingSecuredAt(second, '157', NOW)).toBeNull();
+    const overtime = run(third, [[{ type: 'period', period: 'sv' }], [{ type: 'clockSet', remainingMs: 60_000, running: false }]]);
+    expect(wrestling.ridingSecuredAt(overtime, '157', NOW)).toBe('home');
+  });
 });
 
 describe('the bout on the mat', () => {

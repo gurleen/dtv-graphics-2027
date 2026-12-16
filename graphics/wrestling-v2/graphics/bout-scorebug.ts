@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { ranked, rankOf, requireDual, requireWrestling, wrestlerAt } from './shared';
 
-const { airedLabel, airedScore, BAND_COLORS, bandOf, boutStage, bugWeight, dualScore, formatBoutClock, remainingAt, resultCode, ridingAt, ridingPointAt, showingAired } =
+const { airedLabel, airedScore, BAND_COLORS, bandOf, boutStage, bugWeight, dualScore, formatBoutClock, remainingAt, resultCode, ridingAt, ridingPointAt, ridingSecuredAt, showingAired } =
   wrestling;
 
 /** Overtime spelled out: the line over the clock has the room the short forms (SV, TB1) are for elsewhere. */
@@ -80,6 +80,7 @@ export const boutScorebug = defineGraphic({
       homeRiding: riding.leader === 'home',
       ridingTime: riding.leader ? formatBoutClock(riding.ms) : '',
       ridingPoint: stage === 'live' && ridingPointAt(live, weight, now) !== null,
+      ridingSecured: stage === 'live' && ridingSecuredAt(live, weight, now) !== null,
       weightClass: weight,
       // In regulation the period is three bars over the clock; otherwise the line is words (UP NEXT, FINAL, SUDDEN VICTORY).
       label: stage === 'upNext' ? 'Up next' : stage === 'final' ? 'Final' : typeof live.period === 'number' ? '' : OVERTIME_LABELS[live.period],

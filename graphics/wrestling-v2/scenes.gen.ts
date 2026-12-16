@@ -191,7 +191,8 @@ export const SCENES = {
     "viewModel": "WrestlingBoutScorebugV2",
     "layers": [
       "Display",
-      "Riding Point"
+      "Riding Point",
+      "Riding Secured"
     ],
     "animations": {
       "Intro": 1100,
@@ -200,7 +201,10 @@ export const SCENES = {
       "Hidden": 17,
       "Riding Point Earned": 833,
       "Riding Point Held": 17,
-      "Riding Point None": 17
+      "Riding Point None": 17,
+      "Riding Point Secured": 800,
+      "Riding Point Secured Held": 17,
+      "Riding Point Not Secured": 17
     },
     "props": {
       "awayAcronym": "string",
@@ -232,6 +236,7 @@ export const SCENES = {
       "homeRiding": "boolean",
       "ridingPoint": "boolean",
       "periodPips": "boolean",
+      "ridingSecured": "boolean",
       "awayPrimaryColor": "color",
       "homePrimaryColor": "color",
       "awaySecondaryColor": "color",
@@ -321,7 +326,8 @@ export const SCENES = {
       "periodPips": true,
       "period1": 0.45,
       "period2": 1,
-      "period3": 0
+      "period3": 0,
+      "ridingSecured": false
     }
   },
   "dual_scorecard": {

@@ -33,7 +33,7 @@ A `weight` of `current` is the bout the bug shows: the one on the mat, or the st
 - **Bout scorebug.** The bout on the mat in three stages. The operator moves it from up next to live with the
   Scorebug switch on the bout panel, not the clock or a score; a confirmed result makes it final. Up next: the label `UP NEXT`, the weight in the centre
   and empty score cells. Live: `157 LBS · 2ND`, the clock, riding time on the leader's band colour (outlined as
-  `RT +1` from a minute's advantage), stall pips, and a call (`TAKEDOWN +3`) on the row for about 2.2 s once it
+  `RT +1` from a minute's advantage, then `SECURED` once the other wrestler could not ride it back in the regulation left), stall pips, and a call (`TAKEDOWN +3`) on the row for about 2.2 s once it
   airs. Final: the result code in the centre, `157 LBS · FINAL`, and the loser's row dimmed. Scores are the
   aired score: in call mode a gain waits off air until the operator names it or its hold runs out.
 - **Score to Break.** Basketball's scene with the dual score and `wrestling.statusLine` (`After 149`,

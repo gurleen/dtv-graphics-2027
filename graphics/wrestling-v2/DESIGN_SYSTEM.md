@@ -110,8 +110,8 @@ weight's, so `157 LBS` and the name read as one line.
 
 The scorebug takes the same treatment, and no longer matches basketball's (which is expected to follow): square
 corners where its strip, rows and clock panel meet; each row's crest (the team logo about 215 across at 18%,
-centred 110 in, under the score cell's band); the strong shadow under the bout scores and the light one under the
-names, ranks and calls; and `RT` in Bold.
+centred 110 in, under the score cell's band); no shadow under the bout scores, which sit on their band colour; the
+light shadow under the names, ranks and calls; and `RT` in Bold.
 
 - **Period.** In regulation the line over the clock is three bars (30 × 6, 6 apart): the current period white, the
   ones done at 45%, the ones to come a faint track. `SUDDEN VICTORY`, `TIEBREAKER 1`, `TIEBREAKER 2`, `UP NEXT` and
@@ -126,6 +126,11 @@ names, ranks and calls; and `RT` in Bold.
   state machine plays once, over 0.8 s: the riding cell flashes white, a `+1` (Bold 40) pops out of it and rises past
   its top edge, an outline draws round the cell, and the label comes back as `RT +1` with the cell outlined. If the
   point goes away the layer resets, ready to play again.
+- **Riding point secured.** When the point can no longer be lost (`ridingSecured`: the leader's advantage would still be
+  a minute if the other wrestler rode every second of regulation left, so it is always true once regulation ends with
+  the point), a third layer plays once over 0.8 s: a white shine crosses the riding cell, a ring starts on its edge and
+  closes toward its centre as it fades, under the label and time, and the label changes from `RT +1` to `SECURED`.
+  Everything stays inside the cell, because the clock panel clips past its foot.
 
 ## The wrestler bio
 
