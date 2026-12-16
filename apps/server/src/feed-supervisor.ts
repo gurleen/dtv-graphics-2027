@@ -1,5 +1,5 @@
 /**
- * Supervises a feed tool (`packages/live-statcrew`, `packages/live-allsport`) as a child process. A tool stays an
+ * Supervises a feed tool (`packages/live-statcrew`, `packages/live-allsport`, `packages/live-view`) as a child process. A tool stays an
  * ordinary API client that can also be run by hand; this module only starts it, stops it, and keeps what it printed.
  * The server never imports a tool.
  *

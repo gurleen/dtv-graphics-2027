@@ -8,7 +8,7 @@ import { GameId, SourceId } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import { OperatorId, type Registry } from '@dtv/playout';
 import { createFeedSupervisor } from './feed-supervisor';
-import { type Feeds, feedDrives } from './feeds';
+import { type Feeds, feedDrives, livePushConfigured } from './feeds';
 import { rpcWebSocket } from './router';
 import { createStore, systemClock } from './store';
 
@@ -19,6 +19,7 @@ let db: Db;
 let server: ReturnType<typeof Bun.serve>;
 let client: Connection;
 let feeds: Feeds;
+let pushEnv: Record<string, string | undefined>;
 
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), 'dtv-router-'));
@@ -36,6 +37,7 @@ beforeEach(async () => {
     },
   };
   const store = createStore({ db, registry, clock: systemClock, backupDir: join(dir, 'backups') });
+  pushEnv = { LIVE_PUSH_URL: 'http://localhost:1/api/push', LIVE_PUSH_TOKEN: 'secret' };
   const fake = join(import.meta.dir, 'feed-fake-tool.ts');
   feeds = {
     statcrew: createFeedSupervisor({
@@ -48,6 +50,11 @@ beforeEach(async () => {
       command: ({ port, game, score }) => [process.execPath, fake, 'run', port, game, String(score)],
       validate: async ({ port, game }) => (!feedDrives(store.world(), 'allsport', game) ? 'no-game' : (await Bun.file(port).exists()) ? null : 'no-port'),
     }),
+    liveview: createFeedSupervisor({
+      inputs: ['game'],
+      command: ({ game }) => [process.execPath, fake, 'run', game],
+      validate: ({ game }) => (!feedDrives(store.world(), 'liveview', game) ? 'no-game' : livePushConfigured(pushEnv) ? null : 'not-configured'),
+    }),
     ports: () => ['/dev/cu.fake'],
   };
   server = Bun.serve({
@@ -59,7 +66,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop()]);
+  await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop(), feeds.liveview.stop()]);
   client.close();
   await server.stop(true);
   db.sqlite.close();
@@ -118,6 +125,23 @@ test('the AllSport feed starts on a wrestling dual and StatCrew refuses it', asy
   expect(await api.tools.allsport.start({ port, game, score: true })).toMatchObject({ state: 'running', port, game });
   await expect(api.tools.statcrew.start({ file: port, game })).rejects.toMatchObject({ code: 'NO_GAME' });
   await api.tools.allsport.stop();
+});
+
+test('the live view feed starts and stops over the socket, and refuses a wrestling dual, a missing game or an unset URL or token', async () => {
+  const { api } = client;
+  const game = GameId.parse('2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb');
+
+  expect(await first((signal) => api.tools.liveview.watch(undefined, { signal }))).toMatchObject({ state: 'stopped', game: null });
+  for (const other of ['2026-27/2026-12-05/lehigh-wr.at.drexel-wr', '2026-27/2026-11-08/nobody.at.nowhere']) {
+    await expect(api.tools.liveview.start({ game: GameId.parse(other) })).rejects.toMatchObject({ code: 'NO_GAME' });
+  }
+  pushEnv = { ...pushEnv, LIVE_PUSH_TOKEN: undefined };
+  await expect(api.tools.liveview.start({ game })).rejects.toMatchObject({ code: 'NOT_CONFIGURED', message: expect.stringContaining('LIVE_PUSH_TOKEN') });
+
+  pushEnv = { ...pushEnv, LIVE_PUSH_TOKEN: 'secret' };
+  expect(await api.tools.liveview.start({ game })).toMatchObject({ state: 'running', game });
+  expect(await first((signal) => api.tools.liveview.watch(undefined, { signal }))).toMatchObject({ state: 'running', game });
+  expect(await api.tools.liveview.stop()).toMatchObject({ state: 'stopped', game });
 });
 
 test('a wrestling dual takes wrestling commands over the socket; a call that does not parse or names the wrong sport is refused', async () => {

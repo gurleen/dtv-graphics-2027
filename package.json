@@ -28,7 +28,8 @@
     "site:deploy": "wrangler deploy",
     "headshots:push": "bun scripts/headshots.ts push",
     "live:statcrew": "bun packages/live-statcrew/src/main.ts",
-    "live:allsport": "bun packages/live-allsport/src/main.ts"
+    "live:allsport": "bun packages/live-allsport/src/main.ts",
+    "live:view": "bun packages/live-view/src/main.ts"
   },
   "dependencies": {
     "@rive-app/canvas-single": "^2.42.2"

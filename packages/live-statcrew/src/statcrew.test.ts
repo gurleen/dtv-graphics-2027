@@ -51,6 +51,12 @@ test('reads the play by play in order, with a side, a team id when the play has 
   expect(plays[2]!).toMatchObject({ name: 'REED, JOSH', score: { away: 0, home: 2 } });
 });
 
+test('a play whose score is no count has none', () => {
+  const play = (vscore: string) => `<plays><period number="1"><play vh="H" time="19:20" uni="5" action="GOOD" type="JUMPER" vscore="${vscore}" hscore="2"/></period></plays></bbgame>`;
+  const scoreWith = (vscore: string) => parseStatcrew(FIXTURE.slice(0, FIXTURE.indexOf('<plays')) + play(vscore)).plays[0]!.score;
+  expect([scoreWith(' 3'), scoreWith('-1'), scoreWith('x')]).toEqual([{ away: 3, home: 2 }, null, null]);
+});
+
 test('a file with no plays, or an empty <plays/>, has none', () => {
   const noPlays = FIXTURE.slice(0, FIXTURE.indexOf('<plays')) + '</bbgame>';
   expect(parseStatcrew(noPlays).plays).toEqual([]);

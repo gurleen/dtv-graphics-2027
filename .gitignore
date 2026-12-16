@@ -1,4 +1,5 @@
 build/
+.env
 data/db/
 node_modules/
 .wrangler/

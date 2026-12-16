@@ -79,6 +79,15 @@ export function createRouter(store: Store, feeds: Feeds) {
         stop: os.tools.allsport.stop.handler(() => feeds.allsport.stop()),
         ports: os.tools.allsport.ports.handler(() => feeds.ports()),
       },
+      liveview: {
+        watch: os.tools.liveview.watch.handler(({ signal }) => feeds.liveview.watch(signal ?? NEVER)),
+        start: os.tools.liveview.start.handler(async ({ input, errors }) => {
+          const result = await feeds.liveview.start(input);
+          if (result.ok) return result.feed;
+          throw { 'no-game': errors.NO_GAME, 'not-configured': errors.NOT_CONFIGURED }[result.reason]();
+        }),
+        stop: os.tools.liveview.stop.handler(() => feeds.liveview.stop()),
+      },
     },
     output: {
       watch: os.output.watch.handler(({ input, signal }) => store.watchOutput(input.bus, signal ?? NEVER)),

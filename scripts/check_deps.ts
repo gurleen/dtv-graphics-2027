@@ -32,6 +32,7 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   // bun:ffi opens a Windows COM port through kernel32, so the tool needs no native serial module.
   'packages/live-allsport': ['@dtv/api', '@dtv/domain', 'zod', 'node:*', 'bun:ffi'],
   'packages/live-statcrew': ['@dtv/api', '@dtv/domain', 'fast-xml-parser', 'zod', 'node:*'],
+  'packages/live-view': ['@dtv/api', '@dtv/domain', 'zod', 'node:*'],
   'apps/server': ['@dtv/api', '@dtv/db', '@dtv/controller', '@dtv/graphics', '@dtv/playout', '@dtv/domain', '@dtv/renderer-page', '@dtv/sportsdataverse', '@orpc/server', 'zod', 'node:fs', 'node:path'],
   'apps/controller': ['@dtv/api', '@dtv/renderer', '@dtv/graphics', '@dtv/playout', '@dtv/domain', 'react', 'react-dom', 'react-dom/*', 'react-aria-components', '@fontsource/*'],
   'apps/renderer': ['@dtv/api', '@dtv/renderer', '@dtv/graphics'],

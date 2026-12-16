@@ -41,7 +41,8 @@ serve() {
   mkdir -p "$RUN"
   echo "$ROOT" > "$RUN/root"
   cd "$ROOT"
-  PORT=$PORT DTV_DB=$DB nohup bun "$MAIN" $seed >> "$LOG" 2>&1 &
+  # Set even when empty, so the server cannot read the owner's live page from the checkout's .env.
+  PORT=$PORT DTV_DB=$DB LIVE_PUSH_URL=${LIVE_PUSH_URL-} LIVE_PUSH_TOKEN=${LIVE_PUSH_TOKEN-} nohup bun "$MAIN" $seed >> "$LOG" 2>&1 &
   echo $! > "$PIDFILE"
   for _ in $(seq 1 150); do
     if grep -q "dtv server on http://localhost:$PORT" "$LOG" 2>/dev/null; then

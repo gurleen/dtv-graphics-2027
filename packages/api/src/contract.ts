@@ -1,5 +1,5 @@
 /**
- * The whole API: sixteen procedures. Every caller depends on this package and never on the
+ * The whole API: nineteen procedures. Every caller depends on this package and never on the
  * server, so no client's typecheck pulls in SQLite. Inputs are validated with the domain's
  * zod schemas; outputs are the server's own values, typed and not re-validated.
  *
@@ -21,6 +21,7 @@ const detail = z.object({ detail: z.string() });
 export const FEED_SPORTS = {
   statcrew: ['basketball'],
   allsport: ['basketball', 'wrestling'],
+  liveview: ['basketball'],
 } as const satisfies Record<string, readonly Sport[]>;
 
 /** What every feed process the server supervises reports. `exited` is a process that ended on its own (a crash, bad arguments); `exitCode` says how. */
@@ -62,6 +63,8 @@ export interface StatcrewPlay {
 export type StatcrewFeed = Feed<{ file: string; game: GameId }, StatcrewPlay>;
 
 export type AllsportFeed = Feed<{ port: string; game: GameId; score: boolean }>;
+
+export type LiveviewFeed = Feed<{ game: GameId }>;
 
 /** Why a data commit is refused. */
 const refusals = {
@@ -137,6 +140,19 @@ export const contract = {
       stop: oc.output(type<AllsportFeed>()),
       /** The serial devices on the server that could be a console: `/dev/cu.*` on macOS, `/dev/ttyUSB*` and `/dev/ttyACM*` on Linux, the registry's non-Bluetooth COM ports on Windows. */
       ports: oc.output(type<readonly string[]>()),
+    },
+    liveview: {
+      watch: oc.output(eventIterator(type<LiveviewFeed>())),
+      /** Idempotent: the same game while running changes nothing; another game restarts the feed. */
+      start: oc
+        .input(z.object({ game: GameId }))
+        .output(type<LiveviewFeed>())
+        .errors({
+          NO_GAME: { message: 'No such basketball game' },
+          NOT_CONFIGURED: { message: "LIVE_PUSH_URL and LIVE_PUSH_TOKEN must both be set in the server's environment. Set them and restart the server." },
+        }),
+      /** Stops pushing and waits for the feed to end. The live page keeps the last state it got. Idempotent. */
+      stop: oc.output(type<LiveviewFeed>()),
     },
   },
   output: {

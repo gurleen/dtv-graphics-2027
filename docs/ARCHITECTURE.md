@@ -23,9 +23,10 @@ packages/graphics       @dtv/graphics: GRAPHICS, the one list of graphics, and p
 packages/renderer       @dtv/renderer: draws output frames. The only code that touches the Rive runtime.
 packages/api            @dtv/api: the oRPC contract and the client helpers
 packages/sportsdataverse @dtv/sportsdataverse: downloads and reads the sportsdataverse parquet files
-packages/live-*         live-data packages: separate processes that write through the API
+packages/live-*         live-data packages: separate processes that use the API; all but live-view write through it
 packages/live-statcrew  @dtv/live-statcrew: watches a StatCrew XML file and pushes the box score to a game
 packages/live-allsport  @dtv/live-allsport: reads a Daktronics AllSport 5000 serial stream and pushes the clock, score and more to a basketball or wrestling game
+packages/live-view      @dtv/live-view: pushes snapshots of a basketball game to the crew's live page over HTTPS; only reads from the server
 apps/server             Bun.serve: the store (the one writer), the oRPC router, static files
 apps/controller         React: the show, data and tools pages
 apps/renderer           the /renderer page for OBS
@@ -50,6 +51,7 @@ apps/site               the stakeholder site: build script and viewer
 | `packages/live-*` | api, domain |
 | `@dtv/live-statcrew` | api, domain, fast-xml-parser, zod, `node:*` |
 | `@dtv/live-allsport` | api, domain, zod, `node:*`, `bun:ffi` (Windows COM ports) |
+| `@dtv/live-view` | api, domain, zod, `node:*` |
 
 Bun hoists every dependency into one `node_modules`, so an undeclared import still compiles. `scripts/check_deps.ts`
 fails `bun run check` when a file imports a package its directory may not, or reaches into another package's files.
@@ -302,23 +304,31 @@ SQLite.
 | `tools.allsport.start` | port, game, score | `AllsportFeed` | `NO_GAME`, `NO_PORT` |
 | `tools.allsport.stop` | none | `AllsportFeed` | none |
 | `tools.allsport.ports` | none | the serial devices on the server | none |
+| `tools.liveview.watch` | none | stream of `LiveviewFeed` | none |
+| `tools.liveview.start` | game | `LiveviewFeed` | `NO_GAME`, `NOT_CONFIGURED` |
+| `tools.liveview.stop` | none | `LiveviewFeed` | none |
 | `output.watch` | bus | stream of `OutputFrame` | none |
 
 There are no per-entity procedures. `data.watch` gives every client the whole World, and `data.apply` is the one
 data write a client composes; `data.load` is an import the server plans itself. A live-data package needs only `data.apply` for reference data and `game.apply` for live state.
 
 `tools.*` controls processes the server supervises, for the Tools page. A browser cannot start a process, so
-`apps/server/src/feed-supervisor.ts` spawns a feed tool as a child, one supervisor each for `packages/live-statcrew`
-and `packages/live-allsport`. It keeps the child's last 200 output lines and its state (`stopped`, `running`, or
+`apps/server/src/feed-supervisor.ts` spawns a feed tool as a child, one supervisor each for `packages/live-statcrew`,
+`packages/live-allsport` and `packages/live-view`. It keeps the child's last 200 output lines and its state (`stopped`, `running`, or
 `exited` for a process that ended on its own), and stops it with a `stop` line on its stdin so the tool hands its field groups back
 to the operator; a process that ignores it is killed after 5 s. Not SIGINT: on Windows that kills the child before it
 can hand back. Each tool supplies its own argv and a `validate` that
-says why a start is refused (`NO_GAME`, `NO_FILE`, `NO_PORT`). A tool stays an ordinary API client that also runs by
+says why a start is refused (`NO_GAME`, `NO_FILE`, `NO_PORT`, `NOT_CONFIGURED`). A tool stays an ordinary API client that also runs by
 hand, and the server never imports it. `start` is idempotent: the same inputs while running change nothing, and other
 values stop the old run first. The server's own SIGINT and SIGTERM handler stops every feed before it closes the
 socket, so the handback lands. `tools.allsport.ports` lists the serial devices a console could be on:
 `/dev/cu.*` on macOS, `/dev/ttyUSB*` and `/dev/ttyACM*` on Linux, and the non-Bluetooth COM ports in the registry on
 Windows.
+
+The live view feed goes the other way: it reads `data.watch`, `game.watch` and `tools.statcrew.watch` and posts whole
+snapshots to the crew's live page, so it holds no field group. The child inherits `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN`
+from the server's environment, which keeps the token off argv, and `start` refuses with `NOT_CONFIGURED` without both.
+It ends when its stdin closes too, so a crashed server does not leave it pushing.
 
 Every client talks over one WebSocket at `/rpc`, with `RPCHandler` from `@orpc/server/bun-ws` and `RPCLink` from
 `@orpc/client/websocket` over partysocket's `ReconnectingWebSocket`. The controller holds about five streams at
@@ -455,8 +465,9 @@ The owner chose the controller's design on 2026-10-21, from four rounds of quest
 - The tools page (`#/tools`) has a tab list down the left side, one row of a table in
   `apps/controller/src/tools/registry.ts` per tool, and each tab deep-links as `#/tools/<id>`. The StatCrew tab
   starts and stops the live-statcrew feed and shows its state and log. The AllSport tab does the same for the
-  live-allsport feed, with a port field that lists the server's serial devices and a Score switch. Its game list holds basketball
-  and wrestling games; the StatCrew tab's holds basketball only (`FEED_SPORTS` in `@dtv/api`, which the server's `validate` also reads).
+  live-allsport feed, with a port field that lists the server's serial devices and a Score switch. The Live view tab has
+  only the game, and its log names the host the feed pushes to. AllSport's game list holds basketball
+  and wrestling games; the StatCrew and Live view tabs' hold basketball only (`FEED_SPORTS` in `@dtv/api`, which the server's `validate` also reads).
 - Keyboard first, with every action also on a click. Space takes, Up and Down
   select a rundown row and my preview follows it, Enter cues the selected row again, N is Next (it takes a one-step graphic off air), Esc clears my preview, Shift+Esc clears the program lower third, and 1 to 9 air the free panel.
   Keys do nothing while typing. Only Clear All is guarded, by a hold or a second press.

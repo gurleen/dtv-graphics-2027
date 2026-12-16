@@ -8,9 +8,12 @@ import type { FeedSupervisor } from './feed-supervisor';
 export type StatcrewSupervisor = FeedSupervisor<{ file: string; game: GameId }, 'no-game' | 'no-file', StatcrewPlay>;
 export type AllsportSupervisor = FeedSupervisor<{ port: string; game: GameId; score: boolean }, 'no-game' | 'no-port'>;
 
+export type LiveviewSupervisor = FeedSupervisor<{ game: GameId }, 'no-game' | 'not-configured'>;
+
 export interface Feeds {
   readonly statcrew: StatcrewSupervisor;
   readonly allsport: AllsportSupervisor;
+  readonly liveview: LiveviewSupervisor;
   /** The serial devices that could be a console. */
   readonly ports: () => readonly string[];
 }
@@ -20,6 +23,9 @@ export const feedDrives = (world: { get(kind: 'game', id: GameId): { readonly pr
   const game = world.get('game', id);
   return game !== undefined && (FEED_SPORTS[feed] as readonly string[]).includes(PROGRAMS[game.program].sport);
 };
+
+/** Whether `env` says where the live view feed pushes to and with what token. The feed inherits it. */
+export const livePushConfigured = (env: Readonly<Record<string, string | undefined>>): boolean => Boolean(env.LIVE_PUSH_URL && env.LIVE_PUSH_TOKEN);
 
 /** `/dev/cu.*` on macOS, except the two that are not serial ports; `/dev/ttyUSB*` and `/dev/ttyACM*` on Linux. */
 const CANDIDATE = { darwin: /^cu\.(?!Bluetooth-Incoming-Port$|debug-console$)/, linux: /^tty(USB|ACM)/ } as const;

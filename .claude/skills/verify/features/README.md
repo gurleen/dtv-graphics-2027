@@ -40,5 +40,5 @@ Each feature file starts with an H1 and a paragraph on what the user sees. Then 
 - [Score and clock](./score-and-clock.md) covers the score bar and its period dropdown, driving the game over `game.apply`, the shot clock at the buzzer, and the scripted tip-off-to-final game.
 - [Scorebug page](./scorebug-page.md) covers basketball's sliders, who is on the floor, the team comparisons, the player rows and the latest scorer.
 - [Wrestling console](./wrestling-console.md) covers the dual's Scorebug page (lineup, start weight, ranks, call and direct scoring, keys, bands, riding time, results, next bout, its cue rows) and the Show page's dual score bar.
-- [Tools page](./tools.md) covers the StatCrew and AllSport tabs: starting and stopping a feed, its log, and the authority handback.
+- [Tools page](./tools.md) covers the StatCrew, AllSport and Live view tabs: starting and stopping a feed, its log, and the authority handback.
 - [Stakeholder site](./site.md) covers the static preview site built from the same renderer.

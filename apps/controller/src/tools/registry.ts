@@ -2,6 +2,7 @@
 
 import type { ComponentType } from 'react';
 import { AllsportTool } from './allsport';
+import { LiveViewTool } from './live-view';
 import { StatcrewTool } from './statcrew';
 
 export interface Tool {
@@ -13,6 +14,7 @@ export interface Tool {
 export const TOOLS: readonly [Tool, ...Tool[]] = [
   { id: 'statcrew', label: 'StatCrew', component: StatcrewTool },
   { id: 'allsport', label: 'AllSport', component: AllsportTool },
+  { id: 'live-view', label: 'Live view', component: LiveViewTool },
 ];
 
 /** The tool a hash names: `#/tools/statcrew`. `#/tools`, and a hash that names no tool, give the first. */

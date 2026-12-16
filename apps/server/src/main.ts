@@ -16,6 +16,7 @@
  *   /headshots/...      <espnId>/<program>/<jersey>.png, cached in data/cache/headshots from the R2 bucket
  *
  * `DTV_HEADSHOT_ORIGIN` overrides the bucket's public URL.
+ * `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN` are where the live view feed pushes a game; without both it does not start.
  */
 
 import { mkdirSync } from 'node:fs';
@@ -28,7 +29,7 @@ import rendererPage from '@dtv/renderer-page';
 import { rpcWebSocket } from './router';
 import { headshotHandler } from './headshots';
 import { createFeedSupervisor } from './feed-supervisor';
-import { type Feeds, feedDrives, portExists, serialPorts } from './feeds';
+import { type Feeds, feedDrives, livePushConfigured, portExists, serialPorts } from './feeds';
 import { createStore, systemClock } from './store';
 
 const ROOT = resolve(import.meta.dir, '../../..');
@@ -67,6 +68,14 @@ const feeds: Feeds = {
     validate: ({ port, game }) => {
       if (!drives('allsport', game)) return 'no-game';
       return portExists(port) ? null : 'no-port';
+    },
+  }),
+  liveview: createFeedSupervisor({
+    inputs: ['game'],
+    command: ({ game }) => [process.execPath, join(ROOT, 'packages/live-view/src/main.ts'), `--game=${game}`, '--supervised', serverUrl],
+    validate: ({ game }) => {
+      if (!drives('liveview', game)) return 'no-game';
+      return livePushConfigured(process.env) ? null : 'not-configured';
     },
   }),
   ports: serialPorts,
@@ -142,7 +151,7 @@ const shutdown = async () => {
   if (shuttingDown) return;
   shuttingDown = true;
   // A feed hands its field groups back over this server's socket, so the feeds stop first.
-  await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop()]);
+  await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop(), feeds.liveview.stop()]);
   store.close();
   void server.stop(true);
   backup(db, BACKUPS, 'shutdown');

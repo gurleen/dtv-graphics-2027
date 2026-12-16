@@ -33,7 +33,7 @@ show object.
 
 - Pages: `#/show` (free panel, rundown, inspector, own preview beside program, other operators' previews, score bar),
   `#/data` (team drill-down, inline tables, record panel, roster import diffs, manual-edit locks with who and when),
-  a scorebug page, a wrestling page, and tools for the live-data feeds (StatCrew XML, Daktronics AllSport serial).
+  a scorebug page, a wrestling page, and tools for the live-data feeds (StatCrew XML, Daktronics AllSport serial, the crew's live page).
 - Per-operator previews; no shared preview bus. A monitor follows one with `/renderer?bus=preview&operator=<id>`.
 - Program goes to OBS through `/renderer`, a transparent 1920 x 1080 page.
 - Live feeds and operators never both write the same field; only the operator hands a group to a feed or takes it back.

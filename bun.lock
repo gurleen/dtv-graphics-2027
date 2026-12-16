@@ -155,6 +155,14 @@
         "zod": "^4.6.7",
       },
     },
+    "packages/live-view": {
+      "name": "@dtv/live-view",
+      "dependencies": {
+        "@dtv/api": "workspace:*",
+        "@dtv/domain": "workspace:*",
+        "zod": "^4.6.7",
+      },
+    },
     "packages/playout": {
       "name": "@dtv/playout",
       "dependencies": {
@@ -211,6 +219,8 @@
     "@dtv/live-allsport": ["@dtv/live-allsport@workspace:packages/live-allsport"],
 
     "@dtv/live-statcrew": ["@dtv/live-statcrew@workspace:packages/live-statcrew"],
+
+    "@dtv/live-view": ["@dtv/live-view@workspace:packages/live-view"],
 
     "@dtv/playout": ["@dtv/playout@workspace:packages/playout"],
 

@@ -169,7 +169,8 @@ const teamOf = (raw: z.infer<typeof RawTeam>): StatcrewTeam => {
 const scoreOf = (raw: z.infer<typeof RawPlay>): Sides<number> | null => {
   const away = Number(raw.vscore);
   const home = Number(raw.hscore);
-  return raw.vscore && raw.hscore && Number.isInteger(away) && Number.isInteger(home) ? { away, home } : null;
+  const isScore = (value: number) => Number.isInteger(value) && value >= 0;
+  return raw.vscore && raw.hscore && isScore(away) && isScore(home) ? { away, home } : null;
 };
 
 const SIDE_OF = { V: 'away', H: 'home' } as const;

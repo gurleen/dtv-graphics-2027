@@ -7,7 +7,7 @@ description: Drive the DTV show server the way operators and OBS use it (the ope
 
 The app is one Bun process (`apps/server/src/main.ts`). It serves:
 
-- `/`: the operator controller. `#/show` holds preview, Take and program. `#/data` holds teams, rosters and games. `#/tools` holds the tools: the StatCrew and AllSport feeds.
+- `/`: the operator controller. `#/show` holds preview, Take and program. `#/data` holds teams, rosters and games. `#/tools` holds the tools: the StatCrew, AllSport and Live view feeds.
 - `/renderer`: the transparent 1920 x 1080 page that OBS loads. It draws program. `/renderer?bus=preview&operator=<id>` draws one operator's preview.
 - `/status`: a plain status page.
 - `/rpc`: the oRPC WebSocket. `@dtv/api` has `connect`, `watch` and `first`.

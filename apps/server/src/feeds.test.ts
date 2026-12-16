@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { GameId } from '@dtv/domain';
-import { feedDrives, parseSerialComm, serialPorts } from './feeds';
+import { feedDrives, livePushConfigured, parseSerialComm, serialPorts } from './feeds';
 
 let dev: string;
 const touch = (...names: string[]) => names.forEach((name) => writeFileSync(join(dev, name), ''));
@@ -37,10 +37,16 @@ test('Windows offers the registry COM ports in number order, except Bluetooth li
   expect(parseSerialComm('')).toEqual([]);
 });
 
-test('the AllSport feed drives basketball and wrestling games, StatCrew only basketball, and neither an unknown game', () => {
+test('the live view feed needs both its URL and its token, and an empty one is unset', () => {
+  const [LIVE_PUSH_URL, LIVE_PUSH_TOKEN] = ['https://x.dev/api/push', 'secret'];
+  expect(livePushConfigured({ LIVE_PUSH_URL, LIVE_PUSH_TOKEN })).toBe(true);
+  expect([livePushConfigured({}), livePushConfigured({ LIVE_PUSH_URL }), livePushConfigured({ LIVE_PUSH_URL, LIVE_PUSH_TOKEN: '' })]).toEqual([false, false, false]);
+});
+
+test('the AllSport feed drives basketball and wrestling games, StatCrew and the live view only basketball, and neither an unknown game', () => {
   const programs = { 'a/mbb': 'mbb', 'a/wr': 'wr' } as const;
   const world = { get: (_kind: 'game', id: GameId) => (id in programs ? { program: programs[id as keyof typeof programs] } : undefined) };
   const [basketball, wrestling, nobody] = [GameId.parse('a/mbb'), GameId.parse('a/wr'), GameId.parse('a/none')];
   expect([feedDrives(world, 'allsport', basketball), feedDrives(world, 'allsport', wrestling), feedDrives(world, 'allsport', nobody)]).toEqual([true, true, false]);
-  expect([feedDrives(world, 'statcrew', basketball), feedDrives(world, 'statcrew', wrestling)]).toEqual([true, false]);
+  for (const feed of ['statcrew', 'liveview'] as const) expect([feedDrives(world, feed, basketball), feedDrives(world, feed, wrestling)]).toEqual([true, false]);
 });
