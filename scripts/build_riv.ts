@@ -3,6 +3,15 @@
  *
  *   bun run riv:build                          every scene, into build/riv/<scene-stem>.riv
  *   bun scripts/build_riv.ts basketball_scorebug player_lower_third   only these
+ *   bun run riv:build --force                  publish even the scenes that have not changed
+ *   bun run riv:build --dry-run                list what would be published, and publish nothing
+ *
+ * Every publish counts against the Rive Workspace's monthly CLI allowance (50 on Free, and a
+ * full build is one publish per scene), so a scene whose inputs have not changed since its last
+ * publish is skipped. Its inputs are the files staged for it (less the assets it does not name),
+ * the staged rive.yaml and the CLI's version; their hash sits in build/riv-stamps/<stem>.sha256.
+ * A scene with a .riv but no stamp yet (built before stamps) takes one without publishing when
+ * its .riv is newer than every one of its inputs.
  *
  * A browser loads only a signed .riv: an unsigned one never settles its load promise and
  * logs nothing. So every scene goes through `rive --publish`, which needs `rive login`.
@@ -10,6 +19,7 @@
  * assets, not all seventeen scenes.
  */
 
+import { createHash } from 'node:crypto';
 import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 
@@ -18,6 +28,7 @@ const ROOT = resolve(import.meta.dir, '..');
 const PACKAGES = ['graphics/basketball-v2', 'graphics/wrestling-v2'];
 const STAGING = join(ROOT, 'build/riv-src');
 const OUT = join(ROOT, 'build/riv');
+const STAMPS = join(ROOT, 'build/riv-stamps');
 
 // The Rive CLI dies by a signal (SIGABRT, SIGTRAP, SIGSEGV) on about 1 run in 20 with no
 // message, and a pause between runs does not change the rate. A run that dies by a signal
@@ -56,7 +67,10 @@ const scenes = (
     ),
   )
 ).flat();
-const wanted = process.argv.slice(2);
+const args = process.argv.slice(2);
+const force = args.includes('--force');
+const dryRun = args.includes('--dry-run');
+const wanted = args.filter((arg) => !arg.startsWith('--'));
 const unknown = wanted.filter((stem) => !scenes.some((scene) => stemOf(scene.file) === stem));
 if (unknown.length) {
   console.error(`No scene named ${unknown.join(', ')}. Scenes: ${scenes.map((scene) => stemOf(scene.file)).join(', ')}`);
@@ -70,7 +84,12 @@ const rootConfig = await Bun.file(join(ROOT, 'rive.yaml')).text();
 const pushBinding = rootConfig.match(/^push:\n(?:[ \t]+.*\n?)*/m)?.[0] ?? '';
 if (!pushBinding) console.warn('rive.yaml has no `push:` binding; every .riv will be watermarked.');
 
+// A new CLI may sign differently, so its version is part of every scene's hash.
+const cliVersion = (await new Response(Bun.spawn(['rive', '--version'], { stdout: 'pipe' }).stdout).text()).trim();
+
 await mkdir(OUT, { recursive: true });
+await mkdir(STAMPS, { recursive: true });
+let skipped = 0;
 for (const scene of selected) {
   const stem = stemOf(scene.file);
   const stage = join(STAGING, stem);
@@ -81,15 +100,53 @@ for (const scene of selected) {
   const source = await Bun.file(join(ROOT, scene.dir, scene.file)).text();
   const own = (await readdir(join(ROOT, scene.dir))).filter((entry) => entry.endsWith('.luau') && !entry.endsWith('.test.luau')).map((entry) => join(scene.dir, entry));
   const named = [...source.matchAll(/<ScriptAsset [^>]*file="([^"]+)"/g)].map((match) => match[1]!);
-  for (const file of new Set([join(scene.dir, scene.file), ...own, ...named])) {
+  const files = [...new Set([join(scene.dir, scene.file), ...own, ...named])];
+  const config = `name: ${stem}\nmain: ${scene.artboard}\n${pushBinding}`;
+
+  // The whole assets folder is staged, but only the assets a scene or its scripts name go into its hash,
+  // so a new logo for one scene does not publish all of them again.
+  const texts = await Promise.all(files.map((file) => Bun.file(join(ROOT, file)).text()));
+  const assets = [...new Set(texts.flatMap((text) => [...text.matchAll(/["'](assets\/[^"']+)["']/g)].map((match) => match[1]!)))].sort();
+  const hash = createHash('sha256').update(`${cliVersion}\n${config}`);
+  let newestInput = 0;
+  for (const file of [...files.sort(), ...assets]) {
+    const input = Bun.file(join(ROOT, file));
+    const exists = await input.exists();
+    if (exists) newestInput = Math.max(newestInput, input.lastModified);
+    hash.update(`\0${file}\0`).update(new Uint8Array(exists ? await input.arrayBuffer() : new ArrayBuffer(0)));
+  }
+  const digest = hash.digest('hex');
+  const stamp = Bun.file(join(STAMPS, `${stem}.sha256`));
+  const output = Bun.file(join(OUT, `${stem}.riv`));
+  if (!force && (await output.exists())) {
+    if (await stamp.exists()) {
+      if ((await stamp.text()).trim() === digest) {
+        skipped++;
+        continue;
+      }
+    } else if (output.lastModified > newestInput) {
+      if (!dryRun) await writeFile(join(STAMPS, `${stem}.sha256`), `${digest}\n`);
+      console.log(`build/riv/${stem}.riv is newer than its inputs; stamped without publishing`);
+      skipped++;
+      continue;
+    }
+  }
+  if (dryRun) {
+    console.log(`would publish ${stem}`);
+    continue;
+  }
+
+  for (const file of files) {
     await mkdir(join(stage, dirname(file)), { recursive: true });
     await cp(join(ROOT, file), join(stage, file));
   }
   await cp(join(ROOT, 'assets'), join(stage, 'assets'), { recursive: true });
-  await writeFile(join(stage, 'rive.yaml'), `name: ${stem}\nmain: ${scene.artboard}\n${pushBinding}`);
+  await writeFile(join(stage, 'rive.yaml'), config);
 
   await run(['rive', relative(ROOT, stage), '--publish', '--quiet']);
   await cp(join(stage, 'build', `${stem}.riv`), join(OUT, `${stem}.riv`));
   const size = Bun.file(join(OUT, `${stem}.riv`)).size;
+  await writeFile(join(STAMPS, `${stem}.sha256`), `${digest}\n`);
   console.log(`build/riv/${stem}.riv ${(size / 1024).toFixed(0)} KB`);
 }
+if (skipped) console.log(`${skipped} unchanged scene${skipped === 1 ? '' : 's'} not published (\`--force\` publishes them)`);

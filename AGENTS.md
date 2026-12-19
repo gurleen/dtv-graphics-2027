@@ -63,7 +63,10 @@ registry entry, and a browser loads only a signed `.riv`. Read
    `demo` against the seed and compares it with the scene's Default instance. It
    fails while a scene has no entry, and `KNOWN_DRIFT` records each difference
    that stands.
-5. `bun run riv:build` signs each scene into `build/riv/<scene>.riv`.
+5. `bun run riv:build` signs each scene into `build/riv/<scene>.riv`. Every
+   publish counts against the Workspace's monthly CLI allowance (50 on Free), so
+   it skips a scene whose inputs have not changed since its last publish;
+   `--dry-run` lists what it would publish and `--force` publishes anyway.
 6. `/renderer` on the server draws program for OBS from those files. `bun run
    site:build` builds the stakeholder site, which lists the graphic from its
    entry with no site code.
