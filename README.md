@@ -94,6 +94,21 @@ quick_check`, and backs up the local file with the reason `pre-pull` before it
 replaces it. `DTV_DB_BUCKET` names another bucket for `db:push`. The bucket is public, so
 anyone with the URL can download the database.
 
+The signed scenes travel the same way. `bun run riv:build` uploads each scene it
+publishes to the bucket under `riv/<scene>/<digest>.riv`, where the digest is a
+hash of the scene's inputs, and downloads a scene from there instead of
+publishing it when another machine already built the same inputs. On the show
+machine, after `git pull`:
+
+```bash
+bun run riv:pull             # download every scene build/riv lacks for this checkout; no login
+bun run riv:share            # upload current local builds the bucket lacks; needs `wrangler login`
+```
+
+`riv:pull` fails, naming the scenes, when the bucket holds no build of a scene
+as this checkout has it: pull the code, or build those scenes on a machine
+logged in to Rive.
+
 `DTV_DB` names another database file, as it does for the server, and its backups
 go in `backups/` beside it. Run `db:seed` with the server stopped, because the
 server is the only process that writes the file. A second seed writes nothing,

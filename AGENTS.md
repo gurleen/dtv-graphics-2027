@@ -65,7 +65,9 @@ registry entry, and a browser loads only a signed `.riv`. Read
    that stands.
 5. `bun run riv:build` signs each scene into `build/riv/<scene>.riv`. Every
    publish counts against the Workspace's monthly CLI allowance (50 on Free), so
-   it skips a scene whose inputs have not changed since its last publish;
+   it skips a scene whose inputs have not changed since its last publish and
+   downloads one another machine already built from R2; what it does publish it
+   uploads there, and the show machine takes it with `bun run riv:pull`.
    `--dry-run` lists what it would publish and `--force` publishes anyway.
 6. `/renderer` on the server draws program for OBS from those files. `bun run
    site:build` builds the stakeholder site, which lists the graphic from its

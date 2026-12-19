@@ -20,6 +20,8 @@
     "rive:dev": "rive .",
     "rive:build": "rive . --publish",
     "riv:build": "bun scripts/build_riv.ts",
+    "riv:pull": "bun scripts/riv_share.ts pull",
+    "riv:share": "bun scripts/riv_share.ts share",
     "site:build": "bun run riv:build && bun run site:assemble",
     "site:assemble": "bun apps/site/scripts/build.ts",
     "site:preview": "wrangler dev",
