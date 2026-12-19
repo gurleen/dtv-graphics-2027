@@ -92,12 +92,13 @@ bun scripts/headshots.ts fetch <espn id> <mbb|wbb> <sidearm roster url>
 Files land in `data/headshots/<espnId>/<program>/<jersey>.png`. Check Drexel's folder covers every jersey
 on its roster too; fetch it again if not. **Never push a headshot that still has its background.**
 
-Remove backgrounds with Cloudflare image transformations (`segment=foreground`), using a DTV-account API
-token with R2 edit (ask the user with `request_secret`, `delivery: "file"`):
+Remove backgrounds with Cloudflare image transformations (`segment=foreground`). Every Cloudflare step here
+(the cut-outs, `headshots:push`, `db:push`) runs through `bunx wrangler` and its login, which is the DTV
+account (`bunx wrangler whoami` shows account 5d1327e34a50e7f692ce2c587f35be93). Don't ask the user for an API
+token; if wrangler is on another account, see step 7.
 
 ```sh
-CLOUDFLARE_API_TOKEN="$(tr -d '[:space:]' < $TOKEN_FILE)" \
-  bun .claude/skills/game-prep/scripts/cutout.ts data/headshots/<espnId>/<program> $S/cutout
+bun .claude/skills/game-prep/scripts/cutout.ts data/headshots/<espnId>/<program> $S/cutout
 ```
 
 It stages each original under `dtv-images/_staging/` (images.dragonstv.io; transformations were turned on
@@ -110,7 +111,7 @@ shoulder edges. The macOS Finder quick action (Remove Background) is the fallbac
 ```sh
 cp $S/cutout/*.png data/headshots/<espnId>/<program>/
 sips -g hasAlpha data/headshots/<espnId>/<program>/*.png | grep -c "hasAlpha: yes"   # every file
-CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=5d1327e34a50e7f692ce2c587f35be93 bun run headshots:push
+CLOUDFLARE_ACCOUNT_ID=5d1327e34a50e7f692ce2c587f35be93 bun run headshots:push
 ```
 
 Spot-check a few from `https://pub-64b137d0bba74538ba1be1f9a07df1ce.r2.dev/<espnId>/<program>/<jersey>.png`
@@ -161,11 +162,12 @@ bun run db:push
 
 then re-download from R2 (step 0's curl) and check `max(seq)` and the show's rundown length match local.
 
-`db:push` uses wrangler's login. The `dtv-db` and `dtv-headshots` buckets are in the DTV Cloudflare account;
-if wrangler is logged in to another account (`bunx wrangler whoami`, e.g. Sharing Excess) the upload fails
-with `401 Authentication error`. Do not log wrangler out of the other account yourself: ask the user to run
-`bunx wrangler login` with the DTV account, or to provide a DTV R2 API token for just the push,
-`CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=5d1327e34a50e7f692ce2c587f35be93 bun run db:push`.
+`db:push` uses wrangler's login, like the cut-outs and `headshots:push`. The `dtv-db`, `dtv-headshots` and
+`dtv-images` buckets are in the DTV Cloudflare account; if wrangler is logged in to another account
+(`bunx wrangler whoami`, e.g. Sharing Excess) uploads fail with `401 Authentication error`. Do not log wrangler
+out of the other account yourself: ask the user to run `bunx wrangler login` with the DTV account. Only if they
+can't, a DTV R2 API token works for any of these commands: prefix it with
+`CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=5d1327e34a50e7f692ce2c587f35be93`.
 
 ## Report
 

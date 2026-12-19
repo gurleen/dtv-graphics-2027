@@ -1,5 +1,5 @@
 /**
- * CLOUDFLARE_API_TOKEN=… bun .claude/skills/game-prep/scripts/cutout.ts <dir of .png> <out dir>
+ * bun .claude/skills/game-prep/scripts/cutout.ts <dir of .png> <out dir>
  *
  * Removes headshot backgrounds with Cloudflare image transformations (`segment=foreground`). Transformations
  * cannot fetch from the schools' sites (they refuse Cloudflare's fetcher with 403), so each original goes to
@@ -7,7 +7,9 @@
  * transformations are on), comes back as a transparent PNG at full size, and the staging copy is deleted.
  * Nothing touches the `dtv-headshots` bucket; push the cut-outs with `bun run headshots:push` after review.
  *
- * The token needs R2 edit on the DTV account (5d1327e34a50e7f692ce2c587f35be93).
+ * Staging goes through `bunx wrangler r2 object`, so it uses wrangler's login: it must be the DTV account
+ * (5d1327e34a50e7f692ce2c587f35be93; check with `bunx wrangler whoami`). A CLOUDFLARE_API_TOKEN with R2 edit on
+ * that account, if set, takes the login's place. The transformation URL is public and needs no credentials.
  */
 
 import { Glob } from 'bun';
@@ -20,7 +22,6 @@ const HOST = 'https://images.dragonstv.io';
 
 const [inDir, outDir] = process.argv.slice(2).map((path) => resolve(path));
 if (!inDir || !outDir) throw new Error('usage: cutout.ts <dir of .png> <out dir>');
-if (!process.env.CLOUDFLARE_API_TOKEN) throw new Error('set CLOUDFLARE_API_TOKEN (DTV account, R2 edit)');
 mkdirSync(outDir, { recursive: true });
 
 const env = { ...process.env, CLOUDFLARE_ACCOUNT_ID: ACCOUNT };
