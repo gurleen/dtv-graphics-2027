@@ -793,7 +793,7 @@ lower third replaces a slider.
 | Scorebug Player | `scorebug_player.rml` | One player's bio, line tonight or season averages |
 | Scorebug On the Floor | `scorebug_on_floor.rml` | The ten players on the floor, away over home |
 | Scorebug Team Five | `scorebug_team_five.rml` | One team's five on the floor, with headshots |
-| Scorebug Starting Five | `scorebug_starting_five.rml` | One team's starting lineup, with headshots |
+| Scorebug Starting Five | `scorebug_starting_five.rml` | Both teams' starting lineups, one after the other, with headshots |
 | Scorebug Head to Head | `scorebug_head_to_head.rml` | Two players and four figures between them |
 | Scorebug Game Flow | `scorebug_game_flow.rml` | How the lead has moved from the tip to now |
 
@@ -836,7 +836,7 @@ lower third replaces a slider.
   there. So the binds measure their lines (`zuume.ts` holds the font's advance widths),
   share the room out (`slider_fit.ts`) and send the width a line may take. A longer line
   shrinks to it.
-- **State machine:** one layer, Display (Hidden → Intro → Hold → Outro), gated on
+- **State machine:** one layer (two on Starting Five), Display (Hidden → Intro → Hold → Outro), gated on
   `isPlaying`. `rml.ts` keys every animated value in Intro, Hold and Outro, so a second
   take matches the first.
 
@@ -975,22 +975,40 @@ Without a box score the figures are blank.
 
 ### Scorebug Starting Five (`scorebug_starting_five.rml`)
 
-The slider's take on the [Starting Five lower third](#starting-five-lower-third-starting_five_lower_thirdrml):
-one team's starters, opened with `STARTING` over `FIVE`. It is laid out as Team Five, 1296
-wide: the logo (133), then five cells (233), each a headshot (146 wide, standing 72 above
-the slab) over a 46-high strip with the jersey and last name (36) on the team's colour. Beside
-the headshot stands one figure of the player's own (Bold 48 over its label, in the team's
-secondary): a season average (`18.4` over `PPG`) or the position (`G` over `GUARD`). A
-player the data has no season line for shows no figure. The five stand in the order the
-game lists its starters, as on the lower third.
+The slider's take on the [Starting Five lower third](#starting-five-lower-third-starting_five_lower_thirdrml),
+and like it a two-step graphic: both teams' starters, one team at a time. It opens with
+`STARTING` over `FIVE` on bands in the two teams' colours, the team that comes first on the
+upper band. It is laid out as Team Five, 1296 wide: the logo (133), then five cells (233),
+each a headshot (146 wide, standing 72 above the slab) over a 46-high strip with the jersey
+and last name (36) on the team's colour. Beside the headshot stands one figure of the
+player's own (Bold 48 over its label, in the team's secondary): a season average (`18.4`
+over `PPG`) or the position (`G` over `GUARD`). A player the data has no season line for
+shows no figure. The five stand in the order the game lists its starters, as on the lower
+third.
 
-View model `BasketballScorebugStartingFiveV2`: `isPlaying`, `teamLogo`, `teamPrimaryColor`,
-`figureColor`, and `playerNHeadshot`, `playerNJersey`, `playerNName`, `playerNFigure` and
-`playerNLabel` for N = 1 to 5. The params are `side`, `figure` (a season average, PPG by
-default, or `position`) and `numbers`: five jerseys, one a slot, as the lower third takes
-them, where a blank slot keeps the game's starter. The cue's errors are `Drexel's starters
-are not set` and `Drexel has no #99 on its 2026-27 roster`. The Scorebug page lists one row
-for each team under Game day.
+- **Order.** The scene knows only a first and a second team. `first` in the params says
+  which side is first, the visitors by default; Next changes to the other, and the Next
+  after that takes the slider off air.
+- **Team change (1.0 s).** The slab stays open. Cell by cell from the logo, 4 frames apart,
+  the cell's colour crosses to the other team's, its figure and name sink and fade, its head
+  drops behind the strip, and the other team's rise in. One light sweeps the glass. Off air
+  a step change snaps, so an Intro always builds the team the step shows.
+- **State machine:** two layers. Display (Hidden → Intro → Hold → Outro) follows
+  `isPlaying`. Team (`First Shown`, `Second Shown`, `First To Second` and `Second To
+  First`) follows `step` and animates only while `isPlaying` is true. `rml.ts` writes it for
+  a scene created with `steps`, from values declared `stepped`: Team keys those, and
+  Display never does.
+
+View model `BasketballScorebugStartingFiveV2`: `isPlaying`, `step` (0 the first team, 1 the
+second), and for each of `first` and `second`: `{team}Logo`, `{team}PrimaryColor`,
+`{team}FigureColor`, and `{team}PlayerNHeadshot`, `{team}PlayerNJersey`, `{team}PlayerNName`,
+`{team}PlayerNFigure` and `{team}PlayerNLabel` for N = 1 to 5. The params are `first`
+(`away` or `home`), `figure` (a season average, PPG by default, or `position`) and
+`numbers`: five jerseys for each side, one a slot, as the lower third takes them, where a
+blank slot keeps the game's starter. The cue's errors are `Drexel's starters are not set`
+and `Drexel has no #99 on its 2026-27 roster`. The Scorebug page lists it under Game day,
+with a choice of which team goes first. To review a team change frame by frame:
+`bun scripts/render_frames.ts graphics/basketball-v2/scorebug_starting_five.rml --on-air --data=step=1 --frames=0-60:6 --out=build/frames/scorebug_starting_five/change --sheet=3`.
 
 ### Scorebug Head to Head (`scorebug_head_to_head.rml`)
 

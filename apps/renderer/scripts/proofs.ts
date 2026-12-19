@@ -266,6 +266,7 @@ async function stepped(rig: Rig, name: string, cue: Cue, layer: LayerId, transit
 
 async function provesSteps(rig: Rig) {
   await stepped(rig, 'starting-five', cueOf('basketball-v2/starting-five', {}, { id: 'starting-five' }), 'lower', 'Away To Home', { intro: 1400, transition: 1000 });
+  await stepped(rig, 'scorebug-starting-five', cueOf('basketball-v2/scorebug-starting-five', { first: 'home' }, { id: 'scorebug-starting-five' }), 'lower', 'First To Second', { intro: 1833, transition: 1000 });
   await stepped(
     rig,
     'halftime-adjustments',

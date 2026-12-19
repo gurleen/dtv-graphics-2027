@@ -15,7 +15,7 @@
  * is no Feather. And a scene with no script needs no signature to load, so nothing here runs Luau.
  */
 
-import { type Attributes, type Child, EASE, type Ease, type Element, from, h, type Moving, moving, type Property, type Scene, through, to } from './rml';
+import { type Attributes, type Child, EASE, type Ease, type Element, from, h, type Moving, moving, type Property, type Scene, type Stepped, through, to } from './rml';
 import { BUG_WIDTH, JOINT_X } from './slider_fit';
 
 // --- geometry -------------------------------------------------------------------------
@@ -383,19 +383,16 @@ interface Bust {
   readonly start: number;
   /** The frame of the Outro it starts to drop: a little before the band gets there, so the head ducks behind it. */
   readonly exit: number;
+  /** On a scene with steps: how far below its place the head stands, and moves, as the team changes. */
+  readonly swap?: Stepped;
 }
 /** A headshot that breaks out above the slab, for `front`. It rises from behind its foot and drops back there. */
-export const bust = (scene: Scene, name: string, { headshot, x = 0, width, above, foot = HEIGHT, start, exit }: Bust) => {
+export const bust = (scene: Scene, name: string, { headshot, x = 0, width, above, foot = HEIGHT, start, exit, swap }: Bust) => {
   /** A headshot's 3:4, or the whole opening where that is taller, so the shoulders always reach the foot. */
   const height = Math.max((width * 4) / 3, above + foot);
   const shade = Math.round((above + foot) * 0.28);
-  return node(
-    name,
-    { x },
-    // Both clips are here because Rive draws one photo only when the second clip is on a parent of them all.
-    clip(scene, `${name} Window`),
-    clip(scene, 'Front Window'),
-    rect(`${name} Foot`, { y: foot - shade, width, height: shade, opacity: moving(1, { enter: from(0, start + 8, start + 30), exit: to(0, 0, 8) }) }, ramp([0, 0, 0, shade], [0, '00000000'], [1, '80000000'])),
+  // Built where it stands, after the clips, so the ids it takes keep their order.
+  const rise = () =>
     node(
       `${name} Rise`,
       { y: moving(0, { enter: from(height, start, start + 38), exit: to(height, exit, exit + 12) }) },
@@ -404,7 +401,15 @@ export const bust = (scene: Scene, name: string, { headshot, x = 0, width, above
         { y: -above },
         box(scene, `${name} Frame`, { width, height, pin: { left: 0, top: 0 } }, h('Image', { name: `${name} Headshot`, fit: 'cover', alignmentX: 0, alignmentY: -1, assetId: headshot })),
       ),
-    ),
+    );
+  return node(
+    name,
+    { x },
+    // Both clips are here because Rive draws one photo only when the second clip is on a parent of them all.
+    clip(scene, `${name} Window`),
+    clip(scene, 'Front Window'),
+    rect(`${name} Foot`, { y: foot - shade, width, height: shade, opacity: moving(1, { enter: from(0, start + 8, start + 30), exit: to(0, 0, 8) }) }, ramp([0, 0, 0, shade], [0, '00000000'], [1, '80000000'])),
+    swap ? node(`${name} Swap`, { y: swap }, rise()) : rise(),
     rect(`${name} Window`, { y: -above, width, height: above + foot }, null),
   );
 };

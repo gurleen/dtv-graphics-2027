@@ -66,9 +66,7 @@ export function Sliders(tonight: Tonight) {
         <SliderRow tonight={tonight} name="Venue" graphic={INFO} params={{ kind: 'venue' }} text={infoText} />
         <SliderRow tonight={tonight} name="Commentators" graphic={INFO} params={{ kind: 'commentators', talents }} text={infoText} />
         <SliderRow tonight={tonight} name="Next home game" graphic={INFO} params={{ kind: 'nextHomeGame' }} text={infoText} />
-        {SIDES.map((side) => (
-          <SliderRow key={`${side} starters`} tonight={tonight} name={`${game.sides[side].school.shortName} starting five`} graphic={STARTING_FIVE} params={{ side }} text={startingFiveText} />
-        ))}
+        <StartingFives {...tonight} />
         <Custom {...tonight} />
       </Group>
     </section>
@@ -94,6 +92,18 @@ function OnTheFloor(tonight: Tonight) {
         </>
       )}
     </Group>
+  );
+}
+
+/** Both starting fives, one after the other on Next; the operator picks which team goes first. */
+function StartingFives(tonight: Tonight) {
+  const { sides } = tonight.game;
+  const [first, setFirst] = useState<Side>('away');
+  return (
+    <>
+      <ChipChoice label="Which team first" options={{ away: sides.away.brand.abbreviation, home: sides.home.brand.abbreviation }} value={first} onChange={setFirst} />
+      <SliderRow tonight={tonight} name="Starting fives" graphic={STARTING_FIVE} params={{ first }} text={startingFiveText} />
+    </>
   );
 }
 

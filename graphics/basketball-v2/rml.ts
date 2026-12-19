@@ -10,6 +10,14 @@
  * turns them into Intro, Hold, Outro and Hidden, and keys every one of them in the first
  * three, so a second take always starts from the same pose as the first.
  *
+ *   opacity: stepped([1, 0], { forward, back })  a value the step changes animate
+ *
+ * A scene with `steps` shows one of two teams at a time and changes between them on air. A
+ * stepped value rests at `shown[step]`; a second state machine layer, Team, keys it in
+ * `First Shown`, `Second Shown`, `First To Second` and `Second To First`, and the Display
+ * layer never does. Put a stepped value on a node that holds what the Display layer moves,
+ * never on the same element and property, so the two layers never key one property.
+ *
  * Elements are named, and names are how the scene refers to them: `ref('Glass Mask')` is the
  * id of the element with that name, declared before or after. A reference to a name no element
  * has, or that two elements share, throws.
@@ -63,6 +71,29 @@ export interface Moving extends Moves {
 
 export const moving = (rest: number, moves: Moves): Moving => ({ kind: 'moving', rest, ...moves });
 
+/** A value the Team layer keys: `shown[0]` while the first team shows, `shown[1]` the second. */
+export interface Stepped {
+  readonly kind: 'stepped';
+  readonly shown: readonly [first: number, second: number];
+  /** The change to the second team; it must end at `shown[1]`. */
+  readonly forward: readonly Key[];
+  /** The change back to the first; it must end at `shown[0]`. */
+  readonly back: readonly Key[];
+}
+
+/** `forward` and `back` are given the value they end at, as a Segment is given its rest. */
+export const stepped = (shown: readonly [number, number], { forward, back }: { readonly forward: Segment; readonly back: Segment }): Stepped => ({
+  kind: 'stepped',
+  shown,
+  forward: forward(shown[1]),
+  back: back(shown[0]),
+});
+
+/** Holds `start` until `from`, then eases to `end` by `to`: a change written out in full. */
+export const shift =
+  (start: number, end: number, from: number, to: number, ease: Ease | 'linear' = EASE.out): Segment =>
+  () => [...(from > 0 ? [{ frame: 0, value: start }] : []), { frame: from, value: start, ease }, { frame: to, value: end }];
+
 type PropertyKind = 'string' | 'number' | 'boolean' | 'color' | 'image';
 
 /** A view model property. Put it where a value goes and the element binds to it. */
@@ -91,7 +122,7 @@ export interface Scaled {
 export const scaled = (property: Property<'number'>, from: Range, to: Range): Scaled => ({ kind: 'scaled', property, from, to });
 
 type Bound = Property | Not | Scaled;
-type Value = string | number | boolean | Bound | Moving | undefined;
+type Value = string | number | boolean | Bound | Moving | Stepped | undefined;
 export type Attributes = Readonly<Record<string, Value>>;
 
 export interface Element {
@@ -137,9 +168,10 @@ const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '
 /** Six decimals are past what a pixel shows, and keep `0.1 + 0.2` out of the file. */
 const number = (value: number) => String(Math.round(value * 1e6) / 1e6);
 
-const isBound = (value: Value): value is Bound => typeof value === 'object' && value.kind !== 'moving';
+const isBound = (value: Value): value is Bound => typeof value === 'object' && value.kind !== 'moving' && value.kind !== 'stepped';
 const propertyOf = (value: Bound): Property => ('property' in value ? value.property : value);
 const isMoving = (value: Value): value is Moving => typeof value === 'object' && value.kind === 'moving';
+const isStepped = (value: Value): value is Stepped => typeof value === 'object' && value.kind === 'stepped';
 
 export interface SceneOptions {
   readonly namespace: number;
@@ -151,6 +183,8 @@ export interface SceneOptions {
   readonly about: string;
   readonly introFrames: number;
   readonly outroFrames: number;
+  /** Two teams, one at a time: adds the `step` property (0 the first, 1 the second) and the Team layer. */
+  readonly steps?: { readonly changeFrames: number };
 }
 
 /** Local ids: 1 to 99 the artboard, timelines and states, then the named elements, then 900 fonts, 910 images, 1000 the view model. */
@@ -193,6 +227,7 @@ export function createScene(options: SceneOptions) {
   const negate = id(1101);
   const toOpposite = id(1102);
   const isPlaying: Property<'boolean'> = { kind: 'boolean', name: 'isPlaying', id: id(1002), preview: 'false' };
+  const step: Property<'number'> = { kind: 'number', name: 'step', id: id(1003), preview: '0' };
 
   /** One converter per pair of ranges, by their text. */
   const scales = new Map<string, Element>();
@@ -226,6 +261,7 @@ export function createScene(options: SceneOptions) {
   };
 
   const tracks: { readonly objectId: string; readonly propertyKey: number; readonly value: Moving }[] = [];
+  const stepTracks: { readonly objectId: string; readonly propertyKey: number; readonly value: Stepped }[] = [];
   const named = new Set<string>();
 
   /** Registers the moves, the names they refer to and the scales; the text comes later, when every reference is known. */
@@ -233,9 +269,15 @@ export function createScene(options: SceneOptions) {
     const elementName = element.attributes.name;
     for (const [attribute, value] of Object.entries(element.attributes)) {
       if (isBound(value) && value.kind === 'scaled') scale(value);
-      if (!isMoving(value)) continue;
+      if (!isMoving(value) && !isStepped(value)) continue;
       if (typeof elementName !== 'string') throw new Error(`A moving ${element.tag} needs a name`);
-      tracks.push({ objectId: ref(elementName), propertyKey: keyOf(element.tag, attribute), value });
+      const track = { objectId: ref(elementName), propertyKey: keyOf(element.tag, attribute) };
+      const clash = (each: { objectId: string; propertyKey: number }) => each.objectId === track.objectId && each.propertyKey === track.propertyKey;
+      if ([...tracks, ...stepTracks].some(clash)) throw new Error(`${elementName} ${attribute} is moved twice`);
+      if (isStepped(value)) {
+        if (!options.steps) throw new Error(`${elementName} ${attribute} is stepped, but the scene has no steps`);
+        stepTracks.push({ ...track, value });
+      } else tracks.push({ ...track, value });
     }
     element.children.forEach(collect);
   };
@@ -252,7 +294,7 @@ export function createScene(options: SceneOptions) {
     for (const [attribute, value] of Object.entries(attributes)) {
       if (value === undefined) continue;
       if (isBound(value)) binds.push(bind(value, tag, attribute));
-      const text = isBound(value) ? preview(value) : isMoving(value) ? number(value.rest) : typeof value === 'number' ? number(value) : String(value);
+      const text = isBound(value) ? preview(value) : isMoving(value) ? number(value.rest) : isStepped(value) ? number(value.shown[0]) : typeof value === 'number' ? number(value) : String(value);
       written.push(`${attribute}="${escape(text)}"`);
     }
     const open = `<${[tag, ...written].join(' ')}`;
@@ -271,11 +313,18 @@ export function createScene(options: SceneOptions) {
     return h('KeyFrameDouble', attributes, h('CubicEaseInterpolator', { x1: ease[0], y1: ease[1], x2: ease[2], y2: ease[3] }));
   };
 
-  const timeline = (timelineName: string, local: number, duration: number, loopValue: 'oneShot' | 'loop', keys: (value: Moving) => readonly Key[] | undefined) =>
+  const timeline = <V,>(
+    timelineName: string,
+    local: number,
+    duration: number,
+    loopValue: 'oneShot' | 'loop',
+    keys: (value: V) => readonly Key[] | undefined,
+    from: readonly { readonly objectId: string; readonly propertyKey: number; readonly value: V }[],
+  ) =>
     h(
       'LinearAnimation',
       { name: timelineName, id: id(local), fps: 60, duration, loopValue },
-      tracks.map(({ objectId, propertyKey, value }) => {
+      from.map(({ objectId, propertyKey, value }) => {
         const frames = keys(value);
         if (!frames) return null;
         if (frames[0]!.frame !== 0) throw new Error(`${timelineName}: ${objectId} property ${propertyKey} has no key at frame 0`);
@@ -291,6 +340,14 @@ export function createScene(options: SceneOptions) {
       { opValue },
       h('TransitionPropertyViewModelComparator', {}, h('BindablePropertyBoolean', {}, bind(isPlaying, 'BindablePropertyBoolean', 'propertyValue'))),
       h('TransitionValueBooleanComparator', { value: true }),
+    );
+  /** Step 1 shows the second team; any other value the first. */
+  const showsSecond = (opValue: 'equal' | 'notEqual') =>
+    h(
+      'TransitionViewModelCondition',
+      { opValue },
+      h('TransitionPropertyViewModelComparator', {}, h('BindablePropertyNumber', {}, h('DataBindContext', { sourcePathIds: `${id(VIEW_MODEL)}-${step.id}`, propertyKey: 636 }))),
+      h('TransitionValueNumberComparator', { value: 1 }),
     );
   // `exitTimeIsPercetange` is Rive's own spelling.
   const atEnd = { enableExitTime: true, exitTimeIsPercetange: true, exitTime: 100, duration: 0 };
@@ -314,23 +371,66 @@ export function createScene(options: SceneOptions) {
       h('AnimationState', { x: 420, y: 0, id: id(40), animationId: id(30) }, h('StateTransition', { stateToId: id(42), duration: 0 }, whenPlaying('notEqual'))),
       h('AnimationState', { x: 660, y: 0, id: id(42), animationId: id(32), reset: true }, h('StateTransition', { stateToId: id(43), ...atEnd })),
     ),
+    // On air a change of step plays the change; off air the other pose snaps in, so an Intro always builds the team the step shows.
+    options.steps &&
+      h(
+        'StateMachineLayer',
+        { name: 'Team' },
+        h('AnyState', { x: 820, y: -120 }),
+        h('ExitState', { x: 940, y: -120 }),
+        h('EntryState', { x: 0, y: 0 }, h('StateTransition', { stateToId: id(44) })),
+        h(
+          'AnimationState',
+          { x: 180, y: 0, id: id(44), animationId: id(34) },
+          h('StateTransition', { stateToId: id(46), duration: 0 }, showsSecond('equal'), whenPlaying('equal')),
+          h('StateTransition', { stateToId: id(45), duration: 0 }, showsSecond('equal'), whenPlaying('notEqual')),
+        ),
+        h(
+          'AnimationState',
+          { x: 420, y: -120, id: id(46), animationId: id(36), reset: true },
+          h('StateTransition', { stateToId: id(45), ...atEnd }),
+          h('StateTransition', { stateToId: id(47), duration: 0 }, showsSecond('notEqual')),
+        ),
+        h(
+          'AnimationState',
+          { x: 660, y: 0, id: id(45), animationId: id(35) },
+          h('StateTransition', { stateToId: id(47), duration: 0 }, showsSecond('notEqual'), whenPlaying('equal')),
+          h('StateTransition', { stateToId: id(44), duration: 0 }, showsSecond('notEqual'), whenPlaying('notEqual')),
+        ),
+        h(
+          'AnimationState',
+          { x: 420, y: 140, id: id(47), animationId: id(37), reset: true },
+          h('StateTransition', { stateToId: id(44), ...atEnd }),
+          h('StateTransition', { stateToId: id(46), duration: 0 }, showsSecond('equal')),
+        ),
+      ),
   );
 
   /** The whole file, with `root` as the artboard's contents. */
   const document = (root: Element) => {
     collect(root);
     const viewModelName = `Basketball${name.replace(/(?:^| )(.)/g, (_, first: string) => first.toUpperCase())}V2`;
-    const all = [isPlaying, ...properties];
+    const all = [isPlaying, ...(options.steps ? [step] : []), ...properties];
+    const ending = (name: string, keys: readonly Key[], at: number) => {
+      if (keys.at(-1)!.value !== at) throw new Error(`${name} ends at ${keys.at(-1)!.value}, not the pose it changes to (${at})`);
+      return keys;
+    };
     const artboard = h(
       'Artboard',
       { name: `Basketball ${name} v2`, id: id(2), x: 0, y: options.artboardY, width: 1920, height: 1080, viewModelId: id(VIEW_MODEL), viewModelInstanceId: id(1001), defaultStateMachineId: id(7), styleId: id(5) },
       h('LayoutComponentStyle', { name: `${name} v2 Style`, id: id(5) }),
       h('Fill', {}, h('SolidColor', { colorValue: '00000000' })),
       root,
-      timeline('Intro', 31, options.introFrames, 'oneShot', (value) => value.enter?.(value.rest) ?? [{ frame: 0, value: value.rest }]),
-      timeline('Hold', 30, 1, 'loop', (value) => [{ frame: 0, value: value.rest }]),
-      timeline('Outro', 32, options.outroFrames, 'oneShot', (value) => value.exit?.(value.rest) ?? [{ frame: 0, value: value.rest }]),
-      timeline('Hidden', 33, 1, 'oneShot', (value) => (value.hidden === undefined ? undefined : [{ frame: 0, value: value.hidden }])),
+      timeline('Intro', 31, options.introFrames, 'oneShot', (value: Moving) => value.enter?.(value.rest) ?? [{ frame: 0, value: value.rest }], tracks),
+      timeline('Hold', 30, 1, 'loop', (value: Moving) => [{ frame: 0, value: value.rest }], tracks),
+      timeline('Outro', 32, options.outroFrames, 'oneShot', (value: Moving) => value.exit?.(value.rest) ?? [{ frame: 0, value: value.rest }], tracks),
+      timeline('Hidden', 33, 1, 'oneShot', (value: Moving) => (value.hidden === undefined ? undefined : [{ frame: 0, value: value.hidden }]), tracks),
+      options.steps && [
+        timeline('First Shown', 34, 1, 'loop', (value: Stepped) => [{ frame: 0, value: value.shown[0] }], stepTracks),
+        timeline('Second Shown', 35, 1, 'loop', (value: Stepped) => [{ frame: 0, value: value.shown[1] }], stepTracks),
+        timeline('First To Second', 36, options.steps.changeFrames, 'oneShot', (value: Stepped) => ending('First To Second', value.forward, value.shown[1]), stepTracks),
+        timeline('Second To First', 37, options.steps.changeFrames, 'oneShot', (value: Stepped) => ending('Second To First', value.back, value.shown[0]), stepTracks),
+      ],
       stateMachine,
     );
     const viewModel = h(

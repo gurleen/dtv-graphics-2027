@@ -188,7 +188,7 @@
           { "id": "slider-player", "graphic": "basketball-v2/scorebug-player", "params": { "player": "drexel-mbb@2026-27/reed-josh", "line": { "kind": "game" } } },
           { "id": "slider-on-floor", "graphic": "basketball-v2/scorebug-on-floor", "params": {} },
           { "id": "slider-team-five", "graphic": "basketball-v2/scorebug-team-five", "params": { "side": "home" } },
-          { "id": "slider-starting-five", "graphic": "basketball-v2/scorebug-starting-five", "params": { "side": "home" } },
+          { "id": "slider-starting-five", "graphic": "basketball-v2/scorebug-starting-five", "params": {} },
           { "id": "slider-head-to-head", "graphic": "basketball-v2/scorebug-head-to-head", "params": { "away": "saint-josephs-mbb@2026-27/carey", "home": "drexel-mbb@2026-27/reed-josh" } },
           { "id": "slider-game-flow", "graphic": "basketball-v2/scorebug-game-flow", "params": {} },
           { "id": "matchup-locator-lower-third", "graphic": "basketball-v2/matchup-locator-lower-third", "params": {} },

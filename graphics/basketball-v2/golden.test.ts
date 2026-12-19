@@ -274,19 +274,28 @@ describe('what the entries do beyond their values', async () => {
     expect(bound(five, { side: 'home', stat: 'reb' }, 0).figureLabel).toBe('REB');
   });
 
-  test('the starting five slider shows the starters with a season average or the position, and a jersey takes a slot', () => {
+  test('the starting five slider shows both teams in the order asked, each with a season average or the position', () => {
     const entry = BASKETBALL_V2['basketball-v2/scorebug-starting-five'];
-    const cells = (params: unknown, at = context) => {
+    const cells = (params: unknown, team: 'first' | 'second', at = context) => {
       const values = bound(entry, params, 0, at);
-      return [1, 2, 3, 4, 5].map((n) => [values[`player${n}Name`], values[`player${n}Figure`], values[`player${n}Label`]]);
+      return [1, 2, 3, 4, 5].map((n) => [values[`${team}Player${n}Name`], values[`${team}Player${n}Figure`], values[`${team}Player${n}Label`]]);
     };
+    // The visitors come first unless asked otherwise.
+    expect(cells({}, 'first')[0]![0]).toBe('CAREY');
+    expect(cells({}, 'second')[0]![0]).toBe('REED');
+    expect(cells({ first: 'home' }, 'first')[0]![0]).toBe('REED');
+    expect(cells({ first: 'home' }, 'second')[0]![0]).toBe('CAREY');
+    expect(bound(entry, { first: 'home' }, 0).firstLogo).toBe(bound(entry, {}, 0).secondLogo);
     // The seed has a season line for Reed alone; the others show nothing rather than a false nought.
-    expect(cells({ side: 'home' }).slice(0, 2)).toEqual([['REED', '18.4', 'PPG'], ['HIPPS', '', '']]);
-    expect(cells({ side: 'home', figure: 'position' })[0]).toEqual(['REED', 'G', 'GUARD']);
-    const hipps = cells({ side: 'home' })[1]!;
-    expect(cells({ side: 'home', numbers: ['', '', '', '', '0'] })[4]).toEqual(hipps);
-    expect(() => cells({ side: 'home', numbers: ['99', '', '', '', ''] })).toThrow('has no #99 on its 2026-27 roster');
-    expect(() => cells({ side: 'home' }, during({ starters: { away: demoLive.starters.away, home: [] } }))).toThrow("Drexel's starters are not set");
+    expect(cells({ first: 'home' }, 'first').slice(0, 2)).toEqual([['REED', '18.4', 'PPG'], ['HIPPS', '', '']]);
+    expect(cells({ figure: 'position' }, 'second')[0]).toEqual(['REED', 'G', 'GUARD']);
+    // A jersey takes its slot, on its own team's roster.
+    const hipps = cells({}, 'second')[1]!;
+    expect(cells({ numbers: { away: ['', '', '', '', ''], home: ['', '', '', '', '0'] } }, 'second')[4]).toEqual(hipps);
+    expect(() => cells({ numbers: { away: ['', '', '', '', ''], home: ['99', '', '', '', ''] } }, 'second')).toThrow('has no #99 on its 2026-27 roster');
+    expect(() => cells({}, 'second', during({ starters: { away: demoLive.starters.away, home: [] } }))).toThrow("Drexel's starters are not set");
+    // Two steps: the first team, then the other.
+    expect([0, 1].map((step) => bound(entry, {}, step).step)).toEqual([0, 1]);
   });
 
   test('the head to head floods the better figure and neither when they are level', () => {
