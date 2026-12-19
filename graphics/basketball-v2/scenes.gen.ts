@@ -1939,6 +1939,71 @@ export const SCENES = {
       "column3Shows": false
     }
   },
+  "scorebug_starting_five": {
+    "file": "scorebug_starting_five.rml",
+    "artboard": "Basketball Scorebug Starting Five v2",
+    "stateMachine": "Scorebug Starting Five",
+    "viewModel": "BasketballScorebugStartingFiveV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1833,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17
+    },
+    "props": {
+      "isPlaying": "boolean",
+      "teamPrimaryColor": "color",
+      "figureColor": "color",
+      "teamLogo": "image"
+    },
+    "groups": {
+      "player": {
+        "count": 5,
+        "fields": {
+          "jersey": "string",
+          "name": "string",
+          "figure": "string",
+          "label": "string",
+          "headshot": "image"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "teamLogo": "asset:Scorebug Starting Five v2 Drexel",
+      "teamPrimaryColor": "#07294d",
+      "figureColor": "#ffc600",
+      "player1Headshot": "asset:Scorebug Starting Five v2 Headshot",
+      "player1Jersey": "5",
+      "player1Name": "REED",
+      "player1Figure": "G",
+      "player1Label": "GUARD",
+      "player2Headshot": "asset:Scorebug Starting Five v2 Headshot",
+      "player2Jersey": "0",
+      "player2Name": "HIPPS",
+      "player2Figure": "G",
+      "player2Label": "GUARD",
+      "player3Headshot": "asset:Scorebug Starting Five v2 Headshot",
+      "player3Jersey": "23",
+      "player3Name": "TINGLER",
+      "player3Figure": "G",
+      "player3Label": "GUARD",
+      "player4Headshot": "asset:Scorebug Starting Five v2 Headshot",
+      "player4Jersey": "6",
+      "player4Name": "EDOMWONYIN",
+      "player4Figure": "F",
+      "player4Label": "FORWARD",
+      "player5Headshot": "asset:Scorebug Starting Five v2 Headshot",
+      "player5Jersey": "11",
+      "player5Name": "DE LAPORTERIE",
+      "player5Figure": "F",
+      "player5Label": "FORWARD"
+    }
+  },
   "scorebug_team_five": {
     "file": "scorebug_team_five.rml",
     "artboard": "Basketball Scorebug Team Five v2",

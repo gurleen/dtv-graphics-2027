@@ -266,7 +266,7 @@ the part every slider shares, and the README's [Scorebug Sliders](README.md#scor
 describes it. A new one is a generator that says what stands on the glass:
 
 ```ts
-const scene = createScene({ namespace: 72, name: 'Scorebug Bench', artboardY: 53000, generator: 'generate_scorebug_bench.ts', about: '…', introFrames: INTRO, outroFrames: OUTRO });
+const scene = createScene({ namespace: 73, name: 'Scorebug Bench', artboardY: 54200, generator: 'generate_scorebug_bench.ts', about: '…', introFrames: INTRO, outroFrames: OUTRO });
 const root = slab(scene, { width: WIDTH, rows: { upper: away, lower: home }, content: [/* … */] });
 await Bun.write(file, scene.document(root));
 ```
@@ -472,7 +472,8 @@ Namespaces in use:
 | 69 | Scorebug Team Five | 49400 |
 | 70 | Scorebug Game Flow | 50600 |
 | 71 | Scorebug Head to Head | 51800 |
-| **72** | **Next free** | **53000** |
+| 72 | Scorebug Starting Five | 53000 |
+| **73** | **Next free** | **54200** |
 
 Artboards sit at x 0 and step 1200 in y. Update this table when you take a
 namespace.

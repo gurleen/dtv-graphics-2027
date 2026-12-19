@@ -2,7 +2,7 @@ import { type Player, sides as perSide, type Side, type TeamView } from '@dtv/do
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { fail, headshotOf, playerOf, requireBasketball, requireGame } from './shared';
+import { headshotOf, NO_STARTER_NUMBERS, requireGame, StarterNumbers, startersOf } from './shared';
 
 const row = (player: Player, team: TeamView) => ({
   number: player.jersey,
@@ -11,11 +11,9 @@ const row = (player: Player, team: TeamView) => ({
   headshot: headshotOf(player, team),
 });
 
-const SLOTS = 5;
-const BLANK_NUMBERS = { away: Array<string>(SLOTS).fill(''), home: Array<string>(SLOTS).fill('') };
+const BLANK_NUMBERS = { away: [...NO_STARTER_NUMBERS], home: [...NO_STARTER_NUMBERS] };
 
-/** Jersey numbers to start in place of the game's starters, one per slot. A blank slot keeps the game's starter. */
-const Numbers = perSide(z.array(z.string().regex(/^\d{0,2}$/, 'A jersey number is one or two digits').meta({ numeric: true })).length(SLOTS));
+const Numbers = perSide(StarterNumbers);
 
 export const startingFive = defineGraphic({
   id: 'basketball-v2/starting-five',
@@ -29,22 +27,8 @@ export const startingFive = defineGraphic({
   site: 'with-scorebug',
   label: () => 'Starting five',
   bind(params, context) {
-    const { sides, season } = requireGame(context);
-    const live = requireBasketball(context);
-    const starters = (side: Side) => {
-      const { team } = sides[side];
-      const roster = context.world.roster(team.id, season.id);
-      const slots = Array.from({ length: SLOTS }, (_, slot) => {
-        const jersey = params.numbers[side][slot] ?? '';
-        if (!jersey) return live.starters[side][slot];
-        return roster.find((player) => player.jersey === jersey)?.id ?? fail(`${sides[side].school.name} has no #${jersey} on its ${season.id} roster`);
-      });
-      return slots.flatMap((id) => {
-        if (id === undefined) return [];
-        const { player, team: view } = playerOf(context.world, id);
-        return [row(player, view)];
-      });
-    };
+    const { sides } = requireGame(context);
+    const starters = (side: Side) => startersOf(context, side, params.numbers[side]).map(({ player, team }) => row(player, team));
     const { away, home } = sides;
     return {
       step: 0,

@@ -10,13 +10,14 @@ import { Input, Label, TextField, ToggleButton } from 'react-aria-components';
 import { useController } from '../app/context';
 import { ChipChoice, StatChips } from './chips';
 import { CueRow, direct, useBound } from './cues';
-import { Comparison, gameFlowText, infoText, onFloorText, teamFiveText, type Values } from './slider-text';
+import { Comparison, gameFlowText, infoText, onFloorText, startingFiveText, teamFiveText, type Values } from './slider-text';
 
 const INFO = 'basketball-v2/scorebug-slider';
 const TEAM_STATS = 'basketball-v2/scorebug-team-stats';
 const GAME_FLOW = 'basketball-v2/scorebug-game-flow';
 const ON_FLOOR = 'basketball-v2/scorebug-on-floor';
 const TEAM_FIVE = 'basketball-v2/scorebug-team-five';
+const STARTING_FIVE = 'basketball-v2/scorebug-starting-five';
 
 interface Tonight {
   readonly view: ShowView;
@@ -65,6 +66,9 @@ export function Sliders(tonight: Tonight) {
         <SliderRow tonight={tonight} name="Venue" graphic={INFO} params={{ kind: 'venue' }} text={infoText} />
         <SliderRow tonight={tonight} name="Commentators" graphic={INFO} params={{ kind: 'commentators', talents }} text={infoText} />
         <SliderRow tonight={tonight} name="Next home game" graphic={INFO} params={{ kind: 'nextHomeGame' }} text={infoText} />
+        {SIDES.map((side) => (
+          <SliderRow key={`${side} starters`} tonight={tonight} name={`${game.sides[side].school.shortName} starting five`} graphic={STARTING_FIVE} params={{ side }} text={startingFiveText} />
+        ))}
         <Custom {...tonight} />
       </Group>
     </section>

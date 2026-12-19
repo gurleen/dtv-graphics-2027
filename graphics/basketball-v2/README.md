@@ -780,10 +780,10 @@ waits for the following outro.
 
 ## Scorebug Sliders
 
-Seven scenes that make the scorebug longer. Its right edge is pulled out like a drawer:
+Eight scenes that make the scorebug longer. Its right edge is pulled out like a drawer:
 the glass that opens is as tall as the scorebug, its two rows run on in the teams'
 colours, and one sheen crosses both blocks. The scorebug scene itself does not change.
-All seven take the lower-third layer, so a slider replaces a lower third on air and a
+All eight take the lower-third layer, so a slider replaces a lower third on air and a
 lower third replaces a slider.
 
 | Slider | Scene | Shows |
@@ -793,6 +793,7 @@ lower third replaces a slider.
 | Scorebug Player | `scorebug_player.rml` | One player's bio, line tonight or season averages |
 | Scorebug On the Floor | `scorebug_on_floor.rml` | The ten players on the floor, away over home |
 | Scorebug Team Five | `scorebug_team_five.rml` | One team's five on the floor, with headshots |
+| Scorebug Starting Five | `scorebug_starting_five.rml` | One team's starting lineup, with headshots |
 | Scorebug Head to Head | `scorebug_head_to_head.rml` | Two players and four figures between them |
 | Scorebug Game Flow | `scorebug_game_flow.rml` | How the lead has moved from the tip to now |
 
@@ -800,7 +801,7 @@ lower third replaces a slider.
 
 - **Generated.** Each `generate_scorebug_<name>.ts` writes its `.rml` from the slab in
   `slider_kit.ts` and the markup writer in `rml.ts`. After a change to the kit, write all
-  seven: `for f in graphics/basketball-v2/generate_scorebug_*.ts; do bun $f; done`. Never
+  eight: `for f in graphics/basketball-v2/generate_scorebug_*.ts; do bun $f; done`. Never
   edit an `.rml` output by hand.
 - **Slab.** Origin 528, 890, the scorebug's right edge and top. It is 132 high, and at
   most 1296 wide, which reaches the action-safe margin (x 1824). It is the neutral dark
@@ -822,7 +823,7 @@ lower third replaces a slider.
   passed it. Then figures roll out from behind their label or strip, labels rise letter by
   letter, logos settle and headshots rise. The leaders' cells fill last. The sheen crosses
   the scorebug and the slab at one speed (46 to 84).
-- **Title.** On the Floor, Team Five, Head to Head and Game Flow open with their name in
+- **Title.** On the Floor, Team Five, Starting Five, Head to Head and Game Flow open with their name in
   two parts, one on each band (`ON THE` over `FLOOR`, Bold 58). The bands stay closed 26
   frames longer to hold it, so these Intros are 110 frames (1.8 s).
 - **Outro (30 frames, 0.5 s).** The bands flood back over the glass from the far end (0 to
@@ -971,6 +972,25 @@ View model `BasketballScorebugTeamFiveV2`: `isPlaying`, `teamLogo`, `teamPrimary
 `figureColor`, `figureLabel`, and `playerNHeadshot`, `playerNJersey`, `playerNName`
 and `playerNFigure` for N = 1 to 5. The params are `side` and `stat` (points by default).
 Without a box score the figures are blank.
+
+### Scorebug Starting Five (`scorebug_starting_five.rml`)
+
+The slider's take on the [Starting Five lower third](#starting-five-lower-third-starting_five_lower_thirdrml):
+one team's starters, opened with `STARTING` over `FIVE`. It is laid out as Team Five, 1296
+wide: the logo (133), then five cells (233), each a headshot (146 wide, standing 72 above
+the slab) over a 46-high strip with the jersey and last name (36) on the team's colour. Beside
+the headshot stands one figure of the player's own (Bold 48 over its label, in the team's
+secondary): a season average (`18.4` over `PPG`) or the position (`G` over `GUARD`). A
+player the data has no season line for shows no figure. The five stand in the order the
+game lists its starters, as on the lower third.
+
+View model `BasketballScorebugStartingFiveV2`: `isPlaying`, `teamLogo`, `teamPrimaryColor`,
+`figureColor`, and `playerNHeadshot`, `playerNJersey`, `playerNName`, `playerNFigure` and
+`playerNLabel` for N = 1 to 5. The params are `side`, `figure` (a season average, PPG by
+default, or `position`) and `numbers`: five jerseys, one a slot, as the lower third takes
+them, where a blank slot keeps the game's starter. The cue's errors are `Drexel's starters
+are not set` and `Drexel has no #99 on its 2026-27 roster`. The Scorebug page lists one row
+for each team under Game day.
 
 ### Scorebug Head to Head (`scorebug_head_to_head.rml`)
 

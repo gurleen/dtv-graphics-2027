@@ -274,6 +274,21 @@ describe('what the entries do beyond their values', async () => {
     expect(bound(five, { side: 'home', stat: 'reb' }, 0).figureLabel).toBe('REB');
   });
 
+  test('the starting five slider shows the starters with a season average or the position, and a jersey takes a slot', () => {
+    const entry = BASKETBALL_V2['basketball-v2/scorebug-starting-five'];
+    const cells = (params: unknown, at = context) => {
+      const values = bound(entry, params, 0, at);
+      return [1, 2, 3, 4, 5].map((n) => [values[`player${n}Name`], values[`player${n}Figure`], values[`player${n}Label`]]);
+    };
+    // The seed has a season line for Reed alone; the others show nothing rather than a false nought.
+    expect(cells({ side: 'home' }).slice(0, 2)).toEqual([['REED', '18.4', 'PPG'], ['HIPPS', '', '']]);
+    expect(cells({ side: 'home', figure: 'position' })[0]).toEqual(['REED', 'G', 'GUARD']);
+    const hipps = cells({ side: 'home' })[1]!;
+    expect(cells({ side: 'home', numbers: ['', '', '', '', '0'] })[4]).toEqual(hipps);
+    expect(() => cells({ side: 'home', numbers: ['99', '', '', '', ''] })).toThrow('has no #99 on its 2026-27 roster');
+    expect(() => cells({ side: 'home' }, during({ starters: { away: demoLive.starters.away, home: [] } }))).toThrow("Drexel's starters are not set");
+  });
+
   test('the head to head floods the better figure and neither when they are level', () => {
     const entry = BASKETBALL_V2['basketball-v2/scorebug-head-to-head'];
     const [carey, reed] = [player('saint-josephs-mbb@2026-27/carey'), REED];

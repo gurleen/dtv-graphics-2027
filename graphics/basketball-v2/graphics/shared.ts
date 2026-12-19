@@ -206,3 +206,25 @@ export const floorOf = (context: ShowContext, side: Side) => {
 /** The other side of the game from `team`, or undefined when `team` is not playing in it. */
 export const opponentOf = ({ game, sides }: GameView, team: TeamId): TeamView | undefined =>
   game.awayTeamId === team ? sides.home : game.homeTeamId === team ? sides.away : undefined;
+
+const STARTERS = 5;
+
+/** Jersey numbers to start in place of the game's starters, one per slot. A blank slot keeps the game's starter. */
+export const StarterNumbers = z
+  .array(z.string().regex(/^\d{0,2}$/, 'A jersey number is one or two digits').meta({ numeric: true }))
+  .length(STARTERS);
+
+/** No jersey in any slot: the game's own starters. */
+export const NO_STARTER_NUMBERS: readonly string[] = Array<string>(STARTERS).fill('');
+
+/** A side's starting five in slot order: the game's starters, each slot with a jersey in `numbers` taken by that player on the roster. */
+export const startersOf = (context: ShowContext, side: Side, numbers: readonly string[] = []) => {
+  const { sides, season } = requireGame(context);
+  const live = requireBasketball(context);
+  const roster = context.world.roster(sides[side].team.id, season.id);
+  return Array.from({ length: STARTERS }, (_, slot) => {
+    const jersey = numbers[slot] ?? '';
+    if (!jersey) return live.starters[side][slot];
+    return roster.find((player) => player.jersey === jersey)?.id ?? fail(`${sides[side].school.name} has no #${jersey} on its ${season.id} roster`);
+  }).flatMap((id) => (id === undefined ? [] : [playerOf(context.world, id)]));
+};

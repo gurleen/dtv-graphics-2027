@@ -39,6 +39,11 @@ export const teamFiveText = (values: Values) => (
   <Pairs pairs={rowsOf(values, 'player', ['Name', 'Figure']).map((row) => [row.Name, [row.Figure, said(values.figureLabel)].filter(Boolean).join(' ')])} />
 );
 
+/** A starting five: each starter beside their own figure, a season average or a position. */
+export const startingFiveText = (values: Values) => (
+  <Pairs pairs={rowsOf(values, 'player', ['Name', 'Figure', 'Label']).map((row) => [row.Name, [row.Figure, row.Label].filter(Boolean).join(' ')])} />
+);
+
 /** The ten names. Their lines are the figures in the rosters beside the row. */
 export const onFloorText = (values: Values) => (
   <>
