@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
-import { KEY_MAP, keyAction } from './keys';
+import { CALL_KEYS } from '../wrestling/keys';
+import { freeKey, KEY_MAP, keyAction } from './keys';
 
 const press = (code: string, shiftKey = false) => keyAction({ code, shiftKey });
 
@@ -27,4 +28,11 @@ test('no two keys collide', () => {
     const shifts = binding.shift === undefined ? [false, true] : [binding.shift];
     for (const shiftKey of shifts) expect(keyAction({ code: binding.code, shiftKey })).toEqual(binding.action);
   }
+});
+
+test('the Scorebug page runs the free-panel keys alone, clear of the wrestling call keys', () => {
+  expect(freeKey({ code: 'Digit1', shiftKey: false })).toBe(0);
+  expect(freeKey({ code: 'Digit2', shiftKey: false })).toBe(1);
+  for (const code of ['Space', 'Enter', 'Escape', 'KeyN', 'ArrowDown']) expect(freeKey({ code, shiftKey: false })).toBeNull();
+  for (const key of CALL_KEYS) expect(freeKey({ code: key.code, shiftKey: false })).toBeNull();
 });

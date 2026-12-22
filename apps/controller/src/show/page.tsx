@@ -5,7 +5,7 @@
  * bottom.
  */
 
-import { type CueId, type GameId, resolveGame, sameJson } from '@dtv/domain';
+import { type CueId, type GameId, resolveGame } from '@dtv/domain';
 import { type Bus, LAYERS, type Registry, type ShowCommand, type ShowView } from '@dtv/playout';
 import './show.css';
 import { useEffect, useRef, useState } from 'react';
@@ -16,6 +16,7 @@ import { useController } from '../app/context';
 import { useStream } from '../app/streams';
 import { gameLabel } from '../data/rows';
 import { type ShowActions, slotLabel, stepsOf, useShowActions } from './actions';
+import { FreePanel } from './free-panel';
 import { useGame } from './game';
 import { AddCueDialog, Inspector } from './inspector';
 import { KeyList } from './key-list';
@@ -129,39 +130,6 @@ function Console(props: { readonly view: ShowView; readonly game: GameId }) {
         />
       )}
     </div>
-  );
-}
-
-function FreePanel(props: { readonly view: ShowView; readonly actions: ShowActions; readonly onKeys: () => void }) {
-  const { pending } = useCommands();
-  return (
-    <section className="panel free" aria-label="Free panel">
-      <header className="panel-header">
-        <h2>
-          Free panel <span className="muted">· air directly</span>
-        </h2>
-        <Button className="button small" onPress={props.onKeys}>
-          Keys <kbd>?</kbd>
-        </Button>
-      </header>
-      <div className="free-grid">
-        {props.view.free.map((cue, index) => (
-          <Button
-            key={cue.graphic}
-            className="free-button"
-            data-pgm={!!cue.onProgram || undefined}
-            data-error={!!cue.error || undefined}
-            isPending={pending.some((command) => (command.type === 'air' && sameJson(command.ref, cue.ref)) || (command.type === 'clear' && command.slot === cue.onProgram))}
-            onPress={() => props.actions.free(cue)}
-          >
-            <span className="free-label">{cue.label}</span>
-            {cue.onProgram && <span className="tag pgm">PGM</span>}
-            {index < 9 && <kbd>{index + 1}</kbd>}
-            {cue.error && <span className="cue-error">{cue.error}</span>}
-          </Button>
-        ))}
-      </div>
-    </section>
   );
 }
 

@@ -484,6 +484,11 @@
   color: var(--warn);
 }
 
+/* On a Scorebug page the free panel stands under program; on a short window the monitors give way, not its buttons. */
+:where(.show-page, .show-portal) .rail .free {
+  flex: none;
+}
+
 /* StatCrew's plays take the rail's free height. */
 :where(.show-page, .show-portal) .rail .tool-plays {
   flex: 1;

@@ -1,6 +1,6 @@
 /**
  * What every sport's Scorebug page shares: a direct cue row that shows what it would put on
- * air, and the rail of my preview, Take and program.
+ * air, and the rail of my preview, Take and program over the free panel.
  */
 
 import { type GameLive, sameJson } from '@dtv/domain';
@@ -10,6 +10,8 @@ import { Button } from 'react-aria-components';
 import { useCommands } from '../app/commands';
 import { useController } from '../app/context';
 import { useShowActions } from '../show/actions';
+import { FreePanel } from '../show/free-panel';
+import { useFreeKeys } from '../show/keys';
 import { Monitor } from '../show/monitor';
 
 export const direct = (graphic: string, params: Record<string, unknown>) => ({ kind: 'direct', graphic, params }) as CueRef;
@@ -72,12 +74,16 @@ export function CueRow(props: {
   );
 }
 
-export function Rail(props: { readonly view: ShowView; readonly children?: ReactNode }) {
+export function Rail(props: { readonly view: ShowView }) {
   const { operator } = useController();
   const { problem, dismiss, pending } = useCommands();
   const actions = useShowActions(undefined)!;
   const { view } = props;
   const previewEmpty = Object.keys(view.preview).length === 0;
+  useFreeKeys((index) => {
+    const cue = view.free[index];
+    if (cue) actions.free(cue);
+  });
   return (
     <aside className="rail" aria-label="Monitors">
       <div className="rail-head">
@@ -109,7 +115,7 @@ export function Rail(props: { readonly view: ShowView; readonly children?: React
         Program <span className="tag pgm">PGM</span>
       </div>
       <Monitor name="program" bus={{ kind: 'program' }} className="pgm" />
-      {props.children}
+      <FreePanel view={view} actions={actions} />
     </aside>
   );
 }

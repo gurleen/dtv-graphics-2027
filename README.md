@@ -59,7 +59,8 @@ second load of the same season writes nothing. A game is its show: games are
 created, given their crew and made active here, and the show page runs the
 active game's rundown.
 
-**Keys** on the show page (`?` lists them; none fire while you type):
+**Keys** on the show page (`?` lists them; none fire while you type). The
+scorebug page has the free panel too, with 1 and 2 and no other keys:
 
 | Key | Does |
 |---|---|

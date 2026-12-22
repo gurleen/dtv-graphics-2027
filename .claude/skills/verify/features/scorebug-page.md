@@ -1,6 +1,6 @@
 # Scorebug page
 
-When the active game is basketball, the Scorebug nav item opens the page that airs the scorebug's sliders and the player lower thirds. It has three columns. The sliders panel holds a row per slider in four groups: Right now, On the floor, The teams compared, and Game day. The players panel holds both rosters with tonight's points, rebounds, assists and fouls, a dot per player for who is on the floor, and, once a player is picked, a stat line editor over that player's lower third, slider and head to head. The rail is my preview, Take and program. Every row shows the text it would put on air, or why it cannot air, with `Preview` and `Air` beside it. A wrestling dual opens [the wrestling console](./wrestling-console.md) instead.
+When the active game is basketball, the Scorebug nav item opens the page that airs the scorebug's sliders and the player lower thirds. It has three columns. The sliders panel holds a row per slider in four groups: Right now, On the floor, The teams compared, and Game day. The players panel holds both rosters with tonight's points, rebounds, assists and fouls, a dot per player for who is on the floor, and, once a player is picked, a stat line editor over that player's lower third, slider and head to head. The rail is my preview, Take and program, with the Show page's free panel under it: the scorebug on key 1 and Score to Break on key 2. Every row shows the text it would put on air, or why it cannot air, with `Preview` and `Air` beside it. A wrestling dual opens [the wrestling console](./wrestling-console.md) instead.
 
 ## Sub-features
 
@@ -11,6 +11,7 @@ When the active game is basketball, the Scorebug nav item opens the page that ai
 - `game-day` airs the venue, the commentators, the next home game, or a typed title and subtitle.
 - `player-rows` airs a picked player's lower third and slider, with tonight's stats, the season's, or a bio, and a head to head with the last player picked on the other team.
 - `latest-scorer` picks whoever scored last: from StatCrew's plays when its feed reads this game, else from whose points last went up while the page was open.
+- `free` airs the scorebug and Score to Break from the free panel, by button or by keys 1 and 2. See [free-panel-and-rundown.md](./free-panel-and-rundown.md).
 
 ## How to get to it (user POV)
 
@@ -25,12 +26,14 @@ When the active game is basketball, the Scorebug nav item opens the page that ai
 Preconditions: a fresh `dtv.sh up`, with the doctor passing. The seed has both fives on the floor, a line for all ten starters and 113 shots.
 
 - **The live sliders.** `.claude/skills/verify/journeys/scorebug-sliders.ts --port=8998` exits 0 with 33 checks passed. It airs On the floor and makes a substitution one dot at a time, hands the stats to StatCrew and back, swaps a stat in the comparison and takes it, moves a rebound on air, airs a head to head, and types a height and weight on the Data page so that a bio can air.
+- **The free panel.** `.claude/skills/verify/journeys/scorebug-free-panel.ts --port=8998` exits 0. It needs no signed scenes.
 - **The page.** `.claude/skills/verify/journeys/scorebug-page.ts --port=8998` exits 0 with 19 checks passed. It airs the venue, sends a basket for the latest scorer, and takes the lower third it builds.
 - **The rundown form.** `.claude/skills/verify/journeys/scorebug-slider.ts --port=8998` exits 0 with 17 checks passed. It edits a seeded commentators cue in the inspector, where the params are a union on `Kind`.
 - **What aired.** Read `window.dtvMonitors.program.frame` for the lower layer's bound `values`, such as `stat1HomeValue` or `homePlayer1Name`. `scenes.gen.ts` lists every name.
 
 ## Gotchas
 
+- Keys 1 and 2 are the only show keys here. Space, N, Esc and the rest work on the Show page alone, so the panel has no `Keys` button.
 - `Bio` cannot air for a seeded player: the seed has no height, weight or hometown, because the real players' are not made up. Type one on the Data page first.
 - A substitution moves nothing on program until the fifth pick. Check `live.onCourt` through `s.live(GAME)`, not the dots.
 - An insights row can change or vanish as the game clock runs. Its times are in game time, so they hold while the clock is stopped, as it is in the seed.

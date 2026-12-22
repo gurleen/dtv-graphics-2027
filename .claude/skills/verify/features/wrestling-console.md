@@ -1,6 +1,6 @@
 # Wrestling console
 
-When the active game is a wrestling dual, the Scorebug nav item opens the wrestling console instead of basketball's sliders. It has three columns. The lineup lists the ten weights in weight order with each bout's number from the night's start weight, a wrestler picker and a rank field per side, each row's result, the dual score, team-point deductions and the dual's phase. The bout column shows the bout on the mat: period and clock with who writes them, the scoring mode and hold time, Swap bands, a card per side with its band, the score on air, the scoreboard score when they differ, a card per held change with its calls and countdown, stall warnings, hand-scoring buttons while the operator holds the score, riding time, and the result controls. The rail is my preview, Take and program, then direct cue rows for the wrestling graphics. The Show page's score bar shows the dual score, the weight, period, bout score on air, clock, a count of held changes, and Start or Stop while the operator holds the clock.
+When the active game is a wrestling dual, the Scorebug nav item opens the wrestling console instead of basketball's sliders. It has three columns. The lineup lists the ten weights in weight order with each bout's number from the night's start weight, a wrestler picker and a rank field per side, each row's result, the dual score, team-point deductions and the dual's phase. The bout column shows the bout on the mat: period and clock with who writes them, the scoring mode and hold time, Swap bands, a card per side with its band, the score on air, the scoreboard score when they differ, a card per held change with its calls and countdown, stall warnings, hand-scoring buttons while the operator holds the score, riding time, and the result controls. The rail is my preview, Take and program, then the free panel, whose Bout scorebug and Score to break buttons are the Show page's. Direct cue rows for the wrestling graphics stand under the lineup. The Show page's score bar shows the dual score, the weight, period, bout score on air, clock, a count of held changes, and Start or Stop while the operator holds the clock.
 
 ## Sub-features
 
@@ -12,6 +12,7 @@ When the active game is a wrestling dual, the Scorebug nav item opens the wrestl
 - `riding` sets who is on top (`top`) and shows the leader and margin, ticking while the clock runs, with `+1` once the margin reaches a minute.
 - `result` confirms the proposal from the aired score, a fall at the elapsed match time (editable), forfeit, injury default or disqualification for either side; Undo sends `result null`.
 - `cues` airs the bout scorebug (the free-panel ref, so it agrees with the Show page's button), the bout matchup and bout result for the bout on the mat, each wrestler's lower third, the probable lineups, and the dual scorecard.
+- `free` airs the bout scorebug and Score to break from the free panel, by button or by keys 1 and 2, which no call uses.
 - `scorebar` is the Show page's dual score bar.
 
 ## How to get to it (user POV)
@@ -20,7 +21,7 @@ When the active game is a wrestling dual, the Scorebug nav item opens the wrestl
 - `getByRole('region', { name: 'Lineup' })` holds `.lineup-row[data-weight="<weight>"]` rows with `data-current` for the bout on the mat and `data-done` once it has a result. The start weight's trigger is `[data-testid="start-weight"]`. A rank field is the textbox named `<weight> <ABBR> rank`; a picker is the row's second and fourth `.picker-button`.
 - `getByRole('region', { name: 'Bout' })` holds `.side-card[data-side][data-band]`, `[data-testid="aired-away|home"]`, `[data-testid="board-away|home"]` (only while they differ), `.held-card` (the oldest has `data-first`), the groups `Score <ABBR> by hand`, `.segment` toggles (Direct, Call, `<ABBR> on top`, Neutral), `[data-testid="riding"]`, `Start`/`Stop`, `Confirm …`, `Fall · <ABBR>`, `Forfeit, default, DQ…`, `Undo` and `Next bout · <weight> ›`.
 - Keys act on the oldest held change and only for a call that scores its points: T takedown, E escape, R reversal, N near fall, P penalty, S stalling, M riding time, Space no call. They take no modifier and do nothing while a text field, dialog or open list has focus.
-- The rail's cue rows are in `getByRole('region', { name: 'Wrestling graphics' })`, each a `.quick-row` with `data-pgm`/`data-pvw`.
+- The cue rows are in `getByRole('region', { name: 'Wrestling graphics' })`, each a `.quick-row` with `data-pgm`/`data-pvw`.
 - The Show page's bar is `footer.scorebar[aria-label="Dual"]` with `[data-testid="dual-away|home"]`, `bout-weight`, `bout-away|home`, `bout-clock` and `held-count`.
 
 ## Driving it with journeys/wrestling-console.ts and lib.ts

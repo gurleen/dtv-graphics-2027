@@ -98,7 +98,7 @@ Stable handles. These are the names the code uses, so do not guess:
 - The rundown is `getByRole('grid', { name: 'Rundown cues' })`. A rundown row is `.cue-row` with `data-pvw` and `data-pgm`. The inspector has `Cue to my preview`, `Save` and `Add cue`.
 - The rail has the buttons `/^Take/`, `/^Next/` and `Clear PVW`, and `.problem-strip` (role `alert`) for a refused command.
 - The on-air rows are `.layer-row[data-layer="bug|lower|card"]`. Each has a `Clear` button.
-- `.free-button` is a free-panel button. It carries `data-pgm` when its graphic is on air.
+- `.free-button` is a free-panel button, on the Show page and on the Scorebug page. It carries `data-pgm` when its graphic is on air.
 
 ## Evidence
 
@@ -135,6 +135,7 @@ lsof -nP -iTCP:8998 -sTCP:LISTEN     # prints nothing once it is down
 - `journeys/period-override.ts` hands the clock to AllSport over `game.apply`, picks Halftime from the period dropdown, and checks the `overridden` tag and `live.overridden` over the API. A feed write waits under the override, and Clear returns the feed's period.
 - `journeys/halftime-slate.ts` takes the Halftime Slate over the scorebug, and checks on `/renderer` that the scorebug clears, the stat column pages after 8 s, the ticker scrolls, a second take starts on page 1, and a take with the highlights window chosen in the inspector leaves the 16:9 window fully transparent. It takes about 40 s.
 - `journeys/scorebug-sliders.ts`, `journeys/scorebug-page.ts` and `journeys/scorebug-slider.ts` drive basketball's Scorebug page and the slider's rundown form. See [features/scorebug-page.md](features/scorebug-page.md).
+- `journeys/scorebug-free-panel.ts` airs and clears the scorebug and Score to Break from the Scorebug page's free panel, by button and by key, for basketball and for the wrestling dual, and checks the API and the Show page agree. It needs no signed scenes.
 - `journeys/wrestling-console.ts` activates the seeded Lehigh at Drexel dual and drives the wrestling console end to end: start weight, a wrestler and rank that survive a reload, a held change called by key, one that airs when its hold runs out, Direct, bands, riding time, a result, its cue rows and Next bout, then the Show page's dual score bar.
 - `journeys/starting-five-full-width.ts` takes the full-width Starting Five over the scorebug, and checks that the scorebug leaves, that Next changes teams, and that Next again takes it off.
 - `journeys/rundown-csv.ts` exports the rundown, imports it back into the same game (it doubles), then imports a bad CSV and checks the error and that nothing was written.

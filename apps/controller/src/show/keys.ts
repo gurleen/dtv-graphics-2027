@@ -3,7 +3,7 @@
  * the two cannot disagree. Keys run the same actions as the
  * buttons that show them. They are caught before any widget sees them, so Space takes even
  * when a button has focus, and they do nothing while focus is in a text field, a dialog or
- * an open list.
+ * an open list. A Scorebug page runs the free panel's keys from the same table, and no others.
  */
 
 import { useEffect, useRef } from 'react';
@@ -65,6 +65,30 @@ const OVERLAY = '[role="dialog"], [role="listbox"], [role="menu"], .drag';
 
 /** True while focus is in a text field, a dialog or an open list, where a page's keys must do nothing. */
 export const ignored = (target: EventTarget | null) => target instanceof Element && (target.matches(TEXT_ENTRY) || target.closest(OVERLAY) !== null);
+
+/** The free-panel button a key presses, by its place on the panel; null for every other key. */
+export function freeKey(event: Pick<KeyboardEvent, 'code' | 'shiftKey'>): number | null {
+  const action = keyAction(event);
+  return action?.type === 'free' ? action.index : null;
+}
+
+/** Runs the free panel's keys alone, for a page that shows the panel without the show page's other keys. */
+export function useFreeKeys(press: (index: number) => void) {
+  const latest = useRef(press);
+  latest.current = press;
+  useEffect(() => {
+    const down = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || ignored(event.target)) return;
+      const index = freeKey(event);
+      if (index === null) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) latest.current(index);
+    };
+    window.addEventListener('keydown', down, { capture: true });
+    return () => window.removeEventListener('keydown', down, { capture: true });
+  }, []);
+}
 
 /** Runs `run` for each mapped key press, and `clearAllUp` when Clear All's keys are let go. */
 export function useKeys(handlers: { readonly run: (action: KeyAction) => void; readonly clearAllUp: () => void; readonly paused: boolean }) {

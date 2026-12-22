@@ -224,7 +224,7 @@ themselves. The booth runs laptops, so 1440 x 900 is the design size; there are 
   are draggable splitters that show a line on hover, focus or drag.
 - **Data page:** team list, a workspace, and a record panel.
 - **Scorebug and wrestling pages:** controls on the left, the working area in the middle, the same 460px monitor rail
-  on the right.
+  on the right, with the free panel under program.
 - **Rhythm:** a 2-4-6-8-12-16 spacing scale. 8px is the default gap and panel padding; 12px separates groups; 16px
   pads dialogs.
 - **Rows:** 26px for controls (`--row`), 30px for rundown and layer rows.

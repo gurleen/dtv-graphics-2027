@@ -1,11 +1,12 @@
 # Free panel and rundown editing
 
-The free panel airs a graphic straight to program with one press, and the same press takes it off. The rundown is the show's ordered list of cues. Operators add, edit, reorder and remove cues in the middle column, and a save on a cue that is on air refreshes program.
+The free panel airs a graphic straight to program with one press, and the same press takes it off. It is on the Show page and on every sport's Scorebug page. The rundown is the show's ordered list of cues. Operators add, edit, reorder and remove cues in the middle column, and a save on a cue that is on air refreshes program.
 
 ## Sub-features
 
 - `free-air` airs a free-panel graphic to program. `free-toggle` takes it off with a second press of the same button.
-- `free-keys` airs the free-panel buttons with keys 1 to 9.
+- `free-keys` airs the free-panel buttons with keys 1 to 9, on both pages.
+- `free-scorebug-page` shows the same panel at the foot of the Scorebug page's rail, for basketball and for a wrestling dual.
 - `free-labels` shows the server's labels: Scorebug, Talent with one, two or three crew members, and Score to break · left.
 - `rundown-add` adds a cue through the `Add cue` dialog, after the selected row.
 - `rundown-edit` edits a cue's params, note or text fix in the inspector, then `Save`.
@@ -17,7 +18,7 @@ The free panel airs a graphic straight to program with one press, and the same p
 
 ## How to get to it (user POV)
 
-- The `Free panel` region is on the show page's left. Each `.free-button` shows its key (1 to 5 in the seed).
+- The `Free panel` region is on the show page's left, and under the program monitor on the Scorebug page. Each `.free-button` shows its key (1 and 2 in the seed). Only the Show page's panel has the `Keys` button, because the other keys it lists do nothing on the Scorebug page.
 - The `Rundown` region is in the middle. `Export CSV`, `Import CSV` and `Add cue` are in its header. The `Selected cue` panel below it holds the fields, `Save` and `Cue to my preview`.
 - Each row has a `Move <label>` drag handle and a `Remove <label>` button.
 
@@ -30,6 +31,7 @@ Preconditions:
 
 - **Free panel.** Press the `.free-button` whose `.free-label` starts with `Scorebug`. `waitMonitor(page, 'program', { bug: 'basketball-v2/scorebug' })` holds, and the button gets `data-pgm`. Press it again, and the bug layer goes `empty`.
 - **Keys.** Blur focus, then press `Digit1`. The scorebug is on program.
+- **Scorebug page.** `.claude/skills/verify/journeys/scorebug-free-panel.ts --port=8998` exits 0 with every check passed. It airs and clears both graphics from the Scorebug page by button and by key, reads program back over the API, compares the Show page's panel, and airs Score to Break with key 2 on the wrestling dual. It reads no monitor, so it runs without `build/riv`.
 - **Add cue.** Select the last row and press `Add cue`. In the dialog, open the first `.select-button`, choose `Talent Lower Third (Single)`, open the first combobox, choose `Rob Brooks`, and press `Add to rundown`. `world()` shows a new last cue on the seeded game's show with `graphic: 'basketball-v2/talent-lower-third-single'` and `params: { talents: ['rob-brooks'] }`.
 - **Edit on air.** Take the `Josh Reed #5 · game` row. In the inspector, toggle the `threes` and `stl` stat chips and press `Save`. `dtvMonitors.program.frame.layers` for `lower` has a `statLine` that ends in `STL` and no longer holds `3PT`. The cue in `world()` has `line.stats` set to `pts, reb, ast, stl`.
 - **Reorder.** Click the last row, then press Right (to its handle), Enter, Up and Enter. In `world()`, the last two cue ids have swapped.
