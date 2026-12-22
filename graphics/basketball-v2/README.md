@@ -57,16 +57,16 @@ action-safe margin (block origin 96, 890; size 432 x 132).
 - **Shot clock:** the sub-cell turns red and pulses at 5 seconds or fewer.
 - **Score change:** the row brightens briefly and the new score rolls up from
   below. Driven by `scorebug_controller.luau`, which also runs the shot-clock alert.
-- **3-pointer:** a score that rises by exactly 3 can play an animation of its own,
-  inside its team's row and in the team's accent colour. `_threeStyle` in the
-  Default instance picks it: 0 none (the ordinary roll), 1 Band (a band marked
-  3-POINTER wipes across the row), 2 Count (the score climbs one point at a time
-  beside three slashes), 3 Plus Three (a `+3` plate pushes the old score in, then the
-  total slides back), 4 Splash (a ball arcs into the score and bursts). It plays only
-  once the bug has been on air for 1.5 s, so a score bound before a take or during the
-  intro never sets it off. A change that arrives before the new score lands waits for
-  it, then rolls as usual. `[three:name]` marks in the scene and the script enclose
-  what only the named variations need.
+- **3-pointer (1.4 s):** a score that rises by exactly 3 plays an animation instead,
+  inside its team's row and in the team's accent colour. A ball arcs over the row into
+  the score (frames 0 to 22), bursts into a `+3` plate that covers the score (28) and
+  sends two rings out along the row, and the plate slides into the seam beside the
+  clock (64 to 84), uncovering the new score. The white content is cut away around the
+  ball and the plate, so a white accent (Saint Joseph's) reads against it. It plays
+  only once the bug has been on air for 1.5 s, so a score bound before a take or during
+  the intro never sets it off. A change that arrives while it plays waits for the end,
+  then rolls as usual, or plays its own if it is another 3. Driven by
+  `scorebug_controller.luau`.
 - **Intro (1.1 s, no overshoot):** a light ignites between the team rows and
   clock panel, then splits into leading edges that wipe the block open outward.
   Content drifts behind the edges, the faded logos settle from 112%, and scores,

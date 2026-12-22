@@ -62,136 +62,67 @@
 
 <!-- ============================== Away row ============================== -->
 <Node name="Away Row" id="30:100" x="0" y="0">
-  <!-- 3-pointer variations: parts that show only while scorebug_controller.luau plays
-       the one `_threeStyle` picks. They lie over the row, so each carries the row's
-       reveal mask and its rounded outline itself. A label on the accent is the team's
-       primary under 22% black: the shade of the row, which the accent is chosen
-       to read against. -->
-  <!-- [three:splash] A shot: a ball, the tapered trail behind it, which a moving mask
-       cuts out of the ball's whole curve, and three arcs that burst from the score. -->
-  <Node name="Away Splash" id="30:730" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1230" propertyKey="18"/>
-    <ClippingShape name="Away Splash Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Away Splash Row Clip" sourceId="30:130"/>
-    <Shape name="Away Splash Arc 1" x="203" y="32">
-      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1234" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1234" propertyKey="21"/></Ellipse>
-      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1237" propertyKey="47"/><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Stroke>
-    </Shape>
-    <Shape name="Away Splash Arc 2" x="203" y="32">
-      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1235" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1235" propertyKey="21"/></Ellipse>
-      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1238" propertyKey="47"/><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Stroke>
-    </Shape>
-    <Shape name="Away Splash Arc 3" x="203" y="32">
-      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1236" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1236" propertyKey="21"/></Ellipse>
-      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1239" propertyKey="47"/><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Stroke>
-    </Shape>
-    <Shape name="Away Splash Ball" x="-10" y="66"><DataBindContext sourcePathIds="30:1000-30:1231" propertyKey="13"/><DataBindContext sourcePathIds="30:1000-30:1232" propertyKey="14"/>
-      <Ellipse width="16" height="16"/>
+  <!-- A 3-pointer: a ball arcs over the row into the score, its burst opens into a +3
+       plate over the score, and the plate slides into the seam off the new one. Shown
+       only while scorebug_controller.luau plays it. The parts lie over the row, so
+       each carries the row's reveal mask and its outline itself. The label is the
+       team's primary under 22% black: the shade of the row, which the accent is
+       chosen to read against. -->
+  <Node name="Away Three Plate" id="30:700" x="0" y="0" opacity="0">
+    <DataBindContext sourcePathIds="30:1000-30:1200" propertyKey="18"/>
+    <ClippingShape name="Away Three Plate Reveal Clip" sourceId="30:501"/>
+    <ClippingShape name="Away Three Plate Row Clip" sourceId="30:130"/>
+    <ClippingShape name="Away Three Plate Burst Clip" sourceId="30:701"/>
+    <Node name="Away Three Plate Slide" x="156" y="0"><DataBindContext sourcePathIds="30:1000-30:1211" propertyKey="13"/>
+      <Node name="Away Three Label Scale" x="39" y="32"><DataBindContext sourcePathIds="30:1000-30:1212" propertyKey="16"/><DataBindContext sourcePathIds="30:1000-30:1212" propertyKey="17"/>
+        <Text name="Away Three Label" x="-39" y="20" originValue="baseline" wrapValue="noWrap" width="78" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:705" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="30:1000-30:1022" propertyKey="37"/></SolidColor></Fill><Fill><SolidColor colorValue="38000000"/></Fill></TextStylePaint><TextValueRun name="Away Three Label Value" styleId="30:705" text="+3"/></Text>
+      </Node>
+      <Shape name="Away Three Plate Glaze" x="0" y="0">
+        <Rectangle width="86" height="64" originX="0" originY="0"/>
+        <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="26000000" position="1"/></LinearGradient></Fill>
+        <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
+      </Shape>
+      <Shape name="Away Three Plate Fill" x="0" y="0">
+        <Rectangle width="86" height="64" originX="0" originY="0"/>
+        <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill>
+      </Shape>
+    </Node>
+  </Node>
+  <Shape name="Away Three Burst" id="30:701" x="203" y="34">
+    <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1206" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1206" propertyKey="21"/></Ellipse>
+  </Shape>
+  <Node name="Away Three Shot" id="30:704" x="0" y="0" opacity="0">
+    <DataBindContext sourcePathIds="30:1000-30:1200" propertyKey="18"/>
+    <ClippingShape name="Away Three Shot Reveal Clip" sourceId="30:501"/>
+    <ClippingShape name="Away Three Shot Row Clip" sourceId="30:130"/>
+    <Shape name="Away Three Ball" x="-10" y="66"><DataBindContext sourcePathIds="30:1000-30:1201" propertyKey="13"/><DataBindContext sourcePathIds="30:1000-30:1202" propertyKey="14"/>
+      <Ellipse width="18" height="18"/>
       <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill>
     </Shape>
+    <Shape name="Away Three Ring 1" x="203" y="34">
+      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1207" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1207" propertyKey="21"/></Ellipse>
+      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1208" propertyKey="47"/><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Stroke>
+    </Shape>
+    <Shape name="Away Three Ring 2" x="203" y="34">
+      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1209" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1209" propertyKey="21"/></Ellipse>
+      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1210" propertyKey="47"/><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Stroke>
+    </Shape>
   </Node>
-  <Shape name="Away Splash Trail" id="30:731" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1230" propertyKey="18"/>
-    <ClippingShape name="Away Splash Trail Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Away Splash Trail Row Clip" sourceId="30:130"/>
-    <ClippingShape name="Away Splash Trail Clip" sourceId="30:732"/>
-    <PointsPath name="Away Splash Trail Outline" isClosed="true">
+  <Shape name="Away Three Trail" id="30:702" x="0" y="0" opacity="0">
+    <DataBindContext sourcePathIds="30:1000-30:1200" propertyKey="18"/>
+    <ClippingShape name="Away Three Trail Reveal Clip" sourceId="30:501"/>
+    <ClippingShape name="Away Three Trail Row Clip" sourceId="30:130"/>
+    <ClippingShape name="Away Three Trail Clip" sourceId="30:703"/>
+    <PointsPath name="Away Three Trail Outline" isClosed="true">
       <CubicDetachedVertex x="-10" y="66" inRotation="-0.721952" inDistance="96.5991" outRotation="-0.760796" outDistance="95.9573"/>
       <CubicDetachedVertex x="205.5457" y="29.6966" inRotation="-2.626956" inDistance="84.6638" outRotation="0" outDistance="0"/>
       <CubicDetachedVertex x="200.4543" y="38.3034" inRotation="0" inDistance="0" outRotation="-2.586816" outDistance="80.3543"/>
     </PointsPath>
     <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill>
   </Shape>
-  <Shape name="Away Splash Trail Mask" id="30:732" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1233" propertyKey="13"/>
-    <Rectangle width="0" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1240" propertyKey="20"/></Rectangle>
+  <Shape name="Away Three Trail Mask" id="30:703" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1203" propertyKey="13"/>
+    <Rectangle width="0" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1204" propertyKey="20"/></Rectangle>
   </Shape>
-  <!-- [/three:splash] -->
-  <!-- [three:band] A band in the accent, cut out by a mask whose two ends move, and
-       the light that rides whichever end is moving. -->
-  <Node name="Away Band Light" id="30:702" x="0" y="32" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1204" propertyKey="13"/>
-    <DataBindContext sourcePathIds="30:1000-30:1205" propertyKey="18"/>
-    <ClippingShape name="Away Band Light Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Away Band Light Row Clip" sourceId="30:130"/>
-    <Shape name="Away Band Light Line" x="0" y="0">
-      <Rectangle width="2" height="64" originX="0.5" originY="0.5"/>
-      <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
-    </Shape>
-    <Shape name="Away Band Light Trail" x="0" y="0">
-      <Rectangle width="32" height="64" originX="1" originY="0.5"/>
-      <Fill><LinearGradient startX="0" startY="0" endX="-32" endY="0"><GradientStop colorValue="38FFFFFF" position="0"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill>
-    </Shape>
-  </Node>
-  <Node name="Away Band" id="30:700" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1201" propertyKey="18"/>
-    <ClippingShape name="Away Band Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Away Band Row Clip" sourceId="30:130"/>
-    <ClippingShape name="Away Band Clip" sourceId="30:701"/>
-    <Text name="Away Band Label" x="20" y="46" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:705" fontAssetId="30:900" fontSize="40" letterSpacing="0.5"><Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="30:1000-30:1022" propertyKey="37"/></SolidColor></Fill><Fill><SolidColor colorValue="38000000"/></Fill></TextStylePaint><TextValueRun name="Away Band Label Value" styleId="30:705" text="3-POINTER"/>
-      <TextModifierGroup name="Away Band Label Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24">
-        <TextModifierRange name="Away Band Label Range" id="30:706" unitsValue="1" modifyFrom="0" falloffFrom="0.4" falloffTo="3" modifyTo="3" offset="1"><DataBindContext sourcePathIds="30:1000-30:1206" propertyKey="319"/>
-          <CubicInterpolatorComponent name="Away Band Label Ease" x1="0.42" y1="0" x2="0.58" y2="1"/>
-        </TextModifierRange>
-      </TextModifierGroup>
-    </Text>
-    <Shape name="Away Band Sheen" x="-60" y="32" rotation="0.3490659"><DataBindContext sourcePathIds="30:1000-30:1207" propertyKey="13"/>
-      <Rectangle width="44" height="160" originX="0.5" originY="0.5"/>
-      <Fill><LinearGradient startX="-22" startY="0" endX="22" endY="0"><GradientStop colorValue="00FFFFFF" position="0"/><GradientStop colorValue="66FFFFFF" position="0.5"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill>
-    </Shape>
-    <Shape name="Away Band Glaze" x="0" y="0">
-      <Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
-      <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="26000000" position="1"/></LinearGradient></Fill>
-      <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
-    </Shape>
-    <Shape name="Away Band Fill" x="0" y="0">
-      <Rectangle width="158" height="64" originX="0" originY="0"/>
-      <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill>
-    </Shape>
-    <Shape name="Away Band Mask" id="30:701" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1202" propertyKey="13"/>
-      <Rectangle width="0" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1203" propertyKey="20"/></Rectangle>
-    </Shape>
-  </Node>
-  <!-- [/three:band] -->
-  <!-- [three:count] Three slashes at the sheen's angle, each rising along its own
-       length from under the row. -->
-  <Node name="Away Count" id="30:710" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1212" propertyKey="18"/>
-    <ClippingShape name="Away Count Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Away Count Row Clip" sourceId="30:130"/>
-    <Node name="Away Slash 1" x="104" y="32" rotation="0.3490659"><Shape name="Away Slash 1 Bar" x="0" y="82"><DataBindContext sourcePathIds="30:1000-30:1213" propertyKey="14"/><Rectangle width="12" height="80" originX="0.5" originY="0.5"/><Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill></Shape></Node>
-    <Node name="Away Slash 2" x="123" y="32" rotation="0.3490659"><Shape name="Away Slash 2 Bar" x="0" y="82"><DataBindContext sourcePathIds="30:1000-30:1214" propertyKey="14"/><Rectangle width="12" height="80" originX="0.5" originY="0.5"/><Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill></Shape></Node>
-    <Node name="Away Slash 3" x="142" y="32" rotation="0.3490659"><Shape name="Away Slash 3 Bar" x="0" y="82"><DataBindContext sourcePathIds="30:1000-30:1215" propertyKey="14"/><Rectangle width="12" height="80" originX="0.5" originY="0.5"/><Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill></Shape></Node>
-  </Node>
-  <!-- [/three:count] -->
-  <!-- [three:plus] A plate that slides out of the seam at the row's inner end. -->
-  <Node name="Away Plus" id="30:720" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1220" propertyKey="18"/>
-    <ClippingShape name="Away Plus Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Away Plus Row Clip" sourceId="30:130"/>
-    <Node name="Away Plus Plate" x="234" y="0"><DataBindContext sourcePathIds="30:1000-30:1221" propertyKey="13"/>
-      <Node name="Away Plus Light" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="30:1000-30:1222" propertyKey="18"/>
-        <Shape name="Away Plus Light Line" x="0" y="0">
-          <Rectangle width="2" height="64" originX="0.5" originY="0"/>
-          <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
-        </Shape>
-        <Shape name="Away Plus Light Trail" x="0" y="0">
-          <Rectangle width="32" height="64" originX="0" originY="0"/>
-          <Fill><LinearGradient startX="0" startY="0" endX="32" endY="0"><GradientStop colorValue="38FFFFFF" position="0"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill>
-        </Shape>
-      </Node>
-      <Text name="Away Plus Label" x="0" y="49" originValue="baseline" wrapValue="noWrap" width="64" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:725" fontAssetId="30:900" fontSize="48" letterSpacing="0"><Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="30:1000-30:1022" propertyKey="37"/></SolidColor></Fill><Fill><SolidColor colorValue="38000000"/></Fill></TextStylePaint><TextValueRun name="Away Plus Label Value" styleId="30:725" text="+3"/></Text>
-      <Shape name="Away Plus Glaze" x="0" y="0">
-        <Rectangle width="72" height="64" originX="0" originY="0"/>
-        <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="26000000" position="1"/></LinearGradient></Fill>
-        <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
-      </Shape>
-      <Shape name="Away Plus Fill" x="0" y="0">
-        <Rectangle width="72" height="64" originX="0" originY="0"/>
-        <Fill><SolidColor colorValue="FFFFFFFF"><DataBindContext sourcePathIds="30:1000-30:1024" propertyKey="37"/></SolidColor></Fill>
-      </Shape>
-    </Node>
-  </Node>
-  <!-- [/three:plus] -->
   <!-- Everything else in the row is revealed by the rows leading edge. -->
   <Node name="Away Panel" id="30:102" x="0" y="0">
     <ClippingShape name="Away Reveal Clip" sourceId="30:501"/>
@@ -199,11 +130,15 @@
          slowly than the edge, so the glass appears to open over it. -->
     <Node name="Away Content" id="30:150" x="0" y="0">
       <!-- away content: acronym over timeout pips, bonus, possession, score -->
+      <!-- A ring of bare row around the 3-pointer's ball and burst: a hole that follows
+           them through the white content, so that a white ball reads against it too. -->
+      <Shape name="Away Knockout Area" id="30:706" x="0" y="0">
+        <Rectangle x="-40" y="-40" width="320" height="144" originX="0" originY="0"/>
+        <Ellipse x="-10" y="66" width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1201" propertyKey="13"/><DataBindContext sourcePathIds="30:1000-30:1202" propertyKey="14"/><DataBindContext sourcePathIds="30:1000-30:1205" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1205" propertyKey="21"/></Ellipse>
+      </Shape>
       <Node name="Away Score Window" id="30:110" x="112" y="0">
-        <!-- [three:plus] The plate pushes the score inward. -->
-        <DataBindContext sourcePathIds="30:1000-30:1211" propertyKey="13"/>
-        <!-- [/three:plus] -->
         <ClippingShape name="Away Score Clip" sourceId="30:111"/>
+        <ClippingShape name="Away Score Knockout" sourceId="30:706" fillRule="evenOdd"/>
         <Node name="Away Score Reel" id="30:112"><DataBindContext sourcePathIds="30:1000-30:1052" propertyKey="14"/>
           <Text name="Away Score" x="0" y="52" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:120" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Score Value" styleId="30:120" text="68"><DataBindContext sourcePathIds="30:1000-30:1050" propertyKey="268"/></TextValueRun>
             <!-- Fully modified glyphs are transparent and 24 below the baseline.
@@ -218,35 +153,29 @@
           </Text>
           <Text name="Away Incoming Score" x="0" y="116" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:125" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Incoming Score Value" styleId="30:125" text="68"><DataBindContext sourcePathIds="30:1000-30:1051" propertyKey="268"/></TextValueRun></Text>
         </Node>
-        <Shape name="Away Score Clip Area" id="30:111" x="0" y="0"><Rectangle width="122" height="64" originX="0" originY="0"/></Shape>
+        <Shape name="Away Score Clip Area" id="30:111" x="0" y="0"><Rectangle width="122" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1213" propertyKey="20"/></Rectangle></Shape>
       </Node>
-      <!-- [three:count+plus] What sits between the acronym and the score fades out to
-           make room. -->
-      <Node name="Away Details" x="0" y="0">
-        <DataBindContext sourcePathIds="30:1000-30:1210" propertyKey="18"/>
-      <!-- [/three:count+plus] -->
-        <Node name="Away Possession" id="30:113" x="148" y="32">
-          <DataBindContext sourcePathIds="30:1000-30:1034" propertyKey="18" converterId="30:1172"/>
-          <Shape name="Away Possession Chevron" rotation="1.57079633"><Triangle width="12" height="9"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
-        </Node>
-        <Node name="Away Bonus" id="30:114" x="88" y="22">
-          <DataBindContext sourcePathIds="30:1000-30:1032" propertyKey="18" converterId="30:1170"/>
-          <Text name="Away Bonus Label" x="0" y="15" originValue="baseline" wrapValue="noWrap" width="46" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:121" fontAssetId="30:900" fontSize="16" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Bonus Label Value" styleId="30:121" text="BONUS"></TextValueRun></Text>
-          <Shape name="Away Bonus Pill"><Rectangle width="46" height="20" originX="0" originY="0" cornerRadiusTL="10"/>
-            <Fill><SolidColor colorValue="26FFFFFF"/></Fill><Stroke thickness="1"><SolidColor colorValue="A6FFFFFF"/></Stroke></Shape>
-        </Node>
-        <!-- The national rank, beside the acronym and over the bonus tag; empty when unranked. -->
-        <Text name="Away Rank" x="88" y="19" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:160" fontAssetId="30:900" fontSize="20" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Rank Value" styleId="30:160" text=""><DataBindContext sourcePathIds="30:1000-30:1016" propertyKey="268"/></TextValueRun></Text>
-      <!-- [three:count+plus] -->
+      <Node name="Away Possession" id="30:113" x="148" y="32">
+        <DataBindContext sourcePathIds="30:1000-30:1034" propertyKey="18" converterId="30:1172"/>
+        <Shape name="Away Possession Chevron" rotation="1.57079633"><Triangle width="12" height="9"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
       </Node>
-      <!-- [/three:count+plus] -->
+      <Node name="Away Bonus" id="30:114" x="88" y="22">
+        <DataBindContext sourcePathIds="30:1000-30:1032" propertyKey="18" converterId="30:1170"/>
+        <Text name="Away Bonus Label" x="0" y="15" originValue="baseline" wrapValue="noWrap" width="46" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:121" fontAssetId="30:900" fontSize="16" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Bonus Label Value" styleId="30:121" text="BONUS"></TextValueRun></Text>
+        <Shape name="Away Bonus Pill"><Rectangle width="46" height="20" originX="0" originY="0" cornerRadiusTL="10"/>
+          <Fill><SolidColor colorValue="26FFFFFF"/></Fill><Stroke thickness="1"><SolidColor colorValue="A6FFFFFF"/></Stroke></Shape>
+      </Node>
+      <!-- The national rank, beside the acronym and over the bonus tag; empty when unranked. -->
+      <Text name="Away Rank" x="88" y="19" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:160" fontAssetId="30:900" fontSize="20" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Rank Value" styleId="30:160" text=""><DataBindContext sourcePathIds="30:1000-30:1016" propertyKey="268"/></TextValueRun></Text>
       <Node name="Away Timeouts" x="20" y="47">
+        <ClippingShape name="Away Timeouts Knockout" sourceId="30:706" fillRule="evenOdd"/>
         <Shape name="Away Timeout 1" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1030" propertyKey="18" converterId="30:1150"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
         <Shape name="Away Timeout 2" x="16" y="0"><DataBindContext sourcePathIds="30:1000-30:1030" propertyKey="18" converterId="30:1151"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
         <Shape name="Away Timeout 3" x="32" y="0"><DataBindContext sourcePathIds="30:1000-30:1030" propertyKey="18" converterId="30:1152"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
         <Shape name="Away Timeout 4" x="48" y="0"><DataBindContext sourcePathIds="30:1000-30:1030" propertyKey="18" converterId="30:1153"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
       </Node>
       <Text name="Away Acronym" x="20" y="40" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:122" fontAssetId="30:900" fontSize="40" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Acronym Value" styleId="30:122" text="SJU"><DataBindContext sourcePathIds="30:1000-30:1010" propertyKey="268"/></TextValueRun>
+        <ClippingShape name="Away Acronym Knockout" sourceId="30:706" fillRule="evenOdd"/>
         <TextModifierGroup name="Away Acronym Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="20">
           <TextModifierRange name="Away Acronym Cascade Range" id="30:151" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0">
             <CubicInterpolatorComponent name="Away Acronym Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/>
@@ -278,142 +207,72 @@
 
 <!-- ============================== Home row ============================== -->
 <Node name="Home Row" id="30:200" x="0" y="68">
-  <!-- 3-pointer variations: parts that show only while scorebug_controller.luau plays
-       the one `_threeStyle` picks, as in the away row. -->
-  <!-- [three:splash] A shot: a ball, the tapered trail behind it, which a moving mask
-       cuts out of the ball's whole curve, and three arcs that burst from the score. -->
-  <Node name="Home Splash" id="30:830" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1280" propertyKey="18"/>
-    <ClippingShape name="Home Splash Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Home Splash Row Clip" sourceId="30:230"/>
-    <Shape name="Home Splash Arc 1" x="203" y="32">
-      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1284" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1284" propertyKey="21"/></Ellipse>
-      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1287" propertyKey="47"/><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Stroke>
-    </Shape>
-    <Shape name="Home Splash Arc 2" x="203" y="32">
-      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1285" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1285" propertyKey="21"/></Ellipse>
-      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1288" propertyKey="47"/><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Stroke>
-    </Shape>
-    <Shape name="Home Splash Arc 3" x="203" y="32">
-      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1286" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1286" propertyKey="21"/></Ellipse>
-      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1289" propertyKey="47"/><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Stroke>
-    </Shape>
-    <Shape name="Home Splash Ball" x="-10" y="66"><DataBindContext sourcePathIds="30:1000-30:1281" propertyKey="13"/><DataBindContext sourcePathIds="30:1000-30:1282" propertyKey="14"/>
-      <Ellipse width="16" height="16"/>
+  <Node name="Home Three Plate" id="30:800" x="0" y="0" opacity="0">
+    <DataBindContext sourcePathIds="30:1000-30:1250" propertyKey="18"/>
+    <ClippingShape name="Home Three Plate Reveal Clip" sourceId="30:501"/>
+    <ClippingShape name="Home Three Plate Row Clip" sourceId="30:230"/>
+    <ClippingShape name="Home Three Plate Burst Clip" sourceId="30:801"/>
+    <Node name="Home Three Plate Slide" x="156" y="0"><DataBindContext sourcePathIds="30:1000-30:1261" propertyKey="13"/>
+      <Node name="Home Three Label Scale" x="39" y="32"><DataBindContext sourcePathIds="30:1000-30:1262" propertyKey="16"/><DataBindContext sourcePathIds="30:1000-30:1262" propertyKey="17"/>
+        <Text name="Home Three Label" x="-39" y="20" originValue="baseline" wrapValue="noWrap" width="78" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:805" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="30:1000-30:1023" propertyKey="37"/></SolidColor></Fill><Fill><SolidColor colorValue="38000000"/></Fill></TextStylePaint><TextValueRun name="Home Three Label Value" styleId="30:805" text="+3"/></Text>
+      </Node>
+      <Shape name="Home Three Plate Glaze" x="0" y="0">
+        <Rectangle width="86" height="64" originX="0" originY="0"/>
+        <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="26000000" position="1"/></LinearGradient></Fill>
+        <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
+      </Shape>
+      <Shape name="Home Three Plate Fill" x="0" y="0">
+        <Rectangle width="86" height="64" originX="0" originY="0"/>
+        <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill>
+      </Shape>
+    </Node>
+  </Node>
+  <Shape name="Home Three Burst" id="30:801" x="203" y="34">
+    <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1256" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1256" propertyKey="21"/></Ellipse>
+  </Shape>
+  <Node name="Home Three Shot" id="30:804" x="0" y="0" opacity="0">
+    <DataBindContext sourcePathIds="30:1000-30:1250" propertyKey="18"/>
+    <ClippingShape name="Home Three Shot Reveal Clip" sourceId="30:501"/>
+    <ClippingShape name="Home Three Shot Row Clip" sourceId="30:230"/>
+    <Shape name="Home Three Ball" x="-10" y="66"><DataBindContext sourcePathIds="30:1000-30:1251" propertyKey="13"/><DataBindContext sourcePathIds="30:1000-30:1252" propertyKey="14"/>
+      <Ellipse width="18" height="18"/>
       <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill>
     </Shape>
+    <Shape name="Home Three Ring 1" x="203" y="34">
+      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1257" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1257" propertyKey="21"/></Ellipse>
+      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1258" propertyKey="47"/><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Stroke>
+    </Shape>
+    <Shape name="Home Three Ring 2" x="203" y="34">
+      <Ellipse width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1259" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1259" propertyKey="21"/></Ellipse>
+      <Stroke thickness="0"><DataBindContext sourcePathIds="30:1000-30:1260" propertyKey="47"/><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Stroke>
+    </Shape>
   </Node>
-  <Shape name="Home Splash Trail" id="30:831" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1280" propertyKey="18"/>
-    <ClippingShape name="Home Splash Trail Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Home Splash Trail Row Clip" sourceId="30:230"/>
-    <ClippingShape name="Home Splash Trail Clip" sourceId="30:832"/>
-    <PointsPath name="Home Splash Trail Outline" isClosed="true">
+  <Shape name="Home Three Trail" id="30:802" x="0" y="0" opacity="0">
+    <DataBindContext sourcePathIds="30:1000-30:1250" propertyKey="18"/>
+    <ClippingShape name="Home Three Trail Reveal Clip" sourceId="30:501"/>
+    <ClippingShape name="Home Three Trail Row Clip" sourceId="30:230"/>
+    <ClippingShape name="Home Three Trail Clip" sourceId="30:803"/>
+    <PointsPath name="Home Three Trail Outline" isClosed="true">
       <CubicDetachedVertex x="-10" y="66" inRotation="-0.721952" inDistance="96.5991" outRotation="-0.760796" outDistance="95.9573"/>
       <CubicDetachedVertex x="205.5457" y="29.6966" inRotation="-2.626956" inDistance="84.6638" outRotation="0" outDistance="0"/>
       <CubicDetachedVertex x="200.4543" y="38.3034" inRotation="0" inDistance="0" outRotation="-2.586816" outDistance="80.3543"/>
     </PointsPath>
     <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill>
   </Shape>
-  <Shape name="Home Splash Trail Mask" id="30:832" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1283" propertyKey="13"/>
-    <Rectangle width="0" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1290" propertyKey="20"/></Rectangle>
+  <Shape name="Home Three Trail Mask" id="30:803" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1253" propertyKey="13"/>
+    <Rectangle width="0" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1254" propertyKey="20"/></Rectangle>
   </Shape>
-  <!-- [/three:splash] -->
-  <!-- [three:band] A band in the accent, cut out by a mask whose two ends move, and
-       the light that rides whichever end is moving. -->
-  <Node name="Home Band Light" id="30:802" x="0" y="32" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1254" propertyKey="13"/>
-    <DataBindContext sourcePathIds="30:1000-30:1255" propertyKey="18"/>
-    <ClippingShape name="Home Band Light Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Home Band Light Row Clip" sourceId="30:230"/>
-    <Shape name="Home Band Light Line" x="0" y="0">
-      <Rectangle width="2" height="64" originX="0.5" originY="0.5"/>
-      <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
-    </Shape>
-    <Shape name="Home Band Light Trail" x="0" y="0">
-      <Rectangle width="32" height="64" originX="1" originY="0.5"/>
-      <Fill><LinearGradient startX="0" startY="0" endX="-32" endY="0"><GradientStop colorValue="38FFFFFF" position="0"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill>
-    </Shape>
-  </Node>
-  <Node name="Home Band" id="30:800" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1251" propertyKey="18"/>
-    <ClippingShape name="Home Band Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Home Band Row Clip" sourceId="30:230"/>
-    <ClippingShape name="Home Band Clip" sourceId="30:801"/>
-    <Text name="Home Band Label" x="20" y="46" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:805" fontAssetId="30:900" fontSize="40" letterSpacing="0.5"><Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="30:1000-30:1023" propertyKey="37"/></SolidColor></Fill><Fill><SolidColor colorValue="38000000"/></Fill></TextStylePaint><TextValueRun name="Home Band Label Value" styleId="30:805" text="3-POINTER"/>
-      <TextModifierGroup name="Home Band Label Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24">
-        <TextModifierRange name="Home Band Label Range" id="30:806" unitsValue="1" modifyFrom="0" falloffFrom="0.4" falloffTo="3" modifyTo="3" offset="1"><DataBindContext sourcePathIds="30:1000-30:1256" propertyKey="319"/>
-          <CubicInterpolatorComponent name="Home Band Label Ease" x1="0.42" y1="0" x2="0.58" y2="1"/>
-        </TextModifierRange>
-      </TextModifierGroup>
-    </Text>
-    <Shape name="Home Band Sheen" x="-60" y="32" rotation="0.3490659"><DataBindContext sourcePathIds="30:1000-30:1257" propertyKey="13"/>
-      <Rectangle width="44" height="160" originX="0.5" originY="0.5"/>
-      <Fill><LinearGradient startX="-22" startY="0" endX="22" endY="0"><GradientStop colorValue="00FFFFFF" position="0"/><GradientStop colorValue="66FFFFFF" position="0.5"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill>
-    </Shape>
-    <Shape name="Home Band Glaze" x="0" y="0">
-      <Rectangle width="234" height="64" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
-      <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="26000000" position="1"/></LinearGradient></Fill>
-      <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
-    </Shape>
-    <Shape name="Home Band Fill" x="0" y="0">
-      <Rectangle width="158" height="64" originX="0" originY="0"/>
-      <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill>
-    </Shape>
-    <Shape name="Home Band Mask" id="30:801" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1252" propertyKey="13"/>
-      <Rectangle width="0" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1253" propertyKey="20"/></Rectangle>
-    </Shape>
-  </Node>
-  <!-- [/three:band] -->
-  <!-- [three:count] Three slashes at the sheen's angle, each rising along its own
-       length from under the row. -->
-  <Node name="Home Count" id="30:810" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1262" propertyKey="18"/>
-    <ClippingShape name="Home Count Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Home Count Row Clip" sourceId="30:230"/>
-    <Node name="Home Slash 1" x="104" y="32" rotation="0.3490659"><Shape name="Home Slash 1 Bar" x="0" y="82"><DataBindContext sourcePathIds="30:1000-30:1263" propertyKey="14"/><Rectangle width="12" height="80" originX="0.5" originY="0.5"/><Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill></Shape></Node>
-    <Node name="Home Slash 2" x="123" y="32" rotation="0.3490659"><Shape name="Home Slash 2 Bar" x="0" y="82"><DataBindContext sourcePathIds="30:1000-30:1264" propertyKey="14"/><Rectangle width="12" height="80" originX="0.5" originY="0.5"/><Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill></Shape></Node>
-    <Node name="Home Slash 3" x="142" y="32" rotation="0.3490659"><Shape name="Home Slash 3 Bar" x="0" y="82"><DataBindContext sourcePathIds="30:1000-30:1265" propertyKey="14"/><Rectangle width="12" height="80" originX="0.5" originY="0.5"/><Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill></Shape></Node>
-  </Node>
-  <!-- [/three:count] -->
-  <!-- [three:plus] A plate that slides out of the seam at the row's inner end. -->
-  <Node name="Home Plus" id="30:820" x="0" y="0" opacity="0">
-    <DataBindContext sourcePathIds="30:1000-30:1270" propertyKey="18"/>
-    <ClippingShape name="Home Plus Reveal Clip" sourceId="30:501"/>
-    <ClippingShape name="Home Plus Row Clip" sourceId="30:230"/>
-    <Node name="Home Plus Plate" x="234" y="0"><DataBindContext sourcePathIds="30:1000-30:1271" propertyKey="13"/>
-      <Node name="Home Plus Light" x="0" y="0" opacity="0"><DataBindContext sourcePathIds="30:1000-30:1272" propertyKey="18"/>
-        <Shape name="Home Plus Light Line" x="0" y="0">
-          <Rectangle width="2" height="64" originX="0.5" originY="0"/>
-          <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
-        </Shape>
-        <Shape name="Home Plus Light Trail" x="0" y="0">
-          <Rectangle width="32" height="64" originX="0" originY="0"/>
-          <Fill><LinearGradient startX="0" startY="0" endX="32" endY="0"><GradientStop colorValue="38FFFFFF" position="0"/><GradientStop colorValue="00FFFFFF" position="1"/></LinearGradient></Fill>
-        </Shape>
-      </Node>
-      <Text name="Home Plus Label" x="0" y="49" originValue="baseline" wrapValue="noWrap" width="64" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:825" fontAssetId="30:900" fontSize="48" letterSpacing="0"><Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="30:1000-30:1023" propertyKey="37"/></SolidColor></Fill><Fill><SolidColor colorValue="38000000"/></Fill></TextStylePaint><TextValueRun name="Home Plus Label Value" styleId="30:825" text="+3"/></Text>
-      <Shape name="Home Plus Glaze" x="0" y="0">
-        <Rectangle width="72" height="64" originX="0" originY="0"/>
-        <Fill><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="26000000" position="1"/></LinearGradient></Fill>
-        <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="64"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
-      </Shape>
-      <Shape name="Home Plus Fill" x="0" y="0">
-        <Rectangle width="72" height="64" originX="0" originY="0"/>
-        <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="30:1000-30:1025" propertyKey="37"/></SolidColor></Fill>
-      </Shape>
-    </Node>
-  </Node>
-  <!-- [/three:plus] -->
   <Node name="Home Panel" id="30:202" x="0" y="0">
     <ClippingShape name="Home Reveal Clip" sourceId="30:501"/>
     <Node name="Home Content" id="30:250" x="0" y="0">
       <!-- home content: acronym over timeout pips, bonus, possession, score -->
+      <Shape name="Home Knockout Area" id="30:806" x="0" y="0">
+        <Rectangle x="-40" y="-40" width="320" height="144" originX="0" originY="0"/>
+        <Ellipse x="-10" y="66" width="0" height="0"><DataBindContext sourcePathIds="30:1000-30:1251" propertyKey="13"/><DataBindContext sourcePathIds="30:1000-30:1252" propertyKey="14"/><DataBindContext sourcePathIds="30:1000-30:1255" propertyKey="20"/><DataBindContext sourcePathIds="30:1000-30:1255" propertyKey="21"/></Ellipse>
+      </Shape>
       <Node name="Home Score Window" id="30:210" x="112" y="0">
-        <!-- [three:plus] The plate pushes the score inward. -->
-        <DataBindContext sourcePathIds="30:1000-30:1261" propertyKey="13"/>
-        <!-- [/three:plus] -->
         <ClippingShape name="Home Score Clip" sourceId="30:211"/>
+        <ClippingShape name="Home Score Knockout" sourceId="30:806" fillRule="evenOdd"/>
         <Node name="Home Score Reel" id="30:212"><DataBindContext sourcePathIds="30:1000-30:1056" propertyKey="14"/>
           <Text name="Home Score" x="0" y="52" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:220" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Score Value" styleId="30:220" text="72"><DataBindContext sourcePathIds="30:1000-30:1054" propertyKey="268"/></TextValueRun>
             <TextModifierGroup name="Home Score Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="24">
@@ -424,35 +283,29 @@
           </Text>
           <Text name="Home Incoming Score" x="0" y="116" originValue="baseline" wrapValue="noWrap" width="114" sizingValue="fixed" alignValue="right"><TextStylePaint id="30:225" fontAssetId="30:900" fontSize="60" letterSpacing="0"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Incoming Score Value" styleId="30:225" text="72"><DataBindContext sourcePathIds="30:1000-30:1055" propertyKey="268"/></TextValueRun></Text>
         </Node>
-        <Shape name="Home Score Clip Area" id="30:211" x="0" y="0"><Rectangle width="122" height="64" originX="0" originY="0"/></Shape>
+        <Shape name="Home Score Clip Area" id="30:211" x="0" y="0"><Rectangle width="122" height="64" originX="0" originY="0"><DataBindContext sourcePathIds="30:1000-30:1263" propertyKey="20"/></Rectangle></Shape>
       </Node>
-      <!-- [three:count+plus] What sits between the acronym and the score fades out to
-           make room. -->
-      <Node name="Home Details" x="0" y="0">
-        <DataBindContext sourcePathIds="30:1000-30:1260" propertyKey="18"/>
-      <!-- [/three:count+plus] -->
-        <Node name="Home Possession" id="30:213" x="148" y="32">
-          <DataBindContext sourcePathIds="30:1000-30:1035" propertyKey="18" converterId="30:1173"/>
-          <Shape name="Home Possession Chevron" rotation="1.57079633"><Triangle width="12" height="9"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
-        </Node>
-        <Node name="Home Bonus" id="30:214" x="88" y="22">
-          <DataBindContext sourcePathIds="30:1000-30:1033" propertyKey="18" converterId="30:1171"/>
-          <Text name="Home Bonus Label" x="0" y="15" originValue="baseline" wrapValue="noWrap" width="46" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:221" fontAssetId="30:900" fontSize="16" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Bonus Label Value" styleId="30:221" text="BONUS"></TextValueRun></Text>
-          <Shape name="Home Bonus Pill"><Rectangle width="46" height="20" originX="0" originY="0" cornerRadiusTL="10"/>
-            <Fill><SolidColor colorValue="26FFFFFF"/></Fill><Stroke thickness="1"><SolidColor colorValue="A6FFFFFF"/></Stroke></Shape>
-        </Node>
-        <!-- The national rank, beside the acronym and over the bonus tag; empty when unranked. -->
-        <Text name="Home Rank" x="88" y="19" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:260" fontAssetId="30:900" fontSize="20" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Rank Value" styleId="30:260" text=""><DataBindContext sourcePathIds="30:1000-30:1017" propertyKey="268"/></TextValueRun></Text>
-      <!-- [three:count+plus] -->
+      <Node name="Home Possession" id="30:213" x="148" y="32">
+        <DataBindContext sourcePathIds="30:1000-30:1035" propertyKey="18" converterId="30:1173"/>
+        <Shape name="Home Possession Chevron" rotation="1.57079633"><Triangle width="12" height="9"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
       </Node>
-      <!-- [/three:count+plus] -->
+      <Node name="Home Bonus" id="30:214" x="88" y="22">
+        <DataBindContext sourcePathIds="30:1000-30:1033" propertyKey="18" converterId="30:1171"/>
+        <Text name="Home Bonus Label" x="0" y="15" originValue="baseline" wrapValue="noWrap" width="46" sizingValue="fixed" alignValue="center"><TextStylePaint id="30:221" fontAssetId="30:900" fontSize="16" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Bonus Label Value" styleId="30:221" text="BONUS"></TextValueRun></Text>
+        <Shape name="Home Bonus Pill"><Rectangle width="46" height="20" originX="0" originY="0" cornerRadiusTL="10"/>
+          <Fill><SolidColor colorValue="26FFFFFF"/></Fill><Stroke thickness="1"><SolidColor colorValue="A6FFFFFF"/></Stroke></Shape>
+      </Node>
+      <!-- The national rank, beside the acronym and over the bonus tag; empty when unranked. -->
+      <Text name="Home Rank" x="88" y="19" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:260" fontAssetId="30:900" fontSize="20" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Rank Value" styleId="30:260" text=""><DataBindContext sourcePathIds="30:1000-30:1017" propertyKey="268"/></TextValueRun></Text>
       <Node name="Home Timeouts" x="20" y="47">
+        <ClippingShape name="Home Timeouts Knockout" sourceId="30:806" fillRule="evenOdd"/>
         <Shape name="Home Timeout 1" x="0" y="0"><DataBindContext sourcePathIds="30:1000-30:1031" propertyKey="18" converterId="30:1160"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
         <Shape name="Home Timeout 2" x="16" y="0"><DataBindContext sourcePathIds="30:1000-30:1031" propertyKey="18" converterId="30:1161"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
         <Shape name="Home Timeout 3" x="32" y="0"><DataBindContext sourcePathIds="30:1000-30:1031" propertyKey="18" converterId="30:1162"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
         <Shape name="Home Timeout 4" x="48" y="0"><DataBindContext sourcePathIds="30:1000-30:1031" propertyKey="18" converterId="30:1163"/><Rectangle width="12" height="4" originX="0" originY="0" cornerRadiusTL="2"/><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></Shape>
       </Node>
       <Text name="Home Acronym" x="20" y="40" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="30:222" fontAssetId="30:900" fontSize="40" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Acronym Value" styleId="30:222" text="DREX"><DataBindContext sourcePathIds="30:1000-30:1011" propertyKey="268"/></TextValueRun>
+        <ClippingShape name="Home Acronym Knockout" sourceId="30:806" fillRule="evenOdd"/>
         <TextModifierGroup name="Home Acronym Cascade" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="20">
           <TextModifierRange name="Home Acronym Cascade Range" id="30:251" unitsValue="1" modifyFrom="-1" falloffFrom="-1" falloffTo="-0.45" modifyTo="0">
             <CubicInterpolatorComponent name="Home Acronym Cascade Ease" x1="0.42" y1="0" x2="0.58" y2="1"/>
@@ -1122,72 +975,35 @@
 <ViewModelPropertyNumber name="_shotSpacing1" id="30:1075"/>
 <ViewModelPropertyNumber name="_shotSpacing2" id="30:1076"/>
 <ViewModelPropertyNumber name="_shotX" id="30:1077"/>
-<!-- Which variation a 3-pointer plays: 0 none, 1 Band, 2 Count, 3 Plus Three, 4 Splash. -->
-<ViewModelPropertyNumber name="_threeStyle" id="30:1200"/>
-<!-- [three:count+plus] -->
-<ViewModelPropertyNumber name="_awayDetails" id="30:1210"/>
-<ViewModelPropertyNumber name="_homeDetails" id="30:1260"/>
-<!-- [/three:count+plus] -->
-<!-- [three:band] -->
-<ViewModelPropertyNumber name="_awayBand" id="30:1201"/>
-<ViewModelPropertyNumber name="_awayBandTail" id="30:1202"/>
-<ViewModelPropertyNumber name="_awayBandWidth" id="30:1203"/>
-<ViewModelPropertyNumber name="_awayBandEdge" id="30:1204"/>
-<ViewModelPropertyNumber name="_awayBandLight" id="30:1205"/>
-<ViewModelPropertyNumber name="_awayBandLetters" id="30:1206"/>
-<ViewModelPropertyNumber name="_awayBandSheen" id="30:1207"/>
-<ViewModelPropertyNumber name="_homeBand" id="30:1251"/>
-<ViewModelPropertyNumber name="_homeBandTail" id="30:1252"/>
-<ViewModelPropertyNumber name="_homeBandWidth" id="30:1253"/>
-<ViewModelPropertyNumber name="_homeBandEdge" id="30:1254"/>
-<ViewModelPropertyNumber name="_homeBandLight" id="30:1255"/>
-<ViewModelPropertyNumber name="_homeBandLetters" id="30:1256"/>
-<ViewModelPropertyNumber name="_homeBandSheen" id="30:1257"/>
-<!-- [/three:band] -->
-<!-- [three:count] -->
-<ViewModelPropertyNumber name="_awayCount" id="30:1212"/>
-<ViewModelPropertyNumber name="_awaySlash1" id="30:1213"/>
-<ViewModelPropertyNumber name="_awaySlash2" id="30:1214"/>
-<ViewModelPropertyNumber name="_awaySlash3" id="30:1215"/>
-<ViewModelPropertyNumber name="_homeCount" id="30:1262"/>
-<ViewModelPropertyNumber name="_homeSlash1" id="30:1263"/>
-<ViewModelPropertyNumber name="_homeSlash2" id="30:1264"/>
-<ViewModelPropertyNumber name="_homeSlash3" id="30:1265"/>
-<!-- [/three:count] -->
-<!-- [three:plus] -->
-<ViewModelPropertyNumber name="_awayScoreX" id="30:1211"/>
-<ViewModelPropertyNumber name="_awayPlus" id="30:1220"/>
-<ViewModelPropertyNumber name="_awayPlusX" id="30:1221"/>
-<ViewModelPropertyNumber name="_awayPlusLight" id="30:1222"/>
-<ViewModelPropertyNumber name="_homeScoreX" id="30:1261"/>
-<ViewModelPropertyNumber name="_homePlus" id="30:1270"/>
-<ViewModelPropertyNumber name="_homePlusX" id="30:1271"/>
-<ViewModelPropertyNumber name="_homePlusLight" id="30:1272"/>
-<!-- [/three:plus] -->
-<!-- [three:splash] -->
-<ViewModelPropertyNumber name="_awaySplash" id="30:1230"/>
-<ViewModelPropertyNumber name="_awaySplashBallX" id="30:1231"/>
-<ViewModelPropertyNumber name="_awaySplashBallY" id="30:1232"/>
-<ViewModelPropertyNumber name="_awaySplashTail" id="30:1233"/>
-<ViewModelPropertyNumber name="_awaySplashArc1" id="30:1234"/>
-<ViewModelPropertyNumber name="_awaySplashArc2" id="30:1235"/>
-<ViewModelPropertyNumber name="_awaySplashArc3" id="30:1236"/>
-<ViewModelPropertyNumber name="_awaySplashWidth1" id="30:1237"/>
-<ViewModelPropertyNumber name="_awaySplashWidth2" id="30:1238"/>
-<ViewModelPropertyNumber name="_awaySplashWidth3" id="30:1239"/>
-<ViewModelPropertyNumber name="_awaySplashSpan" id="30:1240"/>
-<ViewModelPropertyNumber name="_homeSplash" id="30:1280"/>
-<ViewModelPropertyNumber name="_homeSplashBallX" id="30:1281"/>
-<ViewModelPropertyNumber name="_homeSplashBallY" id="30:1282"/>
-<ViewModelPropertyNumber name="_homeSplashTail" id="30:1283"/>
-<ViewModelPropertyNumber name="_homeSplashArc1" id="30:1284"/>
-<ViewModelPropertyNumber name="_homeSplashArc2" id="30:1285"/>
-<ViewModelPropertyNumber name="_homeSplashArc3" id="30:1286"/>
-<ViewModelPropertyNumber name="_homeSplashWidth1" id="30:1287"/>
-<ViewModelPropertyNumber name="_homeSplashWidth2" id="30:1288"/>
-<ViewModelPropertyNumber name="_homeSplashWidth3" id="30:1289"/>
-<ViewModelPropertyNumber name="_homeSplashSpan" id="30:1290"/>
-<!-- [/three:splash] -->
+<!-- The 3-pointer animation, driven by the controller. -->
+<ViewModelPropertyNumber name="_awayThree" id="30:1200"/>
+<ViewModelPropertyNumber name="_awayBallX" id="30:1201"/>
+<ViewModelPropertyNumber name="_awayBallY" id="30:1202"/>
+<ViewModelPropertyNumber name="_awayTrailX" id="30:1203"/>
+<ViewModelPropertyNumber name="_awayTrailWidth" id="30:1204"/>
+<ViewModelPropertyNumber name="_awayKnockout" id="30:1205"/>
+<ViewModelPropertyNumber name="_awayBurst" id="30:1206"/>
+<ViewModelPropertyNumber name="_awayRing1" id="30:1207"/>
+<ViewModelPropertyNumber name="_awayRing1Width" id="30:1208"/>
+<ViewModelPropertyNumber name="_awayRing2" id="30:1209"/>
+<ViewModelPropertyNumber name="_awayRing2Width" id="30:1210"/>
+<ViewModelPropertyNumber name="_awayPlateX" id="30:1211"/>
+<ViewModelPropertyNumber name="_awayLabelScale" id="30:1212"/>
+<ViewModelPropertyNumber name="_awayScoreWidth" id="30:1213"/>
+<ViewModelPropertyNumber name="_homeThree" id="30:1250"/>
+<ViewModelPropertyNumber name="_homeBallX" id="30:1251"/>
+<ViewModelPropertyNumber name="_homeBallY" id="30:1252"/>
+<ViewModelPropertyNumber name="_homeTrailX" id="30:1253"/>
+<ViewModelPropertyNumber name="_homeTrailWidth" id="30:1254"/>
+<ViewModelPropertyNumber name="_homeKnockout" id="30:1255"/>
+<ViewModelPropertyNumber name="_homeBurst" id="30:1256"/>
+<ViewModelPropertyNumber name="_homeRing1" id="30:1257"/>
+<ViewModelPropertyNumber name="_homeRing1Width" id="30:1258"/>
+<ViewModelPropertyNumber name="_homeRing2" id="30:1259"/>
+<ViewModelPropertyNumber name="_homeRing2Width" id="30:1260"/>
+<ViewModelPropertyNumber name="_homePlateX" id="30:1261"/>
+<ViewModelPropertyNumber name="_homeLabelScale" id="30:1262"/>
+<ViewModelPropertyNumber name="_homeScoreWidth" id="30:1263"/>
 <ViewModelInstance name="Default" id="30:1001" exports="true">
 <ViewModelInstanceBoolean viewModelPropertyId="30:1002" propertyValue="false"/>
 <ViewModelInstanceString viewModelPropertyId="30:1010" propertyValue="SJU"/>
@@ -1238,70 +1054,33 @@
 <ViewModelInstanceNumber viewModelPropertyId="30:1076" propertyValue="1.566"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1077" propertyValue="0.1333"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1200" propertyValue="0"/>
-<!-- [three:count+plus] -->
-<ViewModelInstanceNumber viewModelPropertyId="30:1210" propertyValue="1"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1260" propertyValue="1"/>
-<!-- [/three:count+plus] -->
-<!-- [three:band] -->
-<ViewModelInstanceNumber viewModelPropertyId="30:1201" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1202" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1201" propertyValue="-10"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1202" propertyValue="66"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1203" propertyValue="0"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1204" propertyValue="0"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1205" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1206" propertyValue="1"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1207" propertyValue="-60"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1251" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1252" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1206" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1207" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1208" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1209" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1210" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1211" propertyValue="156"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1212" propertyValue="1"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1213" propertyValue="122"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1250" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1251" propertyValue="-10"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1252" propertyValue="66"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1253" propertyValue="0"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1254" propertyValue="0"/>
 <ViewModelInstanceNumber viewModelPropertyId="30:1255" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1256" propertyValue="1"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1257" propertyValue="-60"/>
-<!-- [/three:band] -->
-<!-- [three:count] -->
-<ViewModelInstanceNumber viewModelPropertyId="30:1212" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1213" propertyValue="82"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1214" propertyValue="82"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1215" propertyValue="82"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1262" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1263" propertyValue="82"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1264" propertyValue="82"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1265" propertyValue="82"/>
-<!-- [/three:count] -->
-<!-- [three:plus] -->
-<ViewModelInstanceNumber viewModelPropertyId="30:1211" propertyValue="112"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1220" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1221" propertyValue="234"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1222" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1261" propertyValue="112"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1270" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1271" propertyValue="234"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1272" propertyValue="0"/>
-<!-- [/three:plus] -->
-<!-- [three:splash] -->
-<ViewModelInstanceNumber viewModelPropertyId="30:1230" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1231" propertyValue="-10"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1232" propertyValue="66"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1233" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1234" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1235" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1236" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1237" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1238" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1239" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1240" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1280" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1281" propertyValue="-10"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1282" propertyValue="66"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1283" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1284" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1285" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1286" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1287" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1288" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1289" propertyValue="0"/>
-<ViewModelInstanceNumber viewModelPropertyId="30:1290" propertyValue="0"/>
-<!-- [/three:splash] -->
+<ViewModelInstanceNumber viewModelPropertyId="30:1256" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1257" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1258" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1259" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1260" propertyValue="0"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1261" propertyValue="156"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1262" propertyValue="1"/>
+<ViewModelInstanceNumber viewModelPropertyId="30:1263" propertyValue="122"/>
 </ViewModelInstance>
 </ViewModel>
 

@@ -4,12 +4,10 @@
 -- The shown score holds until its roll finishes; changes during a roll are
 -- coalesced to the latest value and rolled in afterwards.
 --
--- 3-pointer: a score that rises by exactly 3 while the bug is settled on air plays
--- the variation `_threeStyle` picks instead: 1 Band, 2 Count, 3 Plus Three, 4 Splash.
--- 0 plays the ordinary roll. A variation owns the reel until its new score lands;
--- a change after that rolls as usual while the variation finishes.
--- What only some variations need stands between `[three:name]` and `[/three:name]`
--- marks, here and in the scene, so that a variation can be dropped whole.
+-- 3-pointer: a score that rises by exactly 3 while the bug is settled on air plays an
+-- animation instead. A ball arcs into the score, bursts into a +3 plate that covers
+-- it, and the plate slides away from the new score. It owns the reel until the plate
+-- is gone; changes in between wait, then roll in as usual.
 --
 -- Shot clock: at 5 seconds or fewer the red alert cell fades in and pulses once
 -- per second.
@@ -45,24 +43,15 @@ local CLOCK_TRACKING = 0.5
 local GAME_CLOCK_SLOTS = 5
 local SHOT_CLOCK_SLOTS = 2
 
--- The numbers a variation drives on one side, by name: `Band` is `_awayBand` or
--- `_homeBand`.
+-- The numbers the 3-pointer drives on one side, by name: `Burst` is `_awayBurst` or
+-- `_homeBurst`.
 type Numbers = {[string]: Property<number>}
 type Reel = {
     input: Property<number>, shown: Property<string>, incoming: Property<string>,
     roll: Property<number>, flash: Property<number>,
     value: number, target: number, elapsed: number, flashElapsed: number, flashPeak: number,
-    numbers: Numbers, three: Three?, frame: number,
-}
--- A 3-pointer variation, in frames at 60 per second. `name` is the number that
--- shows its parts (1 while it plays) and `drives` the rest. `draw` poses the parts
--- at a frame and `score` the reel; both are at rest on their last frame, `frames`
--- and `lands`. The row flashes to `level` at each of `hits`.
-type Hit = { at: number, level: number }
-type Three = {
-    name: string, drives: {string}, frames: number, lands: number, hits: {Hit},
-    draw: (numbers: Numbers, frame: number) -> (),
-    score: (reel: Reel, frame: number) -> (),
+    -- The 3-pointer's frame, at 60 per second; nil while none plays.
+    numbers: Numbers, three: number?,
 }
 type ShotAlert = { input: Property<string>, alert: Property<number>, level: number, phase: number }
 type TabularClock = {
@@ -71,7 +60,7 @@ type TabularClock = {
 }
 type Controller = {
     reels: {Reel}, shotAlert: ShotAlert?, clocks: {TabularClock},
-    playing: Property<boolean>?, threeStyle: Property<number>?, onAir: number, leaving: number,
+    playing: Property<boolean>?, onAir: number, leaving: number,
 }
 
 local function wholeScore(value: number): number
@@ -107,12 +96,9 @@ local function cubic(x1: number, y1: number, x2: number, y2: number): Ease
         return at(y1, y2, (low + high) / 2)
     end
 end
--- [three:band+plus]
-local SPLIT = cubic(0.6, 0, 0.1, 1)
--- [/three:band+plus]
--- [three:band+count+plus]
-local SWEEP = cubic(0.4, 0, 0.6, 1)
--- [/three:band+count+plus]
+local SLIDE = cubic(0.5, 0, 0.5, 1)
+local EASE_OUT = cubic(0.16, 1, 0.3, 1)
+local BURST = cubic(0.2, 0.5, 0.5, 1)
 
 -- A move from `from` to `to` between two frames, held on either side of them.
 local function move(frame: number, start: number, stop: number, from: number, to: number, ease: Ease): number
@@ -131,133 +117,59 @@ local function write(text: Property<string>, value: number)
     if text.value ~= figure then text.value = figure end
 end
 
--- [three:band+count+plus]
--- `to` rolls up from below as `from` leaves through the top.
-local function rollUp(reel: Reel, from: number, to: number, t: number)
-    write(reel.shown, if t < 1 then from else to)
-    write(reel.incoming, to)
-    reel.roll.value = if t < 1 then -ROLL_DISTANCE * easeOut(math.max(0, t)) else 0
+-- The 3-pointer, in frames: the ball lands, the plate covers the score, and the plate
+-- slides from the score into the seam beside the clock.
+local THREE_LANDS = 22
+local THREE_COVERED = 28
+local THREE_SLIDES = 64
+local THREE_ENDS = 84
+local BALL_RADIUS = 9
+-- The bare row kept between the accent and the white content.
+local GAP = 4
+-- The plate's left edge over the score, and clear of the row's inner end, so that it
+-- leaves at speed.
+local PLATE_X = 156
+local PLATE_GONE = 244
+-- The score window in the row.
+local SCORE_X = 112
+local SCORE_WIDTH = 122
+local THREE_NUMBERS = {
+    'Three', 'BallX', 'BallY', 'TrailX', 'TrailWidth', 'Knockout', 'Burst',
+    'Ring1', 'Ring1Width', 'Ring2', 'Ring2Width', 'PlateX', 'LabelScale', 'ScoreWidth',
+}
+
+local function drawRing(numbers: Numbers, name: string, frame: number, start: number, width: number)
+    local t = move(frame, start, start + 30, 0, 1, BURST)
+    put(numbers, name, 2 * (40 + 190 * t))
+    put(numbers, name .. 'Width', if frame > start then width * (1 - t) else 0)
 end
--- [/three:band+count+plus]
 
-local THREES: {[number]: Three} = {}
-
--- [three:band]
--- A band in the accent runs from the row's outer end to the score behind an edge
--- light and 3-POINTER rises on it. The new score rolls as the band arrives. The
--- band's tail then follows its head and uncovers the row.
-local BAND_WIDTH = 158
-local LETTERS = cubic(0.4, 0, 0.2, 1)
-THREES[1] = {
-    name = 'Band', drives = { 'BandTail', 'BandWidth', 'BandEdge', 'BandLight', 'BandLetters', 'BandSheen' },
-    frames = 80, lands = 33, hits = { { at = 8, level = 1 } },
-    draw = function(numbers: Numbers, frame: number)
-        local head = move(frame, 0, 16, 0, BAND_WIDTH, SPLIT)
-        -- The tail runs on past the head, so the last of the band leaves at speed.
-        local tail = move(frame, 62, 80, 0, BAND_WIDTH + 10, SPLIT)
-        put(numbers, 'BandTail', tail)
-        put(numbers, 'BandWidth', math.max(0, head - tail))
-        put(numbers, 'BandEdge', if frame < 40 then head else tail)
-        put(numbers, 'BandLight', if frame < 40
-            then move(frame, 12, 22, 1, 0, SWEEP)
-            else move(frame, 60, 64, 0, 1, SWEEP) * move(frame, 69, 77, 1, 0, SWEEP))
-        put(numbers, 'BandLetters', move(frame, 3, 24, -0.4, 1, LETTERS))
-        put(numbers, 'BandSheen', move(frame, 26, 58, -60, 220, SWEEP))
-    end,
-    score = function(reel: Reel, frame: number)
-        rollUp(reel, reel.value, reel.target, (frame - 8) / 25)
-    end,
-}
--- [/three:band]
-
--- [three:count]
--- The score climbs one point at a time in three quick beats, and with each beat a
--- slash in the accent rises beside it.
-local BEAT = 9
-local EASE_OUT = cubic(0.16, 1, 0.3, 1)
-local EASE_IN = cubic(0.7, 0, 0.84, 0)
-THREES[2] = {
-    name = 'Count', drives = { 'Details', 'Slash1', 'Slash2', 'Slash3' },
-    frames = 64, lands = 3 * BEAT,
-    hits = { { at = 0, level = 0.5 }, { at = BEAT, level = 0.5 }, { at = 2 * BEAT, level = 1 } },
-    draw = function(numbers: Numbers, frame: number)
-        put(numbers, 'Details', if frame < 40 then move(frame, 0, 4, 1, 0, SWEEP) else move(frame, 54, 64, 0, 1, SWEEP))
-        for i = 1, 3 do
-            local start = (i - 1) * BEAT
-            put(numbers, 'Slash' .. i, if frame < 40
-                then move(frame, start, start + 10, 82, 0, EASE_OUT)
-                else move(frame, 43 + 3 * (i - 1), 53 + 3 * (i - 1), 0, -82, EASE_IN))
-        end
-    end,
-    score = function(reel: Reel, frame: number)
-        local step = math.min(2, math.floor(frame / BEAT))
-        rollUp(reel, reel.value + step, reel.value + step + 1, frame / BEAT - step)
-    end,
-}
--- [/three:count]
-
--- [three:plus]
--- A plate marked +3 slides out of the seam and pushes the old score inward, so the
--- row reads as a sum. It draws back and the score follows it home as the new total.
-local PLATE_WIDTH = 64
-THREES[3] = {
-    name = 'Plus', drives = { 'Details', 'ScoreX', 'PlusX', 'PlusLight' },
-    frames = 56, lands = 49, hits = { { at = 29, level = 1 } },
-    draw = function(numbers: Numbers, frame: number)
-        local out = move(frame, 0, 13, 0, 1, SPLIT) - move(frame, 28, 42, 0, 1, SPLIT)
-        put(numbers, 'ScoreX', 112 - PLATE_WIDTH * out)
-        -- The plate starts and ends clear of the seam, so it leaves at speed.
-        put(numbers, 'PlusX', 244 - (PLATE_WIDTH + 10) * out)
-        put(numbers, 'PlusLight', if frame < 26 then move(frame, 11, 21, 1, 0, SWEEP) else move(frame, 26, 30, 0, 1, SWEEP))
-        put(numbers, 'Details', if frame < 26 then move(frame, 0, 4, 1, 0, SWEEP) else move(frame, 44, 56, 0, 1, SWEEP))
-    end,
-    score = function(reel: Reel, frame: number)
-        rollUp(reel, reel.value, reel.target, (frame - 29) / 20)
-    end,
-}
--- [/three:plus]
-
--- [three:splash]
--- A ball in the accent arcs over the row into the score. A disc bursts from it
--- over the old score, opens on the new one and runs out along the row as an arc,
--- with two thinner arcs behind it.
-local SHOT = 22
-local BURST = cubic(0.2, 0.5, 0.5, 1)
-local function burst(frame: number, start: number): number
-    return move(frame, start, start + 34, 0, 250, BURST)
+local function drawThree(numbers: Numbers, frame: number)
+    local covered = frame >= THREE_COVERED
+    -- The scene's trail is this same curve: x runs evenly, y is its cubic.
+    local t = math.min(1, frame / THREE_LANDS)
+    local r = 1 - t
+    local ball = -10 + 213 * t
+    local tail = -10 + 213 * math.min(1, math.max(0, (frame - 8) / (THREE_LANDS - 4)))
+    put(numbers, 'BallX', if covered then -10 else ball)
+    put(numbers, 'BallY', 66 * r * r * r + 3 * r * r * t - 24 * r * t * t + 34 * t * t * t)
+    put(numbers, 'TrailX', tail)
+    put(numbers, 'TrailWidth', ball - tail)
+    -- The burst grows out of the ball until it has uncovered the whole plate.
+    local radius = move(frame, THREE_LANDS, THREE_COVERED, BALL_RADIUS, 60, BURST)
+    put(numbers, 'Burst', if frame >= THREE_LANDS then 2 * radius else 0)
+    -- The gap round the ball widens as it lands and clears the old score from under it,
+    -- so that a white ball lands on the row and not on white figures.
+    local gap = move(frame, THREE_LANDS - 4, THREE_LANDS, GAP, 26, SLIDE)
+    put(numbers, 'Knockout', if covered then 0 else 2 * (radius + gap))
+    put(numbers, 'LabelScale', move(frame, THREE_LANDS, THREE_LANDS + 14, 0, 1, EASE_OUT))
+    drawRing(numbers, 'Ring1', frame, THREE_LANDS + 3, 8)
+    drawRing(numbers, 'Ring2', frame, THREE_LANDS + 8, 5)
+    -- Under the plate the score is cut away, and comes back behind its trailing edge.
+    local plate = move(frame, THREE_SLIDES, THREE_ENDS, PLATE_X, PLATE_GONE, SLIDE)
+    put(numbers, 'PlateX', plate)
+    put(numbers, 'ScoreWidth', if covered then math.min(SCORE_WIDTH, plate - GAP - SCORE_X) else SCORE_WIDTH)
 end
-THREES[4] = {
-    name = 'Splash',
-    drives = {
-        'SplashBallX', 'SplashBallY', 'SplashTail', 'SplashSpan',
-        'SplashArc1', 'SplashArc2', 'SplashArc3', 'SplashWidth1', 'SplashWidth2', 'SplashWidth3',
-    },
-    frames = 54, lands = SHOT + 5, hits = { { at = SHOT + 4, level = 0.6 } },
-    draw = function(numbers: Numbers, frame: number)
-        -- The scene's trail is this same curve: x runs evenly, y is its cubic.
-        local t = math.min(1, frame / SHOT)
-        local r = 1 - t
-        local ball = -10 + 213 * t
-        local tail = -10 + 213 * math.min(1, math.max(0, (frame - 8) / (SHOT - 4)))
-        put(numbers, 'SplashBallX', if frame < SHOT then ball else -10)
-        put(numbers, 'SplashBallY', 66 * r * r * r + 3 * r * r * t - 24 * r * t * t + 34 * t * t * t)
-        put(numbers, 'SplashTail', tail)
-        put(numbers, 'SplashSpan', ball - tail)
-        -- The disc's outer edge leads its inner edge; the first arc's stroke spans both.
-        local outer = burst(frame, SHOT - 1)
-        local inner = burst(frame, SHOT + 5)
-        put(numbers, 'SplashArc1', outer + inner)
-        put(numbers, 'SplashWidth1', outer - inner)
-        -- The thinner arcs show once they are clear of the score.
-        for i = 2, 3 do
-            local radius = burst(frame, SHOT + 1 + 4 * i)
-            put(numbers, 'SplashArc' .. i, 2 * radius)
-            put(numbers, 'SplashWidth' .. i, (if i == 2 then 8 else 4) * math.min(1, math.max(0, (radius - 36) / 10)))
-        end
-    end,
-    score = function(_reel: Reel, _frame: number) end,
-}
--- [/three:splash]
 
 -- Half the space a character gives up against a digit cell, in pixels.
 local function digitPad(face: ClockFace, char: string): number
@@ -316,22 +228,19 @@ local function init(self: Controller, context: Context): boolean
             roll.value = 0
             flash.value = 0
             local numbers: Numbers = {}
-            for _, three in pairs(THREES) do
-                for _, name in ipairs({ three.name, table.unpack(three.drives) }) do
-                    local number = vm:getNumber('_' .. side .. name)
-                    if number then numbers[name] = number end
-                end
+            for _, name in ipairs(THREE_NUMBERS) do
+                local number = vm:getNumber('_' .. side .. name)
+                if number then numbers[name] = number end
             end
             table.insert(self.reels, {
                 input = input, shown = shown, incoming = incoming, roll = roll, flash = flash,
                 value = initial, target = initial,
                 elapsed = ROLL_DURATION, flashElapsed = FLASH_RISE + FLASH_DECAY, flashPeak = 1,
-                numbers = numbers, three = nil, frame = 0,
+                numbers = numbers, three = nil,
             })
         end
     end
     self.playing = vm:getBoolean('isPlaying')
-    self.threeStyle = vm:getNumber('_threeStyle')
     local shotInput = vm:getString('shotClock')
     local alert = vm:getNumber('_shotAlert')
     if shotInput and alert then
@@ -345,52 +254,43 @@ local function init(self: Controller, context: Context): boolean
     return true
 end
 
--- The new score is in: the reel takes changes again.
+-- The new score is in.
 local function land(reel: Reel)
     reel.value = reel.target
     write(reel.shown, reel.value)
     reel.roll.value = 0
 end
 
-local function endThree(reel: Reel, three: Three)
-    three.draw(reel.numbers, three.frames)
-    put(reel.numbers, three.name, 0)
-    if reel.frame < three.lands then land(reel) end
+local function endThree(reel: Reel)
+    drawThree(reel.numbers, THREE_ENDS)
+    put(reel.numbers, 'Three', 0)
+    land(reel)
     reel.three = nil
 end
 
-local function advanceThree(reel: Reel, three: Three, seconds: number)
-    local before = reel.frame
+local function advanceThree(reel: Reel, before: number, seconds: number)
     local frame = before + seconds * 60
-    for _, hit in ipairs(three.hits) do
-        if before <= hit.at and frame > hit.at then
-            reel.flashElapsed = 0
-            reel.flashPeak = hit.level
-        end
+    if before <= THREE_LANDS and frame > THREE_LANDS then
+        reel.flashElapsed = 0
+        reel.flashPeak = 0.6
     end
-    if before < three.lands then
-        if frame < three.lands then three.score(reel, frame) else land(reel) end
+    if frame >= THREE_ENDS then
+        endThree(reel)
+        return
     end
-    reel.frame = frame
-    if frame >= three.frames then
-        endThree(reel, three)
-    else
-        three.draw(reel.numbers, frame)
-    end
+    if before < THREE_COVERED and frame >= THREE_COVERED then land(reel) end
+    drawThree(reel.numbers, frame)
+    reel.three = frame
 end
 
--- `three` is the variation a 3-pointer plays now, if any.
-local function advanceReel(reel: Reel, three: Three?, seconds: number)
-    local playing = reel.three
-    if reel.elapsed >= ROLL_DURATION and (playing == nil or reel.frame >= playing.lands) then
+local function advanceReel(reel: Reel, settled: boolean, seconds: number)
+    if reel.elapsed >= ROLL_DURATION and reel.three == nil then
         local requested = wholeScore(reel.input.value)
         if requested ~= reel.value then
             reel.target = requested
-            if three and playing == nil and requested == reel.value + 3 then
-                playing = three
-                reel.three = three
-                reel.frame = 0
-                put(reel.numbers, three.name, 1)
+            if settled and requested == reel.value + 3 then
+                reel.three = 0
+                put(reel.numbers, 'Three', 1)
             else
                 reel.incoming.value = tostring(requested)
                 reel.elapsed = 0
@@ -399,7 +299,8 @@ local function advanceReel(reel: Reel, three: Three?, seconds: number)
             end
         end
     end
-    if playing then advanceThree(reel, playing, seconds) end
+    local three = reel.three
+    if three then advanceThree(reel, three, seconds) end
     if reel.elapsed < ROLL_DURATION then
         reel.elapsed = math.min(ROLL_DURATION, reel.elapsed + seconds)
         reel.roll.value = -ROLL_DISTANCE * easeOut(reel.elapsed / ROLL_DURATION)
@@ -411,11 +312,11 @@ local function advanceReel(reel: Reel, three: Three?, seconds: number)
     end
 end
 
--- The variation a 3-pointer plays now. Off air it is none: scores set before a take
--- or during the intro only roll. A variation still running as the bug leaves plays
--- on under the outro and is cleared once the block has closed.
-local function advanceOnAir(self: Controller, seconds: number): Three?
-    local playing, style = self.playing, self.threeStyle
+-- Whether a 3-pointer may play now. Scores set before a take or during the intro only
+-- roll. One still playing as the bug leaves plays on under the outro and is cleared
+-- once the block has closed.
+local function advanceOnAir(self: Controller, seconds: number): boolean
+    local playing = self.playing
     if playing and playing.value then
         self.onAir += seconds
     elseif self.onAir > 0 then
@@ -426,12 +327,11 @@ local function advanceOnAir(self: Controller, seconds: number): Three?
         self.leaving -= seconds
         if self.leaving <= 0 then
             for _, reel in ipairs(self.reels) do
-                local three = reel.three
-                if three then endThree(reel, three) end
+                if reel.three then endThree(reel) end
             end
         end
     end
-    return if style and self.onAir > SETTLED then THREES[style.value] else nil
+    return self.onAir > SETTLED
 end
 
 local function advanceShotAlert(shot: ShotAlert, seconds: number)
@@ -451,9 +351,9 @@ local function advanceShotAlert(shot: ShotAlert, seconds: number)
 end
 
 local function advance(self: Controller, seconds: number): boolean
-    local three = advanceOnAir(self, seconds)
+    local settled = advanceOnAir(self, seconds)
     for _, reel in ipairs(self.reels) do
-        advanceReel(reel, three, seconds)
+        advanceReel(reel, settled, seconds)
     end
     local shot = self.shotAlert
     if shot then
@@ -469,7 +369,7 @@ end
 
 return function(): Node<Controller>
     return {
-        reels = {}, shotAlert = nil, clocks = {}, playing = nil, threeStyle = nil, onAir = 0, leaving = 0,
+        reels = {}, shotAlert = nil, clocks = {}, playing = nil, onAir = 0, leaving = 0,
         init = init, advance = advance,
     }
 end
