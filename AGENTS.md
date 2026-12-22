@@ -69,6 +69,9 @@ registry entry, and a browser loads only a signed `.riv`. Read
    downloads one another machine already built from R2; what it does publish it
    uploads there, and the show machine takes it with `bun run riv:pull`.
    `--dry-run` lists what it would publish and `--force` publishes anyway.
+   When the allowance is spent, `bun run riv:build:app [stem...]` does the same
+   through `rive build`, which the allowance does not count. It takes the same
+   flags.
 6. `/renderer` on the server draws program for OBS from those files. `bun run
    site:build` builds the stakeholder site, which lists the graphic from its
    entry with no site code.

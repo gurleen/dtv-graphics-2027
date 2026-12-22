@@ -20,6 +20,7 @@
     "rive:dev": "rive .",
     "rive:build": "rive . --publish",
     "riv:build": "bun scripts/build_riv.ts",
+    "riv:build:app": "bun scripts/build_riv.ts --app",
     "riv:pull": "bun scripts/riv_share.ts pull",
     "riv:share": "bun scripts/riv_share.ts share",
     "site:build": "bun run riv:build && bun run site:assemble",

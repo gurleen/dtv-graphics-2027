@@ -5,6 +5,7 @@
  *   bun scripts/build_riv.ts basketball_scorebug player_lower_third   only these
  *   bun run riv:build --force                  publish even the scenes that have not changed
  *   bun run riv:build --dry-run                list what would be published, and publish nothing
+ *   bun run riv:build:app [stem...]            sign through `rive build`, which the allowance does not count
  *
  * Every publish counts against the Rive Workspace's monthly CLI allowance (50 on Free, and a
  * full build is one publish per scene), so a scene is published only when no build of its
@@ -14,6 +15,10 @@
  *   3. Otherwise publish, then upload the new build to R2 for other machines (`bun run riv:pull`).
  * A scene with a .riv but no stamp yet (built before stamps) takes one without publishing when
  * its .riv is newer than every one of its inputs.
+ *
+ * `riv:build:app` (`--app`) is for when the allowance is spent. `rive build` signs the same .riv on
+ * its way to a phone app; this takes the .riv and stops there. Everything else, from skipping
+ * unchanged scenes to sharing, is the same.
  *
  * A browser loads only a signed .riv: an unsigned one never settles its load promise and
  * logs nothing. So every scene goes through `rive --publish`, which needs `rive login`.
@@ -47,6 +52,31 @@ async function run(command: readonly string[]): Promise<void> {
   throw new Error(`\`${command.join(' ')}\` failed (${failure}). If it says you are signed out, run \`rive login\`.`);
 }
 
+/**
+ * Signs a staged project through `rive build`. With no RIVE_ROOT the command always exits 1 once the
+ * .riv is written, as it cannot package the app, so the .riv is what tells success from failure: the
+ * stage starts empty and the CLI writes no file when signing fails.
+ */
+async function signThroughApp(stage: string, riv: string): Promise<void> {
+  const { RIVE_ROOT: _, ...env } = process.env;
+  let log = '';
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    await rm(riv, { force: true });
+    const child = Bun.spawn(['rive', 'build', relative(ROOT, stage), '--android'], { cwd: ROOT, env, stdout: 'pipe', stderr: 'pipe' });
+    const [stdout, stderr] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+    log = stdout + stderr;
+    if (!child.signalCode) {
+      if (await Bun.file(riv).exists()) {
+        for (const line of log.split('\n')) if (/watermarked:/.test(line)) console.warn(line);
+        return;
+      }
+      break;
+    }
+    if (attempt < ATTEMPTS) console.warn(`\`rive build\` died with ${child.signalCode}; retrying (${attempt + 1} of ${ATTEMPTS})`);
+  }
+  throw new Error(`\`rive build ${relative(ROOT, stage)} --android\` signed nothing. If it says you are signed out, run \`rive login\`.\n${log}`);
+}
+
 async function publish(scene: Scene): Promise<void> {
   const stage = join(STAGING, scene.stem);
   await rm(stage, { recursive: true, force: true });
@@ -56,14 +86,17 @@ async function publish(scene: Scene): Promise<void> {
   }
   await cp(join(ROOT, 'assets'), join(stage, 'assets'), { recursive: true });
   await writeFile(join(stage, 'rive.yaml'), scene.config);
-  await run(['rive', relative(ROOT, stage), '--publish', '--quiet']);
-  await cp(join(stage, 'build', `${scene.stem}.riv`), join(OUT, `${scene.stem}.riv`));
+  const riv = join(stage, 'build', `${scene.stem}.riv`);
+  if (app) await signThroughApp(stage, riv);
+  else await run(['rive', relative(ROOT, stage), '--publish', '--quiet']);
+  await cp(riv, join(OUT, `${scene.stem}.riv`));
   await stamp(scene);
 }
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const dryRun = args.includes('--dry-run');
+const app = args.includes('--app');
 const selected = await scenes(args.filter((arg) => !arg.startsWith('--')));
 
 await mkdir(OUT, { recursive: true });
