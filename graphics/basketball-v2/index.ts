@@ -15,6 +15,7 @@ import { comingUpNext } from './graphics/coming-up-next';
 import { burningQuestion } from './graphics/burning-question';
 import { conferenceStandings } from './graphics/conference-standings';
 import { halftimeAdjustments } from './graphics/halftime-adjustments';
+import { halftimeComeback } from './graphics/halftime-comeback';
 import { halftimeSlate } from './graphics/halftime-slate';
 import { halftimeStatistics } from './graphics/halftime-statistics';
 import { matchupLocator } from './graphics/matchup-locator';
@@ -41,7 +42,7 @@ import { talentLowerThirdSingle } from './graphics/talent-lower-third-single';
 import { talentLowerThirdTriple } from './graphics/talent-lower-third-triple';
 import { teamLowerThird } from './graphics/team-lower-third';
 
-const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, scorebugTeamStats, scorebugPlayer, scorebugOnFloor, scorebugTeamFive, scorebugStartingFive, scorebugHeadToHead, scorebugGameFlow, burningQuestion, startingFive, startingFiveFullWidth, halftimeAdjustments, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext] as const;
+const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, scorebugTeamStats, scorebugPlayer, scorebugOnFloor, scorebugTeamFive, scorebugStartingFive, scorebugHeadToHead, scorebugGameFlow, burningQuestion, startingFive, startingFiveFullWidth, halftimeAdjustments, halftimeComeback, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext] as const;
 
 type Entry = (typeof ENTRIES)[number];
 

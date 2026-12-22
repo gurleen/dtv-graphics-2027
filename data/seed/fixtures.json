@@ -210,6 +210,7 @@
             }
           },
           { "id": "team-lower-third", "graphic": "basketball-v2/team-lower-third", "params": { "team": "drexel-mbb" } },
+          { "id": "halftime-comeback", "graphic": "basketball-v2/halftime-comeback", "params": {} },
           { "id": "halftime-statistics", "graphic": "basketball-v2/halftime-statistics", "params": {} },
           {
             "id": "halftime-adjustments",

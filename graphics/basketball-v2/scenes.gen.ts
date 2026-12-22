@@ -835,6 +835,51 @@ export const SCENES = {
       "sponsorLogo": "asset:Halftime Adjustments v2 Rothman Orthopaedics"
     }
   },
+  "halftime_comeback": {
+    "file": "halftime_comeback.rml",
+    "artboard": "Basketball Halftime Comeback v2",
+    "stateMachine": "Halftime Comeback",
+    "viewModel": "BasketballHalftimeComebackV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 300,
+      "Hold": 17,
+      "Outro": 300,
+      "Hidden": 17
+    },
+    "props": {
+      "title": "string",
+      "leadFigure": "string",
+      "leadResult": "string",
+      "leadDetail": "string",
+      "pastFigure": "string",
+      "pastResult": "string",
+      "pastDetail": "string",
+      "blockX": "number",
+      "isPlaying": "boolean",
+      "teamPrimaryColor": "color",
+      "teamSecondaryColor": "color",
+      "teamLogo": "image"
+    },
+    "groups": {},
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "blockX": 1224,
+      "teamLogo": "asset:Halftime Comeback v2 Team Logo",
+      "teamPrimaryColor": "#07294d",
+      "teamSecondaryColor": "#ffc600",
+      "title": "BIGGEST HALFTIME COMEBACK SINCE 2018",
+      "leadFigure": "15",
+      "leadResult": "DREXEL 74, UALBANY 69",
+      "leadDetail": "SATURDAY, DECEMBER 19",
+      "pastFigure": "27",
+      "pastResult": "DREXEL 85, DELAWARE 83 IN 2018",
+      "pastDetail": "34-POINT RALLY, D-I RECORD"
+    }
+  },
   "halftime_slate": {
     "file": "halftime_slate.rml",
     "artboard": "Basketball Halftime Slate v2",

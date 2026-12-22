@@ -22,6 +22,7 @@ renumber it (see [Building a new graphic](#building-a-new-graphic)):
 | A bottom-right lower third, or a panel a toggle opens on air | `generate_burning_question.ts` output |
 | A persistent corner bug | `basketball_scorebug.rml` |
 | A corner block the operator can stand on either side | `generate_score_to_break.ts` output |
+| A one-off slab in a lower corner that only fades | `generate_halftime_comeback.ts` output |
 | Anything that opens out of the scorebug | a new generator on `slider_kit.ts`; see [Opening from the scorebug](#opening-from-the-scorebug) |
 | A full-frame slate, or a scene that pages through content on its own | `generate_halftime_slate.ts` output |
 | A full-frame pattern that cuts in, with a ticking clock | `generate_bars_slate.ts` output |
@@ -274,7 +275,7 @@ the part every slider shares, and the README's [Scorebug Sliders](README.md#scor
 describes it. A new one is a generator that says what stands on the glass:
 
 ```ts
-const scene = createScene({ namespace: 74, name: 'Scorebug Bench', artboardY: 55400, generator: 'generate_scorebug_bench.ts', about: '…', introFrames: INTRO, outroFrames: OUTRO });
+const scene = createScene({ namespace: 75, name: 'Scorebug Bench', artboardY: 56600, generator: 'generate_scorebug_bench.ts', about: '…', introFrames: INTRO, outroFrames: OUTRO });
 const root = slab(scene, { width: WIDTH, rows: { upper: away, lower: home }, content: [/* … */] });
 await Bun.write(file, scene.document(root));
 ```
@@ -482,7 +483,8 @@ Namespaces in use:
 | 71 | Scorebug Head to Head | 51800 |
 | 72 | Scorebug Starting Five | 53000 |
 | 73 | Starting Five Full Width | 54200 |
-| **74** | **Next free** | **55400** |
+| 74 | Halftime Comeback | 55400 |
+| **75** | **Next free** | **56600** |
 
 Artboards sit at x 0 and step 1200 in y. Update this table when you take a
 namespace.

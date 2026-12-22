@@ -667,6 +667,25 @@ View model `BasketballHalftimeAdjustmentsV2`, public properties: `isPlaying`,
 in capitals. A blank line leaves its bullet showing. To review a team change:
 `bun scripts/render_frames.ts graphics/basketball-v2/halftime_adjustments.rml --on-air --data=step=1 --frames=0-48:4 --out=build/frames/halftime/change --sheet=4`.
 
+## Halftime Comeback (`halftime_comeback.rml`)
+
+A one-off slab for either lower corner: Drexel's comeback from 15 down at the half against UAlbany
+(December 19, 2026), over the 27-point one against Delaware in 2018. It is 600 x 272 with its foot on
+y 1022, from x 1224 on the right or x 96 on the left. On the left it covers the scorebug, so clear the
+bug first; a take does not.
+
+- **Generated.** `generate_halftime_comeback.ts` writes the `.rml`. Copy it for the next one-off.
+- **Panels.** A title on dark glass, the comeback on the team's colour with its crest, and the older
+  comeback on dark glass.
+- **Intro and outro (0.3 s each).** A fade.
+
+View model `BasketballHalftimeComebackV2`: `title`, `leadFigure`, `leadResult`, `leadDetail`,
+`pastFigure`, `pastResult`, `pastDetail`, the team's logo and colours, and `blockX`. The entry takes
+`side`, `team` and all of the text, with this comeback as the defaults. The side is fixed while it is on air.
+
+The 27 is a halftime deficit. The Division I record from that game is the 34-point rally (53-19 down), so
+do not call the 27 the record.
+
 ## Burning Question (`burning_question.rml`)
 
 A trivia question presented by Steamfitters Local 420, with an answer the operator
