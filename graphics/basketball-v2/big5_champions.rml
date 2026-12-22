@@ -46,15 +46,15 @@
 <Node name="Title Strip" id="56:100" x="0" y="0">
   <ClippingShape name="Title Reveal Clip" sourceId="56:501"/>
   <Shape name="Title Marker" id="56:106" x="0" y="0">
-    <Rectangle width="6" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="3" cornerRadiusBR="0"/>
+    <Rectangle width="6" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFFFFFFF"/></Fill>
   </Shape>
   <Node name="Title Content" id="56:101">
   <Text name="Title" x="26" y="32" originValue="baseline" wrapValue="noWrap" width="600" height="34" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:104" fontAssetId="56:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Title Value" styleId="56:104" text="BIG 5 CLASSIC CHAMPIONS"></TextValueRun><TextModifierGroup name="Title Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Title Reveal" id="56:102" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Subtitle" x="732" y="31" originValue="baseline" wrapValue="noWrap" width="520" height="28" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="56:105" fontAssetId="56:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Subtitle Value" styleId="56:105" text="FOURTH YEAR OF THE FORMAT"><DataBindContext sourcePathIds="56:1000-56:1010" propertyKey="268"/></TextValueRun><TextModifierGroup name="Subtitle Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Subtitle Reveal" id="56:103" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Subtitle" x="732" y="31" originValue="baseline" wrapValue="noWrap" width="520" height="28" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="56:105" fontAssetId="56:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Subtitle Value" styleId="56:105" text="FOURTH YEAR OF THE FORMAT"><DataBindContext sourcePathIds="56:1000-56:1010" propertyKey="268"/></TextValueRun><TextModifierGroup name="Subtitle Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Subtitle Reveal" id="56:103" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Title Glaze" x="0" y="0">
-    <Rectangle width="1274" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="1274" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -68,14 +68,14 @@
 <Node name="Cell 1 Panel" id="56:201" x="0" y="0">
   <ClippingShape name="Cell 1 Panel Reveal Clip" sourceId="56:511"/>
   <Node name="Cell 1 Panel Content" id="56:202">
-  <Text name="Cell 1 Year" x="22" y="58" originValue="baseline" wrapValue="noWrap" width="56" height="36" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:230" fontAssetId="56:901" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 1 Year Value" styleId="56:230" text="2023"><DataBindContext sourcePathIds="56:1000-56:1020" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 1 Year Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 1 Year Reveal" id="56:220" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Cell 1 Year" x="22" y="58" originValue="baseline" wrapValue="noWrap" width="56" height="36" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:230" fontAssetId="56:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 1 Year Value" styleId="56:230" text="2023"><DataBindContext sourcePathIds="56:1000-56:1020" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 1 Year Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 1 Year Reveal" id="56:220" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Text name="Cell 1 School" x="90" y="60" originValue="baseline" wrapValue="noWrap" width="238" height="56" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:231" fontAssetId="56:900" fontSize="50" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 1 School Value" styleId="56:231" text="SAINT JOSEPH'S"><DataBindContext sourcePathIds="56:1000-56:1021" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 1 School Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 1 School Reveal" id="56:221" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Cell 1 Logo Group" id="56:203" x="370" y="42">
     <Image name="Cell 1 Logo" x="0" y="0" scaleX="0.095" scaleY="0.095" assetId="56:910"><DataBindContext sourcePathIds="56:1000-56:1023" propertyKey="206"/></Image>
   </Node>
   <Shape name="Cell 1 Glaze" x="0" y="0">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -85,11 +85,11 @@
     <ClippingShape name="Cell 1 Logo Shade Clip" sourceId="56:206"/>
   </Shape>
   <Shape name="Cell 1 Tint" id="56:205" x="0" y="0" opacity="0.78">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="56:1000-56:1024" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Cell 1 Underlay" id="56:206" x="0" y="0">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Cell 1 Backing" x="0" y="-2">
@@ -103,7 +103,7 @@
   <Node name="Cell 1 Strip Sliding Content" id="56:211">
   <Text name="Cell 1 Result" x="22" y="32" originValue="baseline" wrapValue="noWrap" width="378" height="34" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:232" fontAssetId="56:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 1 Result Value" styleId="56:232" text="74-65 OVER TEMPLE"><DataBindContext sourcePathIds="56:1000-56:1022" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 1 Result Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 1 Result Reveal" id="56:222" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Shape name="Cell 1 Strip Glaze" x="0" y="0">
-    <Rectangle width="422" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -120,14 +120,14 @@
 <Node name="Cell 2 Panel" id="56:301" x="0" y="0">
   <ClippingShape name="Cell 2 Panel Reveal Clip" sourceId="56:521"/>
   <Node name="Cell 2 Panel Content" id="56:302">
-  <Text name="Cell 2 Year" x="22" y="58" originValue="baseline" wrapValue="noWrap" width="56" height="36" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:330" fontAssetId="56:901" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 2 Year Value" styleId="56:330" text="2024"><DataBindContext sourcePathIds="56:1000-56:1030" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 2 Year Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 2 Year Reveal" id="56:320" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Cell 2 Year" x="22" y="58" originValue="baseline" wrapValue="noWrap" width="56" height="36" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:330" fontAssetId="56:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 2 Year Value" styleId="56:330" text="2024"><DataBindContext sourcePathIds="56:1000-56:1030" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 2 Year Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 2 Year Reveal" id="56:320" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Text name="Cell 2 School" x="90" y="60" originValue="baseline" wrapValue="noWrap" width="238" height="56" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:331" fontAssetId="56:900" fontSize="50" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 2 School Value" styleId="56:331" text="SAINT JOSEPH'S"><DataBindContext sourcePathIds="56:1000-56:1031" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 2 School Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 2 School Reveal" id="56:321" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Cell 2 Logo Group" id="56:303" x="370" y="42">
     <Image name="Cell 2 Logo" x="0" y="0" scaleX="0.095" scaleY="0.095" assetId="56:910"><DataBindContext sourcePathIds="56:1000-56:1033" propertyKey="206"/></Image>
   </Node>
   <Shape name="Cell 2 Glaze" x="0" y="0">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -137,11 +137,11 @@
     <ClippingShape name="Cell 2 Logo Shade Clip" sourceId="56:306"/>
   </Shape>
   <Shape name="Cell 2 Tint" id="56:305" x="0" y="0" opacity="0.78">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="56:1000-56:1034" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Cell 2 Underlay" id="56:306" x="0" y="0">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Cell 2 Backing" x="-2" y="-2">
@@ -155,7 +155,7 @@
   <Node name="Cell 2 Strip Sliding Content" id="56:311">
   <Text name="Cell 2 Result" x="22" y="32" originValue="baseline" wrapValue="noWrap" width="378" height="34" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:332" fontAssetId="56:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 2 Result Value" styleId="56:332" text="82-68 OVER LA SALLE"><DataBindContext sourcePathIds="56:1000-56:1032" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 2 Result Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 2 Result Reveal" id="56:322" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Shape name="Cell 2 Strip Glaze" x="0" y="0">
-    <Rectangle width="422" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -172,14 +172,14 @@
 <Node name="Cell 3 Panel" id="56:401" x="0" y="0">
   <ClippingShape name="Cell 3 Panel Reveal Clip" sourceId="56:531"/>
   <Node name="Cell 3 Panel Content" id="56:402">
-  <Text name="Cell 3 Year" x="22" y="58" originValue="baseline" wrapValue="noWrap" width="56" height="36" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:430" fontAssetId="56:901" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 3 Year Value" styleId="56:430" text="2025"><DataBindContext sourcePathIds="56:1000-56:1040" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 3 Year Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 3 Year Reveal" id="56:420" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Cell 3 Year" x="22" y="58" originValue="baseline" wrapValue="noWrap" width="56" height="36" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:430" fontAssetId="56:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 3 Year Value" styleId="56:430" text="2025"><DataBindContext sourcePathIds="56:1000-56:1040" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 3 Year Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 3 Year Reveal" id="56:420" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Text name="Cell 3 School" x="90" y="60" originValue="baseline" wrapValue="noWrap" width="238" height="56" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:431" fontAssetId="56:900" fontSize="50" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 3 School Value" styleId="56:431" text="VILLANOVA"><DataBindContext sourcePathIds="56:1000-56:1041" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 3 School Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 3 School Reveal" id="56:421" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Cell 3 Logo Group" id="56:403" x="370" y="42">
     <Image name="Cell 3 Logo" x="0" y="0" scaleX="0.095" scaleY="0.095" assetId="56:911"><DataBindContext sourcePathIds="56:1000-56:1043" propertyKey="206"/></Image>
   </Node>
   <Shape name="Cell 3 Glaze" x="0" y="0">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -189,11 +189,11 @@
     <ClippingShape name="Cell 3 Logo Shade Clip" sourceId="56:406"/>
   </Shape>
   <Shape name="Cell 3 Tint" id="56:405" x="0" y="0" opacity="0.78">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF123D7C"><DataBindContext sourcePathIds="56:1000-56:1044" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Cell 3 Underlay" id="56:406" x="0" y="0">
-    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="422" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Cell 3 Backing" x="-2" y="-2">
@@ -207,7 +207,7 @@
   <Node name="Cell 3 Strip Sliding Content" id="56:411">
   <Text name="Cell 3 Result" x="22" y="32" originValue="baseline" wrapValue="noWrap" width="378" height="34" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="56:432" fontAssetId="56:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Cell 3 Result Value" styleId="56:432" text="90-63 OVER PENN"><DataBindContext sourcePathIds="56:1000-56:1042" propertyKey="268"/></TextValueRun><TextModifierGroup name="Cell 3 Result Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Cell 3 Result Reveal" id="56:422" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Shape name="Cell 3 Strip Glaze" x="0" y="0">
-    <Rectangle width="422" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="12"/>
+    <Rectangle width="422" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>

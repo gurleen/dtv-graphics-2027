@@ -60,34 +60,28 @@
   <Node name="Away School" id="37:110" opacity="1">
   <Text name="Away School Name" x="100" y="44" originValue="baseline" wrapValue="noWrap" width="188" height="46" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:115" fontAssetId="37:900" fontSize="40" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away School Value" styleId="37:115" text="SAINT JOSEPH'S"><DataBindContext sourcePathIds="37:1000-37:1010" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away School Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away School Reveal" id="37:114" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
-  <Text name="Title" x="100" y="71" originValue="baseline" wrapValue="noWrap" width="188" height="28" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:131" fontAssetId="37:901" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Title Value" styleId="37:131" text="STARTING FIVE"></TextValueRun><TextModifierGroup name="Title Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Title Reveal" id="37:130" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Title" x="100" y="71" originValue="baseline" wrapValue="noWrap" width="188" height="28" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:131" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Title Value" styleId="37:131" text="STARTING FIVE"></TextValueRun><TextModifierGroup name="Title Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Title Reveal" id="37:130" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <!-- 84 units square (the 1024 source at 0.082), right of the marker, so it scales in place. -->
   <Node name="Logo Group" id="37:102" x="54" y="42">
     <Node name="Home Logo" id="37:121" opacity="0" scaleX="1.12" scaleY="1.12"><Image name="Home Logo Image" x="0" y="0" scaleX="0.082" scaleY="0.082" assetId="37:912"><DataBindContext sourcePathIds="37:1000-37:1061" propertyKey="206"/></Image></Node>
     <Node name="Away Logo" id="37:111" opacity="1" scaleX="1" scaleY="1"><Image name="Away Logo Image" x="0" y="0" scaleX="0.082" scaleY="0.082" assetId="37:911"><DataBindContext sourcePathIds="37:1000-37:1011" propertyKey="206"/></Image></Node>
   </Node>
-  <!-- A soft light bloom behind the logo, as if the glass were lit from behind. -->
-  <Shape name="Logo Bloom" id="37:103" x="54" y="42">
-    <Ellipse width="128" height="128"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="64" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="Logo Bloom Clip" sourceId="37:104"/>
-  </Shape>
   <Shape name="Header Glaze" x="0" y="0">
-    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Header Tint" id="37:123" x="0" y="0" opacity="0">
-    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="37:1000-37:1062" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Header Tint" id="37:113" x="0" y="0" opacity="0.78">
-    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="37:1000-37:1012" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Header Underlay" id="37:104" x="0" y="0">
-    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="304" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Header Backing" x="0" y="0">
@@ -102,7 +96,7 @@
   <Text name="Sponsor Label" x="22" y="29" originValue="baseline" wrapValue="noWrap" sizingValue="autoWidth"><TextStylePaint id="37:153" fontAssetId="37:901" fontSize="18" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Sponsor Label Value" styleId="37:153" text="PRESENTED BY"></TextValueRun><TextModifierGroup name="Sponsor Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Sponsor Label Reveal" id="37:152" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Image name="Sponsor Logo" id="37:154" x="212" y="22" scaleX="0.095" scaleY="0.095" assetId="37:913"><DataBindContext sourcePathIds="37:1000-37:1100" propertyKey="206"/></Image>
   <Shape name="Header Strip Glaze" x="0" y="0">
-    <Rectangle width="304" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="304" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -154,20 +148,20 @@
     </Node>
   </Node>
   <Shape name="Player 1 Glaze" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Player 1 Tint" id="37:2032" x="0" y="0" opacity="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="37:1000-37:1062" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Player 1 Tint" id="37:2012" x="0" y="0" opacity="0.78">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="37:1000-37:1012" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Player 1 Underlay" id="37:2002" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
 </Node>
@@ -209,20 +203,20 @@
     </Node>
   </Node>
   <Shape name="Player 2 Glaze" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Player 2 Tint" id="37:2132" x="0" y="0" opacity="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="37:1000-37:1062" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Player 2 Tint" id="37:2112" x="0" y="0" opacity="0.78">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="37:1000-37:1012" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Player 2 Underlay" id="37:2102" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
 </Node>
@@ -264,20 +258,20 @@
     </Node>
   </Node>
   <Shape name="Player 3 Glaze" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Player 3 Tint" id="37:2232" x="0" y="0" opacity="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="37:1000-37:1062" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Player 3 Tint" id="37:2212" x="0" y="0" opacity="0.78">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="37:1000-37:1012" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Player 3 Underlay" id="37:2202" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
 </Node>
@@ -319,20 +313,20 @@
     </Node>
   </Node>
   <Shape name="Player 4 Glaze" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Player 4 Tint" id="37:2332" x="0" y="0" opacity="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="37:1000-37:1062" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Player 4 Tint" id="37:2312" x="0" y="0" opacity="0.78">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="37:1000-37:1012" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Player 4 Underlay" id="37:2302" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
 </Node>
@@ -374,20 +368,20 @@
     </Node>
   </Node>
   <Shape name="Player 5 Glaze" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Home Player 5 Tint" id="37:2432" x="0" y="0" opacity="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="37:1000-37:1062" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Away Player 5 Tint" id="37:2412" x="0" y="0" opacity="0.78">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="37:1000-37:1012" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Player 5 Underlay" id="37:2402" x="0" y="0">
-    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
 </Node>
@@ -402,66 +396,66 @@
 <Node name="Player Strips Sliding Content" id="37:701">
   <Node name="Home Player 1 Strip Content" id="37:2031" opacity="0">
   <Text name="Home Player 1 Last Name" x="14" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2038" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 1 Last Name Value" styleId="37:2038" text="REED"><DataBindContext sourcePathIds="37:1000-37:1071" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 1 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 1 Last Name Reveal" id="37:2034" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Home Player 1 Position" x="142" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2039" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 1 Position Value" styleId="37:2039" text="G"><DataBindContext sourcePathIds="37:1000-37:1072" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 1 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 1 Position Reveal" id="37:2035" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Home Player 1 Position" x="142" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2039" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 1 Position Value" styleId="37:2039" text="G"><DataBindContext sourcePathIds="37:1000-37:1072" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 1 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 1 Position Reveal" id="37:2035" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Away Player 1 Strip Content" id="37:2011" opacity="1">
   <Text name="Away Player 1 Last Name" x="14" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2018" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 1 Last Name Value" styleId="37:2018" text="CAREY"><DataBindContext sourcePathIds="37:1000-37:1021" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 1 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 1 Last Name Reveal" id="37:2014" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Away Player 1 Position" x="142" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2019" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 1 Position Value" styleId="37:2019" text="G"><DataBindContext sourcePathIds="37:1000-37:1022" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 1 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 1 Position Reveal" id="37:2015" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Away Player 1 Position" x="142" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2019" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 1 Position Value" styleId="37:2019" text="G"><DataBindContext sourcePathIds="37:1000-37:1022" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 1 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 1 Position Reveal" id="37:2015" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Player 1 Strip Glaze" x="0" y="0">
-    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Node name="Home Player 2 Strip Content" id="37:2131" opacity="0">
   <Text name="Home Player 2 Last Name" x="208" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2138" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 2 Last Name Value" styleId="37:2138" text="HIPPS"><DataBindContext sourcePathIds="37:1000-37:1075" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 2 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 2 Last Name Reveal" id="37:2134" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Home Player 2 Position" x="336" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2139" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 2 Position Value" styleId="37:2139" text="G"><DataBindContext sourcePathIds="37:1000-37:1076" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 2 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 2 Position Reveal" id="37:2135" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Home Player 2 Position" x="336" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2139" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 2 Position Value" styleId="37:2139" text="G"><DataBindContext sourcePathIds="37:1000-37:1076" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 2 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 2 Position Reveal" id="37:2135" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Away Player 2 Strip Content" id="37:2111" opacity="1">
   <Text name="Away Player 2 Last Name" x="208" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2118" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 2 Last Name Value" styleId="37:2118" text="JOHNSON"><DataBindContext sourcePathIds="37:1000-37:1025" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 2 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 2 Last Name Reveal" id="37:2114" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Away Player 2 Position" x="336" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2119" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 2 Position Value" styleId="37:2119" text="G"><DataBindContext sourcePathIds="37:1000-37:1026" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 2 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 2 Position Reveal" id="37:2115" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Away Player 2 Position" x="336" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2119" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 2 Position Value" styleId="37:2119" text="G"><DataBindContext sourcePathIds="37:1000-37:1026" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 2 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 2 Position Reveal" id="37:2115" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Player 2 Strip Glaze" x="194" y="0">
-    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Node name="Home Player 3 Strip Content" id="37:2231" opacity="0">
   <Text name="Home Player 3 Last Name" x="402" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2238" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 3 Last Name Value" styleId="37:2238" text="TINGLER"><DataBindContext sourcePathIds="37:1000-37:1079" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 3 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 3 Last Name Reveal" id="37:2234" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Home Player 3 Position" x="530" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2239" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 3 Position Value" styleId="37:2239" text="G"><DataBindContext sourcePathIds="37:1000-37:1080" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 3 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 3 Position Reveal" id="37:2235" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Home Player 3 Position" x="530" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2239" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 3 Position Value" styleId="37:2239" text="G"><DataBindContext sourcePathIds="37:1000-37:1080" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 3 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 3 Position Reveal" id="37:2235" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Away Player 3 Strip Content" id="37:2211" opacity="1">
   <Text name="Away Player 3 Last Name" x="402" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2218" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 3 Last Name Value" styleId="37:2218" text="GLOVER-TOSCANO"><DataBindContext sourcePathIds="37:1000-37:1029" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 3 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 3 Last Name Reveal" id="37:2214" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Away Player 3 Position" x="530" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2219" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 3 Position Value" styleId="37:2219" text="G"><DataBindContext sourcePathIds="37:1000-37:1030" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 3 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 3 Position Reveal" id="37:2215" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Away Player 3 Position" x="530" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2219" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 3 Position Value" styleId="37:2219" text="G"><DataBindContext sourcePathIds="37:1000-37:1030" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 3 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 3 Position Reveal" id="37:2215" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Player 3 Strip Glaze" x="388" y="0">
-    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Node name="Home Player 4 Strip Content" id="37:2331" opacity="0">
   <Text name="Home Player 4 Last Name" x="596" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2338" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 4 Last Name Value" styleId="37:2338" text="EDOMWONYIN"><DataBindContext sourcePathIds="37:1000-37:1083" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 4 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 4 Last Name Reveal" id="37:2334" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Home Player 4 Position" x="724" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2339" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 4 Position Value" styleId="37:2339" text="F"><DataBindContext sourcePathIds="37:1000-37:1084" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 4 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 4 Position Reveal" id="37:2335" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Home Player 4 Position" x="724" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2339" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 4 Position Value" styleId="37:2339" text="F"><DataBindContext sourcePathIds="37:1000-37:1084" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 4 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 4 Position Reveal" id="37:2335" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Away Player 4 Strip Content" id="37:2311" opacity="1">
   <Text name="Away Player 4 Last Name" x="596" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2318" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 4 Last Name Value" styleId="37:2318" text="LOGAN"><DataBindContext sourcePathIds="37:1000-37:1033" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 4 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 4 Last Name Reveal" id="37:2314" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Away Player 4 Position" x="724" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2319" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 4 Position Value" styleId="37:2319" text="F"><DataBindContext sourcePathIds="37:1000-37:1034" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 4 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 4 Position Reveal" id="37:2315" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Away Player 4 Position" x="724" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2319" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 4 Position Value" styleId="37:2319" text="F"><DataBindContext sourcePathIds="37:1000-37:1034" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 4 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 4 Position Reveal" id="37:2315" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Player 4 Strip Glaze" x="582" y="0">
-    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Node name="Home Player 5 Strip Content" id="37:2431" opacity="0">
   <Text name="Home Player 5 Last Name" x="790" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2438" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 5 Last Name Value" styleId="37:2438" text="DE LAPORTERIE"><DataBindContext sourcePathIds="37:1000-37:1087" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 5 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 5 Last Name Reveal" id="37:2434" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Home Player 5 Position" x="918" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2439" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 5 Position Value" styleId="37:2439" text="F"><DataBindContext sourcePathIds="37:1000-37:1088" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 5 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 5 Position Reveal" id="37:2435" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Home Player 5 Position" x="918" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2439" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Home Player 5 Position Value" styleId="37:2439" text="F"><DataBindContext sourcePathIds="37:1000-37:1088" propertyKey="268"/></TextValueRun><TextModifierGroup name="Home Player 5 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Home Player 5 Position Reveal" id="37:2435" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Node name="Away Player 5 Strip Content" id="37:2411" opacity="1">
   <Text name="Away Player 5 Last Name" x="790" y="31" originValue="baseline" wrapValue="noWrap" width="122" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="37:2418" fontAssetId="37:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 5 Last Name Value" styleId="37:2418" text="MARRS"><DataBindContext sourcePathIds="37:1000-37:1037" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 5 Last Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 5 Last Name Reveal" id="37:2414" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Away Player 5 Position" x="918" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2419" fontAssetId="37:901" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 5 Position Value" styleId="37:2419" text="F"><DataBindContext sourcePathIds="37:1000-37:1038" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 5 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 5 Position Reveal" id="37:2415" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Away Player 5 Position" x="918" y="31" originValue="baseline" wrapValue="noWrap" width="34" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="37:2419" fontAssetId="37:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Away Player 5 Position Value" styleId="37:2419" text="F"><DataBindContext sourcePathIds="37:1000-37:1038" propertyKey="268"/></TextValueRun><TextModifierGroup name="Away Player 5 Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Away Player 5 Position Reveal" id="37:2415" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Player 5 Strip Glaze" x="776" y="0">
-    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="12"/>
+    <Rectangle width="190" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -543,21 +537,6 @@
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="8" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="30" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="0.7" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="50" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0.7" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="50" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="44" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="37:101"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="22" interpolationType="hold"/>
@@ -999,15 +978,6 @@
   <KeyedObject objectId="37:102"><KeyedProperty propertyKey="18">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="37:101"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -1309,16 +1279,6 @@
     <KeyFrameDouble frame="24" value="1.06" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="37:102"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
-    <KeyFrameDouble frame="20" value="0" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="37:103"><KeyedProperty propertyKey="18">
     <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
     <KeyFrameDouble frame="20" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>

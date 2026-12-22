@@ -370,8 +370,8 @@
         <Node name="Sponsor" y="86">
           <ClippingShape name="Sponsor Window Clip" sourceId="73:172"/>
           <Node id="73:238" name="Sponsor Roll" y="0">
-            <Text name="Sponsor Label" wrapValue="noWrap" y="17" originValue="baseline" width="176" height="20" sizingValue="fixed" alignValue="center" overflowValue="fitFontSize">
-              <TextStylePaint id="73:173" name="Sponsor Label Style 1" fontAssetId="73:901" fontSize="15" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+            <Text name="Sponsor Label" wrapValue="noWrap" y="17" originValue="baseline" width="176" height="21" sizingValue="fixed" alignValue="center" overflowValue="fitFontSize">
+              <TextStylePaint id="73:173" name="Sponsor Label Style 1" fontAssetId="73:901" fontSize="16" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
               <TextValueRun name="Sponsor Label Run 1" styleId="73:173" text="PRESENTED BY"/>
             </Text>
             <Image name="Sponsor Logo" x="88" y="32" scaleX="0.095" scaleY="0.095" assetId="73:913"><DataBindContext sourcePathIds="73:1000-73:1066" propertyKey="206"/></Image>

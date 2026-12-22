@@ -61,7 +61,7 @@ const PANEL_WIDTH = VERSUS_X - GAP;
 const HOME_PANEL_X = VERSUS_X + VERSUS_WIDTH + GAP;
 const TAB_X = SEAM - TAB_WIDTH / 2;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const TEXT_INSET = 24;
@@ -74,7 +74,6 @@ const LOGO_SCALE = 0.44;
 const LOGO_CENTRE = 62;
 const LOGO_DRIFT = 24;
 const TEXT_START = 240;
-const BLOOM_SIZE = 380;
 // The Independence Blue Cross export is 1600 x 204; 26.5 units tall on the strip.
 const SPONSOR_SCALE = 0.13;
 const SPONSOR_WIDTH = 1600 * SPONSOR_SCALE;
@@ -282,7 +281,7 @@ const side = (o: { label: 'Away' | 'Home'; key: 'away' | 'home'; team: typeof AW
     align: away ? undefined : 'right',
     direction: (away ? 'backward' : 'forward') as Direction,
     ids: {
-      marker: id(o.base + 2), logo: id(o.base + 3), bloom: id(o.base + 4),
+      marker: id(o.base + 2), logo: id(o.base + 3),
       panel: id(o.base + 10), content: id(o.base + 11), panelTint: id(o.base + 12),
       schoolStyle: id(o.base + 20), mascotStyle: id(o.base + 21), overallStyle: id(o.base + 22), conferenceStyle: id(o.base + 23),
       nameReveal: id(o.base + 30), recordReveal: id(o.base + 31),
@@ -308,7 +307,7 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
   ${textBox({
     name: `${s.label} Name`, x: s.textX, y: NAME_BASELINE, width: PANEL_TEXT_WIDTH, height: 66, align: s.align,
     body: [
-      paint(s.ids.schoolStyle, FONT_REGULAR, 60, 0.5, 'D9FFFFFF'),
+      paint(s.ids.schoolStyle, FONT_BOLD, 60, 0.5, '99FFFFFF'),
       paint(s.ids.mascotStyle, FONT_BOLD, 60, 0.5, 'FFFFFFFF'),
       run(`${s.label} School`, s.ids.schoolStyle, s.team.school, s.p.school),
       run(`${s.label} Mascot Gap`, s.ids.schoolStyle, MASCOT_GAP, s.p.mascotGap),
@@ -321,7 +320,7 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
     name: `${s.label} Record`, x: s.textX, y: RECORD_BASELINE, width: PANEL_TEXT_WIDTH, height: 38, align: s.align,
     body: [
       paint(s.ids.overallStyle, FONT_BOLD, 34, 1, 'FFFFFFFF'),
-      paint(s.ids.conferenceStyle, FONT_REGULAR, 28, 2, 'B3FFFFFF'),
+      paint(s.ids.conferenceStyle, FONT_BOLD, 28, 0.5, '99FFFFFF'),
       run(`${s.label} Overall Record`, s.ids.overallStyle, s.team.overallRecord, s.p.overall),
       run(`${s.label} Record Separator`, s.ids.conferenceStyle, RECORD_SEPARATOR, s.p.recordSeparator),
       run(`${s.label} Conference Record`, s.ids.conferenceStyle, s.team.conferenceRecord, s.p.conference),
@@ -339,11 +338,6 @@ const panel = (s: Side) => `<Node name="${s.label} Panel" id="${s.ids.panel}" x=
     <ClippingShape name="${s.label} Logo Clip" sourceId="${s.ids.panelTint}"/>
     <Image name="${s.label} Logo Image" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${s.logoAsset}">${bound(s.p.logo, IMAGE)}</Image>
   </Node>
-  <Shape name="${s.label} Logo Bloom" id="${s.ids.bloom}" x="${s.logoX}" y="${BAND_HEIGHT / 2}">
-    <Ellipse width="${BLOOM_SIZE}" height="${BLOOM_SIZE}"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="${BLOOM_SIZE / 2}" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="${s.label} Logo Bloom Clip" sourceId="${s.ids.panelTint}"/>
-  </Shape>
   ${glaze(`${s.label} Panel`, PANEL_WIDTH, BAND_HEIGHT, s.panelRadii)}
   ${tint(`${s.label} Panel Tint`, s.ids.panelTint, PANEL_WIDTH, BAND_HEIGHT, s.panelRadii, s.team.primary, s.p.primary)}
   ${underlay(`${s.label} Panel Underlay`, PANEL_WIDTH, BAND_HEIGHT, s.panelRadii)}
@@ -408,7 +402,7 @@ const strip = `<Node name="Strip" id="${STRIP}" x="0" y="${STRIP_Y}">
     name: 'Venue', x: TEXT_INSET, y: 37, width: SPONSOR_LABEL_X - 2 * TEXT_INSET, height: 36,
     body: [
       paint(VENUE_NAME_STYLE, FONT_BOLD, 30, 1, 'FFFFFFFF'),
-      paint(VENUE_LOCATION_STYLE, FONT_REGULAR, 24, 2, 'B3FFFFFF'),
+      paint(VENUE_LOCATION_STYLE, FONT_BOLD, 24, 0.5, '99FFFFFF'),
       run('Venue Name', VENUE_NAME_STYLE, VENUE.name, P.venueName),
       run('Venue Separator', VENUE_LOCATION_STYLE, VENUE_SEPARATOR, P.venueSeparator),
       run('Venue Location', VENUE_LOCATION_STYLE, VENUE.location, P.venueLocation),
@@ -511,8 +505,6 @@ const intro: Track[] = [
     move(s.ids.logo, X, s.logoX - s.outward * LOGO_DRIFT, s.logoX, 22, 60, EASE_OUT),
     ...scale(s.ids.logo, 1.12, 1, 22, 60, EASE_OUT),
     move(s.ids.logo, OPACITY, 0, 1, 22, 42, EASE_OUT),
-    ...scale(s.ids.bloom, 0.7, 1, 26, 62, EASE_OUT),
-    move(s.ids.bloom, OPACITY, 0, 1, 26, 56, EASE_OUT),
     move(s.ids.marker, SCALE_Y, 0, 1, 34, 54, EASE_OUT),
   ]),
   move(STRIP_SLIDE, Y, -STRIP_DROP, 0, 16, 42, EASE_OUT),
@@ -538,7 +530,6 @@ const settled: Track[] = [
   ...SIDES.flatMap((s): Track[] => [
     hold(s.ids.content, X, 0),
     hold(s.ids.logo, X, s.logoX), ...holdScale(s.ids.logo, 1), hold(s.ids.logo, OPACITY, 1),
-    ...holdScale(s.ids.bloom, 1), hold(s.ids.bloom, OPACITY, 1),
     hold(s.ids.marker, SCALE_Y, 1),
   ]),
   hold(STRIP_SLIDE, Y, 0),
@@ -560,8 +551,6 @@ const outro: Track[] = [
     hold(s.ids.logo, X, s.logoX),
     ...[SCALE_X, SCALE_Y].map((key) => closing(s.ids.logo, key, 1, 1.06, 0, OUTRO_FRAMES)),
     closing(s.ids.logo, OPACITY, 1, 0, 0, 12),
-    ...holdScale(s.ids.bloom, 1),
-    closing(s.ids.bloom, OPACITY, 1, 0, 0, 14),
     closing(s.ids.marker, SCALE_Y, 1, 0, 0, 12),
   ]),
   closing(STRIP_SLIDE, Y, 0, -STRIP_DROP, 0, 16),

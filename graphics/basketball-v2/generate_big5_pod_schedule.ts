@@ -69,7 +69,7 @@ const TABLE_HEIGHT = 2 * (BAND_HEIGHT + GAP) + GAME_COUNT * ROW_HEIGHT + TONIGHT
 const FOOTER_Y = TABLE_Y + TABLE_HEIGHT + GAP;
 const CARD_HEIGHT = FOOTER_Y + FOOTER_HEIGHT;
 const OUTER_RADIUS = 24;
-const INNER_RADIUS = 6;
+const INNER_RADIUS = 0;
 const TEXT_INSET = 36;
 // Row columns, as x within the card.
 const DATE_X = TEXT_INSET;
@@ -303,7 +303,7 @@ const glaze = (name: string, height: number, radii: Radii) => `<Shape name="${na
 // The card's dark backing, one piece per panel, meeting mid-gap, so the gaps read as glass.
 const backing = (name: string, y: number, height: number, radii: Radii) => `<Shape name="${name} Backing" x="0" y="${y}">
     ${rectangle(CARD_WIDTH, height, radii)}
-    <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    <Fill><SolidColor colorValue="EB08090C"/></Fill>
   </Shape>`;
 
 const rise = (name: string, rangeId: string) =>
@@ -329,7 +329,7 @@ const titlePanel = `<Node name="Title Panel" id="${TITLE_PANEL}" x="0" y="0">
     </Shape>
   </Node>
   ${text({ name: 'Title', x: TEXT_INSET, y: 68, width: 760, height: 72, font: FONT_BOLD, size: 62, spacing: 1, color: 'FFFFFFFF', styleId: TITLE_STYLE, value: 'BIG 5 CLASSIC', reveal: TITLE_REVEAL })}
-  ${text({ name: 'Title Label', x: 800, y: 59, width: CARD_WIDTH - TEXT_INSET - 800, height: 40, font: FONT_REGULAR, size: 32, spacing: 2, color: 'CCFFFFFF', styleId: LABEL_STYLE, value: 'POD PLAY · CAMPUS GAMES', reveal: LABEL_REVEAL, align: 'right' })}
+  ${text({ name: 'Title Label', x: 800, y: 59, width: CARD_WIDTH - TEXT_INSET - 800, height: 40, font: FONT_BOLD, size: 32, spacing: 0.5, color: '99FFFFFF', styleId: LABEL_STYLE, value: 'POD PLAY · CAMPUS GAMES', reveal: LABEL_REVEAL, align: 'right' })}
   ${glaze('Title', TITLE_HEIGHT, TITLE_RADII)}
   ${backing('Title', 0, TITLE_HEIGHT + GAP / 2, [OUTER_RADIUS, OUTER_RADIUS, 0, 0])}
 </Node>`;
@@ -373,7 +373,7 @@ const teamCell = (r: Row, side: 'away' | 'home') => {
     </Node>
     ${text({ name: `${name} Name`, x: NAME_OFFSET, y: 14, width: NAME_WIDTH, height: 46, font: FONT_BOLD, size: 40, spacing: 0.5, color: 'FFFFFFFF', styleId: s.nameStyle, value: team.name, property: side === 'away' ? p.awayName : p.homeName, reveal: s.nameReveal })}
     ${text({ name: `${name} Score`, x: scoreX, y: 16, width: SCORE_WIDTH, height: 50, font: FONT_BOLD, size: 46, spacing: 0.5, color: 'FFFFFFFF', styleId: s.scoreStyle, value: side === 'away' ? g.awayScore : g.homeScore, property: side === 'away' ? p.awayScore : p.homeScore, reveal: s.scoreReveal, align: 'right' })}
-    ${text({ name: `${name} Record`, x: scoreX, y: 11, width: SCORE_WIDTH, height: 36, font: FONT_REGULAR, size: 32, spacing: 1, color: 'D9FFFFFF', styleId: s.recordStyle, value: side === 'away' ? g.awayRecord : g.homeRecord, property: side === 'away' ? p.awayRecord : p.homeRecord, reveal: s.recordReveal, align: 'right' })}
+    ${text({ name: `${name} Record`, x: scoreX, y: 11, width: SCORE_WIDTH, height: 36, font: FONT_BOLD, size: 32, spacing: 0.5, color: '99FFFFFF', styleId: s.recordStyle, value: side === 'away' ? g.awayRecord : g.homeRecord, property: side === 'away' ? p.awayRecord : p.homeRecord, reveal: s.recordReveal, align: 'right' })}
   </Node>`;
 };
 
@@ -396,12 +396,12 @@ const gameRow = (r: Row) => {
   return `<Node name="${r.name}" id="${r.node}" x="0" y="${top}">${bound(p.tonight, Y, rowTopFormula(r.index))}
   ${hairline(r.name)}
   <Node name="${r.name} Content" id="${r.content}" x="0" y="${centre}">${bound(p.tonight, Y, rowCentreFormula(r.index))}
-    ${text({ name: `${r.name} Date`, x: DATE_X, y: 11, width: DATE_WIDTH, height: 36, font: FONT_REGULAR, size: 30, spacing: 1.5, color: 'BFFFFFFF', styleId: r.dateStyle, value: g.date, property: p.date, reveal: r.dateReveal, opacity: { value: 1 - g.tonight, property: p.tonight, converter: NOT_TONIGHT } })}
+    ${text({ name: `${r.name} Date`, x: DATE_X, y: 11, width: DATE_WIDTH, height: 36, font: FONT_BOLD, size: 30, spacing: 0.5, color: '99FFFFFF', styleId: r.dateStyle, value: g.date, property: p.date, reveal: r.dateReveal, opacity: { value: 1 - g.tonight, property: p.tonight, converter: NOT_TONIGHT } })}
     ${text({ name: `${r.name} Tonight`, x: DATE_X, y: 12, width: DATE_WIDTH, height: 38, font: FONT_BOLD, size: 34, spacing: 1.5, color: MARKER, colorProperty: P.markerColor, styleId: r.tonightStyle, value: 'TONIGHT', reveal: r.tonightReveal, opacity: { value: g.tonight, property: p.tonight } })}
     ${teamCell(r, 'away')}
-    ${text({ name: `${r.name} At`, x: AT_X, y: 9, width: AT_WIDTH, height: 30, font: FONT_REGULAR, size: 26, spacing: 1, color: '99FFFFFF', styleId: r.atStyle, value: 'AT', reveal: r.atReveal, align: 'center' })}
+    ${text({ name: `${r.name} At`, x: AT_X, y: 9, width: AT_WIDTH, height: 30, font: FONT_BOLD, size: 26, spacing: 0.5, color: '99FFFFFF', styleId: r.atStyle, value: 'AT', reveal: r.atReveal, align: 'center' })}
     ${teamCell(r, 'home')}
-    ${text({ name: `${r.name} Status`, x: STATUS_X, y: 10, width: STATUS_WIDTH, height: 34, font: FONT_REGULAR, size: 28, spacing: 1.5, color: 'D9FFFFFF', styleId: r.statusStyle, value: g.status, property: p.status, reveal: r.statusReveal, align: 'right' })}
+    ${text({ name: `${r.name} Status`, x: STATUS_X, y: 10, width: STATUS_WIDTH, height: 34, font: FONT_BOLD, size: 28, spacing: 0.5, color: '99FFFFFF', styleId: r.statusStyle, value: g.status, property: p.status, reveal: r.statusReveal, align: 'right' })}
   </Node>
   <Node name="${r.name} Tint Gate" id="${r.gate}" x="0" y="0" opacity="${TINT_OPACITY}">
     ${shade(r.away, AWAY_X)}
@@ -430,7 +430,7 @@ ${BANDS.map(podBand).join('\n')}
 
 const footerPanel = `<Node name="Footer Panel" id="${FOOTER_PANEL}" x="0" y="${FOOTER_Y}">
   ${text({ name: 'Classic Line', x: TEXT_INSET, y: 39, width: 1100, height: 36, font: FONT_BOLD, size: 30, spacing: 1, color: 'FFFFFFFF', styleId: FOOTER_LINE_STYLE, value: CLASSIC_LINE, property: P.classicLine, reveal: FOOTER_LINE_REVEAL })}
-  ${text({ name: 'Classic Times', x: 1160, y: 38, width: CARD_WIDTH - TEXT_INSET - 1160, height: 32, font: FONT_REGULAR, size: 28, spacing: 2, color: 'CCFFFFFF', styleId: FOOTER_TIMES_STYLE, value: CLASSIC_TIMES, property: P.classicTimes, reveal: FOOTER_TIMES_REVEAL, align: 'right' })}
+  ${text({ name: 'Classic Times', x: 1160, y: 38, width: CARD_WIDTH - TEXT_INSET - 1160, height: 32, font: FONT_BOLD, size: 28, spacing: 0.5, color: '99FFFFFF', styleId: FOOTER_TIMES_STYLE, value: CLASSIC_TIMES, property: P.classicTimes, reveal: FOOTER_TIMES_REVEAL, align: 'right' })}
   ${glaze('Footer', FOOTER_HEIGHT, FOOTER_RADII)}
   ${backing('Footer', -GAP / 2, FOOTER_HEIGHT + GAP / 2, [0, 0, OUTER_RADIUS, OUTER_RADIUS])}
 </Node>`;

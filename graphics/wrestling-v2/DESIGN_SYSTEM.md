@@ -108,7 +108,7 @@ weight's, so `157 LBS` and the name read as one line.
 
 ## The bout scorebug
 
-The scorebug takes the same treatment, and no longer matches basketball's (which is expected to follow): square
+The scorebug takes the same treatment (basketball's shares the square corners and the crest): square
 corners where its strip, rows and clock panel meet; each row's crest (the team logo about 215 across at 18%,
 centred 110 in, under the score cell's band); no shadow under the bout scores, which sit on their band colour; the
 light shadow under the names, ranks and calls; and `RT` in Bold.

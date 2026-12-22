@@ -44,9 +44,7 @@ action-safe margin (block origin 96, 890; size 432 x 132).
 - **Team rows (234 x 64 each):** away on top, home below. Each row, left to
   right: the acronym over a large faded team
   logo cropped by the row, up to four timeout pips beneath the acronym, the `BONUS` tag, the possession chevron, and the
-  score, right-aligned in the team's secondary colour. A secondary that would not read on the team's own row
-  (contrast under 3, such as Saint Joseph's near-black on red) gives a white score; `scoreColor` in
-  `graphics/shared.ts` decides.
+  score, always white and right-aligned. A national rank sits over the `BONUS` tag.
 - **Clock panel (194 x 132, dark glass):** the period centred across the top,
   then the game clock beside the shot clock digits (no label; Regular 41 against the game clock's Bold 62) in their
   own sub-cell at the right, and a sponsor strip along the bottom.
@@ -128,7 +126,7 @@ bottom of the 1920 x 1080 frame, on the scorebug's baseline and height (block
 origin 610, 890; size 700 x 132; 84 units clear of the scorebug).
 
 - **Logo panel (132 x 132, team tint):** a secondary-colour marker strip on the
-  left edge and the full-colour team logo over a soft white bloom, as on the
+  left edge and the full-colour team logo, as on the
   matchup locator. The logo box is 118 units square (the 1024 source at 0.115),
   so a logo draws at about 84.
 - **Name panel (564 x 84, team tint):** first and last name on one line at 54,
@@ -138,8 +136,7 @@ origin 610, 890; size 700 x 132; 84 units clear of the scorebug).
   white) followed by a muted detail (`11TH SEASON`, Zuume Regular); the whole
   line shrinks to fit. A blank detail leaves the title alone.
 - **Intro (1.2 s):** the player lower third's build. A light ignites at the
-  logo/name seam and splits into outward wipes; the logo settles from 112% as
-  its bloom spreads, the name drifts behind the edge, the marker draws down, the
+  logo/name seam and splits into outward wipes; the logo settles from 112%, the name drifts behind the edge, the marker draws down, the
   title strip slides down from under the name panel, text rises in letter by
   letter, and one sheen finishes the glass. Everything reads by about 0.77 s.
   The 0.4 s outro retracts the strip and marker, enlarges and fades the logo,
@@ -164,11 +161,11 @@ wide enough to clear it. No sponsor.
   generator, then run `bun graphics/basketball-v2/generate_team_lower_third.ts`;
   never edit the `.rml` output by hand.
 - **Logo panel (132 x 132, team tint):** the staff lower third's, with the
-  secondary-colour marker and the team logo over a soft bloom.
-- **Name panel (684 x 84, team tint):** `school` in Zuume Regular followed by
-  `mascot` in Zuume Bold, on one line that shrinks to fit.
+  secondary-colour marker and the team logo.
+- **Name panel (684 x 84, team tint):** `school` in Zuume Bold at 60% followed by
+  `mascot` in Bold white, on one line that shrinks to fit.
 - **Body strip (684 x 44, dark glass):** `bodyMode` `STATS` shows up to four
-  cells, each a Bold value, then a muted Regular label (`14-3 OVERALL`),
+  cells, each a Bold value, then a muted Bold label (`14-3 OVERALL`),
   centred, with a hairline divider between cells. A blank value hides its
   cell; the rest share the strip evenly. A blank label drops the gap. `TEXT`
   shows `bodyText` on one line (Bold 28, shrinks to fit; the strip is too short
@@ -199,12 +196,12 @@ seams.
   right, 4 units apart. Each has a 6-unit secondary-colour stripe along its top
   edge (clipped by the half, so it follows the rounded corner) with a 1-unit
   white hairline under it so a near-black secondary still reads, then a centred
-  stack: the full-colour logo over a soft white radial bloom, the school name
+  stack: the full-colour logo, the school name
   (Zuume Bold 84, shrinks to fit a 518-unit column) and the record line. The
   logo box is 340 units square (the 1024 source at 0.332); logos fill about 70%
   of their padded source, so they draw at about 240.
 - **Record line:** the overall record (Zuume Bold) then ` · ` and the conference
-  record (Zuume Regular, muted). A blank conference record also hides the
+  record (Zuume Bold, muted). A blank conference record also hides the
   separator; `record_separator.luau` is the converter that does this.
 - **VS medallion (124 round, dark glass)** on the seam, level with the logos,
   with a feathered shadow ring.
@@ -214,7 +211,7 @@ seams.
 - **Intro (1.43 s, no overshoot):** a light ignites on the seam and splits into
   two leading edges that wipe the halves open outward, each team stripe drawing
   just ahead of its edge. The content drifts outward behind the edges, the logos
-  settle from 112% as their blooms spread, and the names and records rise in
+  settle from 112%, and the names and records rise in
   letter by letter from the seam out (text modifier ranges). The medallion
   settles from 72% while a ring draws round it from twelve o'clock and fades,
   the venue strip slides down from under the halves, and one specular sweep
@@ -250,11 +247,11 @@ scorebug, so it is for pre-game only; never put the two on air together.**
 - **Logos:** each sits at its panel's outer end, larger than the band: the 1024
   source at 0.44 (a mark of about 264 x 189), centred 62 units in from the
   outer edge. The panel's tint shape clips it, so the panel crops the logo at
-  the outer edge, top and bottom. It sits over a soft white bloom, and a
+  the outer edge, top and bottom. A
   secondary-colour marker (8 wide) runs down the panel's outer edge over it.
-- **Team text:** the school (Zuume Regular 60, 85% white) and the mascot
+- **Team text:** the school (Zuume Bold 60, 60% white) and the mascot
   (Bold 60) on one line, over the overall record (Bold 34) and the conference
-  record (Regular 28, muted). The column starts 240 units in from the outer
+  record (Bold 28, muted). The column starts 240 units in from the outer
   edge, clear of the logo. The away side is left-aligned and the home side
   right-aligned, so each team's text stands beside its logo. Both lines shrink
   to fit the 528-unit column.
@@ -262,7 +259,7 @@ scorebug, so it is for pre-game only; never put the two on air together.**
   units clear of the band, with `eventTitle` in Bold 28 (shrinks to fit). A
   blank title fades the tab out; a title sent on air fades it back in.
 - **Strip (1728 x 52, dark glass):** the venue name (Bold 30), ` · ` and the
-  location (Regular 24, muted) at the left; `PRESENTED BY` and the sponsor logo
+  location (Bold 24, muted) at the left; `PRESENTED BY` and the sponsor logo
   (the scorebug's Independence Blue Cross export at 0.13, 26.5 high) at the
   right.
 - **Blank values.** A blank mascot, conference record or venue location also
@@ -319,8 +316,8 @@ and are meant for shots without it (pregame, halftime, the desk).
 - **Blocks (one per talent, 24 units apart):** a name panel (84 high, dark glass
   at 82%) with a 6-unit white marker strip on its left edge and the name in
   Zuume Bold 52, over a role strip (44 high, dark glass at 88%) with the role in
-  muted Zuume Regular 24. Both lines shrink to fit the column less a 26-unit
-  inset each side. Each block takes the outer corners (12); the name/role seam is 3.
+  muted Zuume Bold 24. Both lines shrink to fit the column less a 26-unit
+  inset each side. Each block takes the outer corners (12); the name/role seam is square.
 - **Intro (1.2 s):** a light ignites at the centre of the block and splits into
   two leading edges that wipe all the blocks open outward. Each block's name
   drifts outward behind the edges, the markers draw in, the role strip slides
@@ -351,13 +348,13 @@ team, and advancing on air changes team without taking the glass down.
   `bun graphics/basketball-v2/generate_starting_five_lower_third.ts`; never edit
   the `.rml` output by hand.
 - **Header (304 wide, team tint):** a secondary-colour marker on the left edge,
-  the team logo over a soft white bloom, the school (Zuume Bold 40, shrinks to
-  fit) over `STARTING FIVE` (muted Regular 24). Below it, a dark glass strip
+  the team logo, the school (Zuume Bold 40, shrinks to
+  fit) over `STARTING FIVE` (muted Bold 24). Below it, a dark glass strip
   carries `PRESENTED BY` and the sponsor logo.
 - **Player columns (five, 190 wide, 4 apart):** a team-tinted panel with the
   jersey number (Bold 60, a small Regular `#`) on the left and the headshot
   cropped to the right 106 units, over a dark glass strip with the last name
-  (Bold 28, shrinks to fit) and the short position (Regular 24, `G`/`F`/`C`).
+  (Bold 28, shrinks to fit) and the short position (Bold 24, `G`/`F`/`C`).
   A missing headshot shows the embedded placeholder.
 - **Intro (1.4 s) and outro (0.4 s):** the player lower third's build. A light
   ignites at the header/players seam and splits into outward wipes, the strips
@@ -426,7 +423,7 @@ is for pre-game only; never put the two on air together.**
   one line as on the staff lower third (shrinks to fit), and position over class year at the right, over a
   faded team logo.
 - **Body row (972 x 84, dark glass):** `bodyMode` `STATS` shows up to four stat
-  cells (240 wide), value then label on one line (Bold 52, then Regular 30,
+  cells (240 wide), value then label on one line (Bold 52, then Bold 30,
   centred and shrunk to fit); a blank value hides its cell and the rest share
   the row evenly. `TEXT` shows `bodyText` (Bold 32, two lines, longer copy
   shrinks to fit). Changing either on air crossfades or re-spaces smoothly.
@@ -495,9 +492,8 @@ inner seams.
   `.rml` output by hand.
 - **Team panels (340 x 636, team tint):** away at the left, home at the right,
   each with the locator's secondary-colour stripe and white hairline along the
-  top. The school (Regular 30, muted) sits over the mascot (Bold 84, on the
-  scores' baseline), then the full-colour logo, about 260 across, over a soft
-  bloom.
+  top. The school (Bold 46, muted) sits over the mascot (Bold 84, on the
+  scores' baseline), then the logo as a crest about 580 across at 24%, pushed 70 toward the outer edge.
 - **Column (668 wide):** one panel of dark glass; the cells have no glass of
   their own. They line up in three columns, away value (240), label (180) and
   home value (240). From the top: the title strip (60 high, `title`); the score
@@ -564,10 +560,10 @@ takes 24 on the outer corners and 6 on inner seams.
   the `.rml` output by hand.
 - **Title panel (1100 x 70):** the white CAA wordmark
   (`assets/images/CAAWhite.png`, 35 high) and `STANDINGS` (Bold 50) at the
-  left, the sport (Regular 32, muted) at the right.
+  left, the sport (Bold 32, muted) at the right.
 - **Table panel (1100 x 714):** one panel of dark glass; the rows have no
   glass of their own. A header row (38 high) labels the columns `TEAM`,
-  `CONF`, `OVERALL` and `STREAK` (Regular 24, muted). Under it, one row per
+  `CONF`, `OVERALL` and `STREAK` (Bold 24, muted). Under it, one row per
   place (48 high): the rank (Bold 35, muted) in an 80-wide column set off by
   a lighter band, the logo in a 55 x 37.5 box, the school (Bold 38), then the
   conference record, overall record and streak (Bold 38), each centred in a
@@ -636,10 +632,10 @@ down.
   `PRESENTED BY`.
 - **Team panel (760 x 172, team tint):** a secondary-colour marker on the outer
   edge, then the school (Bold 32, the team's secondary colour) and the mascot
-  (muted Regular 26, letter-spaced) on one line, over two lines (Bold 40), each
+  (muted Bold 26) on one line, over two lines (Bold 40), each
   after a right-pointing bullet in the team's secondary colour. Every text
   shrinks to fit its column; the 33-character test line holds full size. The
-  team logo sits as a large faded mark (1024 source at 0.36, opacity 0.16) at
+  team logo sits as a large faded mark (1024 source at 0.55, opacity 0.18) at
   the inner end, cropped by the panel, as on the Burning Question.
 - **Intro (1.2 s) and outro (0.4 s):** the Burning Question's build, mirrored.
   A white light ignites at the chip/title seam and splits into outward wipes,
@@ -680,7 +676,7 @@ thirds: the text is right-aligned, and the sponsor chip and the marker sit on th
   Longer copy shrinks to fit, and a word is never broken. The team logo is a large
   faded mark at the inner end, cropped by the panel. A secondary-colour marker (8 wide)
   runs down the outer edge; the tint clips it, so it follows the panel's corners.
-- **Answer strip (760 x 56, dark glass):** a muted `ANSWER` (Regular 24), then the
+- **Answer strip (760 x 56, dark glass):** a muted `ANSWER` (Bold 24), then the
   answer in Bold 38 in the team's secondary colour, right-aligned with the question.
   One line; it shrinks to fit.
 - **Showing the answer.** `showAnswer` opens the strip. The strip never moves: it
@@ -741,7 +737,7 @@ edge on the action-safe margin, x 96) or, mirrored, bottom-right (right edge on 
   score box holds three digits at full size. There is no acronym, school name or title.
 - **Logos:** the matchup locator lower third's treatment, scaled to the row. The
   1024 source is drawn at 0.21 (a mark of about 143 x 108), centred 56 units in from
-  the outer edge, over a soft white bloom. The row's tint clips it, so the row crops
+  the outer edge. The row's tint clips it, so the row crops
   the logo at the outer edge, top and bottom, and the marker runs over it. The scale
   is fixed, so send 1024 square logos, as the team logo host serves them.
 - **Strip (432 x 52, dark glass):** 4 under the home row. The status (Zuume Bold 30,
@@ -829,7 +825,7 @@ lower third replaces a slider.
   glass with the glaze and the hairline. Its rows are the scorebug's: 64 high, 4 apart.
 - **Colours.** The upper row takes the away team's colours and the lower row the home
   team's. A slider about one team gives both rows that team's.
-- **Figures in the secondary colour.** As on the scorebug, the numbers that matter take the
+- **Figures in the secondary colour.** Unlike the scorebug's scores, the numbers that matter take the
   team's secondary: the leader's figure in a comparison, a player's facts, the jerseys on the
   floor and the headline of a line about one team. A secondary that would not read on what is
   behind it gives white (`scoreColor` on the team's row, `glassColor` on the dark glass, both in
@@ -1144,9 +1140,9 @@ conference's.
 - **Header (origin 48, 40; 1824 x 216).** The away panel (700 wide, team tint, the
   secondary-colour stripe and hairline along the top), the centre cell (416 wide,
   dark glass) and the home panel, mirrored, 4 apart. Each team panel has the
-  full-colour logo at its outer end over a bloom, the school (Regular 32, muted) over
+  full-colour logo at its outer end, the school (Bold 32, muted) over
   the mascot (Bold 80), and the score (Bold 150) at the inner end. The centre cell has
-  `title` (Regular 38) over the clock (Bold, about 108). Corners are 24 outside and 6
+  `title` (Bold 38) over the clock (Bold, about 108). Corners are 24 outside and square
   on the seams.
 - **Clock.** Zuume has no tabular figures, so the clock is the scorebug's: five runs,
   each digit padded to the widest digit, laid out by `scorebug_controller.luau` (the
@@ -1154,8 +1150,7 @@ conference's.
   and scaled up in its node, so the controller's padding holds at any size. `0.0` and
   `20:00` both centre.
 - **Window (origin 48, 280; 1280 x 720, exactly 16:9).** A `Stage` node fills the
-  hole: two team-tint halves (away left, home right, 4 apart) with each team's logo
-  over a bloom, on an opaque base so the seam between them shows the slate. With
+  hole: two team-tint halves (away left, home right, 4 apart) with each team's logo, on an opaque base so the seam between them shows the slate. With
   `showWindow` true the Stage is at opacity 0, the hole is transparent, and a
   one-unit hairline, lit from above, rings the window just outside it.
 - **Column (origin 1352, 280; 520 x 720).** One dark glass panel, divided by
@@ -1271,14 +1266,14 @@ inner seams, and one piece of dark glass backs the whole card, so the shell neve
   run `bun graphics/basketball-v2/generate_big5_format.ts`; never edit the `.rml`
   output by hand.
 - **Title bar (1488 x 104):** a Drexel gold marker (8 wide) on the left edge, `BIG 5
-  CLASSIC` (Bold 68), and the step's label at the right (Regular 34, muted):
+  CLASSIC` (Bold 68), and the step's label at the right (Bold 34, muted):
   `HOW IT WORKS` or `POD STANDINGS`. There is no Big 5 logo.
 - **Step 0, how it works (three columns, 494 / 492 / 494 x 520):** each column opens
   with a gold numeral (Bold 84) and its heading (Bold 44) over a hairline, then a lead
   line (Bold 40). Pod play adds two muted lines and the six logos in a 3 x 2 grid, pod 1
   over pod 2 in standings order, on lifted cells. Pod standings adds a wrapped line and a
   lifted box with the tiebreak. Classic Saturday gives the date (Bold 40) and venue
-  (Regular 32), then the three games (time, name, pairing) divided by hairlines, the
+  (Bold 32), then the three games (time, name, pairing) divided by hairlines, the
   championship lifted to the column's edges with its time in gold.
 - **Step 1, pod standings (two panels, 742 x 520):** a header (`POD 1` Bold 48,
   `POD RECORD` muted) over three rows 140 high, divided by hairlines in the 4-unit gaps:
@@ -1321,7 +1316,7 @@ artboard y 29000.
   its defaults from `graphics/big5.ts`. Edit the generator, then run
   `bun graphics/basketball-v2/generate_big5_pod_schedule.ts`.
 - **Title panel (1488 x 92):** `BIG 5 CLASSIC` (Bold 62) at the left,
-  `POD PLAY · CAMPUS GAMES` (Regular 32) at the right, and an 8-wide marker on
+  `POD PLAY · CAMPUS GAMES` (Bold 32) at the right, and an 8-wide marker on
   the left edge in `markerColor`. No logo: there is no Big 5 asset.
 - **Table panel (1488 x 548):** the conference standings card's table. One
   panel of dark glass, a hairline in each 4-unit gap, a lighter 44-high band
@@ -1329,7 +1324,7 @@ artboard y 29000.
   A row reads the date, the away team (logo, school, score), a muted `AT`,
   the home team, and a right-aligned status.
 - **Footer panel (1488 x 56):** `classicLine` (Bold 30) at the left and
-  `classicTimes` (Regular 28) at the right.
+  `classicTimes` (Bold 28) at the right.
 - **Row states.** Two numbers per row draw them, with no script:
   - `gameNWinner` is 0 for no result, 1 when the away team won and 2 when the
     home team won. A final dims its loser's logo, name and score to 55%.
@@ -1375,14 +1370,14 @@ marker on the outer (right) edge and sets its header and facts against it.
   matches the entry's demo. One property table (`PROPS`) drives the view model's
   declarations and its Default instance.
 - **Header (430 x 44, dark glass).** `SERIES HISTORY` (Bold 28) right-aligned against a
-  white marker (6 wide) on the outer edge, and a muted `SINCE 1919` (Regular 22) at the
+  white marker (6 wide) on the outer edge, and a muted `SINCE 1919` (Bold 22) at the
   inner end.
 - **Team cells (two 213 x 84, 4 apart, team tint).** The series leader first. Each has
-  the abbreviation (Bold 36) over a muted `WINS` (Regular 20) at its left, the win count
-  (Bold 66) at its right, and the team's logo as a faded mark (12%) behind the count,
+  the abbreviation (Bold 36) over a muted `WINS` (Bold 20) at its left, the win count
+  (Bold 66) at its right, and the team's logo as a faded mark (18%) behind the count,
   cropped by the cell.
 - **Foot strip (430 x 44, dark glass).** One fact at a time, right-aligned with the
-  title: a muted label (Regular 22) then the value (Bold 28). Four pips at the inner end
+  title: a muted label (Bold 22) then the value (Bold 28). Four pips at the inner end
   show which fact is up. Every line shrinks to fit.
 - **Paging.** A Pages layer, as on the halftime slate: Idle, then Fact 1 to 4 in a loop,
   each a 6 s oneShot. A fact rises 18 and fades in over frames 4 to 28, and sinks 12 and
@@ -1422,15 +1417,15 @@ Namespace 54, artboard y 31400.
   Never edit the `.rml` by hand. One property table (`PROPS`) drives the view model's
   declarations and its Default instance.
 - **Title panel (1488 x 92).** `SERIES HISTORY` (Bold 68) at the left. At the right, the
-  leader (Regular 34, muted) and the series record (Bold 68), on one line.
+  leader (Bold 34, muted) and the series record (Bold 68), on one line.
 - **Feature panel (880 x 540).** One page per meeting. The winner's tint fills the panel
   and the winner's logo, about 310 across, sits in its upper half on a soft dark shade.
-  The year (Regular 36), the winner and score (Bold 84) and the caption with the date
-  (Regular 28) sit at the foot on a dark gradient. A photo, when given, covers the tint
+  The year (Bold 36), the winner and score (Bold 84) and the caption with the date
+  (Bold 28) sit at the foot on a dark gradient. A photo, when given, covers the tint
   and the logo (fit cover), and the gradient keeps the text legible over it. The visual
   pushes in 4% across the page's 8 s.
 - **List panel (604 x 540).** One dark glass panel with five rows, 108 high, divided by
-  hairlines: the year (Bold 40) over the site (Regular 22, muted), the winner's school
+  hairlines: the year (Bold 40) over the site (Bold 22, muted), the winner's school
   (Bold 44) and the score (Bold 50). The row of the meeting on show takes the winner's
   tint. All five tints sit under one mask a row high, and the mask slides to the next
   row on a page change, so the highlight takes each row's colour as it arrives.
@@ -1481,14 +1476,14 @@ entry clears the `bug` layer.
 - **Halves (862 wide, 4 apart):** home at the left, away at the right. Each is
   an 84 team-tint panel over a 44 dark-glass strip. Outer corners 12, seams 3.
 - **Panels:** the team logo at the outer end (the 1024 source at 0.18, centred
-  66 units in from the outer edge, over a soft white bloom and clipped by the
-  tint), then `<SCHOOL> WIN` (Regular 30, 70% white, letter spacing 2) and the
+  66 units in from the outer edge and clipped by the
+  tint), then `<SCHOOL> WIN` (Bold 30, 60% white) and the
   headline (Bold 50) on one line, on baseline 60, starting 150 units in from
   the outer edge. The away half mirrors the home half: its text is
   right-aligned and reads headline then label, so the label sits beside the
   logo on both sides. An 8-wide marker runs down the outer edge: home's in
   `homeSecondaryColor`, away's white.
-- **Strips:** one line of detail (Regular 26, 85% white), 26 in from the outer
+- **Strips:** one line of detail (Bold 26, 85% white), 26 in from the outer
   edge, aligned like the panel above it.
 - **Live text:** the headline line and each detail are fixed width, no wrap,
   `fitFontSize`, so a long value shrinks. The school label and its headline
@@ -1528,9 +1523,9 @@ the scorebug's foot (y 1022). Namespace 56, artboard y 33800.
   generator, then run `bun graphics/basketball-v2/generate_big5_champions.ts`.
 - **Title strip (1274 x 44, dark glass, radii 12 12 3 3):** a white 6-wide
   marker at the left end, `BIG 5 CLASSIC CHAMPIONS` in Bold 28, and `subtitle`
-  (`FOURTH YEAR OF THE FORMAT`) right-aligned in muted Regular 22.
+  (`FOURTH YEAR OF THE FORMAT`) right-aligned in muted Bold 22.
 - **Cells (three, 422 wide, 4 apart):** an 84 panel in the champion's tint with
-  the year (Regular 30, 70% white), the school (Bold 50, shrinks to fit) and the
+  the year (Bold 30, 60% white), the school (Bold 50, shrinks to fit) and the
   logo at the right end in the standings card's logo shade, over a 44 dark-glass
   strip with the title game (Bold 28, shrinks to fit). The strips take the
   block's 12 corners at the foot; every seam is 3.
@@ -1565,9 +1560,8 @@ its entry clears the `bug` layer. Namespace 57, artboard y 35000.
 - **Halves (862 wide, 4 apart):** away at the left and home at the right, as a
   matchup reads (`SAINT JOSEPH'S` at `DREXEL`). The home half mirrors the away
   half: logo and marker on the outer edge, text right-aligned.
-- **Panels (84, team tint):** the logo at the outer end (0.18, centred 66 in,
-  over a soft bloom, cropped by the tint), then the school (Bold 54) and the
-  mascot (Regular 32, 70% white, letter spacing 2) on baseline 60, starting 150
+- **Panels (84, team tint):** the logo at the outer end (0.18, centred 66 in, cropped by the tint), then the school (Bold 54) and the
+  mascot (Bold 32, 60% white) on baseline 60, starting 150
   in from the outer edge. The line shrinks to fit 688. Home's 8-wide marker is
   `homeSecondaryColor`; away's is white, since Saint Joseph's secondary is near
   black.

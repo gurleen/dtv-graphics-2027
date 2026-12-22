@@ -2,7 +2,7 @@ import { type Player, sides as perSide, type Side, type TeamView } from '@dtv/do
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { headshotOf, NO_STARTER_NUMBERS, requireGame, StarterNumbers, startersOf } from './shared';
+import { headshotOf, NO_STARTER_NUMBERS, ranked, requireGame, StarterNumbers, startersOf } from './shared';
 
 const row = (player: Player, team: TeamView) => ({
   number: player.jersey,
@@ -32,8 +32,8 @@ export const startingFive = defineGraphic({
     const { away, home } = sides;
     return {
       step: 0,
-      awaySchool: away.school.name,
-      homeSchool: home.school.name,
+      awaySchool: ranked(away),
+      homeSchool: ranked(home),
       awayLogo: away.brand.logo,
       homeLogo: home.brand.logo,
       awayPrimaryColor: away.brand.primaryColor,

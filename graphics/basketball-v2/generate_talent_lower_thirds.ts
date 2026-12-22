@@ -50,7 +50,7 @@ const NAME_HEIGHT = 84;
 const ROLE_HEIGHT = 44;
 const BLOCK_HEIGHT = NAME_HEIGHT + GAP + ROLE_HEIGHT;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 6;
 const TEXT_INSET = 26;
 const CONTENT_DRIFT = 22;
@@ -153,7 +153,7 @@ const renderVariant = (variant: Variant) => {
 
   const roleCells = columns.map((column) => {
     const { talent, label, x, roleRadii } = column;
-    return `  <Text name="${label} Role" x="${x + TEXT_INSET}" y="31" originValue="baseline" wrapValue="noWrap" width="${columnWidth - 2 * TEXT_INSET}" height="30" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="${column.textStyle.role}" fontAssetId="${id(901)}" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="BFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="${label} Role Value" styleId="${column.textStyle.role}" text="${talent.role}"><DataBindContext sourcePathIds="${pathTo(roleProperty(column.index))}" propertyKey="268"/></TextValueRun><TextModifierGroup name="${label} Role Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="${label} Role Reveal" id="${column.roleRevealId}" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    return `  <Text name="${label} Role" x="${x + TEXT_INSET}" y="31" originValue="baseline" wrapValue="noWrap" width="${columnWidth - 2 * TEXT_INSET}" height="30" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="${column.textStyle.role}" fontAssetId="${id(900)}" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="${label} Role Value" styleId="${column.textStyle.role}" text="${talent.role}"><DataBindContext sourcePathIds="${pathTo(roleProperty(column.index))}" propertyKey="268"/></TextValueRun><TextModifierGroup name="${label} Role Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="${label} Role Reveal" id="${column.roleRevealId}" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Shape name="${label} Role Glaze" x="${x}" y="0">
     ${rectangle(columnWidth, ROLE_HEIGHT, roleRadii)}
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="${ROLE_HEIGHT}"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>

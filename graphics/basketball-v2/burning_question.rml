@@ -59,7 +59,7 @@
   <TextModifierGroup name="Title Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Title Reveal" id="45:102" unitsValue="1" modifyFrom="-1" modifyTo="0" falloffFrom="-1" falloffTo="-0.4"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Title Glaze" x="0" y="0">
-    <Rectangle width="644" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="644" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -81,7 +81,7 @@
     </LayoutComponent>
   </Node>
   <Shape name="Sponsor Chip Plate" x="0" y="0">
-    <Rectangle width="112" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="112" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFE9ECF0" position="1"/></LinearGradient></Fill>
   </Shape>
   <Shape name="Sponsor Chip Backing" x="-2" y="0">
@@ -103,18 +103,18 @@
   <Text name="Question" x="24" y="14" originValue="top" wrapValue="wrap" wordBreakValue="normal" width="704" height="132" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right" verticalAlignValue="middle"><TextStylePaint id="45:203" fontAssetId="45:900" fontSize="40" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Question Value" styleId="45:203" text="WHAT DREXEL WOMEN'S BASKETBALL PLAYER SCORED HER 1000TH POINT IN THE 2013 WNIT CHAMPIONSHIP GAME?"><DataBindContext sourcePathIds="45:1000-45:1010" propertyKey="268"/></TextValueRun><TextModifierGroup name="Question Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Question Reveal" id="45:202" unitsValue="3" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Question Glaze" x="0" y="0">
-    <Rectangle id="45:207" width="760" height="160" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="12"/>
+    <Rectangle id="45:207" width="760" height="160" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="160"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="160"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <!-- The team logo as a large faded mark at the inner end, cropped by the panel. -->
-  <Image name="Team Logo" id="45:206" x="120" y="80" opacity="0.16" scaleX="0.36" scaleY="0.36" assetId="45:911"><DataBindContext sourcePathIds="45:1000-45:1020" propertyKey="206"/><ClippingShape name="Team Logo Clip" sourceId="45:204"/></Image>
+  <Image name="Team Logo" id="45:206" x="120" y="80" opacity="0.18" scaleX="0.55" scaleY="0.55" assetId="45:911"><DataBindContext sourcePathIds="45:1000-45:1020" propertyKey="206"/><ClippingShape name="Team Logo Clip" sourceId="45:204"/></Image>
   <Shape name="Question Tint" id="45:204" x="0" y="0" opacity="0.78">
-    <Rectangle id="45:208" width="760" height="160" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="12"/>
+    <Rectangle id="45:208" width="760" height="160" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="12"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="45:1000-45:1021" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Question Underlay" x="0" y="0">
-    <Rectangle id="45:209" width="760" height="160" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="12"/>
+    <Rectangle id="45:209" width="760" height="160" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="12"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Question Backing" x="0" y="-2">
@@ -141,7 +141,7 @@
   <Node name="Answer Fade" id="45:302" x="0" y="0" opacity="0">
   <!-- A muted label, then the answer in the team's secondary colour, right-aligned with the question. -->
   <Text name="Answer" x="24" y="40" originValue="baseline" wrapValue="noWrap" width="704" height="46" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right">
-    <TextStylePaint id="45:304" fontAssetId="45:901" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="45:304" fontAssetId="45:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextStylePaint id="45:305" fontAssetId="45:900" fontSize="38" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="45:1000-45:1022" propertyKey="37"/></SolidColor></Fill></TextStylePaint>
     <TextValueRun name="Answer Label" styleId="45:304" text="ANSWER"></TextValueRun>
     <TextValueRun name="Answer Gap" styleId="45:304" text="   "></TextValueRun>
@@ -150,7 +150,7 @@
   </Node>
   </Node>
   <Shape name="Answer Glaze" x="0" y="0">
-    <Rectangle width="760" height="56" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="12"/>
+    <Rectangle width="760" height="56" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="56"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="56"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -233,7 +233,7 @@
   <KeyedObject objectId="45:206"><KeyedProperty propertyKey="18">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="8" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="36" value="0.16" interpolationType="hold"/>
+    <KeyFrameDouble frame="36" value="0.18" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:101"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="22" interpolationType="hold"/>
@@ -353,7 +353,7 @@
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:206"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="0.16" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0.18" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:101"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
@@ -464,7 +464,7 @@
     <KeyFrameDouble frame="24" value="1.06" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:206"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="0.16" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
+    <KeyFrameDouble frame="0" value="0.18" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
     <KeyFrameDouble frame="20" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:101"><KeyedProperty propertyKey="13">
@@ -620,22 +620,22 @@
     <KeyFrameDouble frame="0" value="1.2419354838709677" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:207"><KeyedProperty propertyKey="162">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:207"><KeyedProperty propertyKey="163">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:208"><KeyedProperty propertyKey="162">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:208"><KeyedProperty propertyKey="163">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:209"><KeyedProperty propertyKey="162">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:209"><KeyedProperty propertyKey="163">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:210"><KeyedProperty propertyKey="162">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
@@ -681,27 +681,27 @@
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:207"><KeyedProperty propertyKey="162">
     <KeyFrameDouble frame="0" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="8" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:207"><KeyedProperty propertyKey="163">
     <KeyFrameDouble frame="0" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="8" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:208"><KeyedProperty propertyKey="162">
     <KeyFrameDouble frame="0" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="8" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:208"><KeyedProperty propertyKey="163">
     <KeyFrameDouble frame="0" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="8" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:209"><KeyedProperty propertyKey="162">
     <KeyFrameDouble frame="0" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="8" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:209"><KeyedProperty propertyKey="163">
     <KeyFrameDouble frame="0" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="8" value="3" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:210"><KeyedProperty propertyKey="162">
     <KeyFrameDouble frame="0" value="12" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
@@ -774,33 +774,33 @@
     <KeyFrameDouble frame="24" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:207"><KeyedProperty propertyKey="162">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="12" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:207"><KeyedProperty propertyKey="163">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="12" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:208"><KeyedProperty propertyKey="162">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="12" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:208"><KeyedProperty propertyKey="163">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="12" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:209"><KeyedProperty propertyKey="162">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="12" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:209"><KeyedProperty propertyKey="163">
-    <KeyFrameDouble frame="0" value="3" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
+    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="24" value="12" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="45:210"><KeyedProperty propertyKey="162">

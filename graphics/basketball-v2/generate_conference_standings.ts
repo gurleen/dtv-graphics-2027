@@ -73,7 +73,7 @@ const CARD_BOTTOM = 858;
 const CARD_X = (1920 - CARD_WIDTH) / 2;
 const CARD_Y = CARD_BOTTOM - CARD_HEIGHT;
 const OUTER_RADIUS = 24;
-const INNER_RADIUS = 6;
+const INNER_RADIUS = 0;
 const TEXT_INSET = 30;
 // Columns, as x within the table.
 const RANK_WIDTH = 80;
@@ -258,7 +258,7 @@ const glaze = (name: string, width: number, height: number, radii: Radii, stroke
 // the panels reads as glass rather than video. The two pieces meet mid-gap.
 const backing = (name: string, y: number, height: number, radii: Radii) => `<Shape name="${name} Backing" x="0" y="${y}">
     ${rectangle(CARD_WIDTH, height, radii)}
-    <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    <Fill><SolidColor colorValue="EB08090C"/></Fill>
   </Shape>`;
 
 /** Dark glass: a glaze over its backing piece. */
@@ -285,7 +285,7 @@ const titlePanel = `<Node name="Title Panel" id="${TITLE_PANEL}" x="0" y="0">
       <Image name="Conference Wordmark" id="${WORDMARK}" x="0" y="0" scaleX="${WORDMARK_SCALE}" scaleY="${WORDMARK_SCALE}" assetId="${WORDMARK_ASSET}"/>
     </Node>
     ${text({ name: 'Title', x: TITLE_X, y: 52, width: SPORT_X - TITLE_X, height: 58, font: FONT_BOLD, size: 50, spacing: 1.25, color: 'FFFFFFFF', styleId: TITLE_STYLE, value: 'STANDINGS', reveal: TITLE_REVEAL })}
-    ${text({ name: 'Sport', x: SPORT_X, y: 46, width: CARD_WIDTH - TEXT_INSET - SPORT_X, height: 38, font: FONT_REGULAR, size: 32, spacing: 2.5, color: 'B3FFFFFF', styleId: SPORT_STYLE, value: SPORT, property: P.sport, reveal: SPORT_REVEAL, align: 'right' })}
+    ${text({ name: 'Sport', x: SPORT_X, y: 46, width: CARD_WIDTH - TEXT_INSET - SPORT_X, height: 38, font: FONT_BOLD, size: 32, spacing: 0.5, color: '99FFFFFF', styleId: SPORT_STYLE, value: SPORT, property: P.sport, reveal: SPORT_REVEAL, align: 'right' })}
   </Node>
   ${darkGlass('Title', TITLE_HEIGHT, TITLE_RADII, 0, TITLE_HEIGHT + GAP / 2, [OUTER_RADIUS, OUTER_RADIUS, 0, 0])}
 </Node>`;
@@ -293,7 +293,7 @@ const titlePanel = `<Node name="Title Panel" id="${TITLE_PANEL}" x="0" y="0">
 // --- table panel ----------------------------------------------------------------------
 
 const headerRow = `<Node name="Header Row" id="${HEADER_ROW}" x="0" y="0">
-  ${HEADER_LABELS.map((label) => text({ name: `${label.name} Label`, x: label.x, y: 27, width: label.width, height: 30, font: FONT_REGULAR, size: 24, spacing: 2.5, color: 'A6FFFFFF', styleId: label.style, value: label.text, reveal: label.reveal, align: label.align as 'center' | undefined })).join('\n  ')}
+  ${HEADER_LABELS.map((label) => text({ name: `${label.name} Label`, x: label.x, y: 27, width: label.width, height: 30, font: FONT_BOLD, size: 24, spacing: 0.5, color: '99FFFFFF', styleId: label.style, value: label.text, reveal: label.reveal, align: label.align as 'center' | undefined })).join('\n  ')}
 </Node>`;
 
 /**

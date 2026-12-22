@@ -80,7 +80,7 @@ const PLAYERS_X = HEADER_WIDTH + GAP;
 const BLOCK_WIDTH = PLAYERS_X + PLAYER_COUNT * COLUMN_WIDTH + (PLAYER_COUNT - 1) * GAP;
 const SEAM = HEADER_WIDTH + GAP / 2;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const HEADSHOT_X = 84;
@@ -126,7 +126,6 @@ const ROOT = id(10);
 const HEADER_PANEL = id(100);
 const HEADER_CONTENT = id(101);
 const LOGO_GROUP = id(102);
-const LOGO_BLOOM = id(103);
 const HEADER_UNDERLAY = id(104);
 const MARKERS = id(105);
 const TITLE_REVEAL = id(130);
@@ -278,18 +277,12 @@ const headerPanel = `<Node name="Header Panel" id="${HEADER_PANEL}" x="0" y="0">
   <ClippingShape name="Header Reveal Clip" sourceId="${HEADER_MASK}"/>
   <Node name="Header Content" id="${HEADER_CONTENT}">
 ${TEAM_ORDER.map(schoolText).join('\n')}
-  <Text name="Title" x="100" y="71" originValue="baseline" wrapValue="noWrap" width="${HEADER_WIDTH - 100 - 16}" height="28" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="${id(131)}" fontAssetId="${FONT_REGULAR}" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Title Value" styleId="${id(131)}" text="STARTING FIVE"></TextValueRun>${rise('Title', TITLE_REVEAL)}</Text>
+  <Text name="Title" x="100" y="71" originValue="baseline" wrapValue="noWrap" width="${HEADER_WIDTH - 100 - 16}" height="28" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="${id(131)}" fontAssetId="${FONT_BOLD}" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Title Value" styleId="${id(131)}" text="STARTING FIVE"></TextValueRun>${rise('Title', TITLE_REVEAL)}</Text>
   </Node>
   <!-- ${PANEL_HEIGHT} units square (the 1024 source at ${LOGO_SCALE}), right of the marker, so it scales in place. -->
   <Node name="Logo Group" id="${LOGO_GROUP}" x="${LOGO_X}" y="${PANEL_HEIGHT / 2}">
 ${TEAM_ORDER.map((team) => `    <Node name="${TEAMS[team]!.title} Logo" id="${teamHeader(team).logo}" opacity="${teamOpacity(team)}" scaleX="${team === 0 ? 1 : 1.12}" scaleY="${team === 0 ? 1 : 1.12}"><Image name="${TEAMS[team]!.title} Logo Image" x="0" y="0" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${logoAsset(team)}">${bound(teamProperty(team).logo, 206)}</Image></Node>`).join('\n')}
   </Node>
-  <!-- A soft light bloom behind the logo, as if the glass were lit from behind. -->
-  <Shape name="Logo Bloom" id="${LOGO_BLOOM}" x="${LOGO_X}" y="${PANEL_HEIGHT / 2}">
-    <Ellipse width="128" height="128"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="64" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="Logo Bloom Clip" sourceId="${HEADER_UNDERLAY}"/>
-  </Shape>
   ${panelGlaze('Header', HEADER_WIDTH, PANEL_HEIGHT, HEADER_PANEL_RADII)}
 ${TEAM_ORDER.map((team) => `  ${teamTint(`${TEAMS[team]!.title} Header Tint`, teamHeader(team).tint, HEADER_WIDTH, PANEL_HEIGHT, HEADER_PANEL_RADII, team, team === 0 ? TINT_OPACITY : 0)}`).join('\n')}
   ${underlay('Header Underlay', HEADER_UNDERLAY, HEADER_WIDTH, PANEL_HEIGHT, HEADER_PANEL_RADII)}
@@ -358,7 +351,7 @@ const playerStrip = (col: (typeof COLUMNS)[number]) => {
     const name = `${TEAMS[team]!.title} ${label}`;
     return `  <Node name="${name} Strip Content" id="${own.stripContent}" opacity="${teamOpacity(team)}">
   <Text name="${name} Last Name" x="${col.x + TEXT_INSET}" y="31" originValue="baseline" wrapValue="noWrap" width="${NAME_WIDTH}" height="32" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="${own.nameStyle}" fontAssetId="${FONT_BOLD}" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="${name} Last Name Value" styleId="${own.nameStyle}" text="${player.lastName}">${bound(property.lastName, 268)}</TextValueRun>${rise(`${name} Last Name`, own.nameReveal)}</Text>
-  <Text name="${name} Position" x="${col.x + COLUMN_WIDTH - TEXT_INSET - POSITION_WIDTH}" y="31" originValue="baseline" wrapValue="noWrap" width="${POSITION_WIDTH}" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="${own.positionStyle}" fontAssetId="${FONT_REGULAR}" fontSize="24" letterSpacing="1"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="${name} Position Value" styleId="${own.positionStyle}" text="${player.position}">${bound(property.position, 268)}</TextValueRun>${rise(`${name} Position`, own.positionReveal)}</Text>
+  <Text name="${name} Position" x="${col.x + COLUMN_WIDTH - TEXT_INSET - POSITION_WIDTH}" y="31" originValue="baseline" wrapValue="noWrap" width="${POSITION_WIDTH}" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="${own.positionStyle}" fontAssetId="${FONT_BOLD}" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="${name} Position Value" styleId="${own.positionStyle}" text="${player.position}">${bound(property.position, 268)}</TextValueRun>${rise(`${name} Position`, own.positionReveal)}</Text>
   </Node>`;
   });
   return `${teams.join('\n')}
@@ -438,8 +431,6 @@ const intro: Track[] = [
   move(MARKERS, SCALE_Y, 0, 1, 18, 38, EASE_OUT),
   ...scale(LOGO_GROUP, 1.12, 1, 8, 48, EASE_OUT),
   move(LOGO_GROUP, OPACITY, 0, 1, 8, 30, EASE_OUT),
-  ...scale(LOGO_BLOOM, 0.7, 1, 10, 50, EASE_OUT),
-  move(LOGO_BLOOM, OPACITY, 0, 1, 10, 44, EASE_OUT),
   move(HEADER_CONTENT, X, CONTENT_DRIFT, 0, 8, 44, EASE_OUT),
   ...[0, 1].flatMap((team) => reveal(teamHeader(team).schoolReveal, 20, 44)),
   ...reveal(TITLE_REVEAL, 24, 46),
@@ -475,7 +466,6 @@ const settled: Track[] = [
   ...EDGE_LIGHTS.flatMap((light) => [hold(light, SCALE_Y, 1), hold(light, OPACITY, 0)]),
   hold(MARKERS, SCALE_Y, 1),
   hold(LOGO_GROUP, SCALE_X, 1), hold(LOGO_GROUP, SCALE_Y, 1), hold(LOGO_GROUP, OPACITY, 1),
-  hold(LOGO_BLOOM, SCALE_X, 1), hold(LOGO_BLOOM, SCALE_Y, 1), hold(LOGO_BLOOM, OPACITY, 1),
   hold(HEADER_CONTENT, X, 0),
   ...COLUMNS.map((col) => hold(col.content, X, 0)),
   ...settledRanges,
@@ -497,8 +487,6 @@ const outro: Track[] = [
   closing(LOGO_GROUP, SCALE_X, 1, 1.06, 0, OUTRO_FRAMES),
   closing(LOGO_GROUP, SCALE_Y, 1, 1.06, 0, OUTRO_FRAMES),
   closing(LOGO_GROUP, OPACITY, 1, 0, 0, 20),
-  hold(LOGO_BLOOM, SCALE_X, 1), hold(LOGO_BLOOM, SCALE_Y, 1),
-  closing(LOGO_BLOOM, OPACITY, 1, 0, 0, 20),
   closing(HEADER_CONTENT, X, 0, 18, 0, OUTRO_FRAMES),
   ...COLUMNS.map((col) => closing(col.content, X, 0, -18, 0, OUTRO_FRAMES)),
   ...settledRanges,

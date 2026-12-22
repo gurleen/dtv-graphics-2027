@@ -106,6 +106,12 @@ export const overallRecord = (team: TeamView) => (team.season ? record(team.seas
 /** `6-3 CAA`; empty when the team has no conference. */
 export const conferenceRecord = (team: TeamView) => (team.season && team.conference ? `${record(team.season.conference)} ${team.conference.shortName}` : '');
 
+/** `14`; empty when the team is unranked. */
+export const rankOf = (team: TeamView) => (team.season?.nationalRank ? String(team.season.nationalRank) : '');
+
+/** `#14 Drexel`: a team's name with its national rank, as every graphic about a current game names a team. */
+export const ranked = (team: TeamView, name = team.school.name) => (rankOf(team) ? `#${rankOf(team)} ${name}` : name);
+
 /** Both teams' logos and primary colours, as most scenes name them. */
 export const brandValues = ({ sides: { away, home } }: GameView) => ({
   awayLogo: away.brand.logo,
@@ -156,8 +162,8 @@ export const matchupValues = (game: GameView) => {
     ...brandValues(game),
     awaySecondaryColor: sides.away.brand.secondaryColor,
     homeSecondaryColor: sides.home.brand.secondaryColor,
-    awaySchool: sides.away.school.name,
-    homeSchool: sides.home.school.name,
+    awaySchool: ranked(sides.away),
+    homeSchool: ranked(sides.home),
     awayOverallRecord: overallRecord(sides.away),
     homeOverallRecord: overallRecord(sides.home),
     awayConferenceRecord: conferenceRecord(sides.away),

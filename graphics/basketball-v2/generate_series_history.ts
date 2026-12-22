@@ -84,7 +84,7 @@ const CELL_X = [0, CELL_WIDTH + GAP] as const;
 // The light ignites in the gap between the team cells and the edges wipe outward from it.
 const SEAM = CELL_WIDTH + HALF_GAP;
 const OUTER = 12;
-const INNER = 3;
+const INNER = 0;
 const MARKER_WIDTH = 6;
 const INSET = 18;
 // The header title and the facts share a right edge, inside the marker.
@@ -93,8 +93,8 @@ const STRIP_BASELINE = 31;
 const CONTENT_DRIFT = 22;
 // Each team's 1024 logo as a large faded mark behind its cell's count, cropped by the cell.
 const LOGO_X = 150;
-const LOGO_SCALE = 0.2;
-const LOGO_OPACITY = 0.12;
+const LOGO_SCALE = 0.3;
+const LOGO_OPACITY = 0.18;
 const TINT_OPACITY = 0.78;
 // Page pips at the foot's inner end, one per fact.
 const PIP = { x: INSET + 3, step: 13, size: 6, dim: 0.3 };
@@ -236,7 +236,7 @@ const header = `<Node name="Header" id="${HEADER}" x="0" y="0">
   <Node name="Since Content" id="${SINCE_CONTENT}" x="0" y="0">
   ${text({
     name: 'Since', x: INSET, baseline: STRIP_BASELINE, width: SEAM - 2 * INSET, height: 30, align: 'left', reveal: [SINCE_REVEAL, 'backward'],
-    runs: style(SINCE_STYLE, FONT_REGULAR, 22, 2, 'A6FFFFFF') + style(SINCE_YEAR_STYLE, FONT_REGULAR, 22, 2, 'A6FFFFFF')
+    runs: style(SINCE_STYLE, FONT_BOLD, 22, 0.5, '99FFFFFF') + style(SINCE_YEAR_STYLE, FONT_BOLD, 22, 0.5, '99FFFFFF')
       + run('Since Label', SINCE_STYLE, 'SINCE ') + run('Since Year', SINCE_YEAR_STYLE, valueOf('since'), 'since'),
   })}
   </Node>
@@ -263,7 +263,7 @@ const cell = (index: 0 | 1) => {
   })}
   ${text({
     name: `Team ${n} Wins Label`, x: INSET, baseline: 66, width: 96, height: 26, align: 'left', reveal: [c.labelReveal, direction],
-    runs: style(c.labelStyle, FONT_REGULAR, 20, 2, 'B3FFFFFF') + run(`Team ${n} Wins Label Value`, c.labelStyle, 'WINS'),
+    runs: style(c.labelStyle, FONT_BOLD, 20, 0.5, '99FFFFFF') + run(`Team ${n} Wins Label Value`, c.labelStyle, 'WINS'),
   })}
   ${text({
     name: `Team ${n} Wins`, x: 110, baseline: 66, width: CELL_WIDTH - INSET - 110, height: 64, align: 'right', reveal: [c.winsReveal, direction],
@@ -294,7 +294,7 @@ const fact = (i: number) => {
   return `<Node name="Fact ${n}" id="${f.node}" x="0" y="0" opacity="${i === 0 ? 1 : 0}">
     ${text({
       name: `Fact ${n}`, x: FACT_LEFT, baseline: STRIP_BASELINE, width: TEXT_RIGHT - FACT_LEFT, height: 36, align: 'right',
-      runs: style(f.labelStyle, FONT_REGULAR, 22, 2, 'A6FFFFFF') + style(f.valueStyle, FONT_BOLD, 28, 1, 'FFFFFFFF')
+      runs: style(f.labelStyle, FONT_BOLD, 22, 0.5, '99FFFFFF') + style(f.valueStyle, FONT_BOLD, 28, 1, 'FFFFFFFF')
         + run(`Fact ${n} Label`, f.labelStyle, valueOf(`fact${n}Label`), `fact${n}Label`)
         + run(`Fact ${n} Gap`, f.labelStyle, '  ')
         + run(`Fact ${n} Value`, f.valueStyle, valueOf(`fact${n}Value`), `fact${n}Value`),

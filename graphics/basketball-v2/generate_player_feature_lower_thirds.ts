@@ -119,12 +119,12 @@ const NAME_WIDTH = COLUMN_WIDTH - GAP - CHIP_WIDTH;
 const BODY_WIDTH = NAME_WIDTH;
 const CHIP_X = NAME_WIDTH + GAP;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const HEADSHOT_RISE = 16;
 const TEXT_INSET = 24;
-const LOGO_SCALE = 0.3;
+const LOGO_SCALE = 0.55;
 const SWEEP_START = -120;
 const SWEEP_END = BLOCK_WIDTH + 120;
 const TILE_WIDTH = (BODY_WIDTH - (CELL_COUNT - 1) * GAP) / CELL_COUNT;
@@ -349,7 +349,7 @@ const renderVariant = (variant: Variant) => {
     <Text name="Title" x="20" y="32" originValue="baseline" wrapValue="noWrap" width="${CHIP_X - 20 - 24}" height="34" sizingValue="fixed" overflowValue="fitFontSize">
       <TextStylePaint id="${id(160)}" fontAssetId="${FONT_BOLD}" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
       <TextStylePaint id="${id(161)}" fontAssetId="${FONT_REGULAR}" fontSize="24" letterSpacing="0"><Fill><SolidColor colorValue="${TEAM.secondary}">${bound(P.teamSecondaryColor, COLOR)}</SolidColor></Fill></TextStylePaint>
-      <TextStylePaint id="${id(162)}" fontAssetId="${FONT_REGULAR}" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="BFFFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="${id(162)}" fontAssetId="${FONT_BOLD}" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="Title Value" styleId="${id(160)}" text="${title}"></TextValueRun>
       <TextValueRun name="Context Separator" styleId="${id(161)}" text="   /   ">${bound(P.contextSeparator, TEXT)}</TextValueRun>
       <TextValueRun name="Context Value" styleId="${id(162)}" text="${player.context}">${bound(P.contextLabel, TEXT)}</TextValueRun>
@@ -384,11 +384,11 @@ const renderVariant = (variant: Variant) => {
       <TextValueRun name="Last Name Value" styleId="${id(223)}" text="${player.lastName}">${bound(P.lastName, TEXT)}</TextValueRun>
     ${rise('Name', NAME_REVEAL.fullName)}</Text>
     ${text({ name: 'Position', x: POSITION_X, y: 40, width: POSITION_WIDTH, height: 36, font: FONT_BOLD, size: 30, spacing: 1, color: 'FFFFFFFF', styleId: id(224), value: player.position, property: P.position, reveal: NAME_REVEAL.position, extra: ' alignValue="right"' })}
-    ${text({ name: 'Class', x: POSITION_X, y: 68, width: POSITION_WIDTH, height: 26, font: FONT_REGULAR, size: 22, spacing: 2, color: 'B3FFFFFF', styleId: id(225), value: player.classYear, property: P.classYear, reveal: NAME_REVEAL.classYear, extra: ' alignValue="right"' })}
+    ${text({ name: 'Class', x: POSITION_X, y: 68, width: POSITION_WIDTH, height: 26, font: FONT_BOLD, size: 22, spacing: 0.5, color: '99FFFFFF', styleId: id(225), value: player.classYear, property: P.classYear, reveal: NAME_REVEAL.classYear, extra: ' alignValue="right"' })}
     </Node>
     ${glaze('Name', NAME_WIDTH, NAME_HEIGHT, NAME_RADII)}
     <!-- The logo sits behind the position and class as a large faded mark, cropped by the panel. -->
-    <Image name="Team Logo" id="${TEAM_LOGO}" x="${NAME_WIDTH - 116}" y="${NAME_HEIGHT / 2}" opacity="0.18" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}<ClippingShape name="Team Logo Clip" sourceId="${NAME_TINT}"/></Image>
+    <Image name="Team Logo" id="${TEAM_LOGO}" x="${NAME_WIDTH - 160}" y="${NAME_HEIGHT / 2}" opacity="0.18" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}<ClippingShape name="Team Logo Clip" sourceId="${NAME_TINT}"/></Image>
     ${teamTint('Name Tint', NAME_TINT, NAME_WIDTH, NAME_HEIGHT, NAME_RADII)}
     ${underlay('Name Underlay', NAME_WIDTH, NAME_HEIGHT, NAME_RADII)}
     ${backing('Name', -GAP / 2, -GAP, NAME_WIDTH + GAP / 2, NAME_HEIGHT + GAP, [0, 0, 0, 0])}
@@ -425,7 +425,7 @@ const renderVariant = (variant: Variant) => {
     <Node name="${label} Slide" id="${t.slide}" x="0" y="0">
     <Text name="${label}" x="0" y="0" wrapValue="noWrap" width="${TILE_WIDTH}" height="${BODY_HEIGHT}" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center" verticalAlignValue="middle" fitFromBaseline="false">${textWidth}
       <TextStylePaint id="${t.valueStyle}" fontAssetId="${FONT_BOLD}" fontSize="52" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-      <TextStylePaint id="${t.labelStyle}" fontAssetId="${FONT_REGULAR}" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="${t.labelStyle}" fontAssetId="${FONT_BOLD}" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="${label} Value" id="${t.valueRun}" styleId="${t.valueStyle}" text="${stat.value}">${bound(P.statValue(t.index), TEXT)}</TextValueRun>
       <TextValueRun name="${label} Gap" styleId="${t.labelStyle}" text=" "></TextValueRun>
       <TextValueRun name="${label} Label" id="${t.labelRun}" styleId="${t.labelStyle}" text="${stat.label}">${bound(P.statLabel(t.index), TEXT)}</TextValueRun>

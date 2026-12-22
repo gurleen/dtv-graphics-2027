@@ -56,19 +56,19 @@
     </Node>
     </Node>
     <Shape name="Headshot Glaze" x="0" y="0">
-      <Rectangle width="220" height="220" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+      <Rectangle width="220" height="220" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="220"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="220"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>
     <Shape name="Headshot Tint" id="43:107" x="0" y="0" opacity="0.78">
-      <Rectangle width="220" height="220" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+      <Rectangle width="220" height="220" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
       <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="43:1000-43:1022" propertyKey="37"/></SolidColor></Fill>
     </Shape>
     <Shape name="Headshot Underlay" x="0" y="0">
-      <Rectangle width="220" height="220" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+      <Rectangle width="220" height="220" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
       <Fill><SolidColor colorValue="59000000"/></Fill>
     </Shape>
-    <Shape name="Headshot Clip Shape" id="43:106" x="8" y="-84"><Rectangle width="212" height="304" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="3"/></Shape>
+    <Shape name="Headshot Clip Shape" id="43:106" x="8" y="-84"><Rectangle width="212" height="304" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/></Shape>
     <Shape name="Headshot Backing" x="0" y="0">
       <Rectangle width="222" height="220" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
       <Fill><SolidColor colorValue="D10E1116"/></Fill>
@@ -84,7 +84,7 @@
     <Text name="Title" x="20" y="32" originValue="baseline" wrapValue="noWrap" width="932" height="34" sizingValue="fixed" overflowValue="fitFontSize">
       <TextStylePaint id="43:160" fontAssetId="43:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
       <TextStylePaint id="43:161" fontAssetId="43:901" fontSize="24" letterSpacing="0"><Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="43:1000-43:1023" propertyKey="37"/></SolidColor></Fill></TextStylePaint>
-      <TextStylePaint id="43:162" fontAssetId="43:901" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="BFFFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="43:162" fontAssetId="43:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="Title Value" styleId="43:160" text="PLAYER OF THE GAME"></TextValueRun>
       <TextValueRun name="Context Separator" styleId="43:161" text="   /   "><DataBindContext sourcePathIds="43:1000-43:1071" propertyKey="268"/></TextValueRun>
       <TextValueRun name="Context Value" styleId="43:162" text="VS ST. JOHN'S"><DataBindContext sourcePathIds="43:1000-43:1015" propertyKey="268"/></TextValueRun>
@@ -92,7 +92,7 @@
     <!-- Centred over the sponsor chip in the name row below. -->
     <Text name="Sponsor Label" x="976" y="29" originValue="baseline" wrapValue="noWrap" width="200" height="24" sizingValue="fixed" alignValue="center"><TextStylePaint id="43:163" fontAssetId="43:901" fontSize="18" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Sponsor Label Value" styleId="43:163" text="PRESENTED BY"></TextValueRun><TextModifierGroup name="Sponsor Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Sponsor Label Reveal" id="43:153" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Shape name="Header Glaze" x="0" y="0">
-      <Rectangle width="1176" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+      <Rectangle width="1176" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>
@@ -119,21 +119,21 @@
       <TextValueRun name="Last Name Value" styleId="43:223" text="REED"><DataBindContext sourcePathIds="43:1000-43:1011" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Name Reveal" id="43:241" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Text name="Position" x="688" y="40" originValue="baseline" wrapValue="noWrap" width="260" height="36" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="43:224" fontAssetId="43:900" fontSize="30" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Position Value" styleId="43:224" text="GUARD"><DataBindContext sourcePathIds="43:1000-43:1013" propertyKey="268"/></TextValueRun><TextModifierGroup name="Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Position Reveal" id="43:243" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Class" x="688" y="68" originValue="baseline" wrapValue="noWrap" width="260" height="26" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="43:225" fontAssetId="43:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Class Value" styleId="43:225" text="JUNIOR"><DataBindContext sourcePathIds="43:1000-43:1014" propertyKey="268"/></TextValueRun><TextModifierGroup name="Class Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Class Reveal" id="43:244" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Class" x="688" y="68" originValue="baseline" wrapValue="noWrap" width="260" height="26" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="43:225" fontAssetId="43:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Class Value" styleId="43:225" text="JUNIOR"><DataBindContext sourcePathIds="43:1000-43:1014" propertyKey="268"/></TextValueRun><TextModifierGroup name="Class Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Class Reveal" id="43:244" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     </Node>
     <Shape name="Name Glaze" x="0" y="0">
-      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>
     <!-- The logo sits behind the position and class as a large faded mark, cropped by the panel. -->
-    <Image name="Team Logo" id="43:202" x="856" y="42" opacity="0.18" scaleX="0.3" scaleY="0.3" assetId="43:911"><DataBindContext sourcePathIds="43:1000-43:1021" propertyKey="206"/><ClippingShape name="Team Logo Clip" sourceId="43:203"/></Image>
+    <Image name="Team Logo" id="43:202" x="812" y="42" opacity="0.18" scaleX="0.55" scaleY="0.55" assetId="43:911"><DataBindContext sourcePathIds="43:1000-43:1021" propertyKey="206"/><ClippingShape name="Team Logo Clip" sourceId="43:203"/></Image>
     <Shape name="Name Tint" id="43:203" x="0" y="0" opacity="0.78">
-      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
       <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="43:1000-43:1022" propertyKey="37"/></SolidColor></Fill>
     </Shape>
     <Shape name="Name Underlay" x="0" y="0">
-      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
       <Fill><SolidColor colorValue="59000000"/></Fill>
     </Shape>
     <Shape name="Name Backing" x="-2" y="-4">
@@ -149,7 +149,7 @@
     <ClippingShape name="Sponsor Reveal Clip" sourceId="43:506"/>
     <Image name="Sponsor Logo" id="43:171" x="100" y="86" scaleX="0.09962264150943397" scaleY="0.09962264150943397" assetId="43:913"><DataBindContext sourcePathIds="43:1000-43:1024" propertyKey="206"/></Image>
     <Shape name="Sponsor Chip Body" x="0" y="0">
-      <Rectangle width="200" height="172" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="12"/>
+      <Rectangle width="200" height="172" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="172"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFE9ECF0" position="1"/></LinearGradient></Fill>
     </Shape>
     <Shape name="Sponsor Chip Backing" x="0" y="-4">
@@ -173,13 +173,13 @@
     <Node name="Stat 1 Slide" id="43:3001" x="0" y="0">
     <Text name="Stat 1" x="0" y="0" wrapValue="noWrap" width="240" height="84" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center" verticalAlignValue="middle" fitFromBaseline="false"><DataBindContext sourcePathIds="43:1000-43:1051" propertyKey="285"/>
       <TextStylePaint id="43:3002" fontAssetId="43:900" fontSize="52" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-      <TextStylePaint id="43:3003" fontAssetId="43:901" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="43:3003" fontAssetId="43:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="Stat 1 Value" id="43:3006" styleId="43:3002" text="24"><DataBindContext sourcePathIds="43:1000-43:1030" propertyKey="268"/></TextValueRun>
       <TextValueRun name="Stat 1 Gap" styleId="43:3003" text=" "></TextValueRun>
       <TextValueRun name="Stat 1 Label" id="43:3007" styleId="43:3003" text="PTS"><DataBindContext sourcePathIds="43:1000-43:1031" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Stat 1 Value Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 1 Value Reveal" id="43:3004" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3006"/></TextModifierGroup><TextModifierGroup name="Stat 1 Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 1 Label Reveal" id="43:3005" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3007"/></TextModifierGroup></Text>
     <Shape name="Stat 1 Glaze" x="0" y="0">
-      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"><DataBindContext sourcePathIds="43:1000-43:1051" propertyKey="20"/></Rectangle>
+      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"><DataBindContext sourcePathIds="43:1000-43:1051" propertyKey="20"/></Rectangle>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>
@@ -193,13 +193,13 @@
     <Node name="Stat 2 Slide" id="43:3101" x="0" y="0">
     <Text name="Stat 2" x="0" y="0" wrapValue="noWrap" width="240" height="84" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center" verticalAlignValue="middle" fitFromBaseline="false"><DataBindContext sourcePathIds="43:1000-43:1055" propertyKey="285"/>
       <TextStylePaint id="43:3102" fontAssetId="43:900" fontSize="52" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-      <TextStylePaint id="43:3103" fontAssetId="43:901" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="43:3103" fontAssetId="43:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="Stat 2 Value" id="43:3106" styleId="43:3102" text="8"><DataBindContext sourcePathIds="43:1000-43:1032" propertyKey="268"/></TextValueRun>
       <TextValueRun name="Stat 2 Gap" styleId="43:3103" text=" "></TextValueRun>
       <TextValueRun name="Stat 2 Label" id="43:3107" styleId="43:3103" text="REB"><DataBindContext sourcePathIds="43:1000-43:1033" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Stat 2 Value Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 2 Value Reveal" id="43:3104" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3106"/></TextModifierGroup><TextModifierGroup name="Stat 2 Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 2 Label Reveal" id="43:3105" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3107"/></TextModifierGroup></Text>
     <Shape name="Stat 2 Glaze" x="0" y="0">
-      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"><DataBindContext sourcePathIds="43:1000-43:1055" propertyKey="20"/></Rectangle>
+      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"><DataBindContext sourcePathIds="43:1000-43:1055" propertyKey="20"/></Rectangle>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>
@@ -213,13 +213,13 @@
     <Node name="Stat 3 Slide" id="43:3201" x="0" y="0">
     <Text name="Stat 3" x="0" y="0" wrapValue="noWrap" width="240" height="84" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center" verticalAlignValue="middle" fitFromBaseline="false"><DataBindContext sourcePathIds="43:1000-43:1059" propertyKey="285"/>
       <TextStylePaint id="43:3202" fontAssetId="43:900" fontSize="52" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-      <TextStylePaint id="43:3203" fontAssetId="43:901" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="43:3203" fontAssetId="43:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="Stat 3 Value" id="43:3206" styleId="43:3202" text="5"><DataBindContext sourcePathIds="43:1000-43:1034" propertyKey="268"/></TextValueRun>
       <TextValueRun name="Stat 3 Gap" styleId="43:3203" text=" "></TextValueRun>
       <TextValueRun name="Stat 3 Label" id="43:3207" styleId="43:3203" text="AST"><DataBindContext sourcePathIds="43:1000-43:1035" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Stat 3 Value Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 3 Value Reveal" id="43:3204" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3206"/></TextModifierGroup><TextModifierGroup name="Stat 3 Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 3 Label Reveal" id="43:3205" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3207"/></TextModifierGroup></Text>
     <Shape name="Stat 3 Glaze" x="0" y="0">
-      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"><DataBindContext sourcePathIds="43:1000-43:1059" propertyKey="20"/></Rectangle>
+      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"><DataBindContext sourcePathIds="43:1000-43:1059" propertyKey="20"/></Rectangle>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>
@@ -233,13 +233,13 @@
     <Node name="Stat 4 Slide" id="43:3301" x="0" y="0">
     <Text name="Stat 4" x="0" y="0" wrapValue="noWrap" width="240" height="84" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center" verticalAlignValue="middle" fitFromBaseline="false"><DataBindContext sourcePathIds="43:1000-43:1063" propertyKey="285"/>
       <TextStylePaint id="43:3302" fontAssetId="43:900" fontSize="52" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
-      <TextStylePaint id="43:3303" fontAssetId="43:901" fontSize="30" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint>
+      <TextStylePaint id="43:3303" fontAssetId="43:900" fontSize="30" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
       <TextValueRun name="Stat 4 Value" id="43:3306" styleId="43:3302" text="9-14"><DataBindContext sourcePathIds="43:1000-43:1036" propertyKey="268"/></TextValueRun>
       <TextValueRun name="Stat 4 Gap" styleId="43:3303" text=" "></TextValueRun>
       <TextValueRun name="Stat 4 Label" id="43:3307" styleId="43:3303" text="FG"><DataBindContext sourcePathIds="43:1000-43:1037" propertyKey="268"/></TextValueRun>
     <TextModifierGroup name="Stat 4 Value Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 4 Value Reveal" id="43:3304" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3306"/></TextModifierGroup><TextModifierGroup name="Stat 4 Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 4 Label Reveal" id="43:3305" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2" runId="43:3307"/></TextModifierGroup></Text>
     <Shape name="Stat 4 Glaze" x="0" y="0">
-      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"><DataBindContext sourcePathIds="43:1000-43:1063" propertyKey="20"/></Rectangle>
+      <Rectangle width="240" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"><DataBindContext sourcePathIds="43:1000-43:1063" propertyKey="20"/></Rectangle>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>
@@ -255,7 +255,7 @@
     <!-- Up to two lines; longer copy shrinks to fit the box, centred on the panel. -->
     <Text name="Body Copy" x="24" y="6" originValue="top" wrapValue="wrap" width="924" height="72" sizingValue="fixed" overflowValue="fitFontSize" verticalAlignValue="middle"><TextStylePaint id="43:305" fontAssetId="43:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Body Copy Value" styleId="43:305" text="SCORED 15 OF HIS 24 POINTS IN THE SECOND HALF, INCLUDING THE GO-AHEAD THREE WITH 41 SECONDS LEFT"><DataBindContext sourcePathIds="43:1000-43:1016" propertyKey="268"/></TextValueRun><TextModifierGroup name="Body Copy Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Body Copy Reveal" id="43:304" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Shape name="Copy Glaze" x="0" y="0">
-      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+      <Rectangle width="972" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
       <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
       <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
     </Shape>

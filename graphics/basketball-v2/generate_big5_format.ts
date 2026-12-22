@@ -74,13 +74,12 @@ const FOOTER_Y = BODY_Y + BODY_HEIGHT + GAP;
 const FOOTER_HEIGHT = 64;
 const CARD_HEIGHT = FOOTER_Y + FOOTER_HEIGHT;
 const OUTER_RADIUS = 24;
-const INNER_RADIUS = 6;
+const INNER_RADIUS = 0;
 const INSET = 36;
 const MARKER_WIDTH = 8;
 const GOLD = 'FFFFC600';
 const WHITE = 'FFFFFFFF';
-const BRIGHT = 'D9FFFFFF';
-const MUTED = 'BFFFFFFF';
+const MUTED = '99FFFFFF';
 const RANK_MUTED = 'B3FFFFFF';
 const HAIRLINE = '1FFFFFFF';
 const LIFT = '0FFFFFFF';
@@ -257,7 +256,7 @@ const text = (o: {
 };
 
 const bold = (value: string, size: number, color = WHITE, property?: number): Run => ({ value, font: FONT_BOLD, size, spacing: 0.5, color, property });
-const regular = (value: string, size: number, color = MUTED, property?: number): Run => ({ value, font: FONT_REGULAR, size, spacing: 2, color, property });
+const caption = (value: string, size: number, color = MUTED, property?: number): Run => ({ value, font: FONT_BOLD, size, spacing: 0.5, color, property });
 
 /** A logo centred at x, y in a group that carries the intro's settle. */
 const logo = (o: { name: string; x: number; y: number; size: number; team: string; property: number; at: number }) => {
@@ -278,8 +277,8 @@ const titleBar = `<Node name="Title Bar" x="0" y="0">
     <Shape name="Title Marker" id="${TITLE_MARKER}" x="0" y="0">${rectangle(MARKER_WIDTH, TITLE_HEIGHT, SQUARE)}<Fill><SolidColor colorValue="${GOLD}"/></Fill></Shape>
   </Node>
   ${text({ name: 'Title', x: 40, y: 75, width: 900, height: 80, runs: [{ ...bold('BIG 5 CLASSIC', 68), spacing: 1 }], at: 16 })}
-  ${text({ name: 'Format Label', id: FORMAT_LABEL, x: CARD_WIDTH - INSET - 500, y: 64, width: 500, height: 44, runs: [regular('HOW IT WORKS', 34)], at: 18, align: 'right' })}
-  ${text({ name: 'Pods Label', id: PODS_LABEL, x: CARD_WIDTH - INSET - 500, y: 64, width: 500, height: 44, runs: [regular('POD STANDINGS', 34)], at: 18, align: 'right', opacity: 0 })}
+  ${text({ name: 'Format Label', id: FORMAT_LABEL, x: CARD_WIDTH - INSET - 500, y: 64, width: 500, height: 44, runs: [caption('HOW IT WORKS', 34)], at: 18, align: 'right' })}
+  ${text({ name: 'Pods Label', id: PODS_LABEL, x: CARD_WIDTH - INSET - 500, y: 64, width: 500, height: 44, runs: [caption('POD STANDINGS', 34)], at: 18, align: 'right', opacity: 0 })}
   ${glaze('Title', 0, 0, CARD_WIDTH, TITLE_HEIGHT, [OUTER_RADIUS, OUTER_RADIUS, INNER_RADIUS, INNER_RADIUS])}
 </Node>`;
 
@@ -312,8 +311,8 @@ const podPlay = (at: number) => {
     ${plate(`Grid Cell ${index + 1}`, x, y, cellWidth, CELL_HEIGHT, LIFT)}`;
   });
   return column(0, `${columnHead(0, 'POD PLAY', '6 TEAMS · 2 PODS OF 3', at)}
-    ${text({ name: 'Pod Play Detail 1', x: INSET, y: 224, width: inner, height: 40, runs: [{ ...regular('EACH TEAM PLAYS ITS TWO POD RIVALS', 30, BRIGHT), spacing: 1 }], at: at + 8 })}
-    ${text({ name: 'Pod Play Detail 2', x: INSET, y: 264, width: inner, height: 40, runs: [{ ...regular('ONE AT HOME, ONE AWAY, ON CAMPUS', 30, BRIGHT), spacing: 1 }], at: at + 10 })}
+    ${text({ name: 'Pod Play Detail 1', x: INSET, y: 224, width: inner, height: 40, runs: [caption('EACH TEAM PLAYS ITS TWO POD RIVALS', 30)], at: at + 8 })}
+    ${text({ name: 'Pod Play Detail 2', x: INSET, y: 264, width: inner, height: 40, runs: [caption('ONE AT HOME, ONE AWAY, ON CAMPUS', 30)], at: at + 10 })}
     ${cells.join('\n    ')}`);
 };
 
@@ -322,8 +321,8 @@ const podStandingsColumn = (at: number) => {
   const inner = width - 2 * INSET;
   const boxY = BODY_HEIGHT - 32 - 120;
   return column(1, `${columnHead(1, 'POD STANDINGS', 'EACH POD RANKS 1ST TO 3RD', at)}
-    ${text({ name: 'Pod Standings Detail', x: INSET, y: 196, width: inner, height: 84, runs: [{ ...regular('FINISH DECIDES YOUR GAME ON CLASSIC SATURDAY', 30, BRIGHT), spacing: 1 }], at: at + 8, lines: true })}
-    ${text({ name: 'Tiebreak Label', x: INSET + 22, y: boxY + 44, width: inner - 44, height: 32, runs: [regular('THREE-WAY TIE AT 1-1', 24)], at: at + 12 })}
+    ${text({ name: 'Pod Standings Detail', x: INSET, y: 196, width: inner, height: 84, runs: [caption('FINISH DECIDES YOUR GAME ON CLASSIC SATURDAY', 30)], at: at + 8, lines: true })}
+    ${text({ name: 'Tiebreak Label', x: INSET + 22, y: boxY + 44, width: inner - 44, height: 32, runs: [caption('THREE-WAY TIE AT 1-1', 24)], at: at + 12 })}
     ${text({ name: 'Tiebreak Rule', x: INSET + 22, y: boxY + 92, width: inner - 44, height: 42, runs: [bold('FIRST NET RANKING BREAKS IT', 34)], at: at + 14 })}
     ${plate('Tiebreak Box', INSET, boxY, inner, 120, LIFT)}`);
 };
@@ -340,13 +339,13 @@ const classicSaturday = (at: number) => {
     const p = P.game(index);
     const start = at + 12 + 3 * index;
     return `${text({ name: `Game ${index + 1} Time`, x: INSET, y: baseline, width: 88, height: 44, runs: [bold(game.time, 34, championship ? GOLD : WHITE, p.time)], at: start })}
-    ${text({ name: `Game ${index + 1} Name`, x: INSET + 100, y: baseline, width: 180, height: 40, runs: [championship ? bold(game.name, 32, WHITE, p.name) : { ...regular(game.name, 30, BRIGHT, p.name), spacing: 1 }], at: start + 1 })}
+    ${text({ name: `Game ${index + 1} Name`, x: INSET + 100, y: baseline, width: 180, height: 40, runs: [championship ? bold(game.name, 32, WHITE, p.name) : caption(game.name, 30, MUTED, p.name)], at: start + 1 })}
     ${text({ name: `Game ${index + 1} Pairing`, x: width - INSET - 140, y: baseline, width: 140, height: 40, runs: [bold(game.pairing, 30, WHITE, p.pairing)], at: start + 2, align: 'right' })}
     ${plate(`Game ${index + 1} Rule`, championship ? 0 : INSET, top, championship ? width : inner, 1, HAIRLINE, SQUARE)}
     ${championship ? plate('Championship Lift', 0, top, width, height, CHAMPIONSHIP_LIFT, SQUARE) : ''}`;
   });
   return column(2, `${columnHead(2, 'CLASSIC SATURDAY', CLASSIC_DATE, at, P.classicDate)}
-    ${text({ name: 'Classic Venue', x: INSET, y: 220, width: inner, height: 42, runs: [{ ...regular(CLASSIC_VENUE, 32, BRIGHT, P.classicVenue), spacing: 1.5 }], at: at + 8 })}
+    ${text({ name: 'Classic Venue', x: INSET, y: 220, width: inner, height: 42, runs: [caption(CLASSIC_VENUE, 32, MUTED, P.classicVenue)], at: at + 8 })}
     ${rows.join('\n    ')}`);
 };
 
@@ -396,7 +395,7 @@ const podPanel = (pod: number, at: number) => {
   const hairlines = [POD_HEADER, rowY(0) + ROW_HEIGHT, rowY(1) + ROW_HEIGHT].map((y) => y + GAP / 2);
   return `<Node name="Pod ${pod + 1}" x="${podX(pod)}" y="0">
     ${text({ name: `Pod ${pod + 1} Name`, x: INSET, y: 61, width: 300, height: 60, runs: [bold(`POD ${pod + 1}`, 48)], at })}
-    ${text({ name: `Pod ${pod + 1} Record Label`, x: POD_WIDTH - INSET - 300, y: 57, width: 300, height: 36, runs: [regular('POD RECORD', 26)], at: at + 2, align: 'right' })}
+    ${text({ name: `Pod ${pod + 1} Record Label`, x: POD_WIDTH - INSET - 300, y: 57, width: 300, height: 36, runs: [caption('POD RECORD', 26)], at: at + 2, align: 'right' })}
     <Shape name="Pod ${pod + 1} Hairlines" x="0" y="0">
       ${hairlines.map((y) => rectangle(POD_WIDTH, 1, SQUARE, ` x="0" y="${y}"`)).join('\n      ')}
       <Fill><SolidColor colorValue="${HAIRLINE}"/></Fill>
@@ -419,7 +418,7 @@ const podsBody = `<Node name="Pods Body" id="${PODS_BODY}" x="0" y="0" opacity="
 
 const footer = `<Node name="Footer" x="0" y="${FOOTER_Y}">
   ${text({ name: 'Format Footer', id: FORMAT_FOOTER, x: INSET, y: 43, width: CARD_WIDTH - 2 * INSET, height: 40, runs: [{ ...bold('POD WINNERS PLAY FOR THE BIG 5 TITLE', 30), spacing: 1 }], at: 34 })}
-  ${text({ name: 'Pods Footer', id: PODS_FOOTER, x: INSET, y: 43, width: CARD_WIDTH - 2 * INSET, height: 40, runs: [regular('TONIGHT', 26), regular('  ', 26), { ...bold(TONIGHT_GAME, 30, WHITE, P.tonightGame), spacing: 1 }], at: 34, opacity: 0 })}
+  ${text({ name: 'Pods Footer', id: PODS_FOOTER, x: INSET, y: 43, width: CARD_WIDTH - 2 * INSET, height: 40, runs: [caption('TONIGHT', 26), caption('  ', 26), { ...bold(TONIGHT_GAME, 30, WHITE, P.tonightGame), spacing: 1 }], at: 34, opacity: 0 })}
   ${glaze('Footer', 0, 0, CARD_WIDTH, FOOTER_HEIGHT, [INNER_RADIUS, INNER_RADIUS, OUTER_RADIUS, OUTER_RADIUS])}
 </Node>`;
 
@@ -703,7 +702,7 @@ ${body}
 <!-- The card's dark glass, one piece: the shell never moves, so the gaps read as glass. -->
 <Shape name="Card Backing" x="0" y="0">
   ${rectangle(CARD_WIDTH, CARD_HEIGHT, [OUTER_RADIUS, OUTER_RADIUS, OUTER_RADIUS, OUTER_RADIUS])}
-  <Fill><SolidColor colorValue="D10E1116"/></Fill>
+  <Fill><SolidColor colorValue="EB08090C"/></Fill>
 </Shape>
 </Node>
 

@@ -43,24 +43,19 @@
     <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="40:1000-40:1023" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Logo Glaze" x="0" y="0">
-    <Rectangle width="132" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="132" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Node name="Logo Group" id="40:140" x="70" y="66">
     <Image name="Team Logo" x="0" y="0" scaleX="0.115" scaleY="0.115" assetId="40:911"><DataBindContext sourcePathIds="40:1000-40:1021" propertyKey="206"/></Image>
   </Node>
-  <Shape name="Logo Bloom" id="40:154" x="70" y="66">
-    <Ellipse width="176" height="176"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="88" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="Logo Bloom Clip" sourceId="40:130"/>
-  </Shape>
   <Shape name="Logo Tint" id="40:130" x="0" y="0" opacity="0.78">
-    <Rectangle width="132" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="132" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="40:1000-40:1022" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Logo Underlay" x="0" y="0">
-    <Rectangle width="132" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="132" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Logo Backing" x="0" y="0">
@@ -73,19 +68,24 @@
 <Node name="Name Panel" id="40:200" x="136" y="0">
   <ClippingShape name="Name Reveal Clip" sourceId="40:506"/>
   <Node name="Name Content" id="40:210">
-  <Text name="Team Name" x="24" y="60" originValue="baseline" wrapValue="noWrap" width="636" height="60" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="40:222" fontAssetId="40:901" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:223" fontAssetId="40:900" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="School Value" styleId="40:222" text="DREXEL"><DataBindContext sourcePathIds="40:1000-40:1010" propertyKey="268"/></TextValueRun><TextValueRun name="Name Gap" styleId="40:222" text=" "></TextValueRun><TextValueRun name="Mascot Value" styleId="40:223" text="DRAGONS"><DataBindContext sourcePathIds="40:1000-40:1011" propertyKey="268"/></TextValueRun><TextModifierGroup name="Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Name Reveal" id="40:242" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Team Name" x="24" y="60" originValue="baseline" wrapValue="noWrap" width="636" height="60" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="40:222" fontAssetId="40:900" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:223" fontAssetId="40:900" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="School Value" styleId="40:222" text="DREXEL"><DataBindContext sourcePathIds="40:1000-40:1010" propertyKey="268"/></TextValueRun><TextValueRun name="Name Gap" styleId="40:222" text=" "></TextValueRun><TextValueRun name="Mascot Value" styleId="40:223" text="DRAGONS"><DataBindContext sourcePathIds="40:1000-40:1011" propertyKey="268"/></TextValueRun><TextModifierGroup name="Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Name Reveal" id="40:242" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Name Glaze" x="0" y="0">
-    <Rectangle width="684" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="684" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
+  <!-- The crest: the logo large and faint, cropped by the panel. -->
+  <Node name="Crest" x="558" y="42">
+    <ClippingShape name="Crest Clip" sourceId="40:230"/>
+    <Image name="Crest Image" opacity="0.18" scaleX="0.5" scaleY="0.5" assetId="40:911"><DataBindContext sourcePathIds="40:1000-40:1021" propertyKey="206"/></Image>
+  </Node>
   <Shape name="Name Tint" id="40:230" x="0" y="0" opacity="0.78">
-    <Rectangle width="684" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="684" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="40:1000-40:1022" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Name Underlay" x="0" y="0">
-    <Rectangle width="684" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="684" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Name Backing" x="-2" y="0">
@@ -100,28 +100,28 @@
   <Node name="Body Sliding Content" id="40:310">
   <Node name="Stats" id="40:320" x="0" y="0"><DataBindContext sourcePathIds="40:1000-40:1080" propertyKey="18"/>
 <Node name="Stat 1 Cell" id="40:3000" x="0" y="0"><DataBindContext sourcePathIds="40:1000-40:1050" propertyKey="13"/><DataBindContext sourcePathIds="40:1000-40:1052" propertyKey="18"/>
-    <Text name="Stat 1 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1051" propertyKey="285"/><TextStylePaint id="40:3002" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3003" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3004" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 1 Value" styleId="40:3002" text="14-3"><DataBindContext sourcePathIds="40:1000-40:1030" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 1 Gap" styleId="40:3003" text="  "><DataBindContext sourcePathIds="40:1000-40:1054" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 1 Label" styleId="40:3004" text="OVERALL"><DataBindContext sourcePathIds="40:1000-40:1031" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 1 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 1 Line Reveal" id="40:3005" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Stat 1 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1051" propertyKey="285"/><TextStylePaint id="40:3002" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3003" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3004" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 1 Value" styleId="40:3002" text="14-3"><DataBindContext sourcePathIds="40:1000-40:1030" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 1 Gap" styleId="40:3003" text="  "><DataBindContext sourcePathIds="40:1000-40:1054" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 1 Label" styleId="40:3004" text="OVERALL"><DataBindContext sourcePathIds="40:1000-40:1031" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 1 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 1 Line Reveal" id="40:3005" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Shape name="Stat 1 Divider" id="40:3001" x="0" y="10"><DataBindContext sourcePathIds="40:1000-40:1053" propertyKey="18"/>
       <Rectangle width="1" height="24" originX="0" originY="0"/>
       <Fill><SolidColor colorValue="33FFFFFF"/></Fill>
     </Shape>
   </Node>
 <Node name="Stat 2 Cell" id="40:3100" x="171" y="0"><DataBindContext sourcePathIds="40:1000-40:1055" propertyKey="13"/><DataBindContext sourcePathIds="40:1000-40:1057" propertyKey="18"/>
-    <Text name="Stat 2 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1056" propertyKey="285"/><TextStylePaint id="40:3102" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3103" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3104" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 2 Value" styleId="40:3102" text="8-1"><DataBindContext sourcePathIds="40:1000-40:1032" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 2 Gap" styleId="40:3103" text="  "><DataBindContext sourcePathIds="40:1000-40:1059" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 2 Label" styleId="40:3104" text="CAA"><DataBindContext sourcePathIds="40:1000-40:1033" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 2 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 2 Line Reveal" id="40:3105" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Stat 2 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1056" propertyKey="285"/><TextStylePaint id="40:3102" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3103" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3104" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 2 Value" styleId="40:3102" text="8-1"><DataBindContext sourcePathIds="40:1000-40:1032" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 2 Gap" styleId="40:3103" text="  "><DataBindContext sourcePathIds="40:1000-40:1059" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 2 Label" styleId="40:3104" text="CAA"><DataBindContext sourcePathIds="40:1000-40:1033" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 2 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 2 Line Reveal" id="40:3105" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Shape name="Stat 2 Divider" id="40:3101" x="0" y="10"><DataBindContext sourcePathIds="40:1000-40:1058" propertyKey="18"/>
       <Rectangle width="1" height="24" originX="0" originY="0"/>
       <Fill><SolidColor colorValue="33FFFFFF"/></Fill>
     </Shape>
   </Node>
 <Node name="Stat 3 Cell" id="40:3200" x="342" y="0"><DataBindContext sourcePathIds="40:1000-40:1060" propertyKey="13"/><DataBindContext sourcePathIds="40:1000-40:1062" propertyKey="18"/>
-    <Text name="Stat 3 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1061" propertyKey="285"/><TextStylePaint id="40:3202" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3203" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3204" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 3 Value" styleId="40:3202" text="78.4"><DataBindContext sourcePathIds="40:1000-40:1034" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 3 Gap" styleId="40:3203" text="  "><DataBindContext sourcePathIds="40:1000-40:1064" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 3 Label" styleId="40:3204" text="PPG"><DataBindContext sourcePathIds="40:1000-40:1035" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 3 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 3 Line Reveal" id="40:3205" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Stat 3 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1061" propertyKey="285"/><TextStylePaint id="40:3202" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3203" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3204" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 3 Value" styleId="40:3202" text="78.4"><DataBindContext sourcePathIds="40:1000-40:1034" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 3 Gap" styleId="40:3203" text="  "><DataBindContext sourcePathIds="40:1000-40:1064" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 3 Label" styleId="40:3204" text="PPG"><DataBindContext sourcePathIds="40:1000-40:1035" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 3 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 3 Line Reveal" id="40:3205" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Shape name="Stat 3 Divider" id="40:3201" x="0" y="10"><DataBindContext sourcePathIds="40:1000-40:1063" propertyKey="18"/>
       <Rectangle width="1" height="24" originX="0" originY="0"/>
       <Fill><SolidColor colorValue="33FFFFFF"/></Fill>
     </Shape>
   </Node>
 <Node name="Stat 4 Cell" id="40:3300" x="513" y="0"><DataBindContext sourcePathIds="40:1000-40:1065" propertyKey="13"/><DataBindContext sourcePathIds="40:1000-40:1067" propertyKey="18"/>
-    <Text name="Stat 4 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1066" propertyKey="285"/><TextStylePaint id="40:3302" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3303" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3304" fontAssetId="40:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 4 Value" styleId="40:3302" text="66.9"><DataBindContext sourcePathIds="40:1000-40:1036" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 4 Gap" styleId="40:3303" text="  "><DataBindContext sourcePathIds="40:1000-40:1069" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 4 Label" styleId="40:3304" text="OPP PPG"><DataBindContext sourcePathIds="40:1000-40:1037" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 4 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 4 Line Reveal" id="40:3305" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Stat 4 Line" x="12" y="32" originValue="baseline" wrapValue="noWrap" width="147" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><DataBindContext sourcePathIds="40:1000-40:1066" propertyKey="285"/><TextStylePaint id="40:3302" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3303" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="40:3304" fontAssetId="40:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Stat 4 Value" styleId="40:3302" text="66.9"><DataBindContext sourcePathIds="40:1000-40:1036" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 4 Gap" styleId="40:3303" text="  "><DataBindContext sourcePathIds="40:1000-40:1069" propertyKey="268"/></TextValueRun><TextValueRun name="Stat 4 Label" styleId="40:3304" text="OPP PPG"><DataBindContext sourcePathIds="40:1000-40:1037" propertyKey="268"/></TextValueRun><TextModifierGroup name="Stat 4 Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat 4 Line Reveal" id="40:3305" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
     <Shape name="Stat 4 Divider" id="40:3301" x="0" y="10"><DataBindContext sourcePathIds="40:1000-40:1068" propertyKey="18"/>
       <Rectangle width="1" height="24" originX="0" originY="0"/>
       <Fill><SolidColor colorValue="33FFFFFF"/></Fill>
@@ -132,7 +132,7 @@
   <Text name="Body Copy" x="24" y="32" originValue="baseline" wrapValue="noWrap" width="636" height="34" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="40:305" fontAssetId="40:900" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Body Copy Value" styleId="40:305" text="PICKED THIRD IN THE CAA PRESEASON POLL"><DataBindContext sourcePathIds="40:1000-40:1012" propertyKey="268"/></TextValueRun><TextModifierGroup name="Body Copy Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Body Copy Reveal" id="40:340" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Body Glaze" x="0" y="0">
-    <Rectangle width="684" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="12"/>
+    <Rectangle width="684" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -209,21 +209,6 @@
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
     <KeyFrameDouble frame="8" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
     <KeyFrameDouble frame="30" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="0.7" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="50" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0.7" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="0.7" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="50" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
-    <KeyFrameDouble frame="10" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="44" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="40:210"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="-22" interpolationType="hold"/>
@@ -349,15 +334,6 @@
   <KeyedObject objectId="40:140"><KeyedProperty propertyKey="18">
     <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
   <KeyedObject objectId="40:210"><KeyedProperty propertyKey="13">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
@@ -465,16 +441,6 @@
     <KeyFrameDouble frame="24" value="1.06" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="40:140"><KeyedProperty propertyKey="18">
-    <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
-    <KeyFrameDouble frame="20" value="0" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="1" interpolationType="hold"/>
-  </KeyedProperty></KeyedObject>
-  <KeyedObject objectId="40:154"><KeyedProperty propertyKey="18">
     <KeyFrameDouble frame="0" value="1" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>
     <KeyFrameDouble frame="20" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>

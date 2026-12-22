@@ -13,15 +13,15 @@
         <LayoutComponent id="66:175" name="Upper Run" clip="false" width="100" height="64" styleId="66:158">
           <LayoutComponentStyle id="66:158" name="Upper Run Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent"/>
           <LayoutComponent id="66:176" name="Upper Edge" clip="false" width="4" height="64" opacity="0" scaleY="1" styleId="66:157">
-            <LayoutComponentStyle id="66:157" name="Upper Edge Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="3"/>
+            <LayoutComponentStyle id="66:157" name="Upper Edge Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
             <ComponentOrigin originX="0.5" originY="1"/>
             <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
           </LayoutComponent>
         </LayoutComponent>
         <LayoutComponent name="Upper Band" clip="false" width="0" height="64" styleId="66:160">
-          <LayoutComponentStyle id="66:160" name="Upper Band Style" positionTypeValue="absolute" positionTop="0" positionTopUnitsValue="points" positionLeft="100" positionLeftUnitsValue="percent" positionRight="0" positionRightUnitsValue="percent" widthUnitsValue="auto" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="3"/>
+          <LayoutComponentStyle id="66:160" name="Upper Band Style" positionTypeValue="absolute" positionTop="0" positionTopUnitsValue="points" positionLeft="100" positionLeftUnitsValue="percent" positionRight="0" positionRightUnitsValue="percent" widthUnitsValue="auto" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
           <LayoutComponent name="Upper Band Light" clip="false" width="100" height="64" styleId="66:159">
-            <LayoutComponentStyle id="66:159" name="Upper Band Light Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="3" maxWidth="260" maxWidthUnitsValue="points"/>
+            <LayoutComponentStyle id="66:159" name="Upper Band Light Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0" maxWidth="260" maxWidthUnitsValue="points"/>
             <Fill><LinearGradient startX="0" startY="0" endX="260" endY="0"><GradientStop colorValue="00FFFFFF" position="0"/><GradientStop colorValue="4DFFFFFF" position="1"/></LinearGradient></Fill>
           </LayoutComponent>
           <Fill><SolidColor colorValue="FFC2071B"><DataBindContext sourcePathIds="66:1000-66:1012" propertyKey="37"/></SolidColor></Fill>
@@ -36,15 +36,15 @@
         <LayoutComponent id="66:177" name="Lower Run" clip="false" width="100" height="64" styleId="66:162">
           <LayoutComponentStyle id="66:162" name="Lower Run Style" positionTypeValue="absolute" positionLeft="0" positionLeftUnitsValue="points" positionTop="68" positionTopUnitsValue="points" widthUnitsValue="percent"/>
           <LayoutComponent id="66:178" name="Lower Edge" clip="false" width="4" height="64" opacity="0" scaleY="1" styleId="66:161">
-            <LayoutComponentStyle id="66:161" name="Lower Edge Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="12"/>
+            <LayoutComponentStyle id="66:161" name="Lower Edge Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
             <ComponentOrigin originX="0.5" originY="0"/>
             <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
           </LayoutComponent>
         </LayoutComponent>
         <LayoutComponent name="Lower Band" clip="false" width="0" height="64" styleId="66:164">
-          <LayoutComponentStyle id="66:164" name="Lower Band Style" positionTypeValue="absolute" positionTop="68" positionTopUnitsValue="points" positionLeft="100" positionLeftUnitsValue="percent" positionRight="0" positionRightUnitsValue="percent" widthUnitsValue="auto" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="12"/>
+          <LayoutComponentStyle id="66:164" name="Lower Band Style" positionTypeValue="absolute" positionTop="68" positionTopUnitsValue="points" positionLeft="100" positionLeftUnitsValue="percent" positionRight="0" positionRightUnitsValue="percent" widthUnitsValue="auto" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
           <LayoutComponent name="Lower Band Light" clip="false" width="100" height="64" styleId="66:163">
-            <LayoutComponentStyle id="66:163" name="Lower Band Light Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="3" cornerRadiusBL="0" cornerRadiusBR="12" maxWidth="260" maxWidthUnitsValue="points"/>
+            <LayoutComponentStyle id="66:163" name="Lower Band Light Style" positionTypeValue="absolute" positionRight="0" positionRightUnitsValue="points" positionTop="0" positionTopUnitsValue="points" widthUnitsValue="percent" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12" maxWidth="260" maxWidthUnitsValue="points"/>
             <Fill><LinearGradient startX="0" startY="0" endX="260" endY="0"><GradientStop colorValue="00FFFFFF" position="0"/><GradientStop colorValue="4DFFFFFF" position="1"/></LinearGradient></Fill>
           </LayoutComponent>
           <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="66:1000-66:1014" propertyKey="37"/></SolidColor></Fill>

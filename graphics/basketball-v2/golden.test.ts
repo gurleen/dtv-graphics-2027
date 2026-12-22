@@ -94,7 +94,7 @@ describe('what the entries do beyond their values', async () => {
     expect(ENTRIES.filter((entry) => entry.free).map((entry) => entry.id)).toEqual(['basketball-v2/scorebug', 'basketball-v2/score-to-break']);
   });
 
-  test('a score takes the secondary colour, or white where that would not read on the row', () => {
+  test('a leading figure takes the secondary colour, or white where that would not read on the row', () => {
     const score = (primary: string, secondary: string) => scoreColor({ primaryColor: Color.parse(primary), secondaryColor: Color.parse(secondary) }) as string;
     expect(score('#07294d', '#ffc600')).toBe('#ffc600');
     expect(score('#c2071b', '#101010')).toBe('#ffffff');
@@ -415,4 +415,22 @@ test('the demo show’s rundown cues every graphic the free panel lacks, each re
   const aired = [...new Set([...view.free, ...view.rundown].map((cue) => cue.graphic))].sort();
   expect(aired).toEqual(ENTRIES.map((entry) => entry.id).sort());
   expect(view.rundown.filter((cue) => cue.error).map((cue) => `${cue.graphic}: ${cue.error}`)).toEqual([]);
+});
+
+test('a nationally ranked team carries its rank wherever a graphic names it', async () => {
+  const seeded = await seededContext();
+  const drexel = seeded.game!.sides.home.team.id;
+  const { snapshot } = seeded.world;
+  const teamSeason = snapshot.entities.teamSeason.map((each) => (each.teamId === drexel ? { ...each, nationalRank: 14 } : each));
+  const world = indexWorld({ ...snapshot, entities: { ...snapshot.entities, teamSeason } });
+  const context = showContext({ world, gameId: seeded.game!.game.id, live: seeded.live ? () => seeded.live : () => undefined, now: seeded.now });
+  const bound = (id: string): Record<string, unknown> => {
+    const entry = ENTRIES.find((each) => each.id === `basketball-v2/${id}`)!;
+    return bindValues(entry, { graphic: GraphicId.parse(entry.id), params: entry.params.parse(entry.demo), step: 0, overrides: {} }, context);
+  };
+  for (const id of ['matchup-locator', 'matchup-locator-lower-third', 'halftime-statistics', 'halftime-slate', 'halftime-adjustments', 'starting-five', 'coming-up-next', 'big5-stakes']) {
+    expect(bound(id), id).toMatchObject({ awaySchool: "SAINT JOSEPH'S", homeSchool: '#14 DREXEL' });
+  }
+  expect(bound('team-lower-third').school).toBe('#14 DREXEL');
+  expect(bound('scorebug')).toMatchObject({ awayRank: '', homeRank: '#14', homeAcronym: 'DREX' });
 });

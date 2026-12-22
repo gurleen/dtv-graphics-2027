@@ -476,7 +476,7 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
     const row = side === 'upper' ? 'Upper' : 'Lower';
     const top = side === 'upper' ? 0 : LOWER_Y;
     const start = PULL + LAG[side];
-    const round: Corners = side === 'upper' ? { tr: CORNER, br: 3 } : { tr: 3, br: CORNER };
+    const round: Corners = side === 'upper' ? { tr: CORNER } : { br: CORNER };
     const cleared = start + TRAIL + hold + TRAIL_RUN;
     return [
       title &&

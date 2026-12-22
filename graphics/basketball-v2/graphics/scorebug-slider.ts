@@ -3,7 +3,7 @@ import { type BindContext, defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { infoColumnWidth } from '../slider_fit';
-import { fail, glassColor, nextGameOf, requireBasketball, requireBasketballGame, requireGame, teamLinesTonight, WHITE } from './shared';
+import { fail, glassColor, nextGameOf, ranked, requireBasketball, requireBasketballGame, requireGame, teamLinesTonight, WHITE } from './shared';
 import { talentRows } from './talent';
 
 const COLUMNS = 3;
@@ -68,7 +68,7 @@ function wordsOf(line: Line, context: BindContext): Words {
       const { game, sides } = requireGame(context);
       const next = nextGameOf(context.world, game, sides.home.team.id, 'home') ?? fail(`The data has no later home game for ${sides.home.school.shortName}`);
       const opponent = resolveTeam(context.world, next.awayTeamId, next.seasonId) ?? fail('The next opponent is gone');
-      return { about: sides.home, columns: [{ headline: `vs ${opponent.school.shortName}`, detail: `Next home game  ·  ${dayOf(next.startsAt)}` }] };
+      return { about: sides.home, columns: [{ headline: `vs ${ranked(opponent, opponent.school.shortName)}`, detail: `Next home game  ·  ${dayOf(next.startsAt)}` }] };
     }
     case 'custom':
       return { columns: [{ headline: line.title, detail: line.subtitle }] };

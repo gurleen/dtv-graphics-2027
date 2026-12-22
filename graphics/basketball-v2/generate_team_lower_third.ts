@@ -53,7 +53,7 @@ const BLOCK_WIDTH = COLUMN_X + COLUMN_WIDTH;
 const BODY_Y = NAME_HEIGHT + GAP;
 const SEAM = LOGO_SIZE + GAP / 2;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const TEXT_INSET = 24;
@@ -99,7 +99,6 @@ const LOGO_PANEL = id(100);
 const MARKER = id(101);
 const LOGO_TINT = id(130);
 const LOGO_GROUP = id(140);
-const LOGO_BLOOM = id(154);
 const NAME_PANEL = id(200);
 const NAME_CONTENT = id(210);
 const NAME_REVEAL = id(242);
@@ -200,8 +199,7 @@ const BODY_BACKING_RADII: Radii = [0, 0, 0, OUTER_RADIUS];
 // --- logo panel -----------------------------------------------------------------------
 
 // The logo box is 118 units square (the 1024 source at 0.115), so a logo draws at about
-// 84. The group is centred right of the marker so it scales in place; the bloom is a soft
-// light behind it, as if the glass were lit from behind.
+// 84. The group is centred right of the marker so it scales in place.
 const logoPanel = `<Node name="Logo Panel" id="${LOGO_PANEL}" x="0" y="0">
   <ClippingShape name="Logo Reveal Clip" sourceId="${LOGO_MASK}"/>
   <Shape name="Logo Marker" id="${MARKER}" x="0" y="0">
@@ -212,11 +210,6 @@ const logoPanel = `<Node name="Logo Panel" id="${LOGO_PANEL}" x="0" y="0">
   <Node name="Logo Group" id="${LOGO_GROUP}" x="70" y="${LOGO_SIZE / 2}">
     <Image name="Team Logo" x="0" y="0" scaleX="0.115" scaleY="0.115" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}</Image>
   </Node>
-  <Shape name="Logo Bloom" id="${LOGO_BLOOM}" x="70" y="${LOGO_SIZE / 2}">
-    <Ellipse width="176" height="176"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="88" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="Logo Bloom Clip" sourceId="${LOGO_TINT}"/>
-  </Shape>
   ${teamTint('Logo Tint', LOGO_TINT, LOGO_SIZE, LOGO_SIZE, LOGO_RADII)}
   ${underlay('Logo Underlay', LOGO_SIZE, LOGO_SIZE, LOGO_RADII)}
   ${backing('Logo Backing', 0, LOGO_SIZE + HALF_GAP, LOGO_SIZE, LOGO_BACKING_RADII)}
@@ -224,13 +217,18 @@ const logoPanel = `<Node name="Logo Panel" id="${LOGO_PANEL}" x="0" y="0">
 
 // --- name panel -----------------------------------------------------------------------
 
-// School in Regular (slightly muted), mascot in Bold, on one line that shrinks to fit.
+// School in Bold at 60%, mascot in Bold, on one line that shrinks to fit.
 const namePanel = `<Node name="Name Panel" id="${NAME_PANEL}" x="${COLUMN_X}" y="0">
   <ClippingShape name="Name Reveal Clip" sourceId="${NAME_MASK}"/>
   <Node name="Name Content" id="${NAME_CONTENT}">
-  <Text name="Team Name" x="${TEXT_INSET}" y="60" originValue="baseline" wrapValue="noWrap" width="${COLUMN_WIDTH - 2 * TEXT_INSET}" height="60" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="${id(222)}" fontAssetId="${FONT_REGULAR}" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="${id(223)}" fontAssetId="${FONT_BOLD}" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="School Value" styleId="${id(222)}" text="${TEAM.school}">${bound(P.school, TEXT)}</TextValueRun><TextValueRun name="Name Gap" styleId="${id(222)}" text=" "></TextValueRun><TextValueRun name="Mascot Value" styleId="${id(223)}" text="${TEAM.mascot}">${bound(P.mascot, TEXT)}</TextValueRun>${rise('Name', NAME_REVEAL)}</Text>
+  <Text name="Team Name" x="${TEXT_INSET}" y="60" originValue="baseline" wrapValue="noWrap" width="${COLUMN_WIDTH - 2 * TEXT_INSET}" height="60" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="${id(222)}" fontAssetId="${FONT_BOLD}" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="${id(223)}" fontAssetId="${FONT_BOLD}" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="School Value" styleId="${id(222)}" text="${TEAM.school}">${bound(P.school, TEXT)}</TextValueRun><TextValueRun name="Name Gap" styleId="${id(222)}" text=" "></TextValueRun><TextValueRun name="Mascot Value" styleId="${id(223)}" text="${TEAM.mascot}">${bound(P.mascot, TEXT)}</TextValueRun>${rise('Name', NAME_REVEAL)}</Text>
   </Node>
   ${glaze('Name', COLUMN_WIDTH, NAME_HEIGHT, NAME_RADII)}
+  <!-- The crest: the logo large and faint, cropped by the panel. -->
+  <Node name="Crest" x="${COLUMN_WIDTH - 126}" y="${NAME_HEIGHT / 2}">
+    <ClippingShape name="Crest Clip" sourceId="${NAME_TINT}"/>
+    <Image name="Crest Image" opacity="0.18" scaleX="0.5" scaleY="0.5" assetId="${LOGO_ASSET}">${bound(P.teamLogo, IMAGE)}</Image>
+  </Node>
   ${teamTint('Name Tint', NAME_TINT, COLUMN_WIDTH, NAME_HEIGHT, NAME_RADII)}
   ${underlay('Name Underlay', COLUMN_WIDTH, NAME_HEIGHT, NAME_RADII)}
   ${backing('Name Backing', -HALF_GAP, COLUMN_WIDTH + HALF_GAP, NAME_HEIGHT + GAP, NAME_BACKING_RADII)}
@@ -245,7 +243,7 @@ const namePanel = `<Node name="Name Panel" id="${NAME_PANEL}" x="${COLUMN_X}" y=
 const statCell = (c: (typeof CELLS)[number]) => {
   const label = `Stat ${c.index + 1}`;
   return `<Node name="${label} Cell" id="${c.node}" x="${c.index * CELL_WIDTH}" y="0">${bound(P.statX(c.index), X)}${bound(P.statOpacity(c.index), OPACITY)}
-    <Text name="${label} Line" x="${CELL_INSET}" y="32" originValue="baseline" wrapValue="noWrap" width="${CELL_WIDTH - 2 * CELL_INSET}" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">${bound(P.statWidth(c.index), TEXT_WIDTH)}<TextStylePaint id="${c.valueStyle}" fontAssetId="${FONT_BOLD}" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="${c.gapStyle}" fontAssetId="${FONT_REGULAR}" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="${c.labelStyle}" fontAssetId="${FONT_REGULAR}" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="${label} Value" styleId="${c.valueStyle}" text="${STATS[c.index]!.value}">${bound(P.statValue(c.index), TEXT)}</TextValueRun><TextValueRun name="${label} Gap" styleId="${c.gapStyle}" text="  ">${bound(P.statGap(c.index), TEXT)}</TextValueRun><TextValueRun name="${label} Label" styleId="${c.labelStyle}" text="${STATS[c.index]!.label}">${bound(P.statLabel(c.index), TEXT)}</TextValueRun>${rise(`${label} Line`, c.reveal)}</Text>
+    <Text name="${label} Line" x="${CELL_INSET}" y="32" originValue="baseline" wrapValue="noWrap" width="${CELL_WIDTH - 2 * CELL_INSET}" height="34" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center">${bound(P.statWidth(c.index), TEXT_WIDTH)}<TextStylePaint id="${c.valueStyle}" fontAssetId="${FONT_BOLD}" fontSize="28" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextStylePaint id="${c.gapStyle}" fontAssetId="${FONT_BOLD}" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="${c.labelStyle}" fontAssetId="${FONT_BOLD}" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="${label} Value" styleId="${c.valueStyle}" text="${STATS[c.index]!.value}">${bound(P.statValue(c.index), TEXT)}</TextValueRun><TextValueRun name="${label} Gap" styleId="${c.gapStyle}" text="  ">${bound(P.statGap(c.index), TEXT)}</TextValueRun><TextValueRun name="${label} Label" styleId="${c.labelStyle}" text="${STATS[c.index]!.label}">${bound(P.statLabel(c.index), TEXT)}</TextValueRun>${rise(`${label} Line`, c.reveal)}</Text>
     <Shape name="${label} Divider" id="${c.divider}" x="0" y="10">${bound(P.statDivider(c.index), OPACITY)}
       <Rectangle width="1" height="24" originX="0" originY="0"/>
       <Fill><SolidColor colorValue="33FFFFFF"/></Fill>
@@ -322,9 +320,6 @@ const intro: Track[] = [
   move(LOGO_GROUP, SCALE_X, 1.12, 1, 8, 48, EASE_OUT),
   move(LOGO_GROUP, SCALE_Y, 1.12, 1, 8, 48, EASE_OUT),
   move(LOGO_GROUP, OPACITY, 0, 1, 8, 30, EASE_OUT),
-  move(LOGO_BLOOM, SCALE_X, 0.7, 1, 10, 50, EASE_OUT),
-  move(LOGO_BLOOM, SCALE_Y, 0.7, 1, 10, 50, EASE_OUT),
-  move(LOGO_BLOOM, OPACITY, 0, 1, 10, 44, EASE_OUT),
   move(NAME_CONTENT, X, -CONTENT_DRIFT, 0, 8, 44, EASE_OUT),
   move(BODY_SLIDE, Y, -BODY_HEIGHT, 0, 22, 46, EASE_OUT),
   ...reveal(NAME_REVEAL, 20, 44),
@@ -348,7 +343,6 @@ const settled: Track[] = [
   ...EDGE_LIGHTS.flatMap((light) => [hold(light, SCALE_Y, 1), hold(light, OPACITY, 0)]),
   hold(MARKER, SCALE_Y, 1),
   hold(LOGO_GROUP, SCALE_X, 1), hold(LOGO_GROUP, SCALE_Y, 1), hold(LOGO_GROUP, OPACITY, 1),
-  hold(LOGO_BLOOM, SCALE_X, 1), hold(LOGO_BLOOM, SCALE_Y, 1), hold(LOGO_BLOOM, OPACITY, 1),
   hold(NAME_CONTENT, X, 0),
   hold(BODY_SLIDE, Y, 0),
   ...settledRanges,
@@ -365,8 +359,6 @@ const outro: Track[] = [
   closing(LOGO_GROUP, SCALE_X, 1, 1.06, 0, OUTRO_FRAMES),
   closing(LOGO_GROUP, SCALE_Y, 1, 1.06, 0, OUTRO_FRAMES),
   closing(LOGO_GROUP, OPACITY, 1, 0, 0, 20),
-  hold(LOGO_BLOOM, SCALE_X, 1), hold(LOGO_BLOOM, SCALE_Y, 1),
-  closing(LOGO_BLOOM, OPACITY, 1, 0, 0, 20),
   closing(NAME_CONTENT, X, 0, -18, 0, OUTRO_FRAMES),
   closing(BODY_SLIDE, Y, 0, -BODY_HEIGHT, 0, 18),
   ...settledRanges,

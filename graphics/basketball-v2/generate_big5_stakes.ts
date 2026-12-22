@@ -55,7 +55,7 @@ const HALF_WIDTH = (BLOCK_WIDTH - GAP) / 2;
 const HOME_X = 0;
 const AWAY_X = HALF_WIDTH + GAP;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const TEXT_INSET = 24;
@@ -72,7 +72,6 @@ const LOGO_SCALE = 0.18;
 const LOGO_CENTRE = 66;
 const LOGO_DRIFT = 18;
 const TEXT_START = 150;
-const BLOOM_SIZE = 240;
 // The reveal mask and edge lights run REVEAL_OVERHANG past each end of the block.
 const REVEAL_OVERHANG = 24;
 const STRIP_DROP = STRIP_HEIGHT + GAP;
@@ -242,7 +241,7 @@ const half = (o: { label: 'Home' | 'Away'; key: 'home' | 'away'; team: typeof HO
     align: home ? undefined : 'right',
     direction: (home ? 'backward' : 'forward') as Direction,
     ids: {
-      marker: id(o.base + 2), logo: id(o.base + 3), bloom: id(o.base + 4),
+      marker: id(o.base + 2), logo: id(o.base + 3),
       panel: id(o.base + 10), content: id(o.base + 11), panelTint: id(o.base + 12), strip: id(o.base + 13),
       labelStyle: id(o.base + 20), headlineStyle: id(o.base + 21), detailStyle: id(o.base + 22),
       headlineReveal: id(o.base + 30), detailReveal: id(o.base + 31),
@@ -269,7 +268,7 @@ const panelLine = (h: Half) => {
   const gap = run(`${h.label} Headline Gap`, h.ids.labelStyle, HEADLINE_GAP);
   const headline = run(`${h.label} Headline Value`, h.ids.headlineStyle, h.team.headline, h.p.headline);
   return [
-    paint(h.ids.labelStyle, FONT_REGULAR, 30, 2, 'B3FFFFFF'),
+    paint(h.ids.labelStyle, FONT_BOLD, 30, 0.5, '99FFFFFF'),
     paint(h.ids.headlineStyle, FONT_BOLD, 50, 0.5, 'FFFFFFFF'),
     ...(h.key === 'home' ? [...label, gap, headline] : [headline, gap, ...label]),
     rise(`${h.label} Headline`, h.ids.headlineReveal, h.direction),
@@ -290,11 +289,6 @@ const panel = (h: Half) => `<Node name="${h.label} Panel" id="${h.ids.panel}" x=
     <ClippingShape name="${h.label} Logo Clip" sourceId="${h.ids.panelTint}"/>
     <Image name="${h.label} Logo Image" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${h.logoAsset}">${bound(h.p.logo, IMAGE)}</Image>
   </Node>
-  <Shape name="${h.label} Logo Bloom" id="${h.ids.bloom}" x="${h.logoX}" y="${PANEL_HEIGHT / 2}">
-    <Ellipse width="${BLOOM_SIZE}" height="${BLOOM_SIZE}"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="${BLOOM_SIZE / 2}" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="${h.label} Logo Bloom Clip" sourceId="${h.ids.panelTint}"/>
-  </Shape>
   ${glaze(`${h.label} Panel`, HALF_WIDTH, PANEL_HEIGHT, h.panelRadii)}
   ${tint(`${h.label} Panel Tint`, h.ids.panelTint, HALF_WIDTH, PANEL_HEIGHT, h.panelRadii, h.team.primary, h.p.primary)}
   ${underlay(`${h.label} Panel Underlay`, HALF_WIDTH, PANEL_HEIGHT, h.panelRadii)}
@@ -312,7 +306,7 @@ const stripHalf = (h: Half) => `<Node name="${h.label} Strip" id="${h.ids.strip}
   ${textBox({
     name: `${h.label} Detail`, x: STRIP_INSET, y: DETAIL_BASELINE, width: HALF_WIDTH - 2 * STRIP_INSET, height: 34, align: h.align,
     body: [
-      paint(h.ids.detailStyle, FONT_REGULAR, 26, 1, 'D9FFFFFF'),
+      paint(h.ids.detailStyle, FONT_BOLD, 26, 0.5, 'D9FFFFFF'),
       run(`${h.label} Detail Value`, h.ids.detailStyle, h.team.detail, h.p.detail),
       rise(`${h.label} Detail`, h.ids.detailReveal, h.direction),
     ].join('\n    '),
@@ -456,8 +450,6 @@ const intro: Track[] = [
     move(h.ids.logo, X, h.logoX - h.outward * LOGO_DRIFT, h.logoX, 22, 60, EASE_OUT),
     ...scale(h.ids.logo, 1.12, 1, 22, 60, EASE_OUT),
     move(h.ids.logo, OPACITY, 0, 1, 22, 42, EASE_OUT),
-    ...scale(h.ids.bloom, 0.7, 1, 26, 62, EASE_OUT),
-    move(h.ids.bloom, OPACITY, 0, 1, 26, 56, EASE_OUT),
     move(h.ids.marker, SCALE_Y, 0, 1, 34, 54, EASE_OUT),
   ]),
   move(STRIP_SLIDE, Y, -STRIP_DROP, 0, 16, 42, EASE_OUT),
@@ -479,7 +471,6 @@ const settled: Track[] = [
   ...HALVES.flatMap((h): Track[] => [
     hold(h.ids.content, X, 0),
     hold(h.ids.logo, X, h.logoX), ...holdScale(h.ids.logo, 1), hold(h.ids.logo, OPACITY, 1),
-    ...holdScale(h.ids.bloom, 1), hold(h.ids.bloom, OPACITY, 1),
     hold(h.ids.marker, SCALE_Y, 1),
   ]),
   hold(STRIP_SLIDE, Y, 0),
@@ -501,8 +492,6 @@ const outro: Track[] = [
     hold(h.ids.logo, X, h.logoX),
     ...[SCALE_X, SCALE_Y].map((key) => closing(h.ids.logo, key, 1, 1.06, 0, OUTRO_FRAMES)),
     closing(h.ids.logo, OPACITY, 1, 0, 0, 12),
-    ...holdScale(h.ids.bloom, 1),
-    closing(h.ids.bloom, OPACITY, 1, 0, 0, 14),
     closing(h.ids.marker, SCALE_Y, 1, 0, 0, 12),
   ]),
   closing(STRIP_SLIDE, Y, 0, -STRIP_DROP, 0, 16),

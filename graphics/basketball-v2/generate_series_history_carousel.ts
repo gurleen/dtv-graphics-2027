@@ -89,7 +89,7 @@ const meeting = (i: number, field: string) => `meeting${i + 1}${field}`;
 
 const GAP = 4;
 const OUTER = 24;
-const SEAM = 6;
+const SEAM = 0;
 const CARD = { x: 216, width: 1488 };
 const TITLE_HEIGHT = 92;
 const BODY_Y = TITLE_HEIGHT + GAP;
@@ -119,7 +119,7 @@ const PIPS_RIGHT = CARD.width - 40;
 
 const TINT_OPACITY = 0.78;
 const HAIRLINE = '1FFFFFFF';
-const DARK_GLASS = 'D10E1116';
+const DARK_GLASS = 'EB08090C';
 
 // --- ids ------------------------------------------------------------------------------
 
@@ -215,13 +215,13 @@ const text = (o: { name: string; x: number; y: number; width: number; size: numb
     .join('')}${o.reveal ? rise(o.name, o.reveal) : ''}</Text>`;
 };
 const bold = (prop: string, size: number, color = 'FFFFFFFF'): Run => ({ prop, font: FONT_BOLD, size, spacing: 0.5, color });
-const regular = (prop: string, size: number, color = 'B3FFFFFF'): Run => ({ prop, font: FONT_REGULAR, size, spacing: 2, color });
+const caption = (prop: string, size: number, color = '99FFFFFF'): Run => ({ prop, font: FONT_BOLD, size, spacing: 0.5, color });
 
 // --- title ----------------------------------------------------------------------------
 
 const title = `<Node name="Title Panel" x="0" y="0">
   ${text({ name: 'Title', x: INSET, y: 70, width: 640, size: 68, align: 'left', runs: [{ literal: 'SERIES HISTORY', font: FONT_BOLD, size: 68, spacing: 0.5, color: 'FFFFFFFF' }], reveal: nextReveal() })}
-  ${text({ name: 'Series Standing', x: CARD.width - INSET - 760, y: 70, width: 760, size: 68, align: 'right', runs: [regular('seriesLeader', 34), { literal: '   ', font: FONT_REGULAR, size: 34, spacing: 2, color: '00FFFFFF' }, bold('seriesRecord', 68)], reveal: nextReveal() })}
+  ${text({ name: 'Series Standing', x: CARD.width - INSET - 760, y: 70, width: 760, size: 68, align: 'right', runs: [caption('seriesLeader', 34), { literal: '   ', font: FONT_BOLD, size: 34, spacing: 0.5, color: '99FFFFFF' }, bold('seriesRecord', 68)], reveal: nextReveal() })}
   ${glaze('Title', CARD.width, TITLE_HEIGHT, TOP_OUTER, '59FFFFFF')}
 </Node>`;
 
@@ -249,9 +249,9 @@ const visual = (i: number) => `<Node name="Feature Page ${i + 1} Visual" id="${V
 
 // A page's text, in three parts the Pages layer brings in and takes out one by one.
 const PART_LINES = [
-  { name: 'Year', y: 384, size: 36, runs: (i: number) => [regular(meeting(i, 'Year'), 36, 'D9FFFFFF')] },
+  { name: 'Year', y: 384, size: 36, runs: (i: number) => [caption(meeting(i, 'Year'), 36)] },
   { name: 'Result', y: 466, size: 84, runs: (i: number) => [bold(meeting(i, 'Winner'), 84), { literal: '  ', font: FONT_BOLD, size: 84, spacing: 0.5, color: '00FFFFFF' }, bold(meeting(i, 'Score'), 84)] },
-  { name: 'Caption', y: 510, size: 28, runs: (i: number) => [regular(meeting(i, 'Caption'), 28, 'D9FFFFFF')] },
+  { name: 'Caption', y: 510, size: 28, runs: (i: number) => [caption(meeting(i, 'Caption'), 28, 'D9FFFFFF')] },
 ] as const;
 const PART_Y = 0;
 
@@ -285,7 +285,7 @@ const rowRadii = (i: number): Radii => (i === 0 ? [SEAM, SEAM, 0, 0] : i === COU
 
 const row = (i: number) => `<Node name="Row ${i + 1}" x="0" y="${rowY(i)}">
     ${text({ name: `Row ${i + 1} Year`, x: 28, y: 54, width: 120, size: 40, align: 'left', runs: [bold(meeting(i, 'Year'), 40)], reveal: nextReveal() })}
-    ${text({ name: `Row ${i + 1} Site`, x: 28, y: 84, width: 130, size: 22, align: 'left', runs: [regular(meeting(i, 'Site'), 22, 'A6FFFFFF')], reveal: nextReveal() })}
+    ${text({ name: `Row ${i + 1} Site`, x: 28, y: 84, width: 130, size: 22, align: 'left', runs: [caption(meeting(i, 'Site'), 22)], reveal: nextReveal() })}
     ${text({ name: `Row ${i + 1} Winner`, x: 168, y: 70, width: 270, size: 44, align: 'left', runs: [bold(meeting(i, 'Winner'), 44)], reveal: nextReveal() })}
     ${text({ name: `Row ${i + 1} Score`, x: 440, y: 72, width: LIST_WIDTH - 28 - 440, size: 50, align: 'right', runs: [bold(meeting(i, 'Score'), 50)], reveal: nextReveal() })}
   </Node>`;

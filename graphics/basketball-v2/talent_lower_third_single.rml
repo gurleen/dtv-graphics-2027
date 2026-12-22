@@ -32,14 +32,14 @@
 <ClippingShape name="Wipe Reveal Clip" sourceId="33:500"/>
 <Node name="Talent 1 Name Panel" id="33:100" x="0" y="0">
   <Shape name="Talent 1 Marker" id="33:102" x="0" y="0">
-    <Rectangle width="6" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="6" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="F2FFFFFF"/></Fill>
   </Shape>
   <Node name="Talent 1 Name Content" id="33:101">
   <Text name="Talent 1 Name" x="26" y="60" originValue="baseline" wrapValue="noWrap" width="508" height="60" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="33:105" fontAssetId="33:900" fontSize="52" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Talent 1 Name Value" styleId="33:105" text="ROB BROOKS"><DataBindContext sourcePathIds="33:1000-33:1010" propertyKey="268"/></TextValueRun><TextModifierGroup name="Talent 1 Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Talent 1 Name Reveal" id="33:103" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Talent 1 Name Glaze" x="0" y="0">
-    <Rectangle width="560" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="560" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -55,9 +55,9 @@
 <ClippingShape name="Role Reveal Clip" sourceId="33:620"/>
 <ClippingShape name="Role Wipe Clip" sourceId="33:500"/>
 <Node name="Role Sliding Content" id="33:310">
-  <Text name="Talent 1 Role" x="26" y="31" originValue="baseline" wrapValue="noWrap" width="508" height="30" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="33:106" fontAssetId="33:901" fontSize="24" letterSpacing="2"><Fill><SolidColor colorValue="BFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Talent 1 Role Value" styleId="33:106" text="PLAY-BY-PLAY"><DataBindContext sourcePathIds="33:1000-33:1011" propertyKey="268"/></TextValueRun><TextModifierGroup name="Talent 1 Role Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Talent 1 Role Reveal" id="33:104" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Talent 1 Role" x="26" y="31" originValue="baseline" wrapValue="noWrap" width="508" height="30" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="33:106" fontAssetId="33:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Talent 1 Role Value" styleId="33:106" text="PLAY-BY-PLAY"><DataBindContext sourcePathIds="33:1000-33:1011" propertyKey="268"/></TextValueRun><TextModifierGroup name="Talent 1 Role Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Talent 1 Role Reveal" id="33:104" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Shape name="Talent 1 Role Glaze" x="0" y="0">
-    <Rectangle width="560" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="12"/>
+    <Rectangle width="560" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>

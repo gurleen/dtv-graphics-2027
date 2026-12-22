@@ -2,7 +2,7 @@ import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { HALFTIME_STATS, requireBasketball, requireGame, teamFigures } from './shared';
+import { HALFTIME_STATS, ranked, requireBasketball, requireGame, teamFigures } from './shared';
 
 const { TEAM_GAME_STATS } = basketball;
 
@@ -22,9 +22,9 @@ export const halftimeStatistics = defineGraphic({
     const live = requireBasketball(context);
     return {
       title: params.title,
-      awaySchool: away.school.name,
+      awaySchool: ranked(away),
       awayMascot: away.school.mascot,
-      homeSchool: home.school.name,
+      homeSchool: ranked(home),
       homeMascot: home.school.mascot,
       awayScore: String(live.score.away),
       homeScore: String(live.score.home),

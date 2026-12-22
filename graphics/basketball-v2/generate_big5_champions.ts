@@ -48,7 +48,7 @@ const CELL_COUNT = 3;
 const CELL_WIDTH = (BLOCK_WIDTH - (CELL_COUNT - 1) * GAP) / CELL_COUNT;
 const CELL_STEP = CELL_WIDTH + GAP;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 6;
 const CONTENT_DRIFT = 22;
 const TEXT_INSET = 22;
@@ -190,7 +190,7 @@ const titleStrip = `<Node name="Title Strip" id="${TITLE_STRIP}" x="0" y="0">
   </Shape>
   <Node name="Title Content" id="${TITLE_CONTENT}">
   ${text({ name: 'Title', x: MARKER_WIDTH + 20, y: 32, width: 600, height: 34, font: FONT_BOLD, size: 28, spacing: 1, color: 'FFFFFFFF', styleId: id(104), value: TITLE, reveal: TITLE_REVEAL })}
-  ${text({ name: 'Subtitle', x: BLOCK_WIDTH - TEXT_INSET - SUBTITLE_WIDTH, y: 31, width: SUBTITLE_WIDTH, height: 28, font: FONT_REGULAR, size: 22, spacing: 2, color: 'A6FFFFFF', styleId: id(105), value: SUBTITLE, property: SUBTITLE_PROPERTY, reveal: SUBTITLE_REVEAL, align: 'right' })}
+  ${text({ name: 'Subtitle', x: BLOCK_WIDTH - TEXT_INSET - SUBTITLE_WIDTH, y: 31, width: SUBTITLE_WIDTH, height: 28, font: FONT_BOLD, size: 22, spacing: 0.5, color: '99FFFFFF', styleId: id(105), value: SUBTITLE, property: SUBTITLE_PROPERTY, reveal: SUBTITLE_REVEAL, align: 'right' })}
   </Node>
   ${stripGlass('Title', BLOCK_WIDTH, TITLE_RADII)}
   ${backing('Title', 0, 0, BLOCK_WIDTH, TITLE_HEIGHT + GAP / 2, [OUTER_RADIUS, OUTER_RADIUS, 0, 0])}
@@ -209,7 +209,7 @@ const cellMarkup = (c: Cell) => {
 <Node name="${c.name} Panel" id="${c.panel}" x="0" y="0">
   <ClippingShape name="${c.name} Panel Reveal Clip" sourceId="${c.mask}"/>
   <Node name="${c.name} Panel Content" id="${c.panelContent}">
-  ${text({ name: `${c.name} Year`, x: TEXT_INSET, y: 58, width: YEAR_WIDTH, height: 36, font: FONT_REGULAR, size: 30, spacing: 2, color: 'B3FFFFFF', styleId: c.yearStyle, value: c.data.year, property: c.property.year, reveal: c.yearReveal })}
+  ${text({ name: `${c.name} Year`, x: TEXT_INSET, y: 58, width: YEAR_WIDTH, height: 36, font: FONT_BOLD, size: 30, spacing: 0.5, color: '99FFFFFF', styleId: c.yearStyle, value: c.data.year, property: c.property.year, reveal: c.yearReveal })}
   ${text({ name: `${c.name} School`, x: NAME_X, y: 60, width: NAME_WIDTH, height: 56, font: FONT_BOLD, size: 50, spacing: 0.5, color: 'FFFFFFFF', styleId: c.nameStyle, value: c.data.name, property: c.property.name, reveal: c.nameReveal })}
   </Node>
   <Node name="${c.name} Logo Group" id="${c.logoGroup}" x="${LOGO_X}" y="${PANEL_HEIGHT / 2}">

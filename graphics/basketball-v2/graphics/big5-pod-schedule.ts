@@ -3,7 +3,7 @@ import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { CLASSIC, DREXEL, isTonight, type Pod, type PodGame, PODS, podStandings } from './big5';
-import { requireGame, teamOf } from './shared';
+import { ranked, requireGame, teamOf } from './shared';
 
 const WHITE = Color.parse('#ffffff');
 
@@ -33,11 +33,11 @@ export const big5PodSchedule = defineGraphic({
       };
       return {
         date: row.date,
-        awayName: away.school.shortName,
+        awayName: ranked(away, away.school.shortName),
         awayScore: row.score ? String(row.score.away) : '',
         awayRecord: recordOf(row.away),
         awayLogo: away.brand.logo,
-        homeName: hosts.school.shortName,
+        homeName: ranked(hosts, hosts.school.shortName),
         homeScore: row.score ? String(row.score.home) : '',
         homeRecord: recordOf(row.home),
         homeLogo: hosts.brand.logo,

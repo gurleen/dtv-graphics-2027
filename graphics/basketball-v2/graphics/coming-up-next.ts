@@ -2,7 +2,7 @@ import { defineGraphic } from '@dtv/playout';
 import type { TeamView } from '@dtv/domain';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { conferenceRecord, overallRecord, requireGame } from './shared';
+import { conferenceRecord, overallRecord, ranked, requireGame } from './shared';
 
 /** `15-5 · 7-2 A10`; empty when the team has no season row. */
 const recordLine = (team: TeamView) => [overallRecord(team), conferenceRecord(team)].filter(Boolean).join(' · ');
@@ -23,8 +23,8 @@ export const comingUpNext = defineGraphic({
     const { sides } = requireGame(context);
     return {
       title: params.title,
-      awaySchool: sides.away.school.name,
-      homeSchool: sides.home.school.name,
+      awaySchool: ranked(sides.away),
+      homeSchool: ranked(sides.home),
       awayMascot: sides.away.school.mascot,
       homeMascot: sides.home.school.mascot,
       awayRecord: recordLine(sides.away),

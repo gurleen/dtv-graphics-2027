@@ -238,7 +238,7 @@ export function startingFives(scene: Scene, { logoStart, startOf, headsExit }: O
     node(
       'Sponsor Roll',
       { y: moving(0, { enter: from(STRIP_HEIGHT, logoStart + 4, logoStart + 32) }) },
-      line(scene, 'Sponsor Label', { y: 17, width: LOGO_WIDTH, align: 'center' }, [PRESENTED_BY, { size: 15, regular: true, color: WHITE.label, spacing: 2 }]),
+      line(scene, 'Sponsor Label', { y: 17, width: LOGO_WIDTH, align: 'center' }, [PRESENTED_BY, { size: 16, regular: true, color: WHITE.label, spacing: 2 }]),
       sponsorMark('Sponsor Logo', sponsorLogo, { x: 12, y: 32, width: LOGO_WIDTH - 24 }),
     ),
     rect('Sponsor Window', { width: LOGO_WIDTH, height: STRIP_HEIGHT }, solid('8C000000')),

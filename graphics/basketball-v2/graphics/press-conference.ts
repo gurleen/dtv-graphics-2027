@@ -2,7 +2,7 @@ import { basketball, type GameView, type Player, PlayerId, resolveTeam, Side, ty
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { fail, fullName, initialedName, nextGameOf, requireBasketball, requireGame, teamLinesTonight } from './shared';
+import { fail, fullName, initialedName, nextGameOf, ranked, requireBasketball, requireGame, teamLinesTonight } from './shared';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const;
 
@@ -48,7 +48,7 @@ const nextGame = ({ game }: GameView, world: World, teamId: TeamId) => {
   if (!next) return { nextGameLabel: '', nextGameOpponent: '', nextGameDate: '' };
   const away = next.awayTeamId === teamId;
   const opponent = resolveTeam(world, away ? next.homeTeamId : next.awayTeamId, next.seasonId) ?? fail('The next opponent is gone');
-  return { nextGameLabel: 'Next Game', nextGameOpponent: `${away ? 'at' : 'vs'} ${opponent.school.shortName}`, nextGameDate: shortDate(next.startsAt) };
+  return { nextGameLabel: 'Next Game', nextGameOpponent: `${away ? 'at' : 'vs'} ${ranked(opponent, opponent.school.shortName)}`, nextGameDate: shortDate(next.startsAt) };
 };
 
 export const pressConference = defineGraphic({

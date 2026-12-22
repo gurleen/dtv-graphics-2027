@@ -39,6 +39,7 @@ Colours are written `AARRGGBB` in RML.
 | Team tint | team primary, shape opacity 0.78 | Team panels |
 | Underlay | `59000000` | Beneath every team tint, so the colour sits on dark |
 | Dark glass | `D10E1116` (82%) | Neutral panels: strips, clock cell, talent name panels |
+| Table glass | `EB08090C` (92%) | Panels of a table card, so its rows read over any shot |
 | Dark glass, dense | `E00E1116` (88%) | Talent role strips |
 | Glaze fill | linear `00000000` → `4D000000`, top to bottom | Over every panel |
 | Hairline stroke | linear `73FFFFFF` at 0 → `0FFFFFFF` at 0.6, thickness 1 | The glaze's stroke; light from above |
@@ -57,8 +58,8 @@ Text colours are white at stepped alphas:
 | 100% | `FFFFFFFF` | Primary values: last names, scores, titles |
 | 85% | `D9FFFFFF` | A Regular first name beside or above a Bold last name |
 | 75% | `BFFFFFFF` | Talent roles |
-| 70% | `B3FFFFFF` | Secondary labels (player class, locator conference record) |
-| 65% | `A6FFFFFF` | Muted detail after a value (`TONIGHT`, `11TH SEASON`) |
+| 65% | `A6FFFFFF` | `PRESENTED BY`; a Regular detail in a table (`42.9%`) |
+| 60% | `99FFFFFF` | Captions, in Bold: stat labels, roles, class, a school over or beside its mascot |
 | 60% | `99FFFFFF` | The least emphasis (the `#` before a jersey number) |
 
 ### The glass panel stack
@@ -72,23 +73,24 @@ neutral panel replaces tint and underlay with one dark-glass fill.
   <ClippingShape name="Name Reveal Clip" sourceId="NN:506"/>
   <Node name="Name Content" id="NN:210"><!-- text, logos --></Node>
   <Shape name="Name Glaze">
-    <Rectangle width="564" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="564" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Name Tint" id="NN:230" opacity="0.78">
-    <Rectangle width="564" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="564" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="NN:1000-NN:1022" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Name Underlay">
-    <Rectangle width="564" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="564" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
 </Node>
 ```
 
-A faded team logo behind text, or a white radial bloom behind a full-colour
-logo, sits inside the content node and is clipped by the tint shape. A
+A team logo behind text is a crest: large, at 18% (24% on the halftime card),
+cropped by its panel, inside the content node or under the glaze, and clipped by
+the tint shape. A full-colour logo sits straight on the tint, with no bloom. A
 full-colour logo larger than its panel, cropped at the panel's outer edge (the
 matchup locator lower third), takes its own node between the content and the
 glaze, also clipped by the tint shape, so it moves independently of the text.
@@ -149,8 +151,13 @@ instead. From the halftime card and the standings card:
 
 Zuume only: `assets/fonts/Zuume-Bold.ttf` and `assets/fonts/Zuume-Regular.ttf`,
 declared once per scene as `NN:900` (Bold) and `NN:901` (Regular). Bold carries
-the value; Regular carries labels and muted detail. Regular labels take
-letter spacing 2; Bold values take 0.5 (1 for short strip values).
+values and captions alike: a caption is Bold at 60% white, letter spacing 0.5.
+Regular is for a first name, a `#`, the shot clock, a table's detail and the
+sponsor strip's `PRESENTED BY` (letter spacing 2). Bold values take 0.5 (1 for
+short strip values). Nothing is set below 16.
+
+A team with a national rank carries it before its name, as in `#14 DREXEL`: a
+bind names a team with `ranked` from `graphics/shared.ts`.
 
 | Role | Face | Size | Seen in |
 |---|---|---|---|
@@ -162,7 +169,7 @@ letter spacing 2; Bold values take 0.5 (1 for short strip values).
 | Card secondary | Bold / Regular | 40–42 / 34 | Locator records, venue |
 | Card table value | Bold / Regular | 44 / 30 | Halftime statistic and its detail |
 | Strip value, 44 strip | Bold | 28 | Title, stat line |
-| Strip label, 44 strip | Regular | 22–24 | `TONIGHT`, roles, detail |
+| Strip label, 44 strip | Bold, 60% | 22–24 | `TONIGHT`, roles, detail |
 
 Text rules:
 
@@ -191,7 +198,7 @@ can be on air together.
 | Gap between panels | 4, filled by [the block backing](#the-block-backing) (no rules or dividers; a table's rows take hairlines, see [Tables](#tables)) |
 | Gap between blocks | 24 (talent blocks; also the minimum clearance from the scorebug, whose right edge is x 528) |
 | Outer corner radius | 12 (24 on the locator and halftime cards) |
-| Inner seam radius | 3 (6 on the locator and halftime cards) |
+| Inner seam radius | 0: corners are square where panels meet |
 | Text inset from panel edge | 20–26 |
 | Square logo panel | 132 × 132 (logo box 118, `Image` scale 0.115 of a 1024 source) |
 

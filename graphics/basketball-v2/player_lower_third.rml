@@ -40,7 +40,7 @@
     <Fill><SolidColor colorValue="FFFFC600"><DataBindContext sourcePathIds="31:1000-31:1023" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Headshot Glaze" x="0" y="0">
-    <Rectangle width="140" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="140" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="132"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -52,11 +52,11 @@
     <Image name="Headshot" fit="cover" alignmentX="0" alignmentY="-1" assetId="31:910"><DataBindContext sourcePathIds="31:1000-31:1020" propertyKey="206"/></Image>
   </LayoutComponent>
   <Shape name="Headshot Tint" id="31:130" x="0" y="0" opacity="0.78">
-    <Rectangle width="140" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="140" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="31:1000-31:1022" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Headshot Underlay" x="0" y="0">
-    <Rectangle width="140" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="3" cornerRadiusBL="12" cornerRadiusBR="3"/>
+    <Rectangle width="140" height="132" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="12" cornerRadiusTR="0" cornerRadiusBL="12" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <!-- The block's dark backing, in three pieces, so the seams read as glass
@@ -81,21 +81,21 @@
   <TextModifierGroup name="Jersey Number Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Jersey Number Reveal" id="31:240" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Text name="Full Name" x="108" y="0" wrapValue="noWrap" width="430" height="84" sizingValue="fixed" overflowValue="fitFontSize" verticalAlignValue="middle" fitFromBaseline="false"><TextStylePaint id="31:222" fontAssetId="31:901" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="D9FFFFFF"/></Fill></TextStylePaint><TextStylePaint id="31:223" fontAssetId="31:900" fontSize="54" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="First Name Value" styleId="31:222" text="JOSH"><DataBindContext sourcePathIds="31:1000-31:1010" propertyKey="268"/></TextValueRun><TextValueRun name="Name Gap" styleId="31:222" text=" "></TextValueRun><TextValueRun name="Last Name Value" styleId="31:223" text="REED"><DataBindContext sourcePathIds="31:1000-31:1011" propertyKey="268"/></TextValueRun><TextModifierGroup name="Name Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Name Reveal" id="31:241" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Text name="Position" x="456" y="40" originValue="baseline" wrapValue="noWrap" width="200" sizingValue="fixed" alignValue="right"><TextStylePaint id="31:224" fontAssetId="31:900" fontSize="30" letterSpacing="1"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Position Value" styleId="31:224" text="GUARD"><DataBindContext sourcePathIds="31:1000-31:1013" propertyKey="268"/></TextValueRun><TextModifierGroup name="Position Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Position Reveal" id="31:243" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Class" x="456" y="68" originValue="baseline" wrapValue="noWrap" width="200" sizingValue="fixed" alignValue="right"><TextStylePaint id="31:225" fontAssetId="31:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Class Value" styleId="31:225" text="JUNIOR"><DataBindContext sourcePathIds="31:1000-31:1014" propertyKey="268"/></TextValueRun><TextModifierGroup name="Class Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Class Reveal" id="31:244" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Class" x="456" y="68" originValue="baseline" wrapValue="noWrap" width="200" sizingValue="fixed" alignValue="right"><TextStylePaint id="31:225" fontAssetId="31:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Class Value" styleId="31:225" text="JUNIOR"><DataBindContext sourcePathIds="31:1000-31:1014" propertyKey="268"/></TextValueRun><TextModifierGroup name="Class Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Class Reveal" id="31:244" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Name Glaze" x="0" y="0">
-    <Rectangle width="676" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="676" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="84"><GradientStop colorValue="73FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <!-- The logo sits behind the position and class as a large faded mark, cropped by the panel. -->
-  <Image id="31:211" name="Team Logo" x="560" y="42" opacity="0.18" scaleX="0.3" scaleY="0.3" assetId="31:911"><DataBindContext sourcePathIds="31:1000-31:1021" propertyKey="206"/><ClippingShape name="Team Logo Clip" sourceId="31:230"/></Image>
+  <Image id="31:211" name="Team Logo" x="520" y="42" opacity="0.18" scaleX="0.55" scaleY="0.55" assetId="31:911"><DataBindContext sourcePathIds="31:1000-31:1021" propertyKey="206"/><ClippingShape name="Team Logo Clip" sourceId="31:230"/></Image>
   <Shape name="Name Tint" id="31:230" x="0" y="0" opacity="0.78">
-    <Rectangle width="676" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="676" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="FF07294D"><DataBindContext sourcePathIds="31:1000-31:1022" propertyKey="37"/></SolidColor></Fill>
   </Shape>
   <Shape name="Name Underlay" x="0" y="0">
-    <Rectangle width="676" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="12" cornerRadiusBL="3" cornerRadiusBR="3"/>
+    <Rectangle width="676" height="84" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="12" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><SolidColor colorValue="59000000"/></Fill>
   </Shape>
   <Shape name="Name Backing" x="-2" y="0">
@@ -109,14 +109,14 @@
   <ClippingShape name="Stat Reveal Clip" sourceId="31:620"/>
   <Node name="Stat Sliding Content" id="31:310">
   <Text name="Stat Line" x="20" y="32" originValue="baseline" wrapValue="noWrap" width="636" height="34" sizingValue="fixed" overflowValue="fitFontSize">
-    <TextStylePaint id="31:320" fontAssetId="31:901" fontSize="22" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="31:320" fontAssetId="31:900" fontSize="22" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextStylePaint id="31:321" fontAssetId="31:900" fontSize="28" letterSpacing="0.5"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="Stat Label Value" styleId="31:320" text="TONIGHT"><DataBindContext sourcePathIds="31:1000-31:1015" propertyKey="268"/></TextValueRun>
     <TextValueRun name="Stat Label Gap" styleId="31:320" text="    "></TextValueRun>
     <TextValueRun name="Stat Line Value" styleId="31:321" text="18 PTS  ·  7 REB  ·  4 AST  ·  3-5 3PT"><DataBindContext sourcePathIds="31:1000-31:1016" propertyKey="268"/></TextValueRun>
   <TextModifierGroup name="Stat Line Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Stat Line Reveal" id="31:340" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   <Shape name="Stat Glaze" x="0" y="0">
-    <Rectangle width="676" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="3" cornerRadiusTR="3" cornerRadiusBL="3" cornerRadiusBR="12"/>
+    <Rectangle width="676" height="44" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="0" cornerRadiusBR="12"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="40000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="44"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
@@ -190,14 +190,14 @@
     <KeyFrameDouble frame="44" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:211"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="0.336" interpolationType="hold"/>
-    <KeyFrameDouble frame="8" value="0.336" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="48" value="0.3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0.616" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0.616" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="48" value="0.55" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:211"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0.336" interpolationType="hold"/>
-    <KeyFrameDouble frame="8" value="0.336" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
-    <KeyFrameDouble frame="48" value="0.3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0.616" interpolationType="hold"/>
+    <KeyFrameDouble frame="8" value="0.616" interpolationType="cubic"><CubicEaseInterpolator x1="0.16" y1="1" x2="0.3" y2="1"/></KeyFrameDouble>
+    <KeyFrameDouble frame="48" value="0.55" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:310"><KeyedProperty propertyKey="14">
     <KeyFrameDouble frame="0" value="-44" interpolationType="hold"/>
@@ -306,10 +306,10 @@
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:211"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="0.3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0.55" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:211"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0.3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0.55" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:310"><KeyedProperty propertyKey="14">
     <KeyFrameDouble frame="0" value="0" interpolationType="hold"/>
@@ -409,10 +409,10 @@
     <KeyFrameDouble frame="24" value="-18" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:211"><KeyedProperty propertyKey="16">
-    <KeyFrameDouble frame="0" value="0.3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0.55" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:211"><KeyedProperty propertyKey="17">
-    <KeyFrameDouble frame="0" value="0.3" interpolationType="hold"/>
+    <KeyFrameDouble frame="0" value="0.55" interpolationType="hold"/>
   </KeyedProperty></KeyedObject>
   <KeyedObject objectId="31:310"><KeyedProperty propertyKey="14">
     <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.7" y1="0" x2="0.84" y2="0"/></KeyFrameDouble>

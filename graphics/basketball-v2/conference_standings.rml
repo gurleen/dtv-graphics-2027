@@ -44,16 +44,16 @@
       <Image name="Conference Wordmark" id="41:102" x="0" y="0" scaleX="0.14227642276422764" scaleY="0.14227642276422764" assetId="41:910"/>
     </Node>
     <Text name="Title" x="159" y="52" originValue="baseline" wrapValue="noWrap" width="391" height="58" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="41:103" fontAssetId="41:900" fontSize="50" letterSpacing="1.25"><Fill><SolidColor colorValue="FFFFFFFF"/></Fill></TextStylePaint><TextValueRun name="Title Value" styleId="41:103" text="STANDINGS"></TextValueRun><TextModifierGroup name="Title Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Title Reveal" id="41:104" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-    <Text name="Sport" x="550" y="46" originValue="baseline" wrapValue="noWrap" width="520" height="38" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="41:105" fontAssetId="41:901" fontSize="32" letterSpacing="2.5"><Fill><SolidColor colorValue="B3FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Sport Value" styleId="41:105" text="MEN'S BASKETBALL"><DataBindContext sourcePathIds="41:1000-41:1010" propertyKey="268"/></TextValueRun><TextModifierGroup name="Sport Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Sport Reveal" id="41:106" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+    <Text name="Sport" x="550" y="46" originValue="baseline" wrapValue="noWrap" width="520" height="38" sizingValue="fixed" overflowValue="fitFontSize" alignValue="right"><TextStylePaint id="41:105" fontAssetId="41:900" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Sport Value" styleId="41:105" text="MEN'S BASKETBALL"><DataBindContext sourcePathIds="41:1000-41:1010" propertyKey="268"/></TextValueRun><TextModifierGroup name="Sport Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Sport Reveal" id="41:106" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
   </Node>
   <Shape name="Title Glaze" x="0" y="0">
-    <Rectangle width="1100" height="70" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="24" cornerRadiusBL="6" cornerRadiusBR="6"/>
+    <Rectangle width="1100" height="70" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="24" cornerRadiusBL="0" cornerRadiusBR="0"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="70"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="70"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Title Backing" x="0" y="0">
     <Rectangle width="1100" height="72" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="24" cornerRadiusBL="0" cornerRadiusBR="0"/>
-    <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    <Fill><SolidColor colorValue="EB08090C"/></Fill>
   </Shape>
 </Node>
 
@@ -76,10 +76,10 @@
   <Fill><SolidColor colorValue="1FFFFFFF"/></Fill>
 </Shape>
   <Node name="Header Row" id="41:210" x="0" y="0">
-  <Text name="Team Label" x="169" y="27" originValue="baseline" wrapValue="noWrap" width="431" height="30" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="41:211" fontAssetId="41:901" fontSize="24" letterSpacing="2.5"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Team Label Value" styleId="41:211" text="TEAM"></TextValueRun><TextModifierGroup name="Team Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Team Label Reveal" id="41:215" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Conference Label" x="620" y="27" originValue="baseline" wrapValue="noWrap" width="155" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><TextStylePaint id="41:212" fontAssetId="41:901" fontSize="24" letterSpacing="2.5"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Conference Label Value" styleId="41:212" text="CONF"></TextValueRun><TextModifierGroup name="Conference Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Conference Label Reveal" id="41:216" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Overall Label" x="775" y="27" originValue="baseline" wrapValue="noWrap" width="155" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><TextStylePaint id="41:213" fontAssetId="41:901" fontSize="24" letterSpacing="2.5"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Overall Label Value" styleId="41:213" text="OVERALL"></TextValueRun><TextModifierGroup name="Overall Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Overall Label Reveal" id="41:217" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
-  <Text name="Streak Label" x="930" y="27" originValue="baseline" wrapValue="noWrap" width="155" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><TextStylePaint id="41:214" fontAssetId="41:901" fontSize="24" letterSpacing="2.5"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Streak Label Value" styleId="41:214" text="STREAK"></TextValueRun><TextModifierGroup name="Streak Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Streak Label Reveal" id="41:218" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Team Label" x="169" y="27" originValue="baseline" wrapValue="noWrap" width="431" height="30" sizingValue="fixed" overflowValue="fitFontSize"><TextStylePaint id="41:211" fontAssetId="41:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Team Label Value" styleId="41:211" text="TEAM"></TextValueRun><TextModifierGroup name="Team Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Team Label Reveal" id="41:215" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Conference Label" x="620" y="27" originValue="baseline" wrapValue="noWrap" width="155" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><TextStylePaint id="41:212" fontAssetId="41:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Conference Label Value" styleId="41:212" text="CONF"></TextValueRun><TextModifierGroup name="Conference Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Conference Label Reveal" id="41:216" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Overall Label" x="775" y="27" originValue="baseline" wrapValue="noWrap" width="155" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><TextStylePaint id="41:213" fontAssetId="41:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Overall Label Value" styleId="41:213" text="OVERALL"></TextValueRun><TextModifierGroup name="Overall Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Overall Label Reveal" id="41:217" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
+  <Text name="Streak Label" x="930" y="27" originValue="baseline" wrapValue="noWrap" width="155" height="30" sizingValue="fixed" overflowValue="fitFontSize" alignValue="center"><TextStylePaint id="41:214" fontAssetId="41:900" fontSize="24" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint><TextValueRun name="Streak Label Value" styleId="41:214" text="STREAK"></TextValueRun><TextModifierGroup name="Streak Label Rise" modifyOpacity="true" modifyTranslation="true" invertOpacity="true" opacity="0" y="14"><TextModifierRange name="Streak Label Reveal" id="41:218" unitsValue="1" modifyFrom="1" modifyTo="2" falloffFrom="1.4" falloffTo="2"/></TextModifierGroup></Text>
 </Node>
   <Node name="Table Body" id="41:201" x="0" y="0">
     <ClippingShape name="Table Body Clip" sourceId="41:610"/>
@@ -362,13 +362,13 @@
 </Shape>
   </Node>
   <Shape name="Table Glaze" x="0" y="0">
-    <Rectangle width="1100" height="714" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="6" cornerRadiusTR="6" cornerRadiusBL="24" cornerRadiusBR="24"/>
+    <Rectangle width="1100" height="714" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="24" cornerRadiusBR="24"/>
     <Fill><LinearGradient startX="0" startY="0" endX="0" endY="714"><GradientStop colorValue="00000000" position="0"/><GradientStop colorValue="4D000000" position="1"/></LinearGradient></Fill>
     <Stroke thickness="1"><LinearGradient startX="0" startY="0" endX="0" endY="714"><GradientStop colorValue="59FFFFFF" position="0"/><GradientStop colorValue="0FFFFFFF" position="0.6"/></LinearGradient></Stroke>
   </Shape>
   <Shape name="Table Backing" x="0" y="-2">
     <Rectangle width="1100" height="716" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="24" cornerRadiusBR="24"/>
-    <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    <Fill><SolidColor colorValue="EB08090C"/></Fill>
   </Shape>
 </Node>
 </Node>
@@ -381,7 +381,7 @@
 <Shape name="Card Silhouette" id="41:611">
   <Rectangle x="0" y="0" width="1100" height="788" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="24" cornerRadiusTR="24" cornerRadiusBL="24" cornerRadiusBR="24"/>
 </Shape>
-<Shape name="Table Silhouette" id="41:610" x="0" y="74"><Rectangle width="1100" height="714" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="6" cornerRadiusTR="6" cornerRadiusBL="24" cornerRadiusBR="24"/></Shape>
+<Shape name="Table Silhouette" id="41:610" x="0" y="74"><Rectangle width="1100" height="714" originX="0" originY="0" linkCornerRadius="false" cornerRadiusTL="0" cornerRadiusTR="0" cornerRadiusBL="24" cornerRadiusBR="24"/></Shape>
 </Node>
 
 <!-- Intro: seam ignition, one wipe opening outward both ways, the wordmark settling and

@@ -2,7 +2,7 @@ import { sides } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { requireGame } from './shared';
+import { ranked, requireGame } from './shared';
 
 export const halftimeAdjustments = defineGraphic({
   id: 'basketball-v2/halftime-adjustments',
@@ -27,11 +27,11 @@ export const halftimeAdjustments = defineGraphic({
     return {
       step: 0,
       singleLine: params.adjustments.away.length <= 1 && params.adjustments.home.length <= 1,
-      awaySchool: away.school.name,
+      awaySchool: ranked(away),
       awayMascot: away.school.mascot,
       awayLine1,
       awayLine2,
-      homeSchool: home.school.name,
+      homeSchool: ranked(home),
       homeMascot: home.school.mascot,
       homeLine1,
       homeLine2,

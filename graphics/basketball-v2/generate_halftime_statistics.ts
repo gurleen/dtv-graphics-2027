@@ -79,7 +79,7 @@ const CARD_X = (1920 - CARD_WIDTH) / 2;
 const CARD_Y = (1080 - CARD_HEIGHT) / 2;
 const SEAM_X = CARD_WIDTH / 2;
 const OUTER_RADIUS = 24;
-const INNER_RADIUS = 6;
+const INNER_RADIUS = 0;
 // The column's dividers: a hairline in each gap between rows, and a lighter band behind
 // the labels, from the first hairline to the last, that sets the three columns apart
 // without rules. The band fills the gaps beside the label cells, so a marked cell meets
@@ -96,21 +96,24 @@ const LABEL_BAND_HEIGHT = DIVIDER_YS[DIVIDER_YS.length - 1]! + 1 - LABEL_BAND_Y;
 const LABEL_BAND_COLOR = '0AFFFFFF';
 const STRIPE_HEIGHT = 6;
 const CONTENT_DRIFT = 40;
-const LOGO_X = TEAM_WIDTH / 2;
+// The school's baseline, over the mascot's.
+const SCHOOL_Y = 64;
+// The logo is a crest: large, faint, pushed toward the panel's outer edge and cropped by it.
+const CREST_OFFSET = 70;
+const CREST_OPACITY = 0.24;
 const LOGO_Y = 396;
 // The logo sources are 1024 square and a logo fills about 70% of its padded source,
-// so it draws about 260 across.
-const LOGO_SCALE = 0.36;
-const BLOOM_SIZE = 460;
-const CHIP_INSET = 10;
+// so it draws about 580 across.
+const LOGO_SCALE = 0.8;
+const CHIP_INSET = 6;
 const CHIP_WIDTH = 216;
 const CHIP_HEIGHT = STRIP_HEIGHT - 2 * CHIP_INSET;
 // The label and chip are centred as a group on the strip.
 const CHIP_X = 291;
 const SPONSOR_LABEL_WIDTH = 200;
 const SPONSOR_LABEL_X = CHIP_X - 18 - SPONSOR_LABEL_WIDTH;
-// The trimmed Drexel Physical Therapy export is 1600 x 447; 48 units tall on the chip.
-const SPONSOR_SCALE = 48 / 447;
+// The trimmed Drexel Physical Therapy export is 1600 x 447; 56 units tall on the chip.
+const SPONSOR_SCALE = 56 / 447;
 const SPONSOR_SLIDE = STRIP_HEIGHT + GAP;
 // Printed between a value and its detail; keep equal to SEPARATOR in detail_separator.luau.
 const DETAIL_GAP = '  ';
@@ -247,7 +250,7 @@ const teamElements = (side: 'away' | 'home') => {
     // +1 when the seam lies to the right. The content drifts outward from the seam.
     towardSeam: away ? 1 : -1,
     panel: id(base), content: id(base + 1), stripe: id(base + 2), hairline: id(base + 3), tint: id(base + 4),
-    logo: id(base + 5), bloom: id(base + 6),
+    logo: id(base + 5),
     schoolReveal: id(base + 10), mascotReveal: id(base + 11), schoolStyle: id(base + 20), mascotStyle: id(base + 21),
     logoAsset: away ? AWAY_LOGO_ASSET : HOME_LOGO_ASSET,
     scoreStyle: id(away ? 3004 : 3006), scoreReveal: id(away ? 3010 : 3012),
@@ -301,7 +304,7 @@ const glaze = (name: string, width: number, height: number, radii: Radii, stroke
 // glass rather than video. The panels meet mid-gap; the column's piece is its body.
 const backing = (name: string, x: number, width: number, radii: Radii) => `<Shape name="${name} Backing" x="${x}" y="0">
     ${rectangle(width, CARD_HEIGHT, radii)}
-    <Fill><SolidColor colorValue="D10E1116"/></Fill>
+    <Fill><SolidColor colorValue="EB08090C"/></Fill>
   </Shape>`;
 const AWAY_BACKING_RADII: Radii = [OUTER_RADIUS, 0, OUTER_RADIUS, 0];
 const HOME_BACKING_RADII: Radii = [0, OUTER_RADIUS, 0, OUTER_RADIUS];
@@ -345,18 +348,13 @@ const teamPanel = (t: Team) => {
        the edge, so the glass appears to open over it. The mascot shares the score's
        baseline. -->
   <Node name="${t.name} Content" id="${t.content}" x="0" y="0">
-    ${text({ name: `${t.name} School`, x: 20, y: 72, width: TEAM_WIDTH - 40, height: 36, font: FONT_REGULAR, size: 30, spacing: 2, color: 'B3FFFFFF', styleId: t.schoolStyle, value: t.data.school, property: t.property.school, reveal: t.schoolReveal, align: 'center' })}
+    ${text({ name: `${t.name} School`, x: 20, y: SCHOOL_Y, width: TEAM_WIDTH - 40, height: 54, font: FONT_BOLD, size: 46, spacing: 0.5, color: '99FFFFFF', styleId: t.schoolStyle, value: t.data.school, property: t.property.school, reveal: t.schoolReveal, align: 'center' })}
     ${text({ name: `${t.name} Mascot`, x: 20, y: SCORE_Y + 79, width: TEAM_WIDTH - 40, height: 96, font: FONT_BOLD, size: 84, spacing: 0.5, color: 'FFFFFFFF', styleId: t.mascotStyle, value: t.data.mascot, property: t.property.mascot, reveal: t.mascotReveal, align: 'center' })}
     <!-- Centred on the group so it scales in place. -->
-    <Node name="${t.name} Logo Group" id="${t.logo}" x="${LOGO_X}" y="${LOGO_Y}">
-      <Image name="${t.name} Logo" x="0" y="0" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${t.logoAsset}">${bound(t.property.logo, IMAGE)}</Image>
+    <Node name="${t.name} Logo Group" id="${t.logo}" x="${TEAM_WIDTH / 2 - t.towardSeam * CREST_OFFSET}" y="${LOGO_Y}">
+      <ClippingShape name="${t.name} Crest Clip" sourceId="${t.tint}"/>
+      <Image name="${t.name} Logo" x="0" y="0" opacity="${CREST_OPACITY}" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${t.logoAsset}">${bound(t.property.logo, IMAGE)}</Image>
     </Node>
-    <!-- A soft light bloom behind the logo, as if the glass were lit from behind. -->
-    <Shape name="${t.name} Logo Bloom" id="${t.bloom}" x="${LOGO_X}" y="${LOGO_Y}">
-      <Ellipse width="${BLOOM_SIZE}" height="${BLOOM_SIZE}"/>
-      <Fill><RadialGradient startX="0" startY="0" endX="${BLOOM_SIZE / 2}" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-      <ClippingShape name="${t.name} Logo Bloom Clip" sourceId="${t.tint}"/>
-    </Shape>
   </Node>
   ${glaze(t.name, TEAM_WIDTH, CARD_HEIGHT, t.radii)}
   <Shape name="${t.name} Tint" id="${t.tint}" x="0" y="0" opacity="${TINT_OPACITY}">
@@ -409,7 +407,7 @@ const scoreCell = (t: Team) => valueCell({
 
 const scoreRow = `<Node name="Score Row" id="${SCORE_ROW}" x="0" y="${SCORE_Y}">
   ${scoreCell(TEAMS[0])}
-  ${labelCell('Score Label', text({ name: 'Score Label', x: 12, y: 59, width: LABEL_WIDTH - 24, height: 30, font: FONT_REGULAR, size: 26, spacing: 2, color: 'B3FFFFFF', styleId: SCORE_LABEL_STYLE, value: 'SCORE', reveal: SCORE_LABEL_REVEAL, align: 'center' }))}
+  ${labelCell('Score Label', text({ name: 'Score Label', x: 12, y: 59, width: LABEL_WIDTH - 24, height: 30, font: FONT_BOLD, size: 26, spacing: 0.5, color: '99FFFFFF', styleId: SCORE_LABEL_STYLE, value: 'SCORE', reveal: SCORE_LABEL_REVEAL, align: 'center' }))}
   ${scoreCell(TEAMS[1])}
 </Node>`;
 
@@ -438,7 +436,7 @@ const statisticRow = (r: Row) => {
     leadProperty: r.property.awayLeadOpacity, leads: r.leader === 'away',
     content: statisticText({ name: `${r.name} Away`, value: s.awayValue, detail: s.awayDetail, valueProperty: r.property.awayValue, detailProperty: r.property.awayDetail, valueStyle: r.awayValueStyle, detailStyle: r.awayDetailStyle, reveal: r.awayReveal }),
   })}
-  ${labelCell(`${r.name} Label`, text({ name: `${r.name} Label`, x: 12, y: 39, width: LABEL_WIDTH - 24, height: 30, font: FONT_REGULAR, size: 26, spacing: 2, color: 'B3FFFFFF', styleId: r.labelStyle, value: s.label, property: r.property.label, reveal: r.labelReveal, align: 'center' }))}
+  ${labelCell(`${r.name} Label`, text({ name: `${r.name} Label`, x: 12, y: 39, width: LABEL_WIDTH - 24, height: 30, font: FONT_BOLD, size: 26, spacing: 0.5, color: '99FFFFFF', styleId: r.labelStyle, value: s.label, property: r.property.label, reveal: r.labelReveal, align: 'center' }))}
   ${valueCell({
     name: `${r.name} Home`, x: HOME_VALUE_X, height: ROW_HEIGHT, gate: r.homeGate, tint: r.homeTint, team: home,
     leadProperty: r.property.homeLeadOpacity, leads: r.leader === 'home',
@@ -553,8 +551,6 @@ const intro: Track[] = [
   ...reveal(SCORE_LABEL_REVEAL, 16, 36),
   ...TEAMS.flatMap((t): Track[] => [
     move(t.content, X, t.towardSeam * CONTENT_DRIFT, 0, 14, 64, EASE_OUT),
-    ...scale(t.bloom, 0.6, 1, 18, 60, EASE_OUT),
-    move(t.bloom, OPACITY, 0, 1, 18, 44, EASE_OUT),
     ...reveal(t.scoreReveal, 20, 44),
     ...scale(t.logo, 1.12, 1, 22, 70, EASE_OUT),
     move(t.logo, OPACITY, 0, 1, 22, 42, EASE_OUT),
@@ -599,7 +595,6 @@ const settled: Track[] = [
   ...EDGE_LIGHTS.flatMap((light) => [hold(light, SCALE_Y, 1), hold(light, OPACITY, 0)]),
   ...TEAMS.flatMap((t) => [
     hold(t.content, X, 0),
-    hold(t.bloom, SCALE_X, 1), hold(t.bloom, SCALE_Y, 1), hold(t.bloom, OPACITY, 1),
     hold(t.logo, SCALE_X, 1), hold(t.logo, SCALE_Y, 1), hold(t.logo, OPACITY, 1),
   ]),
   ...STRIPES.map((stripe) => hold(stripe, SCALE_X, 1)),
@@ -618,8 +613,6 @@ const outro: Track[] = [
   ...EDGE_LIGHTS.flatMap((light): Track[] => [hold(light, SCALE_Y, 1), { objectId: light, propertyKey: OPACITY, keys: edgeClosing }]),
   ...TEAMS.flatMap((t): Track[] => [
     closing(t.content, X, 0, t.towardSeam * 24, 0, OUTRO_FRAMES),
-    hold(t.bloom, SCALE_X, 1), hold(t.bloom, SCALE_Y, 1),
-    closing(t.bloom, OPACITY, 1, 0, 0, 16),
     closing(t.logo, SCALE_X, 1, 1.06, 0, 16), closing(t.logo, SCALE_Y, 1, 1.06, 0, 16),
     closing(t.logo, OPACITY, 1, 0, 0, 16),
   ]),

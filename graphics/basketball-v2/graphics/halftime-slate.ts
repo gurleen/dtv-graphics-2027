@@ -2,7 +2,7 @@ import { basketball } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { HALFTIME_STATS, initialedName, leaderOf, requireBasketball, requireGame, teamFigures, teamLinesTonight } from './shared';
+import { HALFTIME_STATS, initialedName, leaderOf, ranked, requireBasketball, requireGame, teamFigures, teamLinesTonight } from './shared';
 
 const { formatGameClock, remainingAt, TEAM_GAME_STATS } = basketball;
 
@@ -47,8 +47,8 @@ export const halftimeSlate = defineGraphic({
       title: params.title,
       ticker: params.ticker,
       clock: formatGameClock(remainingAt(live.clock, context.now)),
-      awaySchool: away.school.name,
-      homeSchool: home.school.name,
+      awaySchool: ranked(away),
+      homeSchool: ranked(home),
       awayMascot: away.school.mascot,
       homeMascot: home.school.mascot,
       awayScore: String(live.score.away),

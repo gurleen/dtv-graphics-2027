@@ -72,7 +72,7 @@ const BLOCK_WIDTH = 432;
 // Mirroring about the midpoint of the two margins puts either edge on its margin.
 const PIVOT_X = (BLOCK_X + FRAME_RIGHT_SAFE) / 2;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const TEXT_INSET = 24;
 const CONTENT_DRIFT = 22;
@@ -85,7 +85,6 @@ const OUTRO_DRIFT = 18;
 const LOGO_SCALE = 0.21;
 const LOGO_CENTRE = 56;
 const LOGO_DRIFT = 16;
-const BLOOM_SIZE = 236;
 // The score hugs the row's inner end; the box holds three digits at full size.
 const SCORE_SIZE = 68;
 const SCORE_BASELINE = 66;
@@ -190,7 +189,7 @@ const row = (team: number) => {
   const base = 100 * (team + 1);
   return {
     panel: id(base), content: id(base + 1), marker: id(base + 2),
-    logoSettle: id(base + 3), logoFlip: id(base + 4), bloom: id(base + 5), scoreFlip: id(base + 6),
+    logoSettle: id(base + 3), logoFlip: id(base + 4), scoreFlip: id(base + 6),
     scores: twins(base + 10, 'inner', 'outward'),
     tint: id(base + 20), underlay: id(base + 21),
   };
@@ -319,11 +318,6 @@ const teamRow = (team: number) => {
       <Image name="${title} Logo Image" scaleX="${LOGO_SCALE}" scaleY="${LOGO_SCALE}" assetId="${logoAsset(team)}">${bound(property.logo, IMAGE)}</Image>
     </Node>
   </Node>
-  <Shape name="${title} Logo Bloom" id="${own.bloom}" x="${LOGO_CENTRE}" y="${ROW_HEIGHT / 2}">
-    <Ellipse width="${BLOOM_SIZE}" height="${BLOOM_SIZE}"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="${BLOOM_SIZE / 2}" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="${title} Logo Bloom Clip" sourceId="${own.tint}"/>
-  </Shape>
   ${glaze(`${title} Row`, BLOCK_WIDTH, ROW_HEIGHT, radii)}
   <Shape name="${title} Tint" id="${own.tint}" x="0" y="0" opacity="${TINT_OPACITY}">
     ${rectangle(BLOCK_WIDTH, ROW_HEIGHT, radii)}
@@ -462,8 +456,6 @@ const intro: Track[] = [
     move(own.logoSettle, X, LOGO_CENTRE + LOGO_DRIFT, LOGO_CENTRE, 22, 60, EASE_OUT),
     ...scale(own.logoSettle, 1.12, 1, 22, 60, EASE_OUT),
     move(own.logoSettle, OPACITY, 0, 1, 22, 42, EASE_OUT),
-    ...scale(own.bloom, 0.7, 1, 26, 62, EASE_OUT),
-    move(own.bloom, OPACITY, 0, 1, 26, 56, EASE_OUT),
     move(own.marker, SCALE_Y, 0, 1, 30, 50, EASE_OUT),
   ]),
   move(STRIP.slide, Y, -STRIP_DROP, 0, 22, 46, EASE_OUT),
@@ -482,7 +474,6 @@ const settled: Track[] = [
   ...ROWS.flatMap((own): Track[] => [
     hold(own.content, X, 0),
     hold(own.logoSettle, X, LOGO_CENTRE), ...holdScale(own.logoSettle, 1), hold(own.logoSettle, OPACITY, 1),
-    ...holdScale(own.bloom, 1), hold(own.bloom, OPACITY, 1),
     hold(own.marker, SCALE_Y, 1),
   ]),
   hold(STRIP.slide, Y, 0),
@@ -504,8 +495,6 @@ const outro: Track[] = [
     hold(own.logoSettle, X, LOGO_CENTRE),
     ...[SCALE_X, SCALE_Y].map((key) => closing(own.logoSettle, key, 1, 1.06, 0, OUTRO_FRAMES)),
     closing(own.logoSettle, OPACITY, 1, 0, 0, 12),
-    ...holdScale(own.bloom, 1),
-    closing(own.bloom, OPACITY, 1, 0, 0, 14),
     closing(own.marker, SCALE_Y, 1, 0, 0, 12),
   ]),
   closing(STRIP.slide, Y, 0, -STRIP_DROP, 0, 16),

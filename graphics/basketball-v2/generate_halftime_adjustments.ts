@@ -79,7 +79,7 @@ const TITLE_X = CHIP_WIDTH + GAP;
 const TITLE_WIDTH = BLOCK_WIDTH - TITLE_X;
 const SEAM = CHIP_WIDTH + GAP / 2;
 const OUTER_RADIUS = 12;
-const INNER_RADIUS = 3;
+const INNER_RADIUS = 0;
 const MARKER_WIDTH = 8;
 const CONTENT_DRIFT = 22;
 const TEXT_INSET = 24;
@@ -96,8 +96,8 @@ const LINE_SIZE = 40;
 const CHANGE_RISE = 14;
 // The 1024 team logo as a large faded mark at the panel's inner end.
 const LOGO_X = BLOCK_WIDTH - 120;
-const LOGO_SCALE = 0.36;
-const LOGO_OPACITY = 0.16;
+const LOGO_SCALE = 0.55;
+const LOGO_OPACITY = 0.18;
 // The sponsor frame contains any sponsor image within the chip's padding.
 const CHIP_PADDING = 6;
 const FRAME_WIDTH = CHIP_WIDTH - 2 * CHIP_PADDING;
@@ -304,7 +304,7 @@ const teamName = (team: number) => {
   <!-- The school in the team's secondary colour, then the mascot, muted. -->
   <Text name="${title} Team Name Text" x="${TEXT_LEFT}" y="${TEAM_BASELINE}" originValue="baseline" wrapValue="noWrap" width="${TEXT_RIGHT - TEXT_LEFT}" height="40" sizingValue="fixed" overflowValue="fitFontSize">
     <TextStylePaint id="${own.schoolStyle}" fontAssetId="${FONT_BOLD}" fontSize="32" letterSpacing="0.5"><Fill><SolidColor colorValue="${TEAMS[team]!.secondary}">${bound(teamProperty(team).secondary, COLOR)}</SolidColor></Fill></TextStylePaint>
-    <TextStylePaint id="${own.mascotStyle}" fontAssetId="${FONT_REGULAR}" fontSize="26" letterSpacing="2"><Fill><SolidColor colorValue="A6FFFFFF"/></Fill></TextStylePaint>
+    <TextStylePaint id="${own.mascotStyle}" fontAssetId="${FONT_BOLD}" fontSize="26" letterSpacing="0.5"><Fill><SolidColor colorValue="99FFFFFF"/></Fill></TextStylePaint>
     <TextValueRun name="${title} School Value" styleId="${own.schoolStyle}" text="${xml(school)}">${bound(teamProperty(team).school, TEXT)}</TextValueRun>
     <TextValueRun name="${title} Name Gap" styleId="${own.mascotStyle}" text="  "></TextValueRun>
     <TextValueRun name="${title} Mascot Value" styleId="${own.mascotStyle}" text="${xml(mascot)}">${bound(teamProperty(team).mascot, TEXT)}</TextValueRun>

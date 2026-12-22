@@ -1,7 +1,7 @@
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { requireGame } from './shared';
+import { ranked, requireGame } from './shared';
 
 export const big5Stakes = defineGraphic({
   id: 'basketball-v2/big5-stakes',
@@ -25,8 +25,8 @@ export const big5Stakes = defineGraphic({
     const { sides } = requireGame(context);
     return {
       ...params,
-      homeSchool: sides.home.school.name,
-      awaySchool: sides.away.school.name,
+      homeSchool: ranked(sides.home),
+      awaySchool: ranked(sides.away),
       homeLogo: sides.home.brand.logo,
       awayLogo: sides.away.brand.logo,
       homePrimaryColor: sides.home.brand.primaryColor,

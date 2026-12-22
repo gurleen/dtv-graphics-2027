@@ -2,7 +2,7 @@ import { basketball, TeamId } from '@dtv/domain';
 import { defineGraphic } from '@dtv/playout';
 import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
-import { overallRecord, record, teamOf } from './shared';
+import { overallRecord, ranked, record, teamOf } from './shared';
 
 const { avg } = basketball;
 
@@ -33,7 +33,7 @@ export const teamLowerThird = defineGraphic({
         : [];
     return {
       bodyMode: params.body.kind === 'stats' ? 'STATS' : 'TEXT',
-      school: team.school.name,
+      school: ranked(team),
       mascot: team.school.mascot,
       stat: cells,
       bodyText: params.body.kind === 'text' ? params.body.text : '',

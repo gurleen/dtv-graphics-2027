@@ -112,7 +112,7 @@ const bind = (name: string, key: number) => `<DataBindContext sourcePathIds="${i
 const FRAME = { width: 1920, height: 1080 };
 const GAP = 4;
 const OUTER = 24;
-const SEAM = 6;
+const SEAM = 0;
 const HEADER = { x: 48, y: 40, width: 1824, height: 216 };
 const TEAM_WIDTH = 700;
 const CENTRE_X = TEAM_WIDTH + GAP;
@@ -139,8 +139,8 @@ const HAIRLINE = '1FFFFFFF';
 const LABEL_BAND = '0AFFFFFF';
 
 // Header logos: the 1024 source at 0.27, a mark about 190 across; the hero's at 0.5.
-const HEADER_LOGO = { x: 150, y: 110, scale: 0.27, bloom: 380 };
-const HERO_LOGO = { y: WINDOW.height / 2, scale: 0.5, bloom: 720 };
+const HEADER_LOGO = { x: 150, y: 110, scale: 0.27 };
+const HERO_LOGO = { y: WINDOW.height / 2, scale: 0.5 };
 const CLOCK_SCALE = 1.75;
 const CLOCK_TEXT_WIDTH = 124;
 
@@ -247,7 +247,7 @@ const glaze = (name: string, width: number, height: number, radii: Radii, stroke
   </Shape>`;
 
 const darkGlass = (name: string, width: number, height: number, radii: Radii) => `${glaze(name, width, height, radii, '59FFFFFF')}
-  <Shape name="${name} Body">${rectangle(width, height, radii)}<Fill><SolidColor colorValue="D10E1116"/></Fill></Shape>`;
+  <Shape name="${name} Body">${rectangle(width, height, radii)}<Fill><SolidColor colorValue="EB08090C"/></Fill></Shape>`;
 
 /** Team tint over the underlay; `tintId` names the tint so content can clip to it. */
 const tintGlass = (name: string, width: number, height: number, radii: Radii, side: 'away' | 'home', tintId: string) => `${glaze(name, width, height, radii)}
@@ -269,16 +269,10 @@ const text = (o: { name: string; x: number; y: number; width: number; size: numb
     .join('')}${o.reveal ? rise(o.name, o.reveal) : ''}</Text>`;
 };
 const bold = (prop: string, size: number, color = 'FFFFFFFF'): Run => ({ prop, font: FONT_BOLD, size, spacing: 0.5, color });
-const regular = (prop: string, size: number, color = 'B3FFFFFF'): Run => ({ prop, font: FONT_REGULAR, size, spacing: 2, color });
+const caption = (prop: string, size: number, color = '99FFFFFF'): Run => ({ prop, font: FONT_BOLD, size, spacing: 0.5, color });
 
 const image = (name: string, side: 'away' | 'home', scale: number) =>
   `<Image name="${name}" x="0" y="0" scaleX="${scale}" scaleY="${scale}" assetId="${id(side === 'away' ? AWAY_LOGO_ASSET : HOME_LOGO_ASSET)}">${bind(`${side}Logo`, IMAGE)}</Image>`;
-
-const bloom = (name: string, bloomId: string, x: number, y: number, size: number, clip: string) => `<Shape name="${name} Bloom" id="${bloomId}" x="${x}" y="${y}">
-    <Ellipse width="${size}" height="${size}"/>
-    <Fill><RadialGradient startX="0" startY="0" endX="${size / 2}" endY="0"><GradientStop colorValue="2EFFFFFF" position="0"/><GradientStop colorValue="12FFFFFF" position="0.45"/><GradientStop colorValue="00FFFFFF" position="1"/></RadialGradient></Fill>
-    <ClippingShape name="${name} Bloom Clip" sourceId="${clip}"/>
-  </Shape>`;
 
 /** The secondary-colour stripe along a panel's top, with a light hairline so a dark colour reads, drawn from the seam end. */
 const stripe = (name: string, stripeId: string, hairlineId: string, side: 'away' | 'home', width: number, seamAtRight: boolean, clip: string) => {
@@ -303,18 +297,17 @@ const headerTeam = (side: 'away' | 'home') => {
   const base = away ? 110 : 130;
   const t = {
     side, name: away ? 'Away' : 'Home', panelX: away ? 0 : HOME_X, towardSeam: away ? 1 : -1,
-    content: id(base), logo: id(base + 1), bloom: id(base + 2), stripe: id(base + 3), hairline: id(base + 4), tint: id(base + 5),
+    content: id(base), logo: id(base + 1), stripe: id(base + 3), hairline: id(base + 4), tint: id(base + 5),
     schoolReveal: id(base + 6), mascotReveal: id(base + 7), scoreReveal: id(base + 8),
   };
   const mirror = (x: number, width = 0) => (away ? x : TEAM_WIDTH - x - width);
   const markup = `<Node name="${t.name} Panel" x="${t.panelX}" y="0">
   ${stripe(t.name, t.stripe, t.hairline, side, TEAM_WIDTH, away, t.tint)}
   <Node name="${t.name} Content" id="${t.content}">
-    ${text({ name: `${t.name} School`, x: mirror(290, 200), y: 94, width: 200, size: 32, align: away ? 'left' : 'right', runs: [regular(`${side}School`, 32)], reveal: t.schoolReveal })}
+    ${text({ name: `${t.name} School`, x: mirror(290, 200), y: 94, width: 200, size: 32, align: away ? 'left' : 'right', runs: [caption(`${side}School`, 32)], reveal: t.schoolReveal })}
     ${text({ name: `${t.name} Mascot`, x: mirror(290, 200), y: 170, width: 200, size: 80, align: away ? 'left' : 'right', runs: [bold(`${side}Mascot`, 80)], reveal: t.mascotReveal })}
     ${text({ name: `${t.name} Score`, x: mirror(490, 186), y: 168, width: 186, size: 150, align: away ? 'right' : 'left', runs: [bold(`${side}Score`, 150)], reveal: t.scoreReveal })}
     <Node name="${t.name} Logo Group" id="${t.logo}" x="${mirror(HEADER_LOGO.x)}" y="${HEADER_LOGO.y}">${image(`${t.name} Logo`, side, HEADER_LOGO.scale)}</Node>
-    ${bloom(t.name, t.bloom, mirror(HEADER_LOGO.x), HEADER_LOGO.y, HEADER_LOGO.bloom, t.tint)}
   </Node>
   ${tintGlass(t.name, TEAM_WIDTH, HEADER.height, away ? LEFT_OUTER : RIGHT_OUTER, side, t.tint)}
 </Node>`;
@@ -336,7 +329,7 @@ const clock = `<Node name="Clock Scale" x="${clockNodeX}" y="184" scaleX="${CLOC
 
 const centre = `<Node name="Centre Cell" x="${CENTRE_X}" y="0">
   <Node name="Centre Content" id="${CENTRE}">
-    ${text({ name: 'Title', x: 24, y: 62, width: CENTRE_WIDTH - 48, size: 38, align: 'center', runs: [regular('title', 38, 'D9FFFFFF')], reveal: TITLE_REVEAL })}
+    ${text({ name: 'Title', x: 24, y: 62, width: CENTRE_WIDTH - 48, size: 38, align: 'center', runs: [caption('title', 38)], reveal: TITLE_REVEAL })}
   </Node>
   ${darkGlass('Centre', CENTRE_WIDTH, HEADER.height, SEAMS)}
 </Node>`;
@@ -373,13 +366,12 @@ const heroHalf = (side: 'away' | 'home') => {
   const base = away ? 330 : 350;
   const t = {
     side, name: away ? 'Hero Away' : 'Hero Home', towardSeam: away ? 1 : -1,
-    content: id(base), logo: id(base + 1), bloom: id(base + 2), stripe: id(base + 3), hairline: id(base + 4), tint: id(base + 5),
+    content: id(base), logo: id(base + 1), stripe: id(base + 3), hairline: id(base + 4), tint: id(base + 5),
   };
   const markup = `<Node name="${t.name}" x="${WINDOW.x + (away ? 0 : HALF_WIDTH + GAP)}" y="${WINDOW.y}">
   ${stripe(t.name, t.stripe, t.hairline, side, HALF_WIDTH, away, t.tint)}
   <Node name="${t.name} Content" id="${t.content}">
     <Node name="${t.name} Logo Group" id="${t.logo}" x="${HALF_WIDTH / 2}" y="${HERO_LOGO.y}">${image(`${t.name} Logo`, side, HERO_LOGO.scale)}</Node>
-    ${bloom(t.name, t.bloom, HALF_WIDTH / 2, HERO_LOGO.y, HERO_LOGO.bloom, t.tint)}
   </Node>
   ${tintGlass(t.name, HALF_WIDTH, WINDOW.height, away ? LEFT_OUTER : RIGHT_OUTER, side, t.tint)}
 </Node>`;
@@ -456,7 +448,7 @@ const teamPage = (() => {
   </Node>
   ${rows.map((row, i) => `<Node name="Team Row ${i + 1}" id="${row.node}" x="0" y="${row.y}">
     ${value(`row${i + 1}AwayValue`, 0)}
-    ${text({ name: `row${i + 1}Label`, x: LABEL_X + 8, y: 58, width: LABEL_WIDTH - 16, size: 30, align: 'center', runs: [regular(`row${i + 1}Label`, 30)] })}
+    ${text({ name: `row${i + 1}Label`, x: LABEL_X + 8, y: 58, width: LABEL_WIDTH - 16, size: 30, align: 'center', runs: [caption(`row${i + 1}Label`, 30)] })}
     ${value(`row${i + 1}HomeValue`, HOME_VALUE_X)}
   </Node>`).join('\n  ')}
   <Node name="Team Stats Frame" id="${frame.node}" x="0" y="0">
@@ -477,9 +469,9 @@ const leaderPage = (side: 'away' | 'home', index: 1 | 2) => {
   const dividers = [TITLE_HEIGHT, ...[0, 1].map((i) => leaderRowY(i) + LEADER_ROW_HEIGHT)].map((y) => y + GAP / 2);
   const leader = (i: number) => `${side}Leader${i + 1}`;
   const markup = `<Node name="${name} Page" id="${node}" opacity="0">
-  ${pageTitle(name, title.node, [bold(`${side}School`, 36), { literal: '  LEADERS', font: FONT_REGULAR, size: 32, spacing: 2, color: 'D9FFFFFF' }], side)}
+  ${pageTitle(name, title.node, [bold(`${side}School`, 36), { literal: '  LEADERS', font: FONT_BOLD, size: 32, spacing: 0.5, color: '99FFFFFF' }], side)}
   ${rows.map((row, i) => `<Node name="${name} Row ${i + 1}" id="${row.node}" x="0" y="${row.y}">
-    ${text({ name: `${leader(i)}Label`, x: 32, y: 84, width: 300, size: 30, align: 'left', runs: [regular(`${leader(i)}Label`, 30)] })}
+    ${text({ name: `${leader(i)}Label`, x: 32, y: 84, width: 300, size: 30, align: 'left', runs: [caption(`${leader(i)}Label`, 30)] })}
     ${text({ name: `${leader(i)}Name`, x: 32, y: 156, width: 300, size: 68, align: 'left', runs: [bold(`${leader(i)}Name`, 68)] })}
     ${text({ name: `${leader(i)}Value`, x: 336, y: 160, width: 152, size: 140, align: 'right', runs: [bold(`${leader(i)}Value`, 140)] })}
   </Node>`).join('\n  ')}
@@ -592,8 +584,6 @@ const intro: Track[] = [
     move(t.content, X, t.towardSeam * 32, 0, 16, 60, EASE_OUT),
     ...scale(t.logo, 1.12, 1, 18, 60, EASE_OUT),
     move(t.logo, OPACITY, 0, 1, 18, 40, EASE_OUT),
-    ...scale(t.bloom, 0.6, 1, 18, 58, EASE_OUT),
-    move(t.bloom, OPACITY, 0, 1, 18, 44, EASE_OUT),
     move(t.stripe, SCALE_X, 0, 1, 26, 50, EASE_WIPE),
     move(t.hairline, SCALE_X, 0, 1, 26, 50, EASE_WIPE),
   ]),
@@ -614,7 +604,6 @@ const settled: Track[] = [
   ...TEAMS.flatMap((t) => [
     hold(t.content, X, 0),
     hold(t.logo, SCALE_X, 1), hold(t.logo, SCALE_Y, 1), hold(t.logo, OPACITY, 1),
-    hold(t.bloom, SCALE_X, 1), hold(t.bloom, SCALE_Y, 1), hold(t.bloom, OPACITY, 1),
   ]),
   ...STRIPES.map((s) => hold(s, SCALE_X, 1)),
   ...RANGES.flatMap(revealed),
@@ -637,8 +626,6 @@ const outro: Track[] = [
     closing(t.content, X, 0, t.towardSeam * 24, 0, OUTRO_FRAMES),
     closing(t.logo, SCALE_X, 1, 1.06, 0, 16), closing(t.logo, SCALE_Y, 1, 1.06, 0, 16),
     closing(t.logo, OPACITY, 1, 0, 0, 16),
-    hold(t.bloom, SCALE_X, 1), hold(t.bloom, SCALE_Y, 1),
-    closing(t.bloom, OPACITY, 1, 0, 0, 16),
   ]),
   ...STRIPES.map((s) => closing(s, SCALE_X, 1, 0, 6, 22)),
   ...RANGES.flatMap(revealed),
