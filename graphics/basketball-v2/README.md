@@ -817,7 +817,7 @@ lower third replaces a slider.
 
 | Slider | Scene | Shows |
 |---|---|---|
-| Scorebug Slider | `scorebug_slider.rml` | One to three columns of words: the venue, the commentators, a team's runs and droughts, its fouls, its next home game, or typed text |
+| Scorebug Slider | `scorebug_slider.rml` | One to three columns of words: the venue, the commentators, who is reporting, the officials, a team's runs and droughts, its fouls, its next home game, or typed text |
 | Scorebug Team Stats | `scorebug_team_stats.rml` | One to six team stats, the scoring by period, or each team's leaders |
 | Scorebug Player | `scorebug_player.rml` | One player's bio, line tonight or season averages |
 | Scorebug On the Floor | `scorebug_on_floor.rml` | The ten players on the floor, away over home |
@@ -894,6 +894,8 @@ The test data is the venue. The registry entry's params are a union on `kind`:
 |---|---|---|
 | `venue` | The venue over its city and state | `The game has no venue` |
 | `commentators` | One to three talents, each name over the role | |
+| `reporting` | The sideline reporter, `TESSA PELOSO` over `REPORTING`, for while they talk | |
+| `officials` | Up to three officials, each name over `OFFICIAL`: the ones typed on the Scorebug page, else StatCrew's | `The officials are not known yet` |
 | `insights` | What the play by play says about `side`, below | `The game has no play by play yet`, or `Nothing stands out about Drexel right now` |
 | `fouls` | Up to three of `side`'s players with two fouls or more, most first: `EDOMWONYIN` over `4 FOULS` | `Nobody on Drexel has 2 fouls yet` |
 | `nextHomeGame` | `VS PENN` over `NEXT HOME GAME · SATURDAY, DECEMBER 19`. No time, because an unconfirmed one is stored as 7:00 | `The data has no later home game for Drexel` |

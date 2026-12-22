@@ -153,6 +153,8 @@ export const BasketballLive = z.object({
   players: z.record(PlayerId, StatLine),
   /** Every attempt in the game's order. Empty without a play-by-play feed; a game stored before it existed reads as empty. */
   shots: z.array(Shot).default([]),
+  /** The officials' names as the stats feed has them; empty until it does. The show's own `officials` win over these. */
+  officials: z.array(z.string().min(1)).default([]),
   /**
    * The period and phase the clock's writer gave, set aside while the operator overrides them: `period` and `phase`
    * then hold the operator's choice, and the writer's later writes land here until the override is cleared.
@@ -185,6 +187,7 @@ export const BasketballCommand = z.discriminatedUnion('type', [
   z.object({ type: z.literal('pointsFrom'), side: Side, points: PointsFrom }),
   z.object({ type: z.literal('playerLine'), player: PlayerId, line: StatLinePatch }),
   z.object({ type: z.literal('shots'), shots: z.array(Shot) }),
+  z.object({ type: z.literal('officials'), names: z.array(z.string().min(1)) }),
   /** With `from`, the group moves only while `from` holds it: a feed hands back what it still writes, never what another feed took. */
   z.object({ type: z.literal('authority'), group: FieldGroup, source: SourceId, from: SourceId.optional() }),
 ]);
@@ -209,6 +212,7 @@ const COMMAND_GROUP: Record<BasketballCommand['type'], FieldGroup | 'operator'> 
   pointsFrom: 'stats',
   playerLine: 'stats',
   shots: 'stats',
+  officials: 'stats',
   authority: 'operator',
 };
 
@@ -270,6 +274,8 @@ function nextLive(live: BasketballLive, command: BasketballCommand, now: EpochMs
       return { ...live, players: { ...live.players, [command.player]: { ...(live.players[command.player] ?? EMPTY_LINE), ...command.line } } };
     case 'shots':
       return { ...live, shots: command.shots };
+    case 'officials':
+      return { ...live, officials: command.names };
     case 'authority':
       if (command.from !== undefined && live.authority[command.group] !== command.from) return live;
       return { ...live, authority: { ...live.authority, [command.group]: command.source } };
@@ -302,6 +308,7 @@ export const initialBasketball = (gameId: GameId, program: BasketballProgram): B
   pointsFrom: { away: null, home: null },
   players: {},
   shots: [],
+  officials: [],
   overridden: null,
   authority: { clock: OPERATOR, score: OPERATOR, stats: OPERATOR },
 });

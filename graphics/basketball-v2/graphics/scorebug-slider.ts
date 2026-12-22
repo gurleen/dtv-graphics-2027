@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { SCENES } from '../scenes.gen';
 import { infoColumnWidth } from '../slider_fit';
 import { fail, glassColor, nextGameOf, ranked, requireBasketball, requireBasketballGame, requireGame, teamLinesTonight, WHITE } from './shared';
-import { talentRows } from './talent';
+import { talentLabel, talentRows } from './talent';
 
 const COLUMNS = 3;
 
@@ -13,6 +13,10 @@ const InsightKind = z.enum(Object.keys(basketball.INSIGHTS) as [basketball.Insig
 const Line = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('venue') }),
   z.object({ kind: z.literal('commentators'), talents: z.array(TalentId).min(1).max(COLUMNS) }),
+  /** The sideline reporter, while they talk. */
+  z.object({ kind: z.literal('reporting'), talent: TalentId }),
+  /** The names an operator typed on the show, else the stats feed's, read live so a correction shows on air. */
+  z.object({ kind: z.literal('officials') }),
   /**
    * What the play by play says about one team. `insights` narrows the kinds; none picked shows every one that holds.
    * `asOf` is the shot count when the cue was cued, which `pin` writes; the form does not show it.
@@ -45,6 +49,13 @@ function wordsOf(line: Line, context: BindContext): Words {
     }
     case 'commentators':
       return { columns: talentRows(line.talents, context).map(({ name, role }) => ({ headline: name, detail: role })) };
+    case 'reporting':
+      return { columns: talentRows([line.talent], context).map(({ name }) => ({ headline: name, detail: 'Reporting' })) };
+    case 'officials': {
+      const names = context.show?.officials ?? (context.live?.sport === 'basketball' ? context.live.officials : []);
+      if (names.length === 0) fail('The officials are not known yet');
+      return { columns: names.slice(0, COLUMNS).map((name) => ({ headline: name, detail: 'Official' })) };
+    }
     case 'insights': {
       const { program, sides } = requireBasketballGame(context);
       const live = requireBasketball(context);
@@ -84,9 +95,13 @@ function labelText(line: Line, context: BindContext): string {
       return 'Venue';
     case 'commentators':
       return spoken(talentRows(line.talents, context).map(({ name }) => name));
+    case 'reporting':
+      return `${talentLabel([line.talent], context)} reporting`;
     case 'insights':
     case 'fouls':
       return `${context.game?.sides[line.side].school.shortName ?? line.side} ${line.kind}`;
+    case 'officials':
+      return 'Officials';
     case 'nextHomeGame':
       return 'Next home game';
     case 'custom':

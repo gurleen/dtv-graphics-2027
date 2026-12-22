@@ -21,5 +21,5 @@ export function boxScore(rosters: Record<Side, readonly Player[]>, scores: Recor
     });
     return `<team vh="${vh}" id="${side}" name="${side}"><linescore score="${scores[side]}"/><totals><stats ${stats(50, bonus)} /><special pts_paint="${20 + bonus}" pts_to="9" pts_ch2="8" pts_fastb="6" pts_bench="4"/>${side === 'home' ? '<statsbyprd prd="1" pf="7"/>' : ''}</totals><player uni="TM" name="TEAM"><stats treb="2"/></player>${players.join('')}<player uni="98" name="NOBODY,UNKNOWN" ${oncourt(strangerOn)}><stats tp="2"/></player></team>`;
   };
-  return `<?xml version="1.0"?><bbgame><status period="1"/>${team('away', 'V')}${team('home', 'H')}</bbgame>`;
+  return `<?xml version="1.0"?><bbgame><venue><officials text="Ed Corliss, Steven Perry Jr, Tim Kelly"></officials></venue><status period="1"/>${team('away', 'V')}${team('home', 'H')}</bbgame>`;
 }

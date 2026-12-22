@@ -43,6 +43,8 @@ export function CueRow(props: {
   readonly bound: Bound;
   readonly text: (values: Readonly<Record<string, unknown>>) => ReactNode;
   readonly layer?: LayerId;
+  /** For a row the operator added: takes it off the page. Not offered while it is on air, as the row holds its Off air. */
+  readonly onRemove?: () => void;
 }) {
   const { operator } = useController();
   const { send, pending } = useCommands();
@@ -52,7 +54,7 @@ export function CueRow(props: {
   const inPreview = sameJson(view.preview[layer]?.origin, cueRef);
   const airing = pending.some((command) => command.type === 'air' && sameJson(command.ref, cueRef));
   return (
-    <div className="quick-row" data-pgm={onAir || undefined} data-pvw={inPreview || undefined}>
+    <div className="quick-row" data-pgm={onAir || undefined} data-pvw={inPreview || undefined} data-removable={props.onRemove ? true : undefined}>
       <div className="quick-text">
         <span className="quick-name">
           {props.name}
@@ -71,6 +73,11 @@ export function CueRow(props: {
       ) : (
         <Button className="button small primary" isDisabled={!bound.ok} isPending={airing} onPress={() => void send({ type: 'air', operator, ref: cueRef })}>
           Air
+        </Button>
+      )}
+      {props.onRemove && (
+        <Button className="button small" aria-label={`Remove ${props.name}`} isDisabled={onAir} onPress={props.onRemove}>
+          ✕
         </Button>
       )}
     </div>

@@ -471,6 +471,11 @@ describe('insights', () => {
     expect(said(insights('mbb', at('9:00', broken), 'home', NOW, 3))).toEqual(['9-0 run over 2:45']);
   });
 
+  test('officials is an absolute write in the stats group', () => {
+    expect(applied(BASE, { type: 'officials', names: ['Ed Corliss'] }).officials).toEqual(['Ed Corliss']);
+    expect(apply({ ...BASE, authority: { ...BASE.authority, stats: STATCREW } }, { type: 'officials', names: [] })).toEqual({ ok: false, reason: 'not-authority', group: 'stats' });
+  });
+
   test('shots is an absolute write in the stats group', () => {
     const shots = [shot('home', '18:00', 2, true)];
     expect(applied(BASE, { type: 'shots', shots }).shots).toEqual(shots);
@@ -537,7 +542,7 @@ test('foul trouble is one foul from fouling out', () => {
   expect([3, 4, 5].map((pf) => basketball.inFoulTrouble(StatLine.parse({ pf })))).toEqual([false, true, false]);
 });
 
-test('a game stored before on-court players, shots and point sources existed reads as having none', () => {
-  const { onCourt: _onCourt, shots: _shots, pointsFrom: _pointsFrom, ...stored } = BASE;
-  expect(GameLive.parse(stored)).toEqual({ ...BASE, onCourt: { away: [], home: [] }, shots: [], pointsFrom: { away: null, home: null } });
+test('a game stored before on-court players, shots, officials and point sources existed reads as having none', () => {
+  const { onCourt: _onCourt, shots: _shots, officials: _officials, pointsFrom: _pointsFrom, ...stored } = BASE;
+  expect(GameLive.parse(stored)).toEqual({ ...BASE, onCourt: { away: [], home: [] }, shots: [], officials: [], pointsFrom: { away: null, home: null } });
 });

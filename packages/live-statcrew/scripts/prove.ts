@@ -133,6 +133,7 @@ async function main() {
   assert.equal(seen.team.home.pts, 50 + 2);
   assert.deepEqual(seen.bonus, { away: true, home: false }, 'seven home fouls put away in the bonus');
   assert.deepEqual(seen.timeouts, { away: 4, home: 4 });
+  assert.deepEqual(seen.officials, ['Ed Corliss', 'Steven Perry Jr', 'Tim Kelly'], 'the officials are named');
   for (const side of SIDES) {
     const player = firstPlayer(side);
     assert.equal(seen.players[player.id]?.pts, Number(player.jersey) + 2, `${side} player line written`);

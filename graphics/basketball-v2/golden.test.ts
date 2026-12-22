@@ -132,6 +132,12 @@ describe('what the entries do beyond their values', async () => {
       ['MIKE TUBEROSA', 'COLOR ANALYST'],
       ['TESSA PELOSO', 'SIDELINE REPORTER'],
     ]);
+    expect(said({ kind: 'reporting', talent: 'tessa-peloso' })).toEqual([['TESSA PELOSO', 'REPORTING']]);
+    expect(() => said({ kind: 'reporting', talent: 'nobody' })).toThrow('Talent nobody is gone');
+    const fed = during({ officials: ['Ed Corliss', 'Steven Perry Jr', 'Tim Kelly'] });
+    expect(() => said({ kind: 'officials' })).toThrow('The officials are not known yet');
+    expect(said({ kind: 'officials' }, fed)).toEqual([['ED CORLISS', 'OFFICIAL'], ['STEVEN PERRY JR', 'OFFICIAL'], ['TIM KELLY', 'OFFICIAL']]);
+    expect(said({ kind: 'officials' }, { ...fed, show: { ...fed.show!, officials: ['Edward Corliss'] } })).toEqual([['EDWARD CORLISS', 'OFFICIAL']]);
     expect(said({ kind: 'custom', title: 'Attendance', subtitle: '4,212' })).toEqual([['ATTENDANCE', '4,212']]);
     expect(() => said({ kind: 'venue' }, { ...context, game: { ...context.game!, venue: undefined } })).toThrow('The game has no venue');
     expect(slider.label(slider.params.parse({ kind: 'commentators', talents: ['rob-brooks', 'mike-tuberosa'] }), { ...context, sponsor: undefined })).toBe('Slider · Rob Brooks and Mike Tuberosa');

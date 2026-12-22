@@ -156,3 +156,9 @@ test('a play with no side or a blank time is not a shot', () => {
   const shots = shotsOf({ ...GAME, plays: [play, { ...play, side: null }, { ...play, time: '' }, { ...play, action: 'REBOUND' }] });
   expect(shots).toEqual([{ period: 1, remainingMs: 600_000, side: 'home', value: 2, made: true }]);
 });
+
+test('the officials are written when the file names them, and left alone when it does not', () => {
+  const officials = (game: StatcrewGame) => commandsFor(game, NO_ROSTERS).commands.filter((command) => command.type === 'officials');
+  expect(officials(LIVESTATS)).toEqual([{ type: 'officials', names: ['Ed Corliss', 'Steven Perry Jr', 'Tim Kelly'] }]);
+  expect(officials(GAME)).toEqual([]);
+});

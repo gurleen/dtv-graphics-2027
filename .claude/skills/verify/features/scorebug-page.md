@@ -8,7 +8,9 @@ When the active game is basketball, the Scorebug nav item opens the page that ai
 - `on-floor` airs all ten players, or one team's five with their headshots over a figure of the operator's choice.
 - `floor-pick` sets a team's five with the dots in its roster. The picks stay on the page until they make five, then go to the live game as one `onCourt` command. `Undo` drops unfinished picks, and `Starters` puts the starters back. While StatCrew holds the `stats` group, the dots are read only and its tag shows.
 - `compared` airs team stats, scoring by period, leaders or the game flow. `Stats ▾` opens the chips that pick up to six stats, in order.
-- `game-day` airs the venue, the commentators, the next home game, or a typed title and subtitle.
+- `game-day` airs the venue, the commentators, who is reporting, the officials, or the next home game. `Reporting` starts on the crew member whose role says sideline or reporter, and the chips pick another.
+- `officials` airs the names StatCrew's file carries. `Edit officials` saves others on the game's show, which win until `Use StatCrew's`.
+- `custom-lines` airs typed titles and subtitles. `Add` saves one on the game's show (`customLines`), so it survives a reload and every operator sees it. Its ✕ removes it, except on air.
 - `player-rows` airs a picked player's lower third and slider, with tonight's stats, the season's, or a bio, and a head to head with the last player picked on the other team.
 - `latest-scorer` picks whoever scored last: from StatCrew's plays when its feed reads this game, else from whose points last went up while the page was open.
 - `preview-alone` leaves my preview holding only the row just previewed, whatever the Show page left on its other layers. It is one `cue` command with `alone`, so a refused one leaves my preview as it was.
@@ -27,6 +29,7 @@ When the active game is basketball, the Scorebug nav item opens the page that ai
 Preconditions: a fresh `dtv.sh up`, with the doctor passing. The seed has both fives on the floor, a line for all ten starters and 113 shots.
 
 - **The live sliders.** `.claude/skills/verify/journeys/scorebug-sliders.ts --port=8998` exits 0 with 33 checks passed. It airs On the floor and makes a substitution one dot at a time, hands the stats to StatCrew and back, swaps a stat in the comparison and takes it, moves a rebound on air, airs a head to head, and types a height and weight on the Data page so that a bio can air.
+- **Reporting, officials and custom lines.** `.claude/skills/verify/journeys/scorebug-custom-lines.ts --port=8998` exits 0. It airs the reporter, airs a feed's officials and corrects one on air, adds a custom line, reloads, and removes it as another operator.
 - **The free panel.** `.claude/skills/verify/journeys/scorebug-free-panel.ts --port=8998` exits 0. It needs no signed scenes.
 - **Preview alone.** `.claude/skills/verify/journeys/scorebug-preview-alone.ts --port=8998` exits 0 with 45 checks passed. It presses Preview over a stacked preview on this page and on the wrestling console, and checks that program, another operator's preview and the Show page's Enter are unchanged. It needs no signed scenes.
 - **The page.** `.claude/skills/verify/journeys/scorebug-page.ts --port=8998` exits 0 with 19 checks passed. It airs the venue, sends a basket for the latest scorer, and takes the lower third it builds.

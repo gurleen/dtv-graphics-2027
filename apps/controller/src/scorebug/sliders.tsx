@@ -3,11 +3,12 @@
  * teams compared, and the game-day lines. Every row shows what it would put on air.
  */
 
-import { basketball, type GameView, SIDES, type Side } from '@dtv/domain';
+import { basketball, type CustomLine, type GameView, sameJson, SIDES, type Side } from '@dtv/domain';
 import { entryOf, paramForm, type Registry, type ShowView } from '@dtv/playout';
 import { type ReactNode, useState } from 'react';
-import { Input, Label, TextField, ToggleButton } from 'react-aria-components';
+import { Button, Form, Input, Label, TextField, ToggleButton } from 'react-aria-components';
 import { useController } from '../app/context';
+import { useShowRow } from '../show/rundown-edits';
 import { ChipChoice, StatChips } from './chips';
 import { CueRow, direct, useBound } from './cues';
 import { Comparison, gameFlowText, infoText, onFloorText, startingFiveText, teamFiveText, type Values } from './slider-text';
@@ -31,10 +32,11 @@ export function SliderRow(props: {
   readonly graphic: string;
   readonly params: Record<string, unknown>;
   readonly text: (values: Values) => ReactNode;
+  readonly onRemove?: () => void;
 }) {
   const cueRef = direct(props.graphic, props.params);
   const bound = useBound(cueRef, props.tonight.live);
-  return <CueRow view={props.tonight.view} name={props.name} cueRef={cueRef} bound={bound} text={props.text} />;
+  return <CueRow view={props.tonight.view} name={props.name} cueRef={cueRef} bound={bound} text={props.text} onRemove={props.onRemove} />;
 }
 
 const Group = (props: { readonly title: string; readonly children: ReactNode }) => (
@@ -65,6 +67,8 @@ export function Sliders(tonight: Tonight) {
       <Group title="Game day">
         <SliderRow tonight={tonight} name="Venue" graphic={INFO} params={{ kind: 'venue' }} text={infoText} />
         <SliderRow tonight={tonight} name="Commentators" graphic={INFO} params={{ kind: 'commentators', talents }} text={infoText} />
+        <Reporting {...tonight} />
+        <Officials {...tonight} />
         <SliderRow tonight={tonight} name="Next home game" graphic={INFO} params={{ kind: 'nextHomeGame' }} text={infoText} />
         <StartingFives {...tonight} />
         <Custom {...tonight} />
@@ -154,12 +158,124 @@ function Compared(tonight: Tonight) {
   );
 }
 
-function Custom(tonight: Tonight) {
-  const [title, setTitle] = useState('');
-  const [subtitle, setSubtitle] = useState('');
+/** Whoever on the crew is talking from the sideline: the one whose role says so, unless the operator picks another. */
+function Reporting(tonight: Tonight) {
+  const { world } = useController();
+  const [picked, setPicked] = useState<string | null>(null);
+  const crew = (world?.get('show', tonight.game.game.id)?.crew ?? []).flatMap((member) => {
+    const talent = world?.get('talent', member.talentId);
+    return talent ? [{ talent, role: member.role ?? talent.role }] : [];
+  });
+  const reporter = crew.find(({ talent }) => talent.id === picked) ?? crew.find(({ role }) => /sideline|report/i.test(role));
+  if (crew.length === 0) return <p className="empty">Add the crew on the Data page to air who is reporting.</p>;
   return (
     <>
-      <div className="custom-slider">
+      <ChipChoice
+        label="Who is reporting"
+        options={Object.fromEntries(crew.map(({ talent }) => [talent.id, `${talent.firstName} ${talent.lastName}`]))}
+        value={reporter?.talent.id ?? null}
+        onChange={setPicked}
+      />
+      {reporter ? (
+        <SliderRow tonight={tonight} name="Reporting" graphic={INFO} params={{ kind: 'reporting', talent: reporter.talent.id }} text={infoText} />
+      ) : (
+        <p className="empty">Pick who is reporting.</p>
+      )}
+    </>
+  );
+}
+
+const OFFICIALS = [0, 1, 2] as const;
+
+/** The three officials: StatCrew's names until an operator saves others, which then stand until handed back. */
+function Officials(tonight: Tonight) {
+  const row = useShowRow();
+  /** The names being typed, or null while nobody is editing them. */
+  const [draft, setDraft] = useState<readonly string[] | null>(null);
+  const [saving, setSaving] = useState(false);
+  const typed = row?.show.officials ?? null;
+  const fed = tonight.live?.officials ?? [];
+  const current = typed ?? fed;
+  const names = (draft ?? []).map((name) => name.trim()).filter(Boolean);
+  const save = async (officials: string[] | null) => {
+    if (!row || saving) return;
+    setSaving(true);
+    const saved = await row.put('Officials', { officials }, row.revision);
+    setSaving(false);
+    if (saved) setDraft(null);
+  };
+  return (
+    <>
+      <SliderRow tonight={tonight} name="Officials" graphic={INFO} params={{ kind: 'officials' }} text={infoText} />
+      {draft ? (
+        <Form
+          className="officials-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (names.length) void save(names);
+          }}
+        >
+          {OFFICIALS.map((index) => (
+            <TextField key={index} className="field" value={draft[index] ?? ''} onChange={(name) => setDraft(OFFICIALS.map((at) => (at === index ? name : (draft[at] ?? ''))))}>
+              <Label>Official {index + 1}</Label>
+              <Input />
+            </TextField>
+          ))}
+          <div className="officials-actions">
+            <Button className="button small" onPress={() => setDraft(null)}>
+              Cancel
+            </Button>
+            <Button type="submit" className="button small primary" isDisabled={!row || names.length === 0} isPending={saving}>
+              Save officials
+            </Button>
+          </div>
+        </Form>
+      ) : (
+        <div className="officials-actions">
+          <span className="officials-source">{typed ? 'Typed here' : fed.length ? 'From StatCrew' : 'StatCrew has not sent any'}</span>
+          {typed && (
+            <Button className="button small" isDisabled={saving} onPress={() => void save(null)}>
+              Use StatCrew's
+            </Button>
+          )}
+          <Button className="button small" isDisabled={!row} onPress={() => setDraft(current)}>
+            Edit officials
+          </Button>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The lines typed for this game, saved on its show so every operator has them, and the form that adds one. */
+function Custom(tonight: Tonight) {
+  const row = useShowRow();
+  const [title, setTitle] = useState('');
+  const [subtitle, setSubtitle] = useState('');
+  const [saving, setSaving] = useState(false);
+  const line: CustomLine = { title: title.trim(), subtitle: subtitle.trim() };
+  const lines = row?.show.customLines ?? [];
+  const save = async (next: readonly CustomLine[]) => {
+    setSaving(true);
+    const saved = await row!.put('Custom lines', { customLines: [...next] }, row!.revision);
+    setSaving(false);
+    return saved;
+  };
+  const add = async () => {
+    if (!row || saving || !line.title || !line.subtitle) return;
+    if (!lines.some((each) => sameJson(each, line)) && !(await save([...lines, line]))) return;
+    setTitle('');
+    setSubtitle('');
+  };
+  return (
+    <>
+      <Form
+        className="custom-slider"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void add();
+        }}
+      >
         <TextField className="field" value={title} onChange={setTitle}>
           <Label>Custom title</Label>
           <Input />
@@ -168,12 +284,24 @@ function Custom(tonight: Tonight) {
           <Label>Custom subtitle</Label>
           <Input />
         </TextField>
-      </div>
-      {title.trim() && subtitle.trim() ? (
-        <SliderRow tonight={tonight} name="Custom" graphic={INFO} params={{ kind: 'custom', title, subtitle }} text={infoText} />
-      ) : (
-        <p className="empty">Type a title and a subtitle to air a custom line.</p>
-      )}
+        <Button type="submit" className="button" isDisabled={!row || !line.title || !line.subtitle} isPending={saving}>
+          Add
+        </Button>
+      </Form>
+      {lines.map((each) => (
+        <SliderRow
+          key={JSON.stringify(each)}
+          tonight={tonight}
+          name={`Custom · ${each.title}`}
+          graphic={INFO}
+          params={{ kind: 'custom', ...each }}
+          text={infoText}
+          onRemove={() => {
+            if (!saving) void save(lines.filter((other) => other !== each));
+          }}
+        />
+      ))}
+      {lines.length === 0 && <p className="empty">Add a title and a subtitle to air a custom line. It stays with this game.</p>}
     </>
   );
 }

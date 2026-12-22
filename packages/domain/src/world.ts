@@ -177,8 +177,8 @@ export function matchupLabel(world: World, game: Pick<Game, 'awayTeamId' | 'home
   return `${name(game.awayTeamId)} at ${name(game.homeTeamId)}`;
 }
 
-/** A game's show. A game with no stored show has an empty crew and rundown; the first edit stores one. */
-export const showOf = (world: World, gameId: GameId): Show => world.get('show', gameId) ?? { id: gameId, crew: [], rundown: [] };
+/** A game's show. A game with no stored show has an empty crew, rundown and custom lines; the first edit stores one. */
+export const showOf = (world: World, gameId: GameId): Show => world.get('show', gameId) ?? { id: gameId, crew: [], rundown: [], customLines: [], officials: null };
 
 /** Undefined if the game, its season, or either team is missing. */
 export function resolveGame(world: World, gameId: GameId): GameView | undefined {

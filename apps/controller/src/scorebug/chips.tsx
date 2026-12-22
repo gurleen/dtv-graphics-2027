@@ -2,14 +2,14 @@
 
 import { ToggleButton, ToggleButtonGroup } from 'react-aria-components';
 
-export function ChipChoice<K extends string>(props: { readonly label: string; readonly options: Readonly<Record<K, string>>; readonly value: K; readonly onChange: (value: K) => void }) {
+export function ChipChoice<K extends string>(props: { readonly label: string; readonly options: Readonly<Record<K, string>>; readonly value: K | null; readonly onChange: (value: K) => void }) {
   return (
     <ToggleButtonGroup
       className="chips"
       aria-label={props.label}
       selectionMode="single"
       disallowEmptySelection
-      selectedKeys={[props.value]}
+      selectedKeys={props.value === null ? [] : [props.value]}
       onSelectionChange={(keys) => {
         const [key] = [...keys];
         if (key !== undefined) props.onChange(key as K);

@@ -125,7 +125,7 @@ test('the live state goes as the server holds it: running clocks, lines, starter
     players: { [REED]: line({ pts: 21, pf: 4 }) },
     shots: [{ period: 1, remainingMs: 580_000, side: 'home', value: 3, made: true }],
   };
-  const { sport, gameId, authority, overridden, onCourt, pointsFrom, ...sent } = live;
+  const { sport, gameId, authority, overridden, onCourt, pointsFrom, officials, ...sent } = live;
   expect(build({ live }).live as unknown).toEqual(sent);
 });
 

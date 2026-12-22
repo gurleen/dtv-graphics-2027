@@ -194,11 +194,18 @@ export const Cue = z.object({
 });
 export type Cue = z.infer<typeof Cue>;
 
-/** A game's broadcast: its crew and the rundown of cues. Its id is the game's id. */
+/** A line typed for the scorebug slider: a title over a subtitle. */
+export const CustomLine = z.object({ title: z.string().trim().min(1), subtitle: z.string().trim().min(1) });
+export type CustomLine = z.infer<typeof CustomLine>;
+
+/** A game's broadcast: its crew, the rundown of cues, and what is typed on its Scorebug page. Its id is the game's id. */
 export const Show = z.object({
   id: GameId,
   crew: z.array(z.object({ talentId: TalentId, role: z.string().nullable().default(null) })).default([]),
   rundown: z.array(Cue).default([]),
+  customLines: z.array(CustomLine).default([]),
+  /** The officials' names as an operator typed them. Null reads the stats feed's. */
+  officials: z.array(z.string().trim().min(1)).nullable().default(null),
 });
 
 type Fields<S extends z.ZodObject> = keyof z.output<S> & string;

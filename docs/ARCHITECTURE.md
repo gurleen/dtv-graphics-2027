@@ -84,10 +84,10 @@ transform.
 | Sponsorship | the graphic's id | the sponsor that presents a graphic, and any entry that is `sponsoredWith` it | fixtures |
 | Venue | `daskalakis-athletic-center` | name, city, state | fixtures |
 | Game | `2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb` | season, program, away and home team, venue, start, conference game, event title | fixtures |
-| Show | the game's id | the game's broadcast: crew (talent with an optional role for the night), rundown (cues) | fixtures |
+| Show | the game's id | the game's broadcast: crew (talent with an optional role for the night), rundown (cues), and the custom slider lines and officials' names typed on the Scorebug page | fixtures |
 
 A game is its show. The Show row is the game's broadcast facet, keyed by the game's id and deleted with the game.
-It is optional: a game with no Show row has an empty crew and rundown (`showOf`), and the first crew or rundown edit
+It is optional: a game with no Show row has an empty crew, rundown and custom lines (`showOf`), and the first edit to any of them
 stores the row. A show has no name; it is named from its game's matchup (`matchupLabel`, `Saint Joseph's at
 Drexel`). Operators only ever see games.
 
@@ -135,7 +135,7 @@ deleting the game deletes it.
 `BasketballLive` holds the phase, period, game clock, shot clock, score, timeouts, bonus, possession, starters,
 `onCourt` (each side's five on the floor, or nobody while no one has said), team and player stat lines, `pointsFrom`
 (points in the paint, off turnovers and the like, null until a feed counts them), `shots` (every field goal and free
-throw attempt from a play-by-play feed, which the insights, scoring by period and game flow sliders read), and
+throw attempt from a play-by-play feed, which the insights, scoring by period and game flow sliders read), `officials` (their names from the stats feed), and
 `authority`. Commands set absolute values (`score home 74`), never deltas, so a
 resent packet changes nothing and two operators who press +2 for one basket agree on 74. `onCourt` takes all five or
 none, so a substitution is never half made on air.

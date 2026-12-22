@@ -194,7 +194,7 @@ describe('the show becomes its game’s broadcast', () => {
 
     expect(migrate(db, { backupDir: backups() })).toMatchObject({ rebuilt: ['shows'], docMigrations: [2] });
     expect(rows('shows')).toEqual([
-      { id: GAME, doc: JSON.stringify({ id: GAME, crew: [{ talentId: 'rob-brooks', role: null }], rundown: [cue] }), seq: 9, locked: JSON.stringify([lock('rundown')]) },
+      { id: GAME, doc: JSON.stringify({ id: GAME, crew: [{ talentId: 'rob-brooks', role: null }], rundown: [cue], customLines: [], officials: null }), seq: 9, locked: JSON.stringify([lock('rundown')]) },
     ]);
     expect(db.sqlite.query('SELECT sql FROM sqlite_schema WHERE name = ?').get('shows')).toEqual({ sql: tableSql('show').create });
     expect(showState()).toEqual({ gameId: GAME, program: {}, previews: {} });

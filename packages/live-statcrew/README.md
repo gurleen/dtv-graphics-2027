@@ -21,7 +21,7 @@ last one sent is skipped.
 
 | Group | Commands |
 |---|---|
-| `stats` | `teamLine` for each side, from `<totals>`; `playerLine` for each player; `starters` for a side when exactly five matched players have `gs="1"`; `onCourt`, `pointsFrom`, `shots`, `timeouts` and `bonus`, all below |
+| `stats` | `teamLine` for each side, from `<totals>`; `playerLine` for each player; `starters` for a side when exactly five matched players have `gs="1"`; `onCourt`, `pointsFrom`, `shots`, `officials`, `timeouts` and `bonus`, all below |
 
 A StatCrew player joins a roster spot by jersey: the `uni` attribute against `Player.jersey`, both strings, so `0`
 and `00` differ. Rosters come from the server's data and follow edits made while the tool runs. A player with no
@@ -60,6 +60,12 @@ that asks for one says that no feed has counted it.
 Anything AllSport writes: the score and possession (the `score` group) and the clock, shot clock, period and phase
 (the `clock` group). Those come from the AllSport console or the operator, so the two feeds run on one game at once
 without contending. The plays themselves do not reach the game, only the shots below.
+
+## Officials
+
+`officials` is the names in `<venue><officials text="Ed Corliss, Steven Perry Jr, Tim Kelly">`, split at the commas; a
+suffix after a comma of its own (`Perry, Jr.`) stays with its name. The stats crew types them, so a file can lack them,
+and then no command is sent. The Scorebug page airs them and lets the operator save corrected names over them.
 
 ## Shots
 

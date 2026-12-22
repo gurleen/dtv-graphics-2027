@@ -35,6 +35,8 @@ export interface StatcrewGame {
   readonly period: number | null;
   /** Regulation periods, from `<rules prds>`: 2 for halves, 4 for quarters. Null on a file without them. */
   readonly periods: number | null;
+  /** The officials' names. Empty on a file without them, which the stats crew types before the game. */
+  readonly officials: readonly string[];
   /** In the file's order, which is the game's. */
   readonly plays: readonly StatcrewPlay[];
 }
@@ -125,7 +127,10 @@ const positive = z.coerce.number().int().positive();
 
 const RawGame = z.object({
   bbgame: z.object({
-    venue: z.object({ rules: z.object({ prds: positive }).optional().catch(undefined) }).optional().catch(undefined),
+    venue: z
+      .object({ rules: z.object({ prds: positive }).optional().catch(undefined), officials: z.object({ text }).optional().catch(undefined) })
+      .optional()
+      .catch(undefined),
     status: z.object({ period: positive }).optional().catch(undefined),
     team: z.array(RawTeam),
     plays: RawPlays,
@@ -173,6 +178,14 @@ const scoreOf = (raw: z.infer<typeof RawPlay>): Sides<number> | null => {
   return raw.vscore && raw.hscore && isScore(away) && isScore(home) ? { away, home } : null;
 };
 
+/** `Ed Corliss, Steven Perry Jr, Tim Kelly` as names. A suffix after a comma of its own stays with its name. */
+const namesOf = (list: string): string[] =>
+  list
+    .replace(/,\s*(?=(?:jr|sr|ii|iii|iv)\b\.?\s*(?:[,;]|$))/gi, ' ')
+    .split(/[,;]/)
+    .map((name) => name.trim())
+    .filter(Boolean);
+
 const SIDE_OF = { V: 'away', H: 'home' } as const;
 
 const playsOf = (raw: z.infer<typeof RawPlays>, teams: Sides<StatcrewTeam>): StatcrewPlay[] =>
@@ -209,5 +222,5 @@ export function parseStatcrew(xml: string): StatcrewGame {
   const home = team.find((candidate) => candidate.vh === 'H');
   if (!away || !home) throw new Error('StatCrew XML needs a <team vh="V"> and a <team vh="H">');
   const teams = { away: teamOf(away), home: teamOf(home) };
-  return { teams, period: status?.period ?? null, periods: venue?.rules?.prds ?? null, plays: playsOf(plays, teams) };
+  return { teams, period: status?.period ?? null, periods: venue?.rules?.prds ?? null, officials: namesOf(venue?.officials?.text ?? ''), plays: playsOf(plays, teams) };
 }

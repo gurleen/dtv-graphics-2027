@@ -95,6 +95,8 @@ export function commandsFor(game: StatcrewGame, rosters: Sides<ReadonlyMap<strin
       ...(marksFloor ? [{ type: 'onCourt' as const, side, players: known ? floor : [] }] : []),
     );
   }
+  // A file without the names leaves them as they are.
+  if (game.officials.length) commands.push({ type: 'officials', names: [...game.officials] });
   commands.push({ type: 'shots', shots: shotsOf(game) });
   return { commands, unmatched };
 }

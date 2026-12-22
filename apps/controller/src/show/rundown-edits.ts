@@ -6,7 +6,7 @@
  * when it is cued.
  */
 
-import { type Cue, CueId, type GraphicId, type Revision, showOf } from '@dtv/domain';
+import { type Cue, CueId, type GraphicId, type Revision, type Show, showOf } from '@dtv/domain';
 import type { CueView } from '@dtv/playout';
 import { reasonOf, useCommands } from '../app/commands';
 import { useController } from '../app/context';
@@ -25,21 +25,31 @@ export interface RundownEdits {
 /** `player-lower-third-3f9a2c`: readable in the journal, unique without a counter. */
 export const newCueId = (graphic: GraphicId) => CueId.parse(`${graphic.split('/').pop()}-${crypto.randomUUID().slice(0, 6)}`);
 
-export function useRundownEdits(): RundownEdits | null {
-  const { api, operator, world, revision, show: view } = useController();
-  const { send, fail } = useCommands();
+/** The active game's Show row and the one way the show pages write it. `what` names what is being saved in a failure. */
+export function useShowRow() {
+  const { api, world, revision, show: view } = useController();
+  const { fail } = useCommands();
   if (!view?.game || !world || revision === null) return null;
   const show = showOf(world, view.game.id);
-
-  const write = async (rundown: readonly Cue[], basis: Revision, onConflict = 'The rundown changed just now; nothing was saved. Try again.') => {
+  const put = async (what: string, changes: Partial<Omit<Show, 'id'>>, basis: Revision, onConflict = `The ${what.toLowerCase()} changed just now; nothing was saved. Try again.`) => {
     try {
-      await api.data.apply({ origin: 'manual', basis, edits: [{ op: 'put', kind: 'show', value: { ...show, rundown: [...rundown] } }] });
+      await api.data.apply({ origin: 'manual', basis, edits: [{ op: 'put', kind: 'show', value: { ...show, ...changes } }] });
       return true;
     } catch (error) {
-      fail((error as { code?: unknown }).code === 'CONFLICT' ? onConflict : `Rundown not saved: ${reasonOf(error)}`);
+      fail((error as { code?: unknown }).code === 'CONFLICT' ? onConflict : `${what} not saved: ${reasonOf(error)}`);
       return false;
     }
   };
+  return { view, show, revision, put };
+}
+
+export function useRundownEdits(): RundownEdits | null {
+  const { operator } = useController();
+  const { send } = useCommands();
+  const row = useShowRow();
+  if (!row) return null;
+  const { view, show, revision } = row;
+  const write = (rundown: readonly Cue[], basis: Revision, onConflict?: string) => row.put('Rundown', { rundown: [...rundown] }, basis, onConflict);
 
   return {
     async save(cue, basis) {

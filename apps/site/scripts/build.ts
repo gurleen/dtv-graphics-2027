@@ -65,7 +65,7 @@ const rundownOf = (sport: Sport) =>
     });
 const demoShows: EntityOf<'show'>[] = (Object.keys(GAMES) as Sport[]).map((sport) => {
   const stored = seeded.entities.show.find((row) => row.id === GAMES[sport]);
-  return { id: GAMES[sport], crew: stored?.crew ?? [], rundown: rundownOf(sport) };
+  return { id: GAMES[sport], crew: stored?.crew ?? [], rundown: rundownOf(sport), customLines: [], officials: null };
 });
 const demoIds = new Set<string>(Object.values(GAMES));
 const snapshot = { ...seeded, entities: { ...seeded.entities, show: [...seeded.entities.show.filter((row) => !demoIds.has(row.id)), ...demoShows] } };

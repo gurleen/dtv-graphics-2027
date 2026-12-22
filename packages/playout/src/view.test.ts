@@ -62,7 +62,7 @@ test('a game with no stored show is active with an empty rundown and crew', () =
   const result = view({ ...EMPTY_SHOW, gameId: GameId.parse('bare') }, bare);
   expect(result.game?.id).toBe(GameId.parse('bare'));
   expect(result.rundown).toEqual([]);
-  expect(bare.show).toEqual({ id: GameId.parse('bare'), crew: [], rundown: [] });
+  expect(bare.show).toEqual({ id: GameId.parse('bare'), crew: [], rundown: [], customLines: [], officials: null });
   expect(bare.crew).toEqual([]);
 });
 

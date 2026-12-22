@@ -89,3 +89,11 @@ test('a <special> that lacks one of its counts is unknown, not zero', () => {
   expect(parseStatcrew(LIVESTATS.replace(' pts_bench="6"', '')).teams.away.pointsFrom).toBeNull();
   expect(parseStatcrew(FIXTURE).teams.away.pointsFrom).toBeNull();
 });
+
+test('reads the officials off <officials>, keeps a suffix with its name, and has none on a file without them', () => {
+  const officials = (text: string) => parseStatcrew(LIVESTATS.replace('Ed Corliss, Steven Perry Jr, Tim Kelly', text)).officials;
+  expect(parseStatcrew(LIVESTATS).officials).toEqual(['Ed Corliss', 'Steven Perry Jr', 'Tim Kelly']);
+  expect(officials('Ed Corliss, Steven Perry, Jr., Tim Kelly')).toEqual(['Ed Corliss', 'Steven Perry Jr.', 'Tim Kelly']);
+  expect(officials('')).toEqual([]);
+  expect(parseStatcrew(FIXTURE).officials).toEqual([]);
+});
