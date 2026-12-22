@@ -7,6 +7,9 @@
  * it from there instead of publishing again. `build/riv-stamps/<stem>.sha256` holds the digest of the
  * local `build/riv/<stem>.riv`.
  *
+ * The digest reads paths with `/` and text with LF, so a Windows checkout, where git may write CRLF,
+ * agrees with the Mac that built the scene.
+ *
  * The Rive CLI's version is not part of the digest: a `rive update` would otherwise publish every scene
  * again. After an update that changes signing, `riv:build --force` the scenes it affects.
  */
@@ -39,10 +42,20 @@ export interface Scene {
   newestInput: number;
 }
 
+const posix = (path: string) => path.replaceAll('\\', '/');
+const lf = (text: string) => text.replaceAll('\r\n', '\n');
+
+/** A file's bytes as git stores them: LF in text, which is what has no NUL in its first 8000 bytes, as git judges it. */
+async function stored(path: string): Promise<Uint8Array> {
+  const bytes = await Bun.file(path).bytes();
+  if (bytes.subarray(0, 8000).includes(0) || !bytes.includes(13)) return bytes;
+  return Buffer.from(Buffer.from(bytes).toString('latin1').replaceAll('\r\n', '\n'), 'latin1');
+}
+
 // A publish is watermarked until the project is bound to a Rive file, so each staged project
 // carries the repository's `push:` binding.
 async function pushBinding(): Promise<string> {
-  const rootConfig = await Bun.file(join(ROOT, 'rive.yaml')).text();
+  const rootConfig = lf(await Bun.file(join(ROOT, 'rive.yaml')).text());
   return rootConfig.match(/^push:\n(?:[ \t]+.*\n?)*/m)?.[0] ?? '';
 }
 
@@ -54,9 +67,9 @@ async function describe(dir: string, file: string, binding: string): Promise<Sce
   // A scene names its scripts by their path in the repository, so each is staged at that path. Every script of
   // the scene's package goes along, as an unused one only has to build, and so does one it names from another
   // package (a wrestling scene uses basketball's record separator).
-  const own = (await readdir(join(ROOT, dir))).filter((entry) => entry.endsWith('.luau') && !entry.endsWith('.test.luau')).map((entry) => join(dir, entry));
+  const own = (await readdir(join(ROOT, dir))).filter((entry) => entry.endsWith('.luau') && !entry.endsWith('.test.luau')).map((entry) => posix(join(dir, entry)));
   const named = [...source.matchAll(/<ScriptAsset [^>]*file="([^"]+)"/g)].map((match) => match[1]!);
-  const files = [...new Set([join(dir, file), ...own, ...named])];
+  const files = [...new Set([posix(join(dir, file)), ...own, ...named])];
   const config = `name: ${stem}\nmain: ${artboard}\n${binding}`;
 
   // The whole assets folder is staged, but only the assets a scene or its scripts name go into its digest,
@@ -69,7 +82,7 @@ async function describe(dir: string, file: string, binding: string): Promise<Sce
     const input = Bun.file(join(ROOT, path));
     const exists = await input.exists();
     if (exists) newestInput = Math.max(newestInput, input.lastModified);
-    hash.update(`\0${path}\0`).update(new Uint8Array(exists ? await input.arrayBuffer() : new ArrayBuffer(0)));
+    hash.update(`\0${path}\0`).update(exists ? await stored(join(ROOT, path)) : new Uint8Array());
   }
   return { stem, dir, file, artboard, files, config, digest: hash.digest('hex'), newestInput };
 }
