@@ -57,6 +57,16 @@ action-safe margin (block origin 96, 890; size 432 x 132).
 - **Shot clock:** the sub-cell turns red and pulses at 5 seconds or fewer.
 - **Score change:** the row brightens briefly and the new score rolls up from
   below. Driven by `scorebug_controller.luau`, which also runs the shot-clock alert.
+- **3-pointer:** a score that rises by exactly 3 can play an animation of its own,
+  inside its team's row and in the team's accent colour. `_threeStyle` in the
+  Default instance picks it: 0 none (the ordinary roll), 1 Band (a band marked
+  3-POINTER wipes across the row), 2 Count (the score climbs one point at a time
+  beside three slashes), 3 Plus Three (a `+3` plate pushes the old score in, then the
+  total slides back), 4 Splash (a ball arcs into the score and bursts). It plays only
+  once the bug has been on air for 1.5 s, so a score bound before a take or during the
+  intro never sets it off. A change that arrives before the new score lands waits for
+  it, then rolls as usual. `[three:name]` marks in the scene and the script enclose
+  what only the named variations need.
 - **Intro (1.1 s, no overshoot):** a light ignites between the team rows and
   clock panel, then splits into leading edges that wipe the block open outward.
   Content drifts behind the edges, the faded logos settle from 112%, and scores,
@@ -74,8 +84,10 @@ action-safe margin (block origin 96, 890; size 432 x 132).
   Hidden. It defaults to false.
 
 View model `BasketballScorebugV2`, public properties: `isPlaying`,
-`awayAcronym`/`homeAcronym`, `awayScore`/`homeScore`, `awayLogo`/`homeLogo`,
-`awayPrimaryColor`/`homePrimaryColor`, `awaySecondaryColor`/`homeSecondaryColor`,
+`awayAcronym`/`homeAcronym`, `awayRank`/`homeRank`, `awayScore`/`homeScore`,
+`awayLogo`/`homeLogo`, `awayPrimaryColor`/`homePrimaryColor`,
+`awayAccentColor`/`homeAccentColor` (the team's secondary, or white where that would
+not read on the row),
 `awayTimeouts`/`homeTimeouts` (0 to 4), `awayBonus`/`homeBonus`,
 `awayPossession`/`homePossession`, `period`, `clock`, `shotClock` (string; blank
 hides nothing, a number at 5 or less raises the alert), `sponsorLogo`.
