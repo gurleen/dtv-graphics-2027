@@ -31,7 +31,7 @@ rive whoami             # signing needs `rive login`; an unsigned .riv never loa
 bun run riv:build       # signs every scene into build/riv/; several minutes
 ```
 
-The doctor fails when `build/riv/` lacks a scene or holds a `.riv` that is older than its `.rml`. Without the scenes, the controller's monitors and `/renderer` stay blank, and nothing reports an error. Chromium comes from the controller's Playwright. If it is missing, run `cd apps/controller && bunx playwright install chromium`.
+The doctor fails when `build/riv/` lacks a scene or holds a `.riv` built from other inputs than the checkout has (by content hash, not file date). Without the scenes, the controller's monitors and `/renderer` stay blank, and nothing reports an error. Chromium comes from the controller's Playwright. If it is missing, run `cd apps/controller && bunx playwright install chromium`.
 
 ## Launch
 
@@ -136,4 +136,5 @@ lsof -nP -iTCP:8998 -sTCP:LISTEN     # prints nothing once it is down
 - `journeys/halftime-slate.ts` takes the Halftime Slate over the scorebug, and checks on `/renderer` that the scorebug clears, the stat column pages after 8 s, the ticker scrolls, a second take starts on page 1, and a take with the highlights window chosen in the inspector leaves the 16:9 window fully transparent. It takes about 40 s.
 - `journeys/scorebug-sliders.ts`, `journeys/scorebug-page.ts` and `journeys/scorebug-slider.ts` drive basketball's Scorebug page and the slider's rundown form. See [features/scorebug-page.md](features/scorebug-page.md).
 - `journeys/wrestling-console.ts` activates the seeded Lehigh at Drexel dual and drives the wrestling console end to end: start weight, a wrestler and rank that survive a reload, a held change called by key, one that airs when its hold runs out, Direct, bands, riding time, a result, its cue rows and Next bout, then the Show page's dual score bar.
+- `journeys/starting-five-full-width.ts` takes the full-width Starting Five over the scorebug, and checks that the scorebug leaves, that Next changes teams, and that Next again takes it off.
 - `journeys/rundown-csv.ts` exports the rundown, imports it back into the same game (it doubles), then imports a bad CSV and checks the error and that nothing was written.

@@ -5,7 +5,7 @@
 
 import { type GraphicId, type Revision, Url } from '@dtv/domain';
 import { z } from 'zod';
-import { type AnyGraphic, type BindContext, entryOf, LAYERS, type LayerId, type Registry, type ShowContext } from './graphic';
+import { type AnyGraphic, type BindContext, entryOf, LAYERS, type LayerId, type Registry, type ShowContext, sponsorOf } from './graphic';
 import { boundProps, groupPropName, type PropKind, type SceneFacts, type WireValue } from './scene';
 import { type Bus, OperatorId, type Overrides, type SlotId } from './show';
 
@@ -72,7 +72,7 @@ export function bindValues(
   cue: { readonly graphic: GraphicId; readonly params: unknown; readonly step: number; readonly overrides: Overrides },
   context: ShowContext,
 ): Record<string, WireValue> {
-  const bindContext: BindContext = { ...context, sponsor: context.world.sponsorFor(cue.graphic) };
+  const bindContext: BindContext = { ...context, sponsor: sponsorOf(context.world, entry) };
   const bound = { ...entry.bind(cue.params, bindContext), ...entry.steps?.values(cue.step) };
   return toWire({ ...flatten(bound, entry.scene), ...cue.overrides }, entry.scene);
 }

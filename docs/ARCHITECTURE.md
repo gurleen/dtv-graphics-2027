@@ -81,7 +81,7 @@ transform.
 | Staff | `drexel-mbb@2026-27/spiker-zach` | names, title, detail (`11th season`) | fixtures |
 | Talent | `rob-brooks` | names, default role | fixtures |
 | Sponsor | `independence-blue-cross` | name, `logoOnDark` (white wordmark), `logoOnLight` (full colour) | fixtures |
-| Sponsorship | the graphic's id | the sponsor that presents a graphic | fixtures |
+| Sponsorship | the graphic's id | the sponsor that presents a graphic, and any entry that is `sponsoredWith` it | fixtures |
 | Venue | `daskalakis-athletic-center` | name, city, state | fixtures |
 | Game | `2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb` | season, program, away and home team, venue, start, conference game, event title | fixtures |
 | Show | the game's id | the game's broadcast: crew (talent with an optional role for the night), rundown (cues) | fixtures |

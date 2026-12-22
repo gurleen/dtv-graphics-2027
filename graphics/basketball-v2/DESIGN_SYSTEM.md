@@ -14,6 +14,7 @@ renumber it (see [Building a new graphic](#building-a-new-graphic)):
 | A team-themed lower third with a photo | `player_lower_third.rml` |
 | A team-themed lower third with stats or copy | `generate_team_lower_third.ts` output |
 | A neutral (no team) lower third | `generate_talent_lower_thirds.ts` output |
+| A slider's content at full width, without the scorebug | `generate_starting_five_full_width.ts` output |
 | A full-width pre-game lower third with both teams | `generate_matchup_locator_lower_third.ts` output |
 | A mid-screen card | `matchup_locator.rml` |
 | A mid-screen table comparing the teams | `generate_halftime_statistics.ts` output |
@@ -266,7 +267,7 @@ the part every slider shares, and the README's [Scorebug Sliders](README.md#scor
 describes it. A new one is a generator that says what stands on the glass:
 
 ```ts
-const scene = createScene({ namespace: 73, name: 'Scorebug Bench', artboardY: 54200, generator: 'generate_scorebug_bench.ts', about: '…', introFrames: INTRO, outroFrames: OUTRO });
+const scene = createScene({ namespace: 74, name: 'Scorebug Bench', artboardY: 55400, generator: 'generate_scorebug_bench.ts', about: '…', introFrames: INTRO, outroFrames: OUTRO });
 const root = slab(scene, { width: WIDTH, rows: { upper: away, lower: home }, content: [/* … */] });
 await Bun.write(file, scene.document(root));
 ```
@@ -473,7 +474,8 @@ Namespaces in use:
 | 70 | Scorebug Game Flow | 50600 |
 | 71 | Scorebug Head to Head | 51800 |
 | 72 | Scorebug Starting Five | 53000 |
-| **73** | **Next free** | **54200** |
+| 73 | Starting Five Full Width | 54200 |
+| **74** | **Next free** | **55400** |
 
 Artboards sit at x 0 and step 1200 in y. Update this table when you take a
 namespace.

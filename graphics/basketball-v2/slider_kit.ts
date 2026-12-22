@@ -35,12 +35,12 @@ export const INTRO = 84;
 export const OUTRO = 30;
 
 /** The edge leaves, and how long its run takes. The lower row follows the upper. */
-const PULL = 8;
-const RUN = 30;
-const ROW_LAG = 3;
+export const PULL = 8;
+export const RUN = 30;
+export const ROW_LAG = 3;
 /** The band's trailing edge follows its leading one. */
-const TRAIL = 6;
-const TRAIL_RUN = 32;
+export const TRAIL = 6;
+export const TRAIL_RUN = 32;
 
 /** On a slab with a title the bands stay closed this much longer. Add it to `uncovered` and to INTRO. */
 export const TITLE_HOLD = 26;
@@ -116,7 +116,7 @@ const gradient = (line: readonly [number, number, number, number], stops: readon
 export const ramp = (line: readonly [number, number, number, number], ...stops: Stop[]) => h('Fill', {}, gradient(line, stops));
 
 /** The shading the scorebug's panels carry: darker to the foot, a hairline lit from above. */
-const glazePaint = (height: number, foot: string, rim: string) => [
+export const glazePaint = (height: number, foot: string, rim: string) => [
   ramp([0, 0, 0, height], [0, '00000000'], [1, foot]),
   h('Stroke', { thickness: 1 }, gradient([0, 0, 0, height], [[0, rim], [0.6, '0FFFFFFF']])),
 ];
@@ -140,10 +140,12 @@ interface LogoCell {
   readonly height: number;
   /** The frame the logo starts to settle. */
   readonly start: number;
+  /** The image's height in cells: more for a short, wide cell. */
+  readonly fill?: number;
 }
 /** A team's logo on its colour. The soft dark disc behind it keeps a logo readable on its own colour. */
-export const logoCell = (scene: Scene, name: string, { logo, color, y = 0, width, height, start }: LogoCell) => {
-  const scale = (height * LOGO_FILL) / LOGO;
+export const logoCell = (scene: Scene, name: string, { logo, color, y = 0, width, height, start, fill = LOGO_FILL }: LogoCell) => {
+  const scale = (height * fill) / LOGO;
   const settle = moving(scale, { enter: from(scale * 1.4, start, start + 34) });
   const shade = height * 1.7;
   return node(
@@ -424,10 +426,10 @@ const EDGE = 4;
 const TITLE_X = 34;
 const SHEEN = 120;
 /** How far the sheen's slanted footprint reaches to each side of its centre. */
-const SHEEN_REACH = 90;
+export const SHEEN_REACH = 90;
 const SHEEN_FROM = 46;
 
-const sheenBar = (name: string) =>
+export const sheenBar = (name: string) =>
   rect(`${name} Bar`, { width: SHEEN, height: HEIGHT * 2, originX: 0.5, originY: 0.5, rotation: 0.3490659 }, ramp([-SHEEN / 2, 0, SHEEN / 2, 0], [0, '00FFFFFF'], [0.5, '2EFFFFFF'], [1, '00FFFFFF']));
 
 /** Glass that squares off the scorebug's rounded right corners, so the two blocks meet edge to edge. */
@@ -440,15 +442,15 @@ const point = (x: number, y: number) => h('StraightVertex', { x, y });
 const HANDLE = CORNER * 0.5523;
 
 export interface Row {
-  readonly primary: Property<'color'>;
+  readonly primary: Color;
 }
 
 interface Slab {
   /** A fixed width, a width the bind sends, or the width of what is in it. */
   readonly width: number | Property<'number'> | 'hug';
   readonly rows: Readonly<Record<Side, Row>>;
-  /** The slider's name in two parts, one on each band: `ON THE`, `FLOOR`. It clears with the bands. */
-  readonly title?: Readonly<Record<Side, string>>;
+  /** The slider's name in two parts, one on each band: `ON THE`, `FLOOR`. It clears with the bands. A part may be drawn instead, from x 0 in the slab's rows: a sponsor. */
+  readonly title?: Readonly<Record<Side, string | Element>>;
   /** Drawn on the glass and clipped to it. */
   readonly content: Child;
   /** A headshot that stands above the top edge. The bands pass in front of it, so the head ducks behind the slab. */
@@ -485,7 +487,7 @@ export function slab(scene: Scene, { width, rows, title, content, front }: Slab)
           node(
             `${row} Word`,
             { x: moving(TITLE_X, { enter: from(TITLE_X - 70, start + 4, start + 46) }), opacity: moving(0, { enter: through([0, 1], [cleared, 0]) }) },
-            line(scene, `${row} Word Text`, { y: top + 51 }, [title[side], { size: 58 }]),
+            typeof title[side] === 'string' ? line(scene, `${row} Word Text`, { y: top + 51 }, [title[side], { size: 58 }]) : title[side],
           ),
         ),
       box(

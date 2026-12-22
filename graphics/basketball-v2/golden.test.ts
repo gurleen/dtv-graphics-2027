@@ -298,6 +298,17 @@ describe('what the entries do beyond their values', async () => {
     expect([0, 1].map((step) => bound(entry, {}, step).step)).toEqual([0, 1]);
   });
 
+  test('the full-width starting five shows what the slider shows, and takes the scorebug off air', () => {
+    const [slider, full] = [BASKETBALL_V2['basketball-v2/scorebug-starting-five'], BASKETBALL_V2['basketball-v2/starting-five-full-width']];
+    for (const params of [{}, { first: 'home', figure: 'position' }]) for (const step of [0, 1]) expect(bound(full, params, step)).toEqual(bound(slider, params, step));
+    expect(full.clears).toEqual(['bug']);
+  });
+
+  test('every starting five carries the sponsor the Starting Five has', () => {
+    const graphics = ['basketball-v2/starting-five', 'basketball-v2/scorebug-starting-five', 'basketball-v2/starting-five-full-width'] as const;
+    for (const graphic of graphics) expect(bound(BASKETBALL_V2[graphic], {}, 0).sponsorLogo).toBe('/assets/images/sponsors/independence_blue_cross.png');
+  });
+
   test('the head to head floods the better figure and neither when they are level', () => {
     const entry = BASKETBALL_V2['basketball-v2/scorebug-head-to-head'];
     const [carey, reed] = [player('saint-josephs-mbb@2026-27/carey'), REED];

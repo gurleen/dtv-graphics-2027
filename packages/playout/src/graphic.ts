@@ -5,7 +5,7 @@
  * per-graphic code.
  */
 
-import { type EpochMs, type GameLive, type GameView, PROGRAMS, type Show, type Sponsor, type Sport, type Talent, type Url, type World } from '@dtv/domain';
+import { type EpochMs, type GameLive, type GameView, GraphicId, PROGRAMS, type Show, type Sponsor, type Sport, type Talent, type Url, type World } from '@dtv/domain';
 import type { z } from 'zod';
 import type { AnimationName, Bound, FlatName, InternalNumberProp, SceneFacts } from './scene';
 
@@ -63,6 +63,8 @@ export interface GraphicEntry<I extends string, F extends SceneFacts, P extends 
   readonly layer: LayerId;
   /** Layers a take of this graphic also clears: the double talent lower third covers the scorebug. */
   readonly clears?: readonly LayerId[];
+  /** The graphic whose sponsor also presents this one, while it has no sponsorship of its own: every starting five is one sponsor's. */
+  readonly sponsoredWith?: string;
   /** What the operator chooses. Parsed wherever a cue enters the system. */
   readonly params: P;
   /** Parameters for the stakeholder site and the golden test, against the seed data. */
@@ -106,6 +108,10 @@ export const defineGraphic =
 
 export type AnyGraphic = GraphicEntry<string, SceneFacts, z.ZodType>;
 export type Registry = Readonly<Record<string, AnyGraphic>>;
+
+/** Who presents a graphic: its own sponsorship, or else that of the graphic it is `sponsoredWith`. */
+export const sponsorOf = (world: World, entry: Pick<AnyGraphic, 'id' | 'sponsoredWith'>): Sponsor | undefined =>
+  world.sponsorFor(GraphicId.parse(entry.id)) ?? (entry.sponsoredWith === undefined ? undefined : world.sponsorFor(GraphicId.parse(entry.sponsoredWith)));
 
 /** Look entries up here, never by indexing: an id from outside such as `constructor` must miss, not find Object.prototype's. */
 export const entryOf = (registry: Registry, id: string): AnyGraphic | undefined => (Object.hasOwn(registry, id) ? registry[id] : undefined);

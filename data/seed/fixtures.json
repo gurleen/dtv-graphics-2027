@@ -178,6 +178,7 @@
         "rundown": [
           { "id": "matchup-locator", "graphic": "basketball-v2/matchup-locator", "params": {} },
           { "id": "starting-five", "graphic": "basketball-v2/starting-five", "params": {} },
+          { "id": "starting-five-full-width", "graphic": "basketball-v2/starting-five-full-width", "params": {} },
           { "id": "talent-single", "graphic": "basketball-v2/talent-lower-third-single", "params": { "talents": ["rob-brooks"] } },
           { "id": "talent-double", "graphic": "basketball-v2/talent-lower-third-double", "params": { "talents": ["rob-brooks", "mike-tuberosa"] } },
           { "id": "talent-triple", "graphic": "basketball-v2/talent-lower-third-triple", "params": { "talents": ["rob-brooks", "mike-tuberosa", "tessa-peloso"] } },

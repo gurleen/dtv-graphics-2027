@@ -34,13 +34,14 @@ import { scorebugStartingFive } from './graphics/scorebug-starting-five';
 import { scorebugTeamFive } from './graphics/scorebug-team-five';
 import { scorebugTeamStats } from './graphics/scorebug-team-stats';
 import { startingFive } from './graphics/starting-five';
+import { startingFiveFullWidth } from './graphics/starting-five-full-width';
 import { staffLowerThird } from './graphics/staff-lower-third';
 import { talentLowerThirdDouble } from './graphics/talent-lower-third-double';
 import { talentLowerThirdSingle } from './graphics/talent-lower-third-single';
 import { talentLowerThirdTriple } from './graphics/talent-lower-third-triple';
 import { teamLowerThird } from './graphics/team-lower-third';
 
-const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, scorebugTeamStats, scorebugPlayer, scorebugOnFloor, scorebugTeamFive, scorebugStartingFive, scorebugHeadToHead, scorebugGameFlow, burningQuestion, startingFive, halftimeAdjustments, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext] as const;
+const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, scorebugTeamStats, scorebugPlayer, scorebugOnFloor, scorebugTeamFive, scorebugStartingFive, scorebugHeadToHead, scorebugGameFlow, burningQuestion, startingFive, startingFiveFullWidth, halftimeAdjustments, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext] as const;
 
 type Entry = (typeof ENTRIES)[number];
 

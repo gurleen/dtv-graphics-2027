@@ -4,7 +4,7 @@
  */
 
 import { type GameId, GraphicId, matchupLabel, type Revision, sameJson } from '@dtv/domain';
-import { entryOf, graphicsFor, type LayerId, type Registry, type ShowContext, sportOf } from './graphic';
+import { entryOf, graphicsFor, type LayerId, type Registry, type ShowContext, sponsorOf, sportOf } from './graphic';
 import { bindValues } from './project';
 import { type Bus, type CueRef, type OperatorId, previewOf, resolveCue, type ShowState, type SlotId } from './show';
 
@@ -60,7 +60,7 @@ export function viewShow(input: {
     const { entry } = cue;
     const common = { ref, graphic: cue.graphic, name: entry.name, layer: entry.layer, steps: entry.steps?.count ?? null, ...onAir };
     try {
-      const bindContext = { ...context, sponsor: context.world.sponsorFor(cue.graphic) };
+      const bindContext = { ...context, sponsor: sponsorOf(context.world, entry) };
       const label = entry.label(cue.params, bindContext);
       bindValues(entry, { graphic: cue.graphic, params: cue.params, step: 0, overrides: cue.overrides }, context);
       return { ...common, label, error: null };

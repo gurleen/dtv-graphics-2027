@@ -6,9 +6,9 @@
  * A graphic meant to sit beside the scorebug is shown with the scorebug on air behind it.
  */
 
-import type { Sponsor } from '@dtv/domain';
+import { indexWorld, type Sponsor } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
-import { type AnyGraphic, createLocalShow, type LocalShow } from '@dtv/playout';
+import { type AnyGraphic, createLocalShow, type LocalShow, sponsorOf } from '@dtv/playout';
 import { createRenderer } from '@dtv/renderer';
 import { mountForm } from './form';
 import { type SiteWorld, siteSportOf } from './world';
@@ -46,10 +46,11 @@ const cueOf = (entry: AnyGraphic) => {
   return world.snapshot.entities.show.find((show) => show.id === gameId)!.rundown.find((cue) => cue.graphic === entry.id)!;
 };
 
+const indexed = indexWorld(world.snapshot);
 /** The sponsors that present a graphic here, with the graphics each presents. */
 const sponsors = world.snapshot.entities.sponsor.flatMap((sponsor) => {
-  const graphics = world.snapshot.entities.sponsorship.filter((row) => row.sponsorId === sponsor.id).map((row) => row.id);
-  return graphics.some((id) => id in GRAPHICS) ? [{ sponsor, graphics: new Set<string>(graphics) }] : [];
+  const graphics = Object.values(GRAPHICS).filter((entry) => sponsorOf(indexed, entry)?.id === sponsor.id).map((entry) => entry.id);
+  return graphics.length ? [{ sponsor, graphics: new Set<string>(graphics) }] : [];
 });
 
 interface Selection {

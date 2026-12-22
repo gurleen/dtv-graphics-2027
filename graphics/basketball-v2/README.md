@@ -382,6 +382,27 @@ View model `BasketballStartingFiveLowerThirdV2`, public properties:
 to right. Send text in capitals. To review a team change frame by frame:
 `bun scripts/render_frames.ts graphics/basketball-v2/starting_five_lower_third.rml --on-air --data=step=1 --frames=0-60:4 --out=build/frames/starting_five/change --sheet=5`.
 
+## Starting Five Full Width (`starting_five_full_width.rml`)
+
+The [Scorebug Starting Five](#scorebug-starting-five-scorebug_starting_fiverml) slider for when
+the scorebug is off air. It is the same block a third larger: 1728 x 176, centred between the
+action-safe margins with its foot on y 1022, heads standing 96 above it. A take clears the
+scorebug, which it would cover.
+
+- **Generated.** `generate_starting_five_full_width.ts` writes the `.rml`. The cells, the heads and
+  the team change are in `starting_fives.ts`, which the slider's generator uses too, so a change
+  there changes both.
+- **Intro (1.83 s).** A light ignites at the centre and splits. `STARTING FIVE`
+  opens behind it, on the first team's colour to the left and the second's to the right, over
+  `PRESENTED BY` and the sponsor on dark glass. The bands clear from the centre
+  outward and each cell builds as they pass it.
+- **Team change (1.0 s).** The slider's.
+- **Outro (0.5 s).** The heads drop behind the strip and the glass closes to the centre.
+
+View model `BasketballStartingFiveFullWidthV2` has the slider's properties, and the entry takes the
+slider's params: `first`, `figure` and `numbers` (`graphics/starting-fives.ts` binds both). The
+operator adds it to the rundown from the Show page.
+
 ## Player to Watch lower third (`player_to_watch_lower_third.rml`)
 
 A pre-game feature for one player, presented by Belfor: either up to four
@@ -977,8 +998,8 @@ Without a box score the figures are blank.
 
 The slider's take on the [Starting Five lower third](#starting-five-lower-third-starting_five_lower_thirdrml),
 and like it a two-step graphic: both teams' starters, one team at a time. It opens with
-`STARTING` over `FIVE` on bands in the two teams' colours, the team that comes first on the
-upper band. It is laid out as Team Five, 1296 wide: the logo (133), then five cells (233),
+`STARTING FIVE` on the first team's colour, over `PRESENTED BY` and the sponsor on a dark band.
+It is laid out as Team Five, 1296 wide: the logo over the sponsor (176), then five cells (224),
 each a headshot (146 wide, standing 72 above the slab) over a 46-high strip with the jersey
 and last name (36) on the team's colour. Beside the headshot stands one figure of the
 player's own (Bold 48 over its label, in the team's secondary): a season average (`18.4`
@@ -986,6 +1007,10 @@ over `PPG`) or the position (`G` over `GUARD`). A player the data has no season 
 shows no figure. The five stand in the order the game lists its starters, as on the lower
 third.
 
+- **Sponsor.** `PRESENTED BY` and the logo stand on dark glass under the team's logo for as long
+  as the slider is up; the team change passes them by. The sponsor is the Starting Five's
+  (`sponsoredWith` in the entry), so one sponsorship row covers every starting five; a row of
+  the graphic's own would win.
 - **Order.** The scene knows only a first and a second team. `first` in the params says
   which side is first, the visitors by default; Next changes to the other, and the Next
   after that takes the slider off air.
@@ -1000,7 +1025,7 @@ third.
   Display never does.
 
 View model `BasketballScorebugStartingFiveV2`: `isPlaying`, `step` (0 the first team, 1 the
-second), and for each of `first` and `second`: `{team}Logo`, `{team}PrimaryColor`,
+second), `sponsorLogo`, and for each of `first` and `second`: `{team}Logo`, `{team}PrimaryColor`,
 `{team}FigureColor`, and `{team}PlayerNHeadshot`, `{team}PlayerNJersey`, `{team}PlayerNName`,
 `{team}PlayerNFigure` and `{team}PlayerNLabel` for N = 1 to 5. The params are `first`
 (`away` or `home`), `figure` (a season average, PPG by default, or `position`) and

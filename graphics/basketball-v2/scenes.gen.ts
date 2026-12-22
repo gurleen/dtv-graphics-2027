@@ -1966,7 +1966,8 @@ export const SCENES = {
       "secondPrimaryColor": "color",
       "secondFigureColor": "color",
       "firstLogo": "image",
-      "secondLogo": "image"
+      "secondLogo": "image",
+      "sponsorLogo": "image"
     },
     "groups": {
       "firstPlayer": {
@@ -2049,7 +2050,8 @@ export const SCENES = {
       "secondPlayer5Jersey": "11",
       "secondPlayer5Name": "DE LAPORTERIE",
       "secondPlayer5Figure": "F",
-      "secondPlayer5Label": "FORWARD"
+      "secondPlayer5Label": "FORWARD",
+      "sponsorLogo": "asset:Scorebug Starting Five v2 Independence Blue Cross"
     }
   },
   "scorebug_team_five": {
@@ -2405,6 +2407,121 @@ export const SCENES = {
       "teamLogo": "asset:Staff Lower Third v2 Drexel",
       "teamPrimaryColor": "#07294d",
       "teamSecondaryColor": "#ffc600"
+    }
+  },
+  "starting_five_full_width": {
+    "file": "starting_five_full_width.rml",
+    "artboard": "Basketball Starting Five Full Width v2",
+    "stateMachine": "Starting Five Full Width",
+    "viewModel": "BasketballStartingFiveFullWidthV2",
+    "layers": [
+      "Display",
+      "Team"
+    ],
+    "animations": {
+      "Intro": 1833,
+      "Hold": 17,
+      "Outro": 500,
+      "Hidden": 17,
+      "First Shown": 17,
+      "Second Shown": 17,
+      "First To Second": 1000,
+      "Second To First": 1000
+    },
+    "props": {
+      "step": "number",
+      "isPlaying": "boolean",
+      "firstPrimaryColor": "color",
+      "firstFigureColor": "color",
+      "secondPrimaryColor": "color",
+      "secondFigureColor": "color",
+      "firstLogo": "image",
+      "secondLogo": "image",
+      "sponsorLogo": "image"
+    },
+    "groups": {
+      "firstPlayer": {
+        "count": 5,
+        "fields": {
+          "jersey": "string",
+          "name": "string",
+          "figure": "string",
+          "label": "string",
+          "headshot": "image"
+        }
+      },
+      "secondPlayer": {
+        "count": 5,
+        "fields": {
+          "jersey": "string",
+          "name": "string",
+          "figure": "string",
+          "label": "string",
+          "headshot": "image"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "step": 0,
+      "firstLogo": "asset:Starting Five Full Width v2 Saint Joseph's",
+      "firstPrimaryColor": "#c2071b",
+      "firstFigureColor": "#ffffff",
+      "firstPlayer1Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "firstPlayer1Jersey": "0",
+      "firstPlayer1Name": "CAREY",
+      "firstPlayer1Figure": "G",
+      "firstPlayer1Label": "GUARD",
+      "firstPlayer2Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "firstPlayer2Jersey": "1",
+      "firstPlayer2Name": "JOHNSON",
+      "firstPlayer2Figure": "G",
+      "firstPlayer2Label": "GUARD",
+      "firstPlayer3Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "firstPlayer3Jersey": "11",
+      "firstPlayer3Name": "GLOVER-TOSCANO",
+      "firstPlayer3Figure": "G",
+      "firstPlayer3Label": "GUARD",
+      "firstPlayer4Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "firstPlayer4Jersey": "15",
+      "firstPlayer4Name": "LOGAN",
+      "firstPlayer4Figure": "F",
+      "firstPlayer4Label": "FORWARD",
+      "firstPlayer5Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "firstPlayer5Jersey": "23",
+      "firstPlayer5Name": "MARRS",
+      "firstPlayer5Figure": "F",
+      "firstPlayer5Label": "FORWARD",
+      "secondLogo": "asset:Starting Five Full Width v2 Drexel",
+      "secondPrimaryColor": "#07294d",
+      "secondFigureColor": "#ffc600",
+      "secondPlayer1Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "secondPlayer1Jersey": "5",
+      "secondPlayer1Name": "REED",
+      "secondPlayer1Figure": "G",
+      "secondPlayer1Label": "GUARD",
+      "secondPlayer2Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "secondPlayer2Jersey": "0",
+      "secondPlayer2Name": "HIPPS",
+      "secondPlayer2Figure": "G",
+      "secondPlayer2Label": "GUARD",
+      "secondPlayer3Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "secondPlayer3Jersey": "23",
+      "secondPlayer3Name": "TINGLER",
+      "secondPlayer3Figure": "G",
+      "secondPlayer3Label": "GUARD",
+      "secondPlayer4Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "secondPlayer4Jersey": "6",
+      "secondPlayer4Name": "EDOMWONYIN",
+      "secondPlayer4Figure": "F",
+      "secondPlayer4Label": "FORWARD",
+      "secondPlayer5Headshot": "asset:Starting Five Full Width v2 Headshot",
+      "secondPlayer5Jersey": "11",
+      "secondPlayer5Name": "DE LAPORTERIE",
+      "secondPlayer5Figure": "F",
+      "secondPlayer5Label": "FORWARD",
+      "sponsorLogo": "asset:Starting Five Full Width v2 Independence Blue Cross"
     }
   },
   "starting_five_lower_third": {
