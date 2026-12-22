@@ -417,7 +417,7 @@ layer is what tells a renderer to play out and then in.
 
 | Command | Effect |
 |---|---|
-| `cue operator ref` | Into my preview, on the graphic's layer. The same cue with equal params changes nothing. |
+| `cue operator ref alone?` | Into my preview, on the graphic's layer. With `alone`, as every scorebug page's Preview sends it, my preview's other layers empty in the same step; a refused cue leaves them. The same cue with equal params keeps its slot, and changes nothing if there is nothing to empty. |
 | `uncue operator layer` | Out of my preview. |
 | `take operator` | Each layer of my preview goes to program, and what it overlaps comes off. My preview empties. |
 | `air operator ref` | Straight to program, for free-panel keys, and what it overlaps comes off. No change if that cue is already on air. |

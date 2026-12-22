@@ -11,7 +11,7 @@ When the active game is a wrestling dual, the Scorebug nav item opens the wrestl
 - `bands` swaps the red and green bands (`redSide`).
 - `riding` sets who is on top (`top`) and shows the leader and margin, ticking while the clock runs, with `+1` once the margin reaches a minute.
 - `result` confirms the proposal from the aired score, a fall at the elapsed match time (editable), forfeit, injury default or disqualification for either side; Undo sends `result null`.
-- `cues` airs the bout scorebug (the free-panel ref, so it agrees with the Show page's button), the bout matchup and bout result for the bout on the mat, each wrestler's lower third, the probable lineups, and the dual scorecard.
+- `cues` airs the bout scorebug (the free-panel ref, so it agrees with the Show page's button), the bout matchup and bout result for the bout on the mat, each wrestler's lower third, the probable lineups, and the dual scorecard. A row's `Preview`, and the Bug pops row's, empties the rest of my preview first, as on [basketball's page](./scorebug-page.md).
 - `free` airs the bout scorebug and Score to break from the free panel, by button or by keys 1 and 2, which no call uses.
 - `scorebar` is the Show page's dual score bar.
 
@@ -30,6 +30,7 @@ Preconditions: a fresh `dtv.sh up`, the doctor passing. The seed's dual starts a
 
 - **Run.** `.claude/skills/verify/journeys/wrestling-console.ts --port=8992` exits 0 with 50 checks passed, in about 40 s.
 - It sets the start weight to 157 and back, picks Whitlock at 125 for Drexel and ranks him 12, reloads, puts 157 on the mat by its row, scores +3 by hand and calls it with T, lets a +2 air on its own, switches to Direct, swaps bands, rides Drexel with the clock running, confirms DEC 4-3, undoes and confirms it again, airs the bout scorebug and takes the bout result, moves to 165 and checks the Show page's bar. Each step is read back with `s.live(GAME)`, `s.world()` or `s.view('alex')`.
+- **Preview alone.** `.claude/skills/verify/journeys/scorebug-preview-alone.ts` covers this console's cue rows and Bug pops after basketball's page.
 - **Bug pops.** `.claude/skills/verify/journeys/bug-pops.ts --port=8998` exits 0 with 12 checks passed. Under the bout, the Bug pops panel's cue row follows the side and pop chosen: Kessler's wrestler pop, Brooks's stalling pop once he has a warning, a Drexel takedown challenge overturned, a custom pop that cannot air without a title, and Air puts the wrestler pop on program's lower layer.
 - **Bug stage.** `.claude/skills/verify/journeys/bug-stage.ts --port=8998` exits 0 with 10 checks passed. With 157 on the mat, a clock start and a +2 leave the Bout scorebug cue on up next; the Scorebug switch's Live takes it to the bout and Up next takes it back.
 - **Off the mat.** `.claude/skills/verify/journeys/off-the-mat.ts --port=8998` exits 0 with 11 checks passed. It puts 157 on the mat, scores +2 and starts the clock, then presses Off the mat in the Result row: the clock stops, 157 keeps its score with no result, the panel shows no bout, and 157 goes back on from its row with its score.

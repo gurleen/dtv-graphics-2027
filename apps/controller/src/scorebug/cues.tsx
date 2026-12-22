@@ -32,7 +32,10 @@ export function useBound(ref: CueRef, live: GameLive | null): Bound {
   }
 }
 
-/** Air or preview one cue on `layer`, with what it would show and whether it is on program. */
+/**
+ * Air or preview one cue on `layer`, with what it would show and whether it is on program. Preview
+ * empties the rest of my preview in the same command, so Take sends only the cue just previewed.
+ */
 export function CueRow(props: {
   readonly view: ShowView;
   readonly name: string;
@@ -58,7 +61,7 @@ export function CueRow(props: {
         </span>
         {bound.ok ? <span className="quick-value">{props.text(bound.values)}</span> : <span className="cue-error">{bound.error}</span>}
       </div>
-      <Button className="button small" isDisabled={!bound.ok} onPress={() => void send({ type: 'cue', operator, ref: cueRef })}>
+      <Button className="button small" isDisabled={!bound.ok} onPress={() => void send({ type: 'cue', operator, ref: cueRef, alone: true })}>
         Preview
       </Button>
       {onAir ? (

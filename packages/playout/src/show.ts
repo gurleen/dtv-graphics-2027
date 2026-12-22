@@ -72,7 +72,8 @@ export const EMPTY_SHOW: ShowState = { gameId: null, program: {}, previews: {} }
 
 export const ShowCommand = z.discriminatedUnion('type', [
   z.object({ type: z.literal('activate'), game: GameId }),
-  z.object({ type: z.literal('cue'), operator: OperatorId, ref: CueRef }),
+  /** `alone` leaves the operator's preview holding only this cue; without it the other layers stay. */
+  z.object({ type: z.literal('cue'), operator: OperatorId, ref: CueRef, alone: z.boolean().optional() }),
   z.object({ type: z.literal('uncue'), operator: OperatorId, layer: Layer }),
   z.object({ type: z.literal('take'), operator: OperatorId }),
   z.object({ type: z.literal('air'), operator: OperatorId, ref: CueRef }),
@@ -127,8 +128,11 @@ export function reduceShow(state: ShowState, command: ShowCommand, env: ShowEnv)
       if (!cue.ok) return rejected(cue.error);
       const preview = previewOf(state, command.operator);
       const existing = preview[cue.layer];
-      if (existing && sameCue(existing, cue.slot)) return unchanged;
-      return next({ previews: withBus(state.previews, command.operator, { ...preview, [cue.layer]: cue.slot }) });
+      const same = existing && sameCue(existing, cue.slot);
+      const others = command.alone ? {} : without(preview, cue.layer);
+      if (same && Object.keys(others).length === Object.keys(preview).length - 1) return unchanged;
+      // A cue already in preview keeps its slot, so dropping the other layers does not replay it.
+      return next({ previews: withBus(state.previews, command.operator, { ...others, [cue.layer]: same ? existing : cue.slot }) });
     }
     case 'uncue': {
       const preview = previewOf(state, command.operator);

@@ -57,6 +57,37 @@ describe('cue and uncue', () => {
     expect(state().previews[alex]?.lower?.origin).toEqual(rundown('starters'));
   });
 
+  test('a cue on another layer joins my preview; a cue alone empties the rest of it, and touches nothing else', () => {
+    const { send, state } = harness();
+    send({ type: 'air', operator: alex, ref: free('test/bug') });
+    send({ type: 'cue', operator: sam, ref: rundown('standings') });
+    send({ type: 'cue', operator: alex, ref: rundown('standings') });
+    send({ type: 'cue', operator: alex, ref: rundown('brooks') });
+    expect(Object.keys(state().previews[alex]!).sort()).toEqual(['card', 'lower']);
+    const before = state();
+    expect(changed(send({ type: 'cue', operator: alex, ref: free('test/bug'), alone: true }))).toBe(true);
+    expect(state().previews[alex]).toEqual({ bug: expect.objectContaining({ origin: free('test/bug') }) });
+    expect(state().previews[sam]).toEqual(before.previews[sam]!);
+    expect(state().program).toEqual(before.program);
+  });
+
+  test('a cue alone that is already in my preview keeps its slot, and changes nothing once it is alone', () => {
+    const { send, state } = harness();
+    send({ type: 'cue', operator: alex, ref: rundown('brooks') });
+    send({ type: 'cue', operator: alex, ref: rundown('standings') });
+    expect(changed(send({ type: 'cue', operator: alex, ref: rundown('brooks'), alone: true }))).toBe(true);
+    expect(state().previews[alex]).toEqual({ lower: expect.objectContaining({ id: 'slot-1' }) });
+    expect(changed(send({ type: 'cue', operator: alex, ref: rundown('brooks'), alone: true }))).toBe(false);
+  });
+
+  test('a cue alone that cannot resolve is rejected and leaves my preview as it was', () => {
+    const { send, state } = harness();
+    send({ type: 'cue', operator: alex, ref: rundown('standings') });
+    const before = state();
+    expect(send({ type: 'cue', operator: alex, ref: rundown('nope'), alone: true })).toEqual({ ok: false, error: 'The rundown has no cue nope' });
+    expect(state()).toEqual(before);
+  });
+
   test('a rundown cue keeps its overrides', () => {
     const { send, state } = harness();
     send({ type: 'cue', operator: alex, ref: rundown('tuberosa') });

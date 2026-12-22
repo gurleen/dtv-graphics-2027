@@ -1,6 +1,6 @@
 # Scorebug page
 
-When the active game is basketball, the Scorebug nav item opens the page that airs the scorebug's sliders and the player lower thirds. It has three columns. The sliders panel holds a row per slider in four groups: Right now, On the floor, The teams compared, and Game day. The players panel holds both rosters with tonight's points, rebounds, assists and fouls, a dot per player for who is on the floor, and, once a player is picked, a stat line editor over that player's lower third, slider and head to head. The rail is my preview, Take and program, with the Show page's free panel under it: the scorebug on key 1 and Score to Break on key 2. Every row shows the text it would put on air, or why it cannot air, with `Preview` and `Air` beside it. A wrestling dual opens [the wrestling console](./wrestling-console.md) instead.
+When the active game is basketball, the Scorebug nav item opens the page that airs the scorebug's sliders and the player lower thirds. It has three columns. The sliders panel holds a row per slider in four groups: Right now, On the floor, The teams compared, and Game day. The players panel holds both rosters with tonight's points, rebounds, assists and fouls, a dot per player for who is on the floor, and, once a player is picked, a stat line editor over that player's lower third, slider and head to head. The rail is my preview, Take and program, with the Show page's free panel under it: the scorebug on key 1 and Score to Break on key 2. Every row shows the text it would put on air, or why it cannot air, with `Preview` and `Air` beside it. `Preview` empties the rest of my preview first, so Take sends only that row. A wrestling dual opens [the wrestling console](./wrestling-console.md) instead.
 
 ## Sub-features
 
@@ -11,6 +11,7 @@ When the active game is basketball, the Scorebug nav item opens the page that ai
 - `game-day` airs the venue, the commentators, the next home game, or a typed title and subtitle.
 - `player-rows` airs a picked player's lower third and slider, with tonight's stats, the season's, or a bio, and a head to head with the last player picked on the other team.
 - `latest-scorer` picks whoever scored last: from StatCrew's plays when its feed reads this game, else from whose points last went up while the page was open.
+- `preview-alone` leaves my preview holding only the row just previewed, whatever the Show page left on its other layers. It is one `cue` command with `alone`, so a refused one leaves my preview as it was.
 - `free` airs the scorebug and Score to Break from the free panel, by button or by keys 1 and 2. See [free-panel-and-rundown.md](./free-panel-and-rundown.md).
 
 ## How to get to it (user POV)
@@ -27,6 +28,7 @@ Preconditions: a fresh `dtv.sh up`, with the doctor passing. The seed has both f
 
 - **The live sliders.** `.claude/skills/verify/journeys/scorebug-sliders.ts --port=8998` exits 0 with 33 checks passed. It airs On the floor and makes a substitution one dot at a time, hands the stats to StatCrew and back, swaps a stat in the comparison and takes it, moves a rebound on air, airs a head to head, and types a height and weight on the Data page so that a bio can air.
 - **The free panel.** `.claude/skills/verify/journeys/scorebug-free-panel.ts --port=8998` exits 0. It needs no signed scenes.
+- **Preview alone.** `.claude/skills/verify/journeys/scorebug-preview-alone.ts --port=8998` exits 0 with 45 checks passed. It presses Preview over a stacked preview on this page and on the wrestling console, and checks that program, another operator's preview and the Show page's Enter are unchanged. It needs no signed scenes.
 - **The page.** `.claude/skills/verify/journeys/scorebug-page.ts --port=8998` exits 0 with 19 checks passed. It airs the venue, sends a basket for the latest scorer, and takes the lower third it builds.
 - **The rundown form.** `.claude/skills/verify/journeys/scorebug-slider.ts --port=8998` exits 0 with 17 checks passed. It edits a seeded commentators cue in the inspector, where the params are a union on `Kind`.
 - **What aired.** Read `window.dtvMonitors.program.frame` for the lower layer's bound `values`, such as `stat1HomeValue` or `homePlayer1Name`. `scenes.gen.ts` lists every name.
