@@ -126,7 +126,7 @@ for (const scene of selected) {
   }
   await publish(scene);
   published.push(scene);
-  console.log(`build/riv/${scene.stem}.riv ${(riv.size / 1024).toFixed(0)} KB`);
+  console.log(`build/riv/${scene.stem}.riv ${(output(scene).size / 1024).toFixed(0)} KB`);
 }
 if (unchanged) console.log(`${unchanged} unchanged scene${unchanged === 1 ? '' : 's'} not published (\`--force\` publishes them)`);
 

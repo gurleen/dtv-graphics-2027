@@ -88,14 +88,9 @@ doctor() {
     local code; code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$PORT$path" || true)
     [[ $code == 200 ]] && ok "GET $path 200" || fail "GET $path $code"
   done
-  local scenes=0 stale="" missing="" rml riv
-  for rml in "$ROOT"/graphics/basketball-v2/*.rml; do
-    scenes=$((scenes + 1))
-    riv="$ROOT/build/riv/$(basename "${rml%.rml}").riv"
-    if [[ ! -f $riv ]]; then missing="$missing $(basename "$riv")"; elif [[ $rml -nt $riv ]]; then stale="$stale $(basename "$riv")"; fi
-  done
-  [[ -z $missing ]] && ok "build/riv has all $scenes signed scenes" || fail "build/riv lacks$missing; run bun run riv:build"
-  [[ -z $stale ]] && ok "no .riv is older than its .rml" || fail "stale:$stale; run bun run riv:build"
+  local builds
+  # By the hash of each scene's inputs, as riv:build decides: a regenerated but identical .rml is not stale.
+  if builds=$(cd "$ROOT" && bun scripts/riv_status.ts 2>&1); then ok "$builds"; else fail "$builds"; fi
   echo "     checkout: $(git -C "$ROOT" rev-parse --short HEAD) on $(git -C "$ROOT" branch --show-current)$(git -C "$ROOT" diff --quiet HEAD -- . ':!.claude' || echo ', uncommitted changes')"
   return $failed
 }

@@ -186,7 +186,7 @@ let sam: { context: BrowserContext; page: Page };
 async function provesTwoOperators(api: ReturnType<typeof connect>['api']) {
   console.log('two operators');
   alex = await operatorPage('alex');
-  await alex.page.getByRole('button', { name: 'Activate' }).click();
+  await alex.page.locator('.show-list li', { hasText: 'Saint Joseph' }).getByRole('button', { name: 'Activate' }).click();
   await rows(alex.page).first().waitFor();
 
   sam = await operatorPage(null);
