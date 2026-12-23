@@ -42,9 +42,11 @@ When appearance matters:
   `rive.yaml`, the scorebug; add `--artboard=<name>` for another scene. View it
   if you can; otherwise ask the user to.
 - `bun run gif <graphic> [param=value...]` writes `build/gifs/<graphic>.gif`: the
-  whole take, each step included, as the renderer draws it, in a few seconds. Use
-  it when the user asks to see a graphic move. It needs a registry entry; `--alone`
-  drops the scorebug, and `apps/site/scripts/gif.ts` lists the other flags.
+  whole take, each step included, as the renderer draws it, in a few seconds. After
+  any change to a graphic's animation, make one and show it to the user in your
+  reply without being asked, one GIF per graphic changed. Make one too when the user
+  asks to see a graphic move. It needs a registry entry; `--alone` drops the
+  scorebug, and `apps/site/scripts/gif.ts` lists the other flags.
 - `bun scripts/baseline.ts capture <dir>` renders every scene's on-air frame and
   `bun scripts/baseline.ts compare <dirA> <dirB>` diffs two captures. Run both
   around a change that must not move a pixel.
