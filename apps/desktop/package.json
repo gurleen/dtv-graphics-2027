@@ -1,0 +1,18 @@
+{
+  "name": "@dtv/desktop",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/main.ts"
+  },
+  "dependencies": {
+    "@dtv/api": "workspace:*",
+    "@dtv/server": "workspace:*",
+    "velopack": "1.2.161"
+  },
+  "devDependencies": {
+    "@dtv/domain": "workspace:*",
+    "@dtv/playout": "workspace:*",
+    "playwright": "1.64.1"
+  }
+}

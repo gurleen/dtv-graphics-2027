@@ -34,6 +34,10 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   'packages/live-statcrew': ['@dtv/api', '@dtv/domain', 'fast-xml-parser', 'zod', 'node:*'],
   'packages/live-view': ['@dtv/api', '@dtv/domain', 'zod', 'node:*'],
   'apps/server': ['@dtv/api', '@dtv/db', '@dtv/controller', '@dtv/graphics', '@dtv/playout', '@dtv/domain', '@dtv/renderer-page', '@dtv/sportsdataverse', '@orpc/server', 'zod', 'node:fs', 'node:path'],
+  // The installed app: the server, and Velopack to install and update it.
+  'apps/desktop': ['@dtv/api', '@dtv/server', 'velopack', 'node:*'],
+  // Its end-to-end test installs a build and drives it over the API and in a real Chromium.
+  'apps/desktop/scripts': ['@dtv/api', '@dtv/domain', '@dtv/playout', 'playwright', 'node:*'],
   'apps/controller': ['@dtv/api', '@dtv/renderer', '@dtv/graphics', '@dtv/playout', '@dtv/domain', 'react', 'react-dom', 'react-dom/*', 'react-aria-components', '@fontsource/*'],
   'apps/renderer': ['@dtv/api', '@dtv/renderer', '@dtv/graphics'],
   // The controller's proofs: operators in a real Chromium against the real server, and the data page's dev stand-in.
@@ -47,6 +51,9 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   'apps/site/scripts': ['@dtv/db', '@dtv/graphics', '@dtv/wrestling-v2', '@dtv/playout', '@dtv/domain', 'playwright', 'node:*'],
   'apps/site': ['@dtv/renderer', '@dtv/graphics', '@dtv/playout', '@dtv/domain'],
 };
+
+/** The one file that may import other packages' files: the feed tools' entry points, which the installed app runs as itself. */
+const FEED_ENTRIES: Readonly<Record<string, RegExp>> = { 'apps/desktop/src/feeds.ts': /^\.\.\/\.\.\/\.\.\/packages\/live-[a-z]+\/src\/main$/ };
 
 const TEST_ALLOWED = ['bun:test', 'node:*'];
 
@@ -99,6 +106,7 @@ for (const workspace of workspaces.sort()) {
     for (const match of source.matchAll(IMPORT)) {
       const specifier = (match[1] ?? match[2] ?? match[3])!;
       if (specifier.startsWith('.')) {
+        if (FEED_ENTRIES[file]?.test(specifier)) continue;
         const target = relative(join(ROOT, workspace), resolve(ROOT, dirname(file), specifier));
         if (target.startsWith('..')) problems.push(`${file}: imports ${specifier}, which is outside ${workspace}; import its package instead`);
         continue;

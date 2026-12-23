@@ -1,0 +1,45 @@
+# Installs, updates and uninstalls the app on a real Windows machine: apps/desktop/scripts/e2e.ts.
+name: Windows app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, windows-app]
+    paths:
+      - '.config/**'
+      - '.github/workflows/windows-app.yml'
+      - 'apps/**'
+      - 'packages/**'
+      - 'graphics/**'
+      - 'bun.lock'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install-and-update:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: bun install --frozen-lockfile
+      - run: bun run riv:pull
+      - run: bunx playwright install chromium
+        working-directory: apps/desktop
+      - run: bun apps/desktop/scripts/e2e.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e
+          path: build/app/e2e/*.png
+          if-no-files-found: ignore
