@@ -35,9 +35,9 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   'packages/live-view': ['@dtv/api', '@dtv/domain', 'zod', 'node:*'],
   'apps/server': ['@dtv/api', '@dtv/db', '@dtv/controller', '@dtv/graphics', '@dtv/playout', '@dtv/domain', '@dtv/renderer-page', '@dtv/sportsdataverse', '@orpc/server', 'zod', 'node:fs', 'node:path'],
   // The installed app: the server, and Velopack to install and update it.
-  'apps/desktop': ['@dtv/api', '@dtv/server', 'velopack', 'node:*'],
+  'apps/desktop': ['@dtv/db', '@dtv/server', 'velopack', 'node:*'],
   // Its end-to-end test installs a build and drives it over the API and in a real Chromium.
-  'apps/desktop/scripts': ['@dtv/api', '@dtv/domain', '@dtv/playout', 'playwright', 'node:*'],
+  'apps/desktop/scripts': ['@dtv/api', '@dtv/domain', '@dtv/playout', 'playwright', 'bun:sqlite', 'node:*'],
   'apps/controller': ['@dtv/api', '@dtv/renderer', '@dtv/graphics', '@dtv/playout', '@dtv/domain', 'react', 'react-dom', 'react-dom/*', 'react-aria-components', '@fontsource/*'],
   'apps/renderer': ['@dtv/api', '@dtv/renderer', '@dtv/graphics'],
   // The controller's proofs: operators in a real Chromium against the real server, and the data page's dev stand-in.

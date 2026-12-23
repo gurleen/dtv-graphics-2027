@@ -7,6 +7,7 @@ import { type Db, migrate, openDb, seed } from '@dtv/db';
 import { GameId, SourceId } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import { OperatorId, type Registry } from '@dtv/playout';
+import { createAppService } from './app';
 import { createFeedSupervisor } from './feed-supervisor';
 import { type Feeds, feedDrives, livePushConfigured } from './feeds';
 import { rpcWebSocket } from './router';
@@ -60,7 +61,7 @@ beforeEach(async () => {
   server = Bun.serve({
     port: 0,
     fetch: (request, server) => (server.upgrade(request, { data: { client: 'test' } }) ? undefined : new Response('', { status: 426 })),
-    websocket: rpcWebSocket(store, feeds),
+    websocket: rpcWebSocket(store, feeds, createAppService({ feeds, store })),
   });
   client = connect({ url: `ws://localhost:${server.port}/rpc` });
 });

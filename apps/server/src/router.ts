@@ -1,8 +1,9 @@
 /** The contract, implemented as thin calls into the store, and the WebSocket that serves it. No logic lives here. */
 
-import { contract } from '@dtv/api';
+import { type AppStatus, contract } from '@dtv/api';
 import { implement } from '@orpc/server';
 import { RPCHandler } from '@orpc/server/bun-ws';
+import type { AppService, StepResult } from './app';
 import type { Feeds } from './feeds';
 import type { Store } from './store';
 
@@ -16,7 +17,14 @@ const os = implement(contract).$context<CallContext>();
 /** oRPC passes a signal on every streamed call; this one stands in where the types allow none. */
 const NEVER = new AbortController().signal;
 
-export function createRouter(store: Store, feeds: Feeds) {
+/** An app step's status, or its refusal as the contract's error. */
+async function step(result: Promise<StepResult>, errors: { UNAVAILABLE(options: { data: { detail: string } }): Error }): Promise<AppStatus> {
+  const done = await result;
+  if (done.ok) return done.status;
+  throw errors.UNAVAILABLE({ data: { detail: done.detail } });
+}
+
+export function createRouter(store: Store, feeds: Feeds, app: AppService) {
   return os.router({
     data: {
       watch: os.data.watch.handler(({ signal }) => store.watchData(signal ?? NEVER)),
@@ -89,6 +97,14 @@ export function createRouter(store: Store, feeds: Feeds) {
         stop: os.tools.liveview.stop.handler(() => feeds.liveview.stop()),
       },
     },
+    app: {
+      watch: os.app.watch.handler(({ signal }) => app.watch(signal ?? NEVER)),
+      check: os.app.check.handler(({ errors }) => step(app.check(), errors)),
+      download: os.app.download.handler(({ errors }) => step(app.download(), errors)),
+      install: os.app.install.handler(({ errors }) => step(app.install(), errors)),
+      goBack: os.app.goBack.handler(({ errors }) => step(app.goBack(), errors)),
+      quit: os.app.quit.handler(({ errors }) => step(app.quit(), errors)),
+    },
     output: {
       watch: os.output.watch.handler(({ input, signal }) => store.watchOutput(input.bus, signal ?? NEVER)),
     },
@@ -96,8 +112,8 @@ export function createRouter(store: Store, feeds: Feeds) {
 }
 
 /** `websocket` for `Bun.serve`, upgraded with `data: { client }`. */
-export function rpcWebSocket(store: Store, feeds: Feeds): Bun.WebSocketHandler<CallContext> {
-  const handler = new RPCHandler(createRouter(store, feeds));
+export function rpcWebSocket(store: Store, feeds: Feeds, app: AppService): Bun.WebSocketHandler<CallContext> {
+  const handler = new RPCHandler(createRouter(store, feeds, app));
   return {
     data: {} as CallContext,
     // A World snapshot is about 430 KB of JSON and 34 KB compressed.

@@ -72,6 +72,50 @@ scorebug page has the free panel too, with 1 and 2 and no other keys:
 | Shift+Backspace | Clear All, held for 600 ms or pressed twice |
 | 1, 2 | Air or clear the free-panel buttons |
 
+## The installed app
+
+A show machine can run the server as a Windows app instead of from a checkout. It holds the server, the pages, the
+feeds, the assets and the signed scenes, and updates itself from the Tools page with no Git, Bun or Rive on the machine.
+
+**Install.** Run [DtvGraphics-win-Setup.exe](https://pub-6c4e94726c2342a4aae434f63d569eee.r2.dev/DtvGraphics-win-Setup.exe).
+The app is not code-signed, so Windows may warn: choose More info, then Run anyway. It has no window of its own. It
+opens the controller in the browser, and opening it again while it runs does the same. Quit it from the App tab of
+the Tools page. OBS loads `/renderer` as before.
+
+**Data.** The database, its backups and the settings are in `%LOCALAPPDATA%\DtvGraphics-data`, which an update and an
+uninstall leave alone. A new install starts with an empty database. To use an existing one, quit the app and either
+copy the file in as `dtv.sqlite` or name it with `DTV_DB`. Settings go in `dtv.env` in that folder, one `NAME=value`
+a line, and are read when the app starts:
+
+| Setting | Does |
+|---|---|
+| `PORT` | The server's port, 8975 unless set |
+| `DTV_DB` | Another database file, such as a checkout's `data/db/dtv.sqlite` |
+| `LIVE_PUSH_URL`, `LIVE_PUSH_TOKEN` | What the Live view feed needs |
+| `DTV_NO_BROWSER` | `1` keeps the app from opening the browser |
+| `DTV_UPDATE_URL` | Another release feed |
+
+**Update.** Tools, App, Check for updates, Download, Install. Nothing is checked or installed without a click.
+Downloading is safe during a show. Installing is refused while a graphic is on program or a feed runs, because the
+server is gone for a few seconds. `/renderer` reconnects by itself, and an open controller offers a reload.
+
+**Go back.** The App tab keeps the version before the last update and goes back to it on a click. A new version that
+fails to start is undone without one, at once or the next time the app is opened. If the newer version changed the
+database's layout, going back restores the backup taken before the update and keeps the newer file as a
+`pre-restore` backup. To install any other version, quit the app and run `DtvGraphics-<version>-Setup.exe` from the
+same address.
+
+**Release.** On a machine with the .NET SDK, `wrangler login` and every scene signed, from a clean checkout:
+
+```bash
+bun run release -- --dry-run   # check and pack this commit into build/app/releases, and upload nothing
+bun run release                # the same, then upload it to the dtv-app R2 bucket
+bun run app:e2e                # install, update, go back and quit a test copy of the app on this machine
+```
+
+A version is `<year>.<month and day>.<n>`, such as `2026.1223.0`. Older versions stay in the bucket, which is public.
+GitHub Actions runs `app:e2e` on Windows for every push to `main` that touches the app.
+
 ## Data
 
 Two Bun workspace packages hold the data model. `@dtv/domain` (`packages/domain/`)
@@ -214,6 +258,7 @@ bun run site:deploy          # publish to Cloudflare Workers
 | `packages/api/` | `@dtv/api`: the oRPC contract and the `connect`, `watch` and `first` helpers |
 | `packages/sportsdataverse/` | `@dtv/sportsdataverse`: downloads and reads the sportsdataverse parquet files for a load |
 | `apps/server/` | The server: the store, the oRPC router and `Bun.serve` |
+| `apps/desktop/` | The installed app: the server as one executable, its updates, and the build, release and test scripts |
 | `apps/controller/` | The operator controller at `/` (React, React Aria), and its proofs |
 | `apps/renderer/` | The `/renderer` page for OBS, and its proofs and frame comparison |
 | `apps/site/` | Stakeholder preview website: build script and viewer, published as static assets (`wrangler.jsonc`) |

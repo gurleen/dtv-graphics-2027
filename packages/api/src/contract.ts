@@ -1,5 +1,5 @@
 /**
- * The whole API: nineteen procedures. Every caller depends on this package and never on the
+ * The whole API: twenty-five procedures. Every caller depends on this package and never on the
  * server, so no client's typecheck pulls in SQLite. Inputs are validated with the domain's
  * zod schemas; outputs are the server's own values, typed and not re-validated.
  *
@@ -65,6 +65,37 @@ export type StatcrewFeed = Feed<{ file: string; game: GameId }, StatcrewPlay>;
 export type AllsportFeed = Feed<{ port: string; game: GameId; score: boolean }>;
 
 export type LiveviewFeed = Feed<{ game: GameId }>;
+
+/**
+ * The installed app and its updates. Nothing here happens by itself: each step is an operator's click. A new version is
+ * downloaded while the show runs and installed when nothing is on program and no feed runs.
+ */
+export interface AppStatus {
+  /** Null when the server runs from a checkout, which none of this applies to. */
+  readonly version: string | null;
+  /** The folder of the database, its backups, `dtv.env` and the log. */
+  readonly data: string | null;
+  readonly task: 'checking' | 'downloading' | 'installing' | null;
+  /** 0 to 100 while downloading. */
+  readonly progress: number | null;
+  /** The newer version the last check found. */
+  readonly available: string | null;
+  /** Whether `available` is downloaded and can be installed. */
+  readonly downloaded: boolean;
+  /** Epoch ms of the last check that got an answer. */
+  readonly checkedAt: number | null;
+  /** The version `goBack` installs: the one that ran before this. */
+  readonly previous: string | null;
+  /** What went wrong with the last start or step, for the operator. */
+  readonly notice: string | null;
+  /** What must stop before `install` or `goBack`, such as `StatCrew is running`. */
+  readonly busy: readonly string[];
+}
+
+/** Why an app step is refused. */
+const appRefusals = {
+  UNAVAILABLE: { message: 'This cannot be done now', data: detail },
+};
 
 /** Why a data commit is refused. */
 const refusals = {
@@ -154,6 +185,19 @@ export const contract = {
       /** Stops pushing and waits for the feed to end. The live page keeps the last state it got. Idempotent. */
       stop: oc.output(type<LiveviewFeed>()),
     },
+  },
+  app: {
+    watch: oc.output(eventIterator(type<AppStatus>())),
+    /** Asks the release feed for a newer version. */
+    check: oc.output(type<AppStatus>()).errors(appRefusals),
+    /** Downloads the version `check` found, and keeps the running one's package so `goBack` can install it. */
+    download: oc.output(type<AppStatus>()).errors(appRefusals),
+    /** Answers, then stops the server and starts the downloaded version. Refused while anything in `busy` runs. */
+    install: oc.output(type<AppStatus>()).errors(appRefusals),
+    /** Answers, then stops the server and starts the version before this one, with its database if this one changed the schema. */
+    goBack: oc.output(type<AppStatus>()).errors(appRefusals),
+    /** Answers, then stops the feeds and the server, and ends the app. */
+    quit: oc.output(type<AppStatus>()).errors(appRefusals),
   },
   output: {
     watch: oc.input(z.object({ bus: BusRef })).output(eventIterator(type<OutputFrame>())),

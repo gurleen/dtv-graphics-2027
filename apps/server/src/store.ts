@@ -75,7 +75,7 @@ export interface Store {
   watchShow(operator: OperatorId, signal: AbortSignal): AsyncGenerator<ShowView, void>;
   watchOutput(bus: BusRef, signal: AbortSignal): AsyncGenerator<OutputFrame, void>;
   onChange(topics: readonly Topic[], listener: () => void): () => void;
-  status(): { readonly revision: Revision; readonly gameId: string | null; readonly operators: readonly OperatorId[]; readonly streams: number };
+  status(): { readonly revision: Revision; readonly gameId: string | null; readonly onAir: boolean; readonly operators: readonly OperatorId[]; readonly streams: number };
   close(): void;
 }
 
@@ -319,6 +319,7 @@ export function createStore(options: {
     status: () => ({
       revision: max(world.revision, showRevision, liveRevision),
       gameId: show.gameId,
+      onAir: Object.keys(show.program).length > 0,
       operators: [...presence.keys()],
       streams: listeners.size,
     }),

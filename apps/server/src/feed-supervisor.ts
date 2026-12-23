@@ -21,6 +21,8 @@ export interface FeedSupervisor<I, Reason extends string, E = never> {
   start(input: I): Promise<StartResult<I, Reason, E>>;
   stop(): Promise<Feed<I, E>>;
   watch(signal: AbortSignal): AsyncGenerator<Feed<I, E>, void>;
+  /** Calls `listener` after every change; the returned function ends that. */
+  onChange(listener: () => void): () => void;
 }
 
 /** `I` is what a start asks for; `Reason` is why one is refused; `E` is one of the events the tool reports. The tool is trusted to report `E`s. */
@@ -144,6 +146,11 @@ export function createFeedSupervisor<I extends object, Reason extends string, E 
         await end();
         return feed;
       }),
+
+    onChange: (listener) => {
+      wakes.add(listener);
+      return () => wakes.delete(listener);
+    },
 
     async *watch(signal) {
       let sent: string | undefined;

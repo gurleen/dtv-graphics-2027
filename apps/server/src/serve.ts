@@ -14,13 +14,14 @@
  * `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN` are where the live view feed pushes a game; without both it does not start.
  */
 
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
-import { backup, migrate, openDb, seed } from '@dtv/db';
+import { backup, type Db, migrate, openDb, seed } from '@dtv/db';
 import controllerPage from '@dtv/controller';
 import type { GameId } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import rendererPage from '@dtv/renderer-page';
+import { type AppControl, createAppService } from './app';
 import { rpcWebSocket } from './router';
 import { headshotHandler } from './headshots';
 import { createFeedSupervisor } from './feed-supervisor';
@@ -28,6 +29,8 @@ import { type Feeds, feedDrives, livePushConfigured, portExists, serialPorts } f
 import { createStore, systemClock } from './store';
 
 const HEADSHOT_ORIGIN = 'https://pub-64b137d0bba74538ba1be1f9a07df1ce.r2.dev';
+
+export type { AppControl };
 
 /** A feed tool, by the name of its package: `packages/live-<tool>`. */
 export type FeedTool = 'statcrew' | 'allsport' | 'view';
@@ -44,12 +47,17 @@ export interface ServeOptions {
   readonly seed?: string;
   /** The argv that runs a feed tool with `args`. */
   readonly feedCommand: (tool: FeedTool, args: readonly string[]) => string[];
+  /** The installed app's updater; absent when the server runs from a checkout. */
+  readonly app?: AppControl;
 }
 
 export interface RunningServer {
   readonly port: number;
-  /** Stops the feeds, which hand their fields back, then the socket, and closes the database after a backup. */
-  stop(): Promise<void>;
+  /**
+   * Stops the feeds, which hand their fields back, then the socket, and closes the database after a backup named for
+   * `reason`, whose path it returns.
+   */
+  stop(reason?: string): Promise<string>;
 }
 
 const escape = (text: string) => text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
@@ -75,7 +83,20 @@ const staticFiles = (prefix: string, dir: string) => async (request: Request) =>
 
 export async function serve(options: ServeOptions): Promise<RunningServer> {
   mkdirSync(dirname(options.db.path), { recursive: true });
+  for (const dir of [options.assets, options.riv]) {
+    if (!existsSync(dir)) throw new Error(`${dir} is missing, so no graphic could draw`);
+  }
   const db = openDb(options.db.path);
+  try {
+    return await serveDb(db, options);
+  } catch (error) {
+    // Windows cannot replace a file that is open, and a failed start may be followed by a restore.
+    db.sqlite.close();
+    throw error;
+  }
+}
+
+async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
   const migration = migrate(db, { backupDir: options.db.backups });
   if (migration.created.length || migration.rebuilt.length) {
     console.info(`migrate: created ${migration.created.length} tables, rebuilt ${migration.rebuilt.length}`);
@@ -118,6 +139,8 @@ export async function serve(options: ServeOptions): Promise<RunningServer> {
     ports: serialPorts,
   };
 
+  const app = createAppService({ feeds, store, ...(options.app ? { control: options.app } : {}) });
+
   const statusPage = () => {
     const status = store.status();
     const rows = [
@@ -158,18 +181,19 @@ export async function serve(options: ServeOptions): Promise<RunningServer> {
       if (url.pathname === '/status') return statusPage();
       return new Response('Not found', { status: 404 });
     },
-    websocket: rpcWebSocket(store, feeds),
+    websocket: rpcWebSocket(store, feeds, app),
   });
   console.info(`dtv server on http://localhost:${server.port} with ${options.db.path}`);
 
-  let stopping: Promise<void> | null = null;
-  const stop = async () => {
+  let stopping: Promise<string> | null = null;
+  const stop = async (reason: string) => {
     // A feed hands its field groups back over this server's socket, so the feeds stop first.
     await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop(), feeds.liveview.stop()]);
     store.close();
     void server.stop(true);
-    backup(db, options.db.backups, 'shutdown');
+    const saved = backup(db, options.db.backups, reason);
     db.sqlite.close();
+    return saved;
   };
-  return { port: server.port!, stop: () => (stopping ??= stop()) };
+  return { port: server.port!, stop: (reason = 'shutdown') => (stopping ??= stop(reason)) };
 }

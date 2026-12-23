@@ -6,11 +6,12 @@
     ".": "./src/main.ts"
   },
   "dependencies": {
-    "@dtv/api": "workspace:*",
+    "@dtv/db": "workspace:*",
     "@dtv/server": "workspace:*",
     "velopack": "1.2.161"
   },
   "devDependencies": {
+    "@dtv/api": "workspace:*",
     "@dtv/domain": "workspace:*",
     "@dtv/playout": "workspace:*",
     "playwright": "1.64.1"

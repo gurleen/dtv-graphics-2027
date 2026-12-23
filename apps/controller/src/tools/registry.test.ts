@@ -13,7 +13,7 @@ test('a tools hash selects the tool it names, and anything else selects the firs
   expect(toolHref({ id: 'other' })).toBe('#/tools/other');
 });
 
-test('every feed tool has a tab its own link opens', () => {
-  expect(REGISTERED.map((each) => each.label)).toEqual(['StatCrew', 'AllSport', 'Live view']);
+test('every tool has a tab its own link opens', () => {
+  expect(REGISTERED.map((each) => each.label)).toEqual(['StatCrew', 'AllSport', 'Live view', 'App']);
   for (const each of REGISTERED) expect(toolFromHash(toolHref(each))).toBe(each);
 });

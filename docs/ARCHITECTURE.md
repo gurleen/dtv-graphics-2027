@@ -29,6 +29,7 @@ packages/live-allsport  @dtv/live-allsport: reads a Daktronics AllSport 5000 ser
 packages/live-view      @dtv/live-view: pushes snapshots of a basketball game to the crew's live page over HTTPS; only reads from the server
 apps/server             Bun.serve: the store (the one writer), the oRPC router, static files
 apps/controller         React: the show, data and tools pages
+apps/desktop            the installed app: the server as one executable, packed and updated with Velopack
 apps/renderer           the /renderer page for OBS
 apps/site               the stakeholder site: build script and viewer
 ```
@@ -45,6 +46,7 @@ apps/site               the stakeholder site: build script and viewer
 | `@dtv/api` | playout, domain, zod, `@orpc/*`, partysocket |
 | `@dtv/sportsdataverse` | domain, hyparquet, hyparquet-compressors |
 | `apps/server` | api, db, graphics, playout, domain, sportsdataverse, zod, `@orpc/server`, and the controller and `/renderer` pages as HTML imports |
+| `apps/desktop` | the server's `serve`, db, velopack, `node:*`, and the feed tools' entry files in `src/feeds.ts` only; its end-to-end test may import playwright, domain and playout |
 | `apps/controller` | api, renderer, graphics, playout, domain, react, React Aria Components, `@fontsource`; its proofs may import playwright |
 | `apps/renderer` | api, renderer, graphics |
 | `apps/site` | its build script may import db and wrestling-v2 (for the demo dual); its browser code may not |
@@ -307,6 +309,8 @@ SQLite.
 | `tools.liveview.watch` | none | stream of `LiveviewFeed` | none |
 | `tools.liveview.start` | game | `LiveviewFeed` | `NO_GAME`, `NOT_CONFIGURED` |
 | `tools.liveview.stop` | none | `LiveviewFeed` | none |
+| `app.watch` | none | stream of `AppStatus` | none |
+| `app.check`, `app.download`, `app.install`, `app.goBack`, `app.quit` | none | none | `UNAVAILABLE` |
 | `output.watch` | bus | stream of `OutputFrame` | none |
 
 There are no per-entity procedures. `data.watch` gives every client the whole World, and `data.apply` is the one
@@ -329,6 +333,10 @@ The live view feed goes the other way: it reads `data.watch`, `game.watch` and `
 snapshots to the crew's live page, so it holds no field group. The child inherits `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN`
 from the server's environment, which keeps the token off argv, and `start` refuses with `NOT_CONFIGURED` without both.
 It ends when its stdin closes too, so a crashed server does not leave it pushing.
+
+`app.*` is the installed app, for the Tools page's App tab. The server owns the rules (`apps/server/src/app.ts`): one
+step at a time, and no install or going back while a graphic is on program or a feed runs. `apps/desktop` supplies the
+steps as an `AppControl`. A server run from a checkout has none, so its status has no version and every step is refused.
 
 Every client talks over one WebSocket at `/rpc`, with `RPCHandler` from `@orpc/server/bun-ws` and `RPCLink` from
 `@orpc/client/websocket` over partysocket's `ReconnectingWebSocket`. The controller holds about five streams at
@@ -479,6 +487,9 @@ The owner chose the controller's design on 2026-10-21, from four rounds of quest
 - A show command that the socket drops is sent again, under the same id, until the server
   answers or 10 s pass. Its control shows it pending meanwhile, and a plain failure after.
 
+- The App tab shows the installed app's version and checks for, downloads and installs updates, goes back a version and
+  quits, each on a click. A controller page left open across an update offers a reload in the top bar.
+
 ### The clock
 
 The server keeps one timer, set to the earliest `nextChange` across live games. That is the next second change
@@ -609,7 +620,26 @@ A person's edit on the site is a rundown edit: `edit` rewrites the cue's params 
 refreshes the slot on air. A property in `frozenOnAir` takes the graphic again, because the scene reads it only
 before the intro.
 
-## 6. Build order
+## 6. The installed app
+
+`apps/desktop` compiles the server, its pages and the three feed tools into one executable with `Bun.build`, and
+Velopack packs it with `assets/` and `build/riv/`. A feed is the same executable started with the feed's name. The
+npm `velopack` package and the `vpk` tool in `.config/dotnet-tools.json` must be the same version.
+
+- **Velopack replaces the install folder**, so nothing the show writes is in it. `src/paths.ts` names the data folder.
+- **An update is on trial until it serves.** Before an install, `src/app.ts` stops the feeds, takes a `pre-update`
+  backup and writes `update.json`. A version that throws while starting is swapped for the one before it at once; one
+  that dies without a word is swapped the next time the app is opened. `src/record.ts` holds those rules.
+- **The version before is kept on the machine**, in `<data>/previous`, so going back needs no network.
+- **The database goes back only if it must**: when the backup's schema differs from the file's, or when the older
+  version cannot open the file. `restore` in `@dtv/db` backs up the newer file first.
+- **`/renderer` reloads itself** after a version change, once nothing is on air, because its code came from the old one.
+- **The feed is a static folder** in the public `dtv-app` R2 bucket. `scripts/release.ts` uploads the packages before
+  `releases.win.json`, so an install never sees a version that is not all there.
+
+`scripts/e2e.ts` proves all of this against an installed copy, on Windows in GitHub Actions and on macOS by hand.
+
+## 7. Build order
 
 Each phase ends in a check that runs on the real artifact.
 
@@ -621,7 +651,7 @@ Each phase ends in a check that runs on the real artifact.
 | 4 Controller | wireframes first, then the show page and the data page | two controllers in two browsers stay in sync; every graphic goes through preview, take and program |
 | 5 Show day | game keys, resend through a drop, saved shows, the verify skill | a scripted game from tip-off to final through the controller and `/renderer` in Chromium, with a server kill mid-half (OBS left out at the owner's request) |
 
-## 7. Open questions for the owner
+## 8. Open questions for the owner
 
 - Is a Player as one roster spot per season right, or do career stats across seasons matter soon?
 - Should the scorebug say `2ND HALF` (as Score to Break does) or `2ND PERIOD` (as its own scene does)? Women's
@@ -634,7 +664,7 @@ Each phase ends in a check that runs on the real artifact.
   scope?
 - What header does the learfield-roster-app CSV export use? The column map is a guess until checked.
 
-## 8. How this design was chosen
+## 9. How this design was chosen
 
 Four models designed the system from the same brief and grounding: Opus, Fable, Sonnet, and Haiku. Each wrote a
 design and a typechecked sketch, scored on six criteria (domain fidelity, ownership and sync, interface depth,

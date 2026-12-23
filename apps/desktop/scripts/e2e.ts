@@ -1,12 +1,14 @@
 /**
- * Installs the app the way the show machine gets it and updates it with a graphic on air. Runs on Windows (CI) and macOS.
+ * Installs the app the way the show machine gets it, and takes it through an update, a way back, two versions that cannot
+ * start and Quit, from the Tools page. Runs on Windows (CI) and macOS.
  *
  *   bun apps/desktop/scripts/e2e.ts [--out=build/app/e2e]
  *
  * It uses its own app id, `DtvGraphicsTest`, so it never touches a real install, and removes the install and its data
- * when it ends. Ports 8995 to 8997. Needs the signed scenes, the .NET SDK and Playwright's Chromium.
+ * when it ends. Ports 8995 and 8996. Needs the signed scenes, the .NET SDK and Playwright's Chromium.
  */
 
+import { Database } from 'bun:sqlite';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -54,8 +56,14 @@ const until = async <T>(what: string, read: () => Promise<T | null | undefined |
   throw new Error(`timed out waiting for ${what}`);
 };
 
-const trial = async (path: string) => (await fetch(`http://127.0.0.1:${PORT + 1}${path}`)).json() as Promise<unknown>;
-const version = (want: string) => until(`version ${want}`, async () => (await trial('/version')) === want);
+/** The app's process ids, without the feed tools it runs. */
+const appPids = () => {
+  const command = WINDOWS
+    ? ['powershell', '-NoProfile', '-Command', `Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq '${EXE}' -and $_.CommandLine -notlike '*feed:*' } | ForEach-Object { $_.ProcessId }`]
+    : ['pgrep', '-f', `^${EXE}`];
+  return Bun.spawnSync(command).stdout.toString().split(/\s+/).filter(Boolean).map(Number);
+};
+const launch = () => Bun.spawn([EXE], { stdin: 'ignore', stdout: 'ignore', stderr: 'ignore' });
 
 const cleanUp = () => {
   rmSync(DATA, { recursive: true, force: true });
@@ -68,27 +76,34 @@ mkdirSync(releases, { recursive: true });
 mkdirSync(DATA, { recursive: true });
 
 const os = WINDOWS ? 'win' : 'mac';
-await build({ version: '1.0.0', os, id: ID, title: TITLE, out: releases });
 const setup = WINDOWS ? `${ID}-win-Setup.exe` : `${ID}-osx-Portable.zip`;
-cpSync(join(releases, setup), join(out, setup));
-say('packed 1.0.0');
-await build({ version: '1.0.1', os, id: ID, title: TITLE, out: releases, prepare: (dir) => writeFileSync(join(dir, 'assets/version.txt'), '1.0.1') });
-say('packed 1.0.1');
+const broken = join(out, 'broken');
+await Promise.all([
+  (async () => {
+    await build({ version: '1.0.0', os, id: ID, title: TITLE, out: releases });
+    cpSync(join(releases, setup), join(out, setup));
+    await build({ version: '1.0.1', os, id: ID, title: TITLE, out: releases, prepare: (dir) => writeFileSync(join(dir, 'assets/version.txt'), '1.0.1') });
+  })(),
+  // Without its scenes the server refuses to start.
+  build({ version: '1.0.2', os, id: ID, title: TITLE, out: broken, prepare: (dir) => rmSync(join(dir, 'riv'), { recursive: true }) }),
+]);
+say('packed 1.0.0, 1.0.1 and 1.0.2, which cannot start');
 
 const served: string[] = [];
+let serving = releases;
 const feed = Bun.serve({
   port: FEED_PORT,
   hostname: '127.0.0.1',
   async fetch(request) {
     const name = new URL(request.url).pathname.slice(1);
-    const file = Bun.file(join(releases, name));
+    const file = Bun.file(join(serving, name));
     if (!(await file.exists())) return new Response('', { status: 404 });
     served.push(name);
     return new Response(file);
   },
 });
 
-writeFileSync(join(DATA, 'dtv.env'), `PORT=${PORT}\nDTV_UPDATE_URL=http://127.0.0.1:${FEED_PORT}\n`);
+writeFileSync(join(DATA, 'dtv.env'), `PORT=${PORT}\nDTV_UPDATE_URL=http://127.0.0.1:${FEED_PORT}\nDTV_NO_BROWSER=1\n`);
 run(['bun', 'packages/db/scripts/db.ts', 'seed'], { DTV_DB: DB });
 if (WINDOWS) run([join(out, setup), '--silent']);
 else {
@@ -100,14 +115,17 @@ check(existsSync(EXE), `installed ${EXE}`);
 const browser = await chromium.launch();
 let connection: ReturnType<typeof connect> | null = null;
 try {
-  Bun.spawn([EXE], { stdin: 'ignore', stdout: 'ignore', stderr: 'ignore' }).unref();
+  launch().unref();
+  connection = connect({ url: `ws://localhost:${PORT}/rpc`, client: 'e2e' });
+  const { api } = connection;
+  const app = () => first((signal) => api.app.watch(undefined, { signal: AbortSignal.any([signal, AbortSignal.timeout(2_000)]) }));
+  const version = (want: string, ms = 30_000) => until(`version ${want}`, async () => ((await app()).version === want ? app() : null), ms);
   await version('1.0.0');
   check(true, 'the installed app starts as 1.0.0');
 
-  connection = connect({ url: `ws://localhost:${PORT}/rpc`, client: 'e2e' });
-  const { api } = connection;
   let commands = 0;
   const command = (body: ShowCommand) => api.show.command({ id: CommandId.parse(`e2e-${++commands}`), command: body });
+  const activeGame = async () => (await first((signal) => api.show.watch({ operator }, { signal }))).game?.id;
   const authority = async () => {
     const live = await first((signal) => api.game.watch({ game: GAME }, { signal }));
     return live.sport === 'basketball' ? live.authority.stats : null;
@@ -119,27 +137,93 @@ try {
   await until('the StatCrew feed to take the stats', async () => (await authority()) === 'statcrew');
   check(true, 'the StatCrew feed runs from the installed executable');
 
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const obs = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   let loads = 0;
-  page.on('load', () => loads++);
-  await page.goto(`http://localhost:${PORT}/renderer`);
+  obs.on('load', () => loads++);
+  await obs.goto(`http://localhost:${PORT}/renderer`);
   await command({ type: 'air', operator, ref: CueRef.parse({ kind: 'free', graphic: 'basketball-v2/scorebug' }) });
-  await page.waitForFunction("dtvRenderer.layers().bug.phase === 'on'", null, { timeout: 30_000 });
-  await page.waitForTimeout(1_500);
-  const before = await page.screenshot({ omitBackground: true, path: join(out, 'before.png') });
+  await obs.waitForFunction("dtvRenderer.layers().bug.phase === 'on'", null, { timeout: 30_000 });
 
-  await trial('/check');
-  check((await trial('/download')) === 'ok', `downloaded 1.0.1 (${served.filter((name) => name.endsWith('.nupkg')).join(', ')})`);
+  const controller = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await controller.addInitScript(`localStorage.setItem('dtv.operator', 'e2e')`);
+  await controller.goto(`http://localhost:${PORT}/#/tools/app`);
+  const button = (name: string) => controller.getByRole('button', { name, exact: true });
+  const confirm = async (name: string) => {
+    await button(name).click();
+    await controller.getByRole('dialog', { name }).getByRole('button', { name, exact: true }).click();
+  };
+  const shoot = (name: string) => controller.screenshot({ path: join(out, `${name}.png`) });
+
+  await button('Check for updates').click();
+  await button('Download 1.0.1').click();
+  await button('Install 1.0.1').waitFor({ timeout: 60_000 });
+  check(true, `downloaded 1.0.1 during the show (${served.filter((name) => name.endsWith('.nupkg')).join(', ')})`);
+  check(await button('Install 1.0.1').isDisabled(), 'Install waits while the scorebug is on program and StatCrew runs');
+  const refusal = await api.app.install().then(() => null, (error: { data?: { detail?: string } }) => error.data?.detail);
+  check(refusal === 'A graphic is on program. StatCrew is running. Stop that first.', `the server refuses it too: ${refusal}`);
+  await shoot('1-blocked');
+  await api.tools.statcrew.stop();
+  await command({ type: 'clearAll' });
+  await until('Install to be allowed', async () => button('Install 1.0.1').isEnabled());
+  check((await authority()) === 'operator' && loads === 1, 'with both stopped it is allowed');
+
   const applied = performance.now();
-  await trial('/apply');
+  await confirm('Install 1.0.1');
   await version('1.0.1');
-  check(true, `updated to 1.0.1 with the feed running, back after ${Math.round(performance.now() - applied)} ms`);
+  check(true, `updated to 1.0.1, back after ${Math.round(performance.now() - applied)} ms`);
   check((await (await fetch(`http://localhost:${PORT}/assets/version.txt`)).text()) === '1.0.1', 'the new version serves its own files');
-  await until('the API to answer on the same connection', async () => await authority());
-  check((await authority()) === 'operator', 'the feed handed the stats back before the update');
-  await page.waitForTimeout(1_500);
-  const after = await page.screenshot({ omitBackground: true, path: join(out, 'after.png') });
-  check(before.equals(after) && loads === 1, `/renderer never reloaded and draws the same picture (${loads} load, ${before.length} and ${after.length} bytes)`);
+  check((await activeGame()) === GAME, 'the show is as it was');
+  await until('/renderer to load the new code', async () => loads === 2);
+  check(true, '/renderer reloaded itself with nothing on air');
+  await button('Updated to 1.0.1: reload this page').click();
+  await button('Go back to 1.0.0').waitFor();
+  check((await button('Updated to 1.0.1: reload this page').count()) === 0, 'an open controller says to reload, and does');
+  await shoot('2-updated');
+
+  const second = launch();
+  check((await second.exited) === 0 && appPids().length === 1, 'opening the app again leaves the one that runs');
+
+  await confirm('Go back to 1.0.0');
+  await version('1.0.0');
+  await until('the notice', async () => (await app()).notice);
+  const back = await app();
+  check(back.notice === 'An operator went back from 1.0.1 to 1.0.0.' && back.previous === null, `went back: ${back.notice}`);
+  check((await activeGame()) === GAME, 'going back kept the database, as 1.0.1 did not change its layout');
+
+  // A version that dies without a word on its first start, after its migration changed the database.
+  await api.app.check();
+  await api.app.download();
+  await api.app.install();
+  await version('1.0.1');
+  await controller.goto(`http://localhost:${PORT}/#/tools/app`);
+  await controller.reload();
+  await confirm('Quit');
+  await until('the app to end', async () => appPids().length === 0);
+  check(true, 'Quit ends the app');
+  await shoot('3-quit');
+  const record = join(DATA, 'update.json');
+  writeFileSync(record, JSON.stringify({ ...JSON.parse(readFileSync(record, 'utf8')), served: false, pid: 2_000_000_000 }));
+  const file = new Database(DB);
+  file.run('PRAGMA user_version = 99');
+  file.close();
+  launch().unref();
+  await version('1.0.0');
+  const restored = new Database(DB, { readonly: true });
+  const schema = restored.query<{ user_version: number }, []>('PRAGMA user_version').get()!.user_version;
+  restored.close();
+  const undone = await until('the notice', async () => (await app()).notice);
+  check(schema !== 99 && undone.includes('1.0.0 is back') && (await activeGame()) === GAME, `a silent death is undone at the next start, with the database: ${undone}`);
+
+  serving = broken;
+  await api.app.check();
+  await api.app.download();
+  await api.app.install();
+  await until('1.0.2 to be undone', async () => (await app()).notice?.includes('1.0.2'), 45_000);
+  const after = await app();
+  check(after.version === '1.0.0' && (await activeGame()) === GAME, `1.0.2 could not start and was undone by itself: ${after.notice}`);
+  await controller.reload();
+  await controller.getByRole('alert').waitFor();
+  await shoot('4-undone');
 } catch (error) {
   check(false, String(error instanceof Error ? error.stack : error));
 } finally {
@@ -159,8 +243,7 @@ if (WINDOWS) {
 }
 for (const log of [join(DATA, 'app.log'), join(INSTALL, 'velopack.log')]) if (existsSync(log)) say(`${log}\n${readFileSync(log, 'utf8').split('\n').slice(-60).join('\n')}`);
 if (!WINDOWS) {
-  const pids = Bun.spawnSync(['pgrep', '-f', EXE]).stdout.toString().split('\n').filter(Boolean);
-  for (const pid of pids) process.kill(Number(pid), 'SIGTERM');
+  for (const pid of appPids()) process.kill(pid, 'SIGTERM');
   await Bun.sleep(1_500);
 }
 cleanUp();

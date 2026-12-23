@@ -8,7 +8,7 @@ import { NameDialog } from './name';
 import type { Route } from './shell';
 
 export function TopBar(props: { readonly route: Route }) {
-  const { operator, show, status } = useController();
+  const { operator, show, status, app, outdated } = useController();
   const { clearAll } = useCommands();
   const [renaming, setRenaming] = useState(false);
   const others = (show?.operators ?? []).filter((each) => each !== operator);
@@ -46,6 +46,11 @@ export function TopBar(props: { readonly route: Route }) {
         <span className="badge reconnecting" role="status" data-testid="reconnecting">
           Reconnecting…
         </span>
+      )}
+      {outdated && (
+        <Button className="button primary" onPress={() => location.reload()}>
+          Updated to {app?.version}: reload this page
+        </Button>
       )}
       <Button className="button danger hold" data-arming={clearAll.arming || undefined} onPressStart={clearAll.down} onPressEnd={clearAll.up}>
         Clear all <kbd>hold ⇧⌫</kbd>

@@ -29,3 +29,9 @@ export function loadSettings(file = join(DATA, 'dtv.env')) {
   }
   for (const [name, value] of Object.entries(parseEnv(text))) process.env[name] ??= value;
 }
+
+/** Where Velopack keeps the packages it installed. */
+export const PACKAGES = process.platform === 'win32' ? join(FILES, '../packages') : join(homedir(), 'Library/Caches/velopack', APP.id, 'packages');
+
+/** The public R2 bucket `bun run release` uploads to; DTV_UPDATE_URL overrides it. */
+export const RELEASES = 'https://pub-6c4e94726c2342a4aae434f63d569eee.r2.dev';

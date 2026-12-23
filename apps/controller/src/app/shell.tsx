@@ -75,9 +75,13 @@ function Pages(props: { readonly api: Api; readonly operator: OperatorId; readon
   const snapshot = useStream((signal) => api.data.watch(undefined, { signal }), [api]);
   const world = useMemo(() => (snapshot ? indexWorld(snapshot) : null), [snapshot]);
   const show = useStream((signal) => api.show.watch({ operator }, { signal }), [api, operator]);
+  const app = useStream((signal) => api.app.watch(undefined, { signal }), [api]);
+  const [loadedFrom, setLoadedFrom] = useState<string | null>(null);
+  if (app?.version && !loadedFrom) setLoadedFrom(app.version);
+  const outdated = Boolean(app?.version && loadedFrom && app.version !== loadedFrom);
   const hash = useHash();
   const route = routeOf(hash);
-  const controller: Controller = { api, operator, world, revision: world?.revision ?? null, status: props.status, registry: GRAPHICS, show };
+  const controller: Controller = { api, operator, world, revision: world?.revision ?? null, status: props.status, registry: GRAPHICS, show, app, outdated };
   return (
     <ControllerContext.Provider value={controller}>
       <div className="app" data-route={route}>

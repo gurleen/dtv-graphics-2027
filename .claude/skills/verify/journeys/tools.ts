@@ -2,7 +2,7 @@
 /**
  * The Tools page's StatCrew tab: alex opens #/tools, points the feed at a generated box score for the seeded
  * game, starts it, and sees Running, the log, and statcrew holding only the stats over the API: the file's
- * score never reaches the game. AllSport with Score on starts beside it. The file's plays show newest first in their own table, not in the log, and a play added to the file joins them. A missing file shows NO_FILE inline. Stop shows Stopped and hands authority back to the operator.
+ * score never reaches the game. AllSport with Score on starts beside it. The file's plays show newest first in their own table, not in the log, and a play added to the file joins them. A missing file shows NO_FILE inline. Stop shows Stopped and hands authority back to the operator. The App tab says the server runs from a checkout.
  * Screenshots go to build/controller/tools/ as well as the evidence folder.
  *
  *   .claude/skills/verify/scripts/dtv.sh up --port=8998
@@ -112,5 +112,12 @@ await s.run(async () => {
   await s.until('the log shows the handback', () => alex.getByRole('log', { name: 'StatCrew log' }).innerText(), (text) => /handed back whichever of stats it still held/.test(text));
   s.check((await rows()).length === 4, 'the plays stay after Stop');
   await shoot('stopped');
+
+  await alex.getByRole('tab', { name: 'App' }).click();
+  const app = alex.getByRole('region', { name: 'App' });
+  await app.getByText(/runs from a checkout, not the installed app/).waitFor();
+  s.check((await app.getByRole('button').count()) === 0, 'the App tab says the server runs from a checkout, and offers no update or Quit');
+  s.check((await alex.getByRole('button', { name: /reload this page/ }).count()) === 0, 'the top bar offers no reload');
+  await shoot('app-checkout');
   rmSync(dir, { recursive: true, force: true });
 });

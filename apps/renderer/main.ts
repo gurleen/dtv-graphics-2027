@@ -30,5 +30,16 @@ void watch((signal) => api.output.watch({ bus }, { signal }), renderer.render, {
   },
 });
 
+// An updated server may air a graphic this page's code does not have, so the page loads the new code once nothing is drawn.
+let loadedFrom: string | null = null;
+let outdated = false;
+void watch((signal) => api.app.watch(undefined, { signal }), ({ version }) => {
+  loadedFrom ??= version;
+  outdated = version !== loadedFrom;
+});
+setInterval(() => {
+  if (outdated && Object.values(renderer.layers()).every((layer) => layer.phase === 'empty')) location.reload();
+}, 500);
+
 // A driver or the console can read each layer's phase.
 Object.assign(window, { dtvRenderer: renderer });

@@ -27,10 +27,15 @@ export interface BuildOptions {
   readonly prepare?: (dir: string) => void;
 }
 
-const run = (command: string[], what: string) => {
-  const result = Bun.spawnSync(command, { cwd: ROOT, stdout: 'pipe', stderr: 'pipe' });
-  if (!result.success) throw new Error(`${what} failed:\n${result.stdout}${result.stderr}`);
-};
+async function run(command: string[], what: string) {
+  const child = Bun.spawn(command, { cwd: ROOT, stdout: 'pipe', stderr: 'pipe' });
+  const [out, err, code] = await Promise.all([child.stdout.text(), child.stderr.text(), child.exited]);
+  if (code !== 0) throw new Error(`${what} failed:\n${out}${err}`);
+}
+
+/** Once per process: builds that run side by side would restore into the same folder. */
+let restored: Promise<void> | null = null;
+const restoreTools = () => (restored ??= run(['dotnet', 'tool', 'restore'], 'dotnet tool restore'));
 
 export async function build(options: BuildOptions) {
   const target = TARGETS[options.os];
@@ -59,8 +64,8 @@ export async function build(options: BuildOptions) {
   cpSync(join(ROOT, 'build/riv'), join(dir, 'riv'), { recursive: true });
   options.prepare?.(dir);
 
-  run(['dotnet', 'tool', 'restore'], 'dotnet tool restore');
-  run(
+  await restoreTools();
+  await run(
     ['dotnet', 'vpk', target.directive, 'pack', '--skip-updates', '--yes', '--packId', options.id, '--packVersion', options.version, '--packTitle', options.title,
       '--packDir', dir, '--mainExe', target.exe, '--runtime', target.runtime, '--outputDir', options.out],
     'vpk pack',
