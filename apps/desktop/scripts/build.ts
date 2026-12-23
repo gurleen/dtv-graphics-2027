@@ -37,6 +37,9 @@ async function run(command: string[], what: string) {
 let restored: Promise<void> | null = null;
 const restoreTools = () => (restored ??= run(['dotnet', 'tool', 'restore'], 'dotnet tool restore'));
 
+/** One pack at a time: on Windows, two that start together share a temporary folder and delete each other's files. */
+let packing: Promise<unknown> = Promise.resolve();
+
 export async function build(options: BuildOptions) {
   const target = TARGETS[options.os];
   const dir = join(ROOT, 'build/app/files', `${options.id}-${options.os}-${options.version}`);
@@ -65,11 +68,15 @@ export async function build(options: BuildOptions) {
   options.prepare?.(dir);
 
   await restoreTools();
-  await run(
-    ['dotnet', 'vpk', target.directive, 'pack', '--skip-updates', '--yes', '--packId', options.id, '--packVersion', options.version, '--packTitle', options.title,
-      '--packDir', dir, '--mainExe', target.exe, '--runtime', target.runtime, '--outputDir', options.out],
-    'vpk pack',
-  );
+  const pack = () =>
+    run(
+      ['dotnet', 'vpk', target.directive, 'pack', '--skip-updates', '--yes', '--packId', options.id, '--packVersion', options.version, '--packTitle', options.title,
+        '--packDir', dir, '--mainExe', target.exe, '--runtime', target.runtime, '--outputDir', options.out],
+      'vpk pack',
+    );
+  const packed = packing.then(pack, pack);
+  packing = packed;
+  await packed;
 }
 
 if (import.meta.main) {
