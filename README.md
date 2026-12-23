@@ -74,15 +74,29 @@ scorebug page has the free panel too, with 1 and 2 and no other keys:
 
 ## The installed app
 
-A show machine can run the server as a Windows app instead of from a checkout. It holds the server, the pages, the
+A machine can run the server as a Windows or macOS app instead of from a checkout. It holds the server, the pages, the
 feeds, the assets and the signed scenes, and updates itself from the Tools page with no Git, Bun or Rive on the machine.
 
-**Install.** Run [DtvGraphics-win-Setup.exe](https://pub-6c4e94726c2342a4aae434f63d569eee.r2.dev/DtvGraphics-win-Setup.exe).
-The app is not code-signed, so Windows may warn: choose More info, then Run anyway. It has no window of its own. It
+**Install on Windows.** Run [DtvGraphics-win-Setup.exe](https://pub-6c4e94726c2342a4aae434f63d569eee.r2.dev/DtvGraphics-win-Setup.exe).
+The app is not code-signed, so Windows may warn: choose More info, then Run anyway.
+
+**Install on macOS** (Apple silicon). In Terminal:
+
+```bash
+curl -fO https://pub-6c4e94726c2342a4aae434f63d569eee.r2.dev/DtvGraphics-osx-Setup.pkg
+installer -pkg DtvGraphics-osx-Setup.pkg -target CurrentUserHomeDirectory
+```
+
+It goes into the Applications folder in your home folder, with no password, so it can update itself without one. The
+same file downloaded in a browser works too, but macOS blocks it, as it is not signed, until you choose Open Anyway in
+System Settings, Privacy & Security.
+
+The app has no window of its own, and no Dock icon on macOS. It
 opens the controller in the browser, and opening it again while it runs does the same. Quit it from the App tab of
 the Tools page. OBS loads `/renderer` as before.
 
-**Data.** The database, its backups and the settings are in `%LOCALAPPDATA%\DtvGraphics-data`, which an update and an
+**Data.** The database, its backups and the settings are in `%LOCALAPPDATA%\DtvGraphics-data` on Windows and
+`~/Library/Application Support/DtvGraphics-data` on macOS, which an update and an
 uninstall leave alone. A new install starts with an empty database. To use an existing one, quit the app and either
 copy the file in as `dtv.sqlite` or name it with `DTV_DB`. Settings go in `dtv.env` in that folder, one `NAME=value`
 a line, and are read when the app starts:
@@ -102,19 +116,19 @@ server is gone for a few seconds. `/renderer` reconnects by itself, and an open 
 **Go back.** The App tab keeps the version before the last update and goes back to it on a click. A new version that
 fails to start is undone without one, at once or the next time the app is opened. If the newer version changed the
 database's layout, going back restores the backup taken before the update and keeps the newer file as a
-`pre-restore` backup. To install any other version, quit the app and run `DtvGraphics-<version>-Setup.exe` from the
-same address.
+`pre-restore` backup. To install any other version, quit the app and run `DtvGraphics-<version>-Setup.exe`, or
+install `DtvGraphics-<version>-osx-Setup.pkg`, from the same address.
 
-**Release.** On a machine with the .NET SDK, `wrangler login` and every scene signed, from a clean checkout:
+**Release.** On a Mac with Apple silicon, the .NET SDK, `wrangler login` and every scene signed, from a clean checkout:
 
 ```bash
-bun run release -- --dry-run   # check and pack this commit into build/app/releases, and upload nothing
+bun run release -- --dry-run   # check and pack this commit for both systems, and upload nothing
 bun run release                # the same, then upload it to the dtv-app R2 bucket
 bun run app:e2e                # install, update, go back and quit a test copy of the app on this machine
 ```
 
 A version is `<year>.<month and day>.<n>`, such as `2026.1223.0`. Older versions stay in the bucket, which is public.
-GitHub Actions runs `app:e2e` on Windows for every push to `main` that touches the app.
+GitHub Actions runs `app:e2e` on Windows and macOS for every push to `main` that touches the app.
 
 ## Data
 

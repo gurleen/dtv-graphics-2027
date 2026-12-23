@@ -630,14 +630,17 @@ npm `velopack` package and the `vpk` tool in `.config/dotnet-tools.json` must be
 - **An update is on trial until it serves.** Before an install, `src/app.ts` stops the feeds, takes a `pre-update`
   backup and writes `update.json`. A version that throws while starting is swapped for the one before it at once; one
   that dies without a word is swapped the next time the app is opened. `src/record.ts` holds those rules.
+- **On macOS the app leaves Finder at once**: it starts itself again as a process Finder does not know, because Finder only
+  points at an app it already runs, and opening the app again must open the controller. Its installer offers only the
+  user's own Applications folder, because in the shared one every update would ask for a password.
 - **The version before is kept on the machine**, in `<data>/previous`, so going back needs no network.
 - **The database goes back only if it must**: when the backup's schema differs from the file's, or when the older
   version cannot open the file. `restore` in `@dtv/db` backs up the newer file first.
 - **`/renderer` reloads itself** after a version change, once nothing is on air, because its code came from the old one.
 - **The feed is a static folder** in the public `dtv-app` R2 bucket. `scripts/release.ts` uploads the packages before
-  `releases.win.json`, so an install never sees a version that is not all there.
+  the feed files, `releases.win.json` and `releases.osx.json`, so an install never sees a version that is not all there.
 
-`scripts/e2e.ts` proves all of this against an installed copy, on Windows in GitHub Actions and on macOS by hand.
+`scripts/e2e.ts` proves all of this against an installed copy, on Windows and macOS in GitHub Actions.
 
 ## 7. Build order
 

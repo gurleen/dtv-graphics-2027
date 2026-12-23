@@ -31,7 +31,7 @@ const out = resolve(ROOT, process.argv.find((arg) => arg.startsWith('--out='))?.
 const releases = join(out, 'releases');
 const local = WINDOWS ? process.env.LOCALAPPDATA! : join(homedir(), 'Library/Application Support');
 const DATA = join(local, `${ID}-data`);
-const INSTALL = WINDOWS ? join(local, ID) : join(out, 'install');
+const INSTALL = WINDOWS ? join(local, ID) : join(homedir(), 'Applications');
 const EXE = WINDOWS ? join(INSTALL, 'current/dtv.exe') : join(INSTALL, `${TITLE}.app/Contents/MacOS/dtv`);
 const DB = join(DATA, 'dtv.sqlite');
 
@@ -63,11 +63,15 @@ const appPids = () => {
     : ['pgrep', '-f', `^${EXE}`];
   return Bun.spawnSync(command).stdout.toString().split(/\s+/).filter(Boolean).map(Number);
 };
-const launch = () => Bun.spawn([EXE], { stdin: 'ignore', stdout: 'ignore', stderr: 'ignore' });
+/** Opens the app as a person does; on macOS, through Finder's own launcher. */
+const launch = () => Bun.spawn(WINDOWS ? [EXE] : ['open', join(INSTALL, `${TITLE}.app`)], { stdin: 'ignore', stdout: 'ignore', stderr: 'ignore' });
 
 const cleanUp = () => {
   rmSync(DATA, { recursive: true, force: true });
-  if (!WINDOWS) rmSync(join(homedir(), 'Library/Caches/velopack', ID), { recursive: true, force: true });
+  if (WINDOWS) return;
+  rmSync(join(homedir(), 'Library/Caches/velopack', ID), { recursive: true, force: true });
+  rmSync(join(INSTALL, `${TITLE}.app`), { recursive: true, force: true });
+  Bun.spawnSync(['pkgutil', '--volume', homedir(), '--forget', `com.${ID}.${ID}`]);
 };
 
 rmSync(out, { recursive: true, force: true });
@@ -76,7 +80,7 @@ mkdirSync(releases, { recursive: true });
 mkdirSync(DATA, { recursive: true });
 
 const os = WINDOWS ? 'win' : 'mac';
-const setup = WINDOWS ? `${ID}-win-Setup.exe` : `${ID}-osx-Portable.zip`;
+const setup = WINDOWS ? `${ID}-win-Setup.exe` : `${ID}-osx-Setup.pkg`;
 const broken = join(out, 'broken');
 await Promise.all([
   (async () => {
@@ -106,10 +110,7 @@ const feed = Bun.serve({
 writeFileSync(join(DATA, 'dtv.env'), `PORT=${PORT}\nDTV_UPDATE_URL=http://127.0.0.1:${FEED_PORT}\nDTV_NO_BROWSER=1\n`);
 run(['bun', 'packages/db/scripts/db.ts', 'seed'], { DTV_DB: DB });
 if (WINDOWS) run([join(out, setup), '--silent']);
-else {
-  mkdirSync(INSTALL, { recursive: true });
-  run(['ditto', '-xk', join(out, setup), INSTALL]);
-}
+else run(['installer', '-pkg', join(out, setup), '-target', 'CurrentUserHomeDirectory']);
 check(existsSync(EXE), `installed ${EXE}`);
 
 const browser = await chromium.launch();
@@ -181,7 +182,10 @@ try {
   await shoot('2-updated');
 
   const second = launch();
-  check((await second.exited) === 0 && appPids().length === 1, 'opening the app again leaves the one that runs');
+  const [running] = appPids();
+  await second.exited;
+  await until('the second one to end', async () => readFileSync(join(DATA, 'app.log'), 'utf8').includes('already running') && appPids().length === 1);
+  check(appPids()[0] === running, 'opening the app again leaves the one that runs');
 
   await confirm('Go back to 1.0.0');
   await version('1.0.0');

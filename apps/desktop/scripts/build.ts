@@ -3,12 +3,12 @@
  *
  *   bun apps/desktop/scripts/build.ts --version=1.2.3 [--os=win|mac] [--id=DtvGraphics] [--out=build/app/releases]
  *
- * `--os` defaults to win, which a Mac can build too. `--out` keeps every package packed into it: a version packed after
+ * `--os` defaults to win, which a Mac can build too; mac needs a Mac with Apple silicon. `--out` keeps every package packed into it: a version packed after
  * another also gets a delta from it. Needs the signed scenes (`bun run riv:pull`) and the .NET SDK, which runs `vpk`
  * at the version `.config/dotnet-tools.json` pins; keep that the same as the `velopack` package's.
  */
 
-import { cpSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dir, '../../..');
@@ -36,6 +36,20 @@ async function run(command: string[], what: string) {
 /** Once per process: builds that run side by side would restore into the same folder. */
 let restored: Promise<void> | null = null;
 const restoreTools = () => (restored ??= run(['dotnet', 'tool', 'restore'], 'dotnet tool restore'));
+
+/** Limits the Mac installer to the user's own Applications folder: in the shared one root owns the app, and every update asks for a password. */
+async function installForUser(setup: string) {
+  const dir = `${setup}.expanded`;
+  rmSync(dir, { recursive: true, force: true });
+  await run(['pkgutil', '--expand', setup, dir], 'pkgutil --expand');
+  const file = join(dir, 'Distribution');
+  const before = readFileSync(file, 'utf8');
+  const after = before.replace('enable_localSystem="true"', 'enable_localSystem="false"');
+  if (after === before) throw new Error(`${setup} no longer says enable_localSystem="true"; see what vpk writes now`);
+  writeFileSync(file, after);
+  await run(['pkgutil', '--flatten', dir, setup], 'pkgutil --flatten');
+  rmSync(dir, { recursive: true });
+}
 
 /** One pack at a time: on Windows, two that start together share a temporary folder and delete each other's files. */
 let packing: Promise<unknown> = Promise.resolve();
@@ -77,6 +91,7 @@ export async function build(options: BuildOptions) {
   const packed = packing.then(pack, pack);
   packing = packed;
   await packed;
+  if (options.os === 'mac') await installForUser(join(options.out, `${options.id}-osx-Setup.pkg`));
 }
 
 if (import.meta.main) {

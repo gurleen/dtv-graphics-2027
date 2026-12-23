@@ -1,5 +1,5 @@
-# Installs, updates and uninstalls the app on a real Windows machine: apps/desktop/scripts/e2e.ts.
-name: Windows app
+# Installs, updates and undoes the app on real Windows and macOS machines: apps/desktop/scripts/e2e.ts.
+name: Installed app
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
     branches: [main, windows-app]
     paths:
       - '.config/**'
-      - '.github/workflows/windows-app.yml'
+      - '.github/workflows/installed-app.yml'
       - 'apps/**'
       - 'packages/**'
       - 'graphics/**'
@@ -17,12 +17,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-app-${{ github.ref }}
+  group: installed-app-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   install-and-update:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +44,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: e2e
+          name: e2e-${{ matrix.os }}
           path: build/app/e2e/*.png
           if-no-files-found: ignore

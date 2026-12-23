@@ -36,6 +36,7 @@ export async function runApp({ restarted }: { readonly restarted: boolean }) {
 
   const holder = await whoIsOn(port);
   if (holder === 'dtv') {
+    log('already running, so this one opened the controller');
     openInBrowser(controller);
     return process.exit(0);
   }
