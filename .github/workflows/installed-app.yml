@@ -1,17 +1,8 @@
 # Installs, updates and undoes the app on real Windows and macOS machines: apps/desktop/scripts/e2e.ts.
 name: Installed app
 
-on:
-  workflow_dispatch:
-  push:
-    branches: [main, windows-app]
-    paths:
-      - '.config/**'
-      - '.github/workflows/installed-app.yml'
-      - 'apps/**'
-      - 'packages/**'
-      - 'graphics/**'
-      - 'bun.lock'
+# By hand only, from the Actions tab or `gh workflow run installed-app.yml`.
+on: workflow_dispatch
 
 permissions:
   contents: read

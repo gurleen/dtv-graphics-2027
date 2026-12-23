@@ -128,7 +128,8 @@ bun run app:e2e                # install, update, go back and quit a test copy o
 ```
 
 A version is `<year>.<month and day>.<n>`, such as `2026.1223.0`. Older versions stay in the bucket, which is public.
-GitHub Actions runs `app:e2e` on Windows and macOS for every push to `main` that touches the app.
+Nothing builds on a push. To run `app:e2e` on Windows and macOS in GitHub Actions, start the Installed app workflow by
+hand: `gh workflow run installed-app.yml`. It tests the app and releases nothing.
 
 ## Data
 
