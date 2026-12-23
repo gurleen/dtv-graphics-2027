@@ -23,6 +23,12 @@ bun run site:deploy         # publish to Cloudflare Workers (wrangler deploy)
 `site:serve`. Deploying needs `wrangler login` and publishes to the account you are logged in to, so run it
 deliberately.
 
+## GIFs
+
+`bun run gif <graphic> [param=value...]` plays one graphic's take against the same demo World and writes
+`build/gifs/<graphic>.gif`. The page (`gif.html`, `gif.ts`) steps its own clock, so a take is captured as fast as it
+draws. `scripts/gif.ts` lists the flags. It needs `ffmpeg` and the Playwright Chromium.
+
 ## What gets built
 
 `build/site/` is plain static files, with no Worker script.

@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body { margin: 0; }
+  #stage { position: relative; width: 1920px; height: 1080px; }
+</style>
+<div id="stage"></div>
+<script>
+  // What the tool waits for, whenever the module gets to run. A module that fails to start says so.
+  window.dtvGif = new Promise((resolve) => {
+    window.dtvGifDone = resolve;
+    addEventListener('error', (event) => resolve({ ok: false, error: `The page did not start: ${event.message}` }));
+    addEventListener('unhandledrejection', (event) => resolve({ ok: false, error: `The page did not start: ${event.reason}` }));
+  });
+  // A clock that moves only when dtvTick says so. It is in place before Rive loads, which keeps a reference.
+  (() => {
+    let now = 0;
+    let ids = 0;
+    let frames = new Map();
+    const timers = new Map();
+    performance.now = () => now;
+    window.requestAnimationFrame = (run) => (frames.set(++ids, run), ids);
+    window.cancelAnimationFrame = (id) => void frames.delete(id);
+    window.setTimeout = (run, ms = 0, ...args) => (timers.set(++ids, { at: now + Number(ms), run: () => run(...args) }), ids);
+    window.clearTimeout = (id) => void timers.delete(id);
+    window.dtvTick = (ms) => {
+      now += ms;
+      for (const [id, timer] of [...timers].sort(([, a], [, b]) => a.at - b.at)) {
+        // The clock is a sum of fractions, so a timer due on a frame may read a hair after it.
+        if (timer.at > now + 0.01 || !timers.delete(id)) continue;
+        timer.run();
+      }
+      const due = frames;
+      frames = new Map();
+      for (const run of due.values()) run(now);
+    };
+  })();
+</script>
+<script type="module" src="/gif.js"></script>

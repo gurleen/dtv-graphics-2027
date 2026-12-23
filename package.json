@@ -29,6 +29,7 @@
     "site:serve": "bun apps/site/scripts/serve.ts",
     "site:screenshots": "bun apps/site/scripts/screenshots.ts",
     "site:deploy": "wrangler deploy",
+    "gif": "bun apps/site/scripts/gif.ts",
     "headshots:push": "bun scripts/headshots.ts push",
     "live:statcrew": "bun packages/live-statcrew/src/main.ts",
     "live:allsport": "bun packages/live-allsport/src/main.ts",
