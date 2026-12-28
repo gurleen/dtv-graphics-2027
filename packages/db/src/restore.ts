@@ -1,6 +1,7 @@
-import { copyFileSync, existsSync, renameSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync } from 'node:fs';
 import { backup } from './backup';
 import { openDb } from './db';
+import { putInPlace } from './pull';
 
 /** What `migrate` compares and stamps: the last document migration, and the SQL of every table and index. */
 function schemaOf(file: string): string {
@@ -30,6 +31,5 @@ export function restore(path: string, from: string, backups: string): void {
   }
   const copy = `${path}.restore`;
   copyFileSync(from, copy);
-  for (const stale of ['-wal', '-shm']) rmSync(`${path}${stale}`, { force: true });
-  renameSync(copy, path);
+  putInPlace(path, copy);
 }

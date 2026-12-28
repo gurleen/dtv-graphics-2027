@@ -97,7 +97,8 @@ the Tools page. OBS loads `/renderer` as before.
 
 **Data.** The database, its backups and the settings are in `%LOCALAPPDATA%\DtvGraphics-data` on Windows and
 `~/Library/Application Support/DtvGraphics-data` on macOS, which an update and an
-uninstall leave alone. A new install starts with an empty database. To use an existing one, quit the app and either
+uninstall leave alone. A new install starts with an empty database. Tools, App, Pull
+database replaces it with the copy `bun run db:push` last uploaded. To use another file, quit the app and either
 copy the file in as `dtv.sqlite` or name it with `DTV_DB`. Settings go in `dtv.env` in that folder, one `NAME=value`
 a line, and are read when the app starts:
 
@@ -106,12 +107,18 @@ a line, and are read when the app starts:
 | `PORT` | The server's port, 8975 unless set |
 | `DTV_DB` | Another database file, such as a checkout's `data/db/dtv.sqlite` |
 | `LIVE_PUSH_URL`, `LIVE_PUSH_TOKEN` | What the Live view feed needs |
+| `DTV_DB_ORIGIN` | Another place to pull the database from |
 | `DTV_NO_BROWSER` | `1` keeps the app from opening the browser |
 | `DTV_UPDATE_URL` | Another release feed |
 
 **Update.** Tools, App, Check for updates, Download, Install. Nothing is checked or installed without a click.
 Downloading is safe during a show. Installing is refused while a graphic is on program or a feed runs, because the
 server is gone for a few seconds. `/renderer` reconnects by itself, and an open controller offers a reload.
+
+**Pull the database.** Tools, App, Pull database. It replaces everything on this machine, edits included, so it asks
+first, and it is refused while a graphic is on program or a feed runs. The server restarts on the new database with
+nothing on air, and open controllers reload. The old database is kept as a `pre-pull` backup, and comes back by itself if
+the new one cannot be opened. There is no button to upload: run `bun run db:push` in a checkout.
 
 **Go back.** The App tab keeps the version before the last update and goes back to it on a click. A new version that
 fails to start is undone without one, at once or the next time the app is opened. If the newer version changed the

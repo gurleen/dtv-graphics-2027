@@ -103,6 +103,7 @@ export function createRouter(store: Store, feeds: Feeds, app: AppService) {
       download: os.app.download.handler(({ errors }) => step(app.download(), errors)),
       install: os.app.install.handler(({ errors }) => step(app.install(), errors)),
       goBack: os.app.goBack.handler(({ errors }) => step(app.goBack(), errors)),
+      pullDatabase: os.app.pullDatabase.handler(({ errors }) => step(app.pullDatabase(), errors)),
       quit: os.app.quit.handler(({ errors }) => step(app.quit(), errors)),
     },
     output: {

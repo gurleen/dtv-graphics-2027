@@ -335,7 +335,7 @@ from the server's environment, which keeps the token off argv, and `start` refus
 It ends when its stdin closes too, so a crashed server does not leave it pushing.
 
 `app.*` is the installed app, for the Tools page's App tab. The server owns the rules (`apps/server/src/app.ts`): one
-step at a time, and no install or going back while a graphic is on program or a feed runs. `apps/desktop` supplies the
+step at a time, and no install, going back or database pull while a graphic is on program or a feed runs. `apps/desktop` supplies the
 steps as an `AppControl`. A server run from a checkout has none, so its status has no version and every step is refused.
 
 Every client talks over one WebSocket at `/rpc`, with `RPCHandler` from `@orpc/server/bun-ws` and `RPCLink` from
@@ -487,8 +487,9 @@ The owner chose the controller's design on 2026-10-21, from four rounds of quest
 - A show command that the socket drops is sent again, under the same id, until the server
   answers or 10 s pass. Its control shows it pending meanwhile, and a plain failure after.
 
-- The App tab shows the installed app's version and checks for, downloads and installs updates, goes back a version and
-  quits, each on a click. A controller page left open across an update offers a reload in the top bar.
+- The App tab shows the installed app's version and checks for, downloads and installs updates, goes back a version,
+  pulls the shared database and quits, each on a click. A pull reloads open controllers, because revisions start over and
+  an edit begun on the old data must not be saved. A controller page left open across an update offers a reload in the top bar.
 
 ### The clock
 
@@ -636,6 +637,9 @@ npm `velopack` package and the `vpk` tool in `.config/dotnet-tools.json` must be
 - **The version before is kept on the machine**, in `<data>/previous`, so going back needs no network.
 - **The database goes back only if it must**: when the backup's schema differs from the file's, or when the older
   version cannot open the file. `restore` in `@dtv/db` backs up the newer file first.
+- **A database pull restarts the server, not the app.** `src/app.ts` downloads and checks the shared copy beside the
+  database, takes its graphics off air, asks again whether the server may stop, then swaps the file and serves it. If that
+  fails it serves the `pre-pull` backup. `pull.ts` in `@dtv/db` has the steps, which `db:pull` shares.
 - **`/renderer` reloads itself** after a version change, once nothing is on air, because its code came from the old one.
 - **The feed is a static folder** in the public `dtv-app` R2 bucket. `scripts/release.ts` uploads the packages before
   the feed files, `releases.win.json` and `releases.osx.json`, so an install never sees a version that is not all there.

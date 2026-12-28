@@ -18,17 +18,21 @@ export interface AppControl {
   install(): Promise<void>;
   goBack(): Promise<void>;
   quit(): Promise<void>;
+  /** Downloads the shared database, calls `mayStop`, which throws if the server must stay up, then serves it soon after resolving. */
+  pullDatabase(mayStop: () => void): Promise<void>;
 }
 
 export type StepResult = { readonly ok: true; readonly status: AppStatus } | { readonly ok: false; readonly detail: string };
 
-export type AppService = { readonly [Step in 'check' | 'download' | 'install' | 'goBack' | 'quit']: () => Promise<StepResult> } & {
+export type AppService = { readonly [Step in 'check' | 'download' | 'install' | 'goBack' | 'pullDatabase' | 'quit']: () => Promise<StepResult> } & {
   watch(signal: AbortSignal): AsyncGenerator<AppStatus, void>;
 };
 
 const CHECKOUT: Omit<AppStatus, 'busy'> = {
-  version: null, data: null, task: null, progress: null, available: null, downloaded: false, checkedAt: null, previous: null, notice: null,
+  version: null, data: null, task: null, progress: null, available: null, downloaded: false, checkedAt: null, previous: null, notice: null, pulledAt: null,
 };
+
+const TASKS = { checking: 'checking', downloading: 'downloading', installing: 'installing', pulling: 'pulling the database', replacing: 'replacing the database' } as const;
 
 const FEED_NAMES = { statcrew: 'StatCrew', allsport: 'AllSport', liveview: 'Live view' } as const;
 
@@ -48,12 +52,17 @@ export function createAppService(options: {
     ],
   });
 
+  const mayStop = () => {
+    const { busy } = status();
+    if (busy.length) throw new Error(`${busy.join('. ')}. Stop that first.`);
+  };
+
   const step = (run: (control: AppControl) => Promise<void>, needs: { readonly idle?: boolean; readonly anyTask?: boolean } = {}) => async (): Promise<StepResult> => {
     if (!control) return { ok: false, detail: 'This server runs from a checkout. Update it with git pull.' };
-    const { task, busy } = status();
-    if (task && !(needs.anyTask && task !== 'installing')) return { ok: false, detail: `The app is already ${task}` };
-    if (needs.idle && busy.length) return { ok: false, detail: `${busy.join('. ')}. Stop that first.` };
+    const { task } = status();
+    if (task && !(needs.anyTask && task !== 'installing' && task !== 'replacing')) return { ok: false, detail: `The app is already ${TASKS[task]}` };
     try {
+      if (needs.idle) mayStop();
       await run(control);
       return { ok: true, status: status() };
     } catch (error) {
@@ -66,6 +75,8 @@ export function createAppService(options: {
     download: step((app) => app.download()),
     install: step((app) => app.install(), { idle: true }),
     goBack: step((app) => app.goBack(), { idle: true }),
+    // The download takes a while, and the show goes on meanwhile, so what must stop is asked again after it.
+    pullDatabase: step((app) => app.pullDatabase(mayStop), { idle: true }),
     quit: step((app) => app.quit(), { anyTask: true }),
 
     async *watch(signal) {

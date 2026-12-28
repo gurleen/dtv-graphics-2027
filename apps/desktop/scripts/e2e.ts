@@ -1,6 +1,6 @@
 /**
  * Installs the app the way the show machine gets it, and takes it through an update, a way back, two versions that cannot
- * start and Quit, from the Tools page. Runs on Windows (CI) and macOS.
+ * start, Quit and pulls of the shared database, from the Tools page. Runs on Windows (CI) and macOS.
  *
  *   bun apps/desktop/scripts/e2e.ts [--out=build/app/e2e]
  *
@@ -34,6 +34,8 @@ const DATA = join(local, `${ID}-data`);
 const INSTALL = WINDOWS ? join(local, ID) : join(homedir(), 'Applications');
 const EXE = WINDOWS ? join(INSTALL, 'current/dtv.exe') : join(INSTALL, `${TITLE}.app/Contents/MacOS/dtv`);
 const DB = join(DATA, 'dtv.sqlite');
+/** What `Pull database` downloads. */
+const SHARED = join(out, 'shared.sqlite');
 
 const failures: string[] = [];
 const started = performance.now();
@@ -100,15 +102,18 @@ const feed = Bun.serve({
   hostname: '127.0.0.1',
   async fetch(request) {
     const name = new URL(request.url).pathname.slice(1);
-    const file = Bun.file(join(serving, name));
+    const file = Bun.file(name === 'dtv.sqlite' ? SHARED : join(serving, name));
     if (!(await file.exists())) return new Response('', { status: 404 });
     served.push(name);
     return new Response(file);
   },
 });
 
-writeFileSync(join(DATA, 'dtv.env'), `PORT=${PORT}\nDTV_UPDATE_URL=http://127.0.0.1:${FEED_PORT}\nDTV_NO_BROWSER=1\n`);
+writeFileSync(join(DATA, 'dtv.env'), `PORT=${PORT}\nDTV_UPDATE_URL=http://127.0.0.1:${FEED_PORT}\nDTV_NO_BROWSER=1\nDTV_DB_ORIGIN=http://127.0.0.1:${FEED_PORT}\n`);
 run(['bun', 'packages/db/scripts/db.ts', 'seed'], { DTV_DB: DB });
+const seeded = new Database(DB);
+seeded.run('VACUUM INTO ?', [SHARED]);
+seeded.close();
 if (WINDOWS) run([join(out, setup), '--silent']);
 else run(['installer', '-pkg', join(out, setup), '-target', 'CurrentUserHomeDirectory']);
 check(existsSync(EXE), `installed ${EXE}`);
@@ -159,6 +164,10 @@ try {
   await button('Download 1.0.1').click();
   await button('Install 1.0.1').waitFor({ timeout: 60_000 });
   check(true, `downloaded 1.0.1 during the show (${served.filter((name) => name.endsWith('.nupkg')).join(', ')})`);
+  check(await button('Pull database').isDisabled(), 'Pull database waits while the scorebug is on program and StatCrew runs');
+  const live = new Database(DB, { readonly: true });
+  const onAir = JSON.parse(live.query<{ doc: string }, []>('SELECT doc FROM show_state').get()!.doc) as { gameId: string; program: object };
+  live.close();
   check(await button('Install 1.0.1').isDisabled(), 'Install waits while the scorebug is on program and StatCrew runs');
   const refusal = await api.app.install().then(() => null, (error: { data?: { detail?: string } }) => error.data?.detail);
   check(refusal === 'A graphic is on program. StatCrew is running. Stop that first.', `the server refuses it too: ${refusal}`);
@@ -228,6 +237,39 @@ try {
   await controller.reload();
   await controller.getByRole('alert').waitFor();
   await shoot('4-undone');
+
+  // The shared database comes from a machine that had the scorebug on program for another game.
+  const share = (gameId: unknown) => {
+    const shared = new Database(SHARED);
+    shared.run('INSERT INTO show_state (id, doc, seq) VALUES (1, ?, 1) ON CONFLICT (id) DO UPDATE SET doc = excluded.doc', [JSON.stringify({ ...onAir, gameId })]);
+    shared.close();
+  };
+  const games = new Database(SHARED);
+  const other = games.query<{ id: string }, [string]>('SELECT id FROM games WHERE id <> ? ORDER BY id').get(GAME)!.id;
+  games.close();
+  share(other);
+  let reloads = 0;
+  controller.on('load', () => reloads++);
+  const pulling = performance.now();
+  await confirm('Pull database');
+  const pulled = await until('the pulled database', async () => ((await app()).pulledAt ? app() : null));
+  check((await activeGame()) === other, `pulled the shared database, back after ${Math.round(performance.now() - pulling)} ms: ${pulled.notice}`);
+  check(pulled.busy.length === 0 && Object.keys(onAir.program).length === 1, 'what was on program on the other machine stays off');
+  const before = new Database(/is (\S.*\.sqlite)\.$/.exec(pulled.notice!)![1]!, { readonly: true });
+  check(before.query<{ doc: string }, []>('SELECT doc FROM show_state').get()!.doc.includes(GAME), 'the database it replaced is kept');
+  before.close();
+  await until('the controller to reload', async () => reloads === 1);
+  await controller.getByRole('alert').filter({ hasText: 'Pulled the shared database' }).waitFor();
+  check(true, 'an open controller reloads itself');
+  await shoot('5-pulled');
+
+  share(5);
+  await confirm('Pull database');
+  const kept = await until('the old database to come back', async () => ((await app()).notice?.includes('could not be used') ? app() : null));
+  check((await activeGame()) === other && kept.task === null && reloads === 1, `a database that cannot be served is undone: ${kept.notice}`);
+  rmSync(SHARED);
+  const missing = await api.app.pullDatabase().then(() => null, (error: { data?: { detail?: string } }) => error.data?.detail);
+  check(Boolean(missing?.includes('answered 404')) && (await activeGame()) === other, `a failed download changes nothing: ${missing}`);
 } catch (error) {
   check(false, String(error instanceof Error ? error.stack : error));
 } finally {

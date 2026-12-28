@@ -7,7 +7,7 @@ import { type Api, connect, first } from '@dtv/api';
 import { indexWorld } from '@dtv/domain';
 import { GRAPHICS } from '@dtv/graphics';
 import { OperatorId } from '@dtv/playout';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { DataPage } from '../data';
 import { ScorebugPage } from '../scorebug/page';
 import { ShowPage } from '../show/page';
@@ -79,6 +79,14 @@ function Pages(props: { readonly api: Api; readonly operator: OperatorId; readon
   const [loadedFrom, setLoadedFrom] = useState<string | null>(null);
   if (app?.version && !loadedFrom) setLoadedFrom(app.version);
   const outdated = Boolean(app?.version && loadedFrom && app.version !== loadedFrom);
+  // A pull replaces every row and starts the revisions over, so an edit open on the old data must not be saved.
+  const pulledAt = app ? app.pulledAt : undefined;
+  const loadedPull = useRef<number | null | undefined>(undefined);
+  useEffect(() => {
+    if (pulledAt === undefined) return;
+    if (loadedPull.current === undefined || pulledAt === null) loadedPull.current = pulledAt;
+    else if (loadedPull.current !== pulledAt) location.reload();
+  }, [pulledAt]);
   const hash = useHash();
   const route = routeOf(hash);
   const controller: Controller = { api, operator, world, revision: world?.revision ?? null, status: props.status, registry: GRAPHICS, show, app, outdated };

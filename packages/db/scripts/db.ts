@@ -7,10 +7,9 @@
  * pull refuses while the server has the file open.
  */
 
-import { Database } from 'bun:sqlite';
-import { existsSync, mkdirSync, renameSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { backup, dbLocation, migrate, type MigrationReport, openDb, seed } from '../src/index';
+import { backup, DB_KEY, dbLocation, downloadDb, migrate, type MigrationReport, openDb, putInPlace, seed } from '../src/index';
 
 const ROOT = resolve(import.meta.dir, '../../..');
 const { path, backups: BACKUPS } = dbLocation();
@@ -26,8 +25,6 @@ const describe = (report: MigrationReport) =>
     .join('; ') || 'already current';
 
 const BUCKET = process.env.DTV_DB_BUCKET ?? 'dtv-db';
-const ORIGIN = process.env.DTV_DB_ORIGIN || 'https://pub-80c21300152e43be9c3d1b41cf8aba59.r2.dev';
-const KEY = 'dtv.sqlite';
 
 /**
  * The other processes, such as the server, that have the file open. SQLite cannot tell: an idle WAL
@@ -42,30 +39,13 @@ function holders(file: string): string[] {
 async function pull() {
   const open = existsSync(path) ? holders(path) : [];
   if (open.length) throw new Error(`${path} is open in process ${open.join(', ')}; stop the server and pull again`);
-  const url = `${ORIGIN.replace(/\/$/, '')}/${KEY}`;
-  const response = await fetch(url, { cache: 'no-store' });
-  if (!response.ok) throw new Error(`${url}: ${response.status}`);
-  const download = `${path}.pull`;
-  await Bun.write(download, await response.arrayBuffer());
-  let check: string | undefined;
-  try {
-    const pulled = new Database(download, { readonly: true });
-    check = pulled.query<{ quick_check: string }, []>('PRAGMA quick_check').get()?.quick_check;
-    pulled.close();
-  } catch (error) {
-    check = (error as Error).message;
-  }
-  if (check !== 'ok') {
-    rmSync(download);
-    throw new Error(`${url} is not a sound SQLite file: ${check}`);
-  }
+  const { file, url } = await downloadDb(path);
   if (existsSync(path)) {
     const local = openDb(path);
     console.log(`pull: backed up the local file to ${backup(local, BACKUPS, 'pre-pull')}`);
     local.sqlite.close();
   }
-  for (const stale of ['-wal', '-shm']) rmSync(`${path}${stale}`, { force: true });
-  renameSync(download, path);
+  putInPlace(path, file);
   console.log(`pull: replaced ${path} with ${url}`);
 }
 
@@ -89,14 +69,14 @@ if (command === 'backup') {
 } else if (command === 'push') {
   const snapshot = backup(db, BACKUPS, 'push');
   const put = Bun.spawnSync(
-    ['bunx', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${KEY}`, '--file', snapshot, '--content-type', 'application/vnd.sqlite3', '--cache-control', 'no-cache', '--remote'],
+    ['bunx', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${DB_KEY}`, '--file', snapshot, '--content-type', 'application/vnd.sqlite3', '--cache-control', 'no-cache', '--remote'],
     { stdout: 'pipe', stderr: 'pipe' },
   );
   if (put.exitCode !== 0) {
-    console.error(`push: upload to ${BUCKET}/${KEY} failed; is wrangler logged in to the right account?\n${put.stderr}`);
+    console.error(`push: upload to ${BUCKET}/${DB_KEY} failed; is wrangler logged in to the right account?\n${put.stderr}`);
     process.exit(1);
   }
-  console.log(`push: uploaded ${snapshot} to ${BUCKET}/${KEY}`);
+  console.log(`push: uploaded ${snapshot} to ${BUCKET}/${DB_KEY}`);
 } else {
   console.log(`migrate: ${describe(migrate(db, { backupDir: BACKUPS }))}`);
   if (command === 'seed') {

@@ -1,11 +1,11 @@
-/** The App tab: which version the show machine runs, updates and going back, each on a click, and Quit, as the app has no window of its own. */
+/** The App tab: which version the show machine runs, updates, going back and pulling the shared database, each on a click, and Quit, as the app has no window of its own. */
 
 import { useState } from 'react';
 import { Button, Dialog, DialogTrigger, Popover } from 'react-aria-components';
 import { reasonOf } from '../app/commands';
 import { useController } from '../app/context';
 
-const TASKS = { checking: 'Checking for updates…', downloading: 'Downloading', installing: 'Installing. The app comes back by itself…' } as const;
+const TASKS = { checking: 'Checking for updates…', downloading: 'Downloading', installing: 'Installing. The app comes back by itself…', pulling: 'Pulling the database', replacing: 'Switching to the pulled database…' } as const;
 
 /** A button that runs `action` after a one-line confirm. */
 function Confirmed(props: { readonly label: string; readonly question: string; readonly danger?: boolean; readonly isDisabled: boolean; readonly action: () => void }) {
@@ -65,7 +65,7 @@ export function AppTool() {
   const working = app.task !== null;
   const blocked = app.busy.length > 0;
   const state = app.task
-    ? `${TASKS[app.task]}${app.task === 'downloading' ? ` ${app.available}: ${app.progress ?? 0}%` : ''}`
+    ? `${TASKS[app.task]}${app.task === 'downloading' ? ` ${app.available}: ${app.progress ?? 0}%` : app.task === 'pulling' ? `: ${app.progress ?? 0}%` : ''}`
     : app.available
       ? app.downloaded
         ? `Version ${app.available} is downloaded and ready to install`
@@ -119,17 +119,24 @@ export function AppTool() {
           />
         )}
         <Confirmed
+          label="Pull database"
+          question="Replace this machine's database with the shared one? Every change made here since it was last uploaded leaves the show, and open controllers reload. The old database is kept as a backup."
+          danger
+          isDisabled={working || blocked || quit}
+          action={run(() => api.app.pullDatabase())}
+        />
+        <Confirmed
           label="Quit"
           question="Quit DTV Graphics? OBS and every operator lose the server until it is opened again on the show machine."
           danger
-          isDisabled={app.task === 'installing' || quit}
+          isDisabled={app.task === 'installing' || app.task === 'replacing' || quit}
           action={run(async () => {
             await api.app.quit();
             setQuit(true);
           })}
         />
       </div>
-      {blocked && (app.downloaded || app.previous) && <p className="hint">{app.busy.join('. ')}. Stop that before changing versions.</p>}
+      {blocked && <p className="hint">{app.busy.join('. ')}. Stop that before pulling the database{app.downloaded || app.previous ? ' or changing versions' : ''}.</p>}
       {error && (
         <p className="problem" role="alert">
           {error}

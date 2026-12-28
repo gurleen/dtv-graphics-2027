@@ -75,8 +75,8 @@ export interface AppStatus {
   readonly version: string | null;
   /** The folder of the database, its backups, `dtv.env` and the log. */
   readonly data: string | null;
-  readonly task: 'checking' | 'downloading' | 'installing' | null;
-  /** 0 to 100 while downloading. */
+  readonly task: 'checking' | 'downloading' | 'installing' | 'pulling' | 'replacing' | null;
+  /** 0 to 100 while downloading an update or pulling the database. */
   readonly progress: number | null;
   /** The newer version the last check found. */
   readonly available: string | null;
@@ -88,7 +88,9 @@ export interface AppStatus {
   readonly previous: string | null;
   /** What went wrong with the last start or step, for the operator. */
   readonly notice: string | null;
-  /** What must stop before `install` or `goBack`, such as `StatCrew is running`. */
+  /** Epoch ms when `pullDatabase` last replaced the database since the app started. A page loaded before it shows data that is gone. */
+  readonly pulledAt: number | null;
+  /** What must stop before `install`, `goBack` or `pullDatabase`, such as `StatCrew is running`. */
   readonly busy: readonly string[];
 }
 
@@ -196,6 +198,11 @@ export const contract = {
     install: oc.output(type<AppStatus>()).errors(appRefusals),
     /** Answers, then stops the server and starts the version before this one, with its database if this one changed the schema. */
     goBack: oc.output(type<AppStatus>()).errors(appRefusals),
+    /**
+     * Downloads the database `bun run db:push` uploaded and answers, then restarts the server on it with nothing on air.
+     * The old one is backed up, and comes back if the new one cannot be served.
+     */
+    pullDatabase: oc.output(type<AppStatus>()).errors(appRefusals),
     /** Answers, then stops the feeds and the server, and ends the app. */
     quit: oc.output(type<AppStatus>()).errors(appRefusals),
   },

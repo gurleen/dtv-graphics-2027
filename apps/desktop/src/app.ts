@@ -4,9 +4,9 @@
  * undone the next time someone opens the app (`record.ts`).
  */
 
-import { appendFileSync, mkdirSync } from 'node:fs';
+import { appendFileSync, copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { restore, sameSchema } from '@dtv/db';
+import { clearAir, downloadDb, putInPlace, restore, sameSchema } from '@dtv/db';
 import { type AppControl, type RunningServer, serve } from '@dtv/server';
 import { openInBrowser, showProblem, whoIsOn } from './browser';
 import { feedCommand } from './feeds';
@@ -142,21 +142,23 @@ export async function runApp({ restarted }: { readonly restarted: boolean }) {
   process.on('SIGTERM', () => end('shutdown'));
 
   function createControl(): AppControl {
-    let state = { task: null, progress: null, available: null, downloaded: false, checkedAt: null } as Pick<
+    let state = { task: null, progress: null, available: null, downloaded: false, checkedAt: null, pulledAt: null } as Pick<
       ReturnType<AppControl['status']>,
-      'task' | 'progress' | 'available' | 'downloaded' | 'checkedAt'
+      'task' | 'progress' | 'available' | 'downloaded' | 'checkedAt' | 'pulledAt'
     >;
+    /** How the last pull went; until the next start it stands in for the update's notice. */
+    let pullNotice: string | null = null;
     const listeners = new Set<() => void>();
     const set = (patch: Partial<typeof state>) => {
       state = { ...state, ...patch };
       for (const listener of listeners) listener();
     };
-    const during = async (task: 'checking' | 'downloading' | 'installing', run: () => Promise<void>) => {
-      set({ task, progress: task === 'downloading' ? 0 : null });
+    const during = async (task: 'checking' | 'downloading' | 'installing' | 'pulling', run: () => Promise<void>) => {
+      set({ task, progress: task === 'downloading' || task === 'pulling' ? 0 : null });
       try {
         await run();
-        // An install keeps its task until the process ends.
-        if (task !== 'installing') set({ task: null, progress: null });
+        // An install keeps its task until the process ends, and a pull until the new database serves.
+        if (task !== 'installing' && task !== 'pulling') set({ task: null, progress: null });
       } catch (error) {
         log(`${task} failed: ${messageOf(error)}`);
         set({ task: null, progress: null });
@@ -166,7 +168,7 @@ export async function runApp({ restarted }: { readonly restarted: boolean }) {
     return {
       status: () => {
         const kept = updater.kept();
-        return { ...state, version: APP.version, data: DATA, previous: kept === APP.version ? null : kept, notice: record?.from === APP.version && record.state === 'undone' ? record.notice : null };
+        return { ...state, version: APP.version, data: DATA, previous: kept === APP.version ? null : kept, notice: pullNotice ?? (record?.from === APP.version && record.state === 'undone' ? record.notice : null) };
       },
       onChange: (listener) => {
         listeners.add(listener);
@@ -202,6 +204,43 @@ export async function runApp({ restarted }: { readonly restarted: boolean }) {
             } catch (error) {
               log(`going back failed: ${messageOf(error)}`);
               showProblem(DATA, 'DTV Graphics stopped', [`Going back failed: ${messageOf(error)}`, 'Open DTV Graphics again to keep running this version.']);
+              process.exit(1);
+            }
+          }, 200);
+        }),
+      pullDatabase: (mayStop) =>
+        during('pulling', async () => {
+          const pulled = await downloadDb(dbPath, (progress) => state.progress !== progress && set({ progress }));
+          try {
+            mayStop();
+            clearAir(pulled.file);
+          } catch (error) {
+            rmSync(pulled.file, { force: true });
+            throw error;
+          }
+          set({ task: 'replacing', progress: null });
+          setTimeout(async () => {
+            try {
+              const before = await server.stop('pre-pull');
+              try {
+                putInPlace(dbPath, pulled.file);
+                server = await start();
+                const uploaded = pulled.uploadedAt ? `, uploaded ${pulled.uploadedAt.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : '';
+                pullNotice = `Pulled the shared database${uploaded}. The one it replaced is ${before}.`;
+                set({ task: null, pulledAt: Date.now() });
+              } catch (error) {
+                log(`the pulled database failed: ${messageOf(error)}\n${error instanceof Error ? error.stack : ''}`);
+                const copy = `${dbPath}.restore`;
+                copyFileSync(before, copy);
+                putInPlace(dbPath, copy);
+                server = await start();
+                pullNotice = `The pulled database could not be used, so the one before is back. The reason is in ${join(DATA, 'app.log')}.`;
+                set({ task: null });
+              }
+              log(pullNotice);
+            } catch (error) {
+              log(`pulling stopped the app: ${messageOf(error)}`);
+              showProblem(DATA, 'DTV Graphics stopped', [`Pulling the database failed: ${messageOf(error)}`, `Open DTV Graphics again. The database's backups are in ${BACKUPS}.`]);
               process.exit(1);
             }
           }, 200);
