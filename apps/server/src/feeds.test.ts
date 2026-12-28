@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { GameId } from '@dtv/domain';
-import { feedDrives, livePushConfigured, parseSerialComm, serialPorts } from './feeds';
+import { feedDrives, parseSerialComm, serialPorts } from './feeds';
 
 let dev: string;
 const touch = (...names: string[]) => names.forEach((name) => writeFileSync(join(dev, name), ''));
@@ -35,12 +35,6 @@ test('Windows offers the registry COM ports in number order, except Bluetooth li
   ].join('\r\n');
   expect(parseSerialComm(output)).toEqual(['COM1', 'COM3', 'COM10']);
   expect(parseSerialComm('')).toEqual([]);
-});
-
-test('the live view feed needs both its URL and its token, and an empty one is unset', () => {
-  const [LIVE_PUSH_URL, LIVE_PUSH_TOKEN] = ['https://x.dev/api/push', 'secret'];
-  expect(livePushConfigured({ LIVE_PUSH_URL, LIVE_PUSH_TOKEN })).toBe(true);
-  expect([livePushConfigured({}), livePushConfigured({ LIVE_PUSH_URL }), livePushConfigured({ LIVE_PUSH_URL, LIVE_PUSH_TOKEN: '' })]).toEqual([false, false, false]);
 });
 
 test('the AllSport feed drives basketball and wrestling games, StatCrew and the live view only basketball, and neither an unknown game', () => {

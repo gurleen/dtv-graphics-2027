@@ -4,9 +4,9 @@ import { type FeedAsset, mergeFeeds, nextVersion } from './feed';
 const asset = (Version: string, Type: 'Full' | 'Delta' = 'Full'): FeedAsset => ({ Version, Type, FileName: `${Version}-${Type}` });
 
 test('a version names its day and counts its releases', () => {
-  expect(nextVersion({ Assets: [] }, new Date(2026, 11, 23))).toBe('2026.1223.0');
-  expect(nextVersion({ Assets: [asset('2026.1223.0'), asset('2026.1223.10')] }, new Date(2026, 11, 23))).toBe('2026.1223.11');
-  expect(nextVersion({ Assets: [asset('2026.1223.0')] }, new Date(2027, 0, 5))).toBe('2027.105.0');
+  expect(nextVersion([], new Date(2026, 11, 23))).toBe('2026.1223.0');
+  expect(nextVersion(['2026.1223.0', '2026.1223.10'], new Date(2026, 11, 23))).toBe('2026.1223.11');
+  expect(nextVersion(['2026.1223.0'], new Date(2027, 0, 5))).toBe('2027.105.0');
 });
 
 test('a release joins the feed newest first, by number and not by text', () => {

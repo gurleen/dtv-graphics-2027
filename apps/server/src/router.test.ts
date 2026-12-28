@@ -9,7 +9,8 @@ import { GRAPHICS } from '@dtv/graphics';
 import { OperatorId, type Registry } from '@dtv/playout';
 import { createAppService } from './app';
 import { createFeedSupervisor } from './feed-supervisor';
-import { type Feeds, feedDrives, livePushConfigured } from './feeds';
+import { type Feeds, feedDrives } from './feeds';
+import { createLiveTarget } from './live-target';
 import { rpcWebSocket } from './router';
 import { createStore, systemClock } from './store';
 
@@ -20,7 +21,6 @@ let db: Db;
 let server: ReturnType<typeof Bun.serve>;
 let client: Connection;
 let feeds: Feeds;
-let pushEnv: Record<string, string | undefined>;
 
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), 'dtv-router-'));
@@ -38,9 +38,10 @@ beforeEach(async () => {
     },
   };
   const store = createStore({ db, registry, clock: systemClock, backupDir: join(dir, 'backups') });
-  pushEnv = { LIVE_PUSH_URL: 'http://localhost:1/api/push', LIVE_PUSH_TOKEN: 'secret' };
+  const liveTarget = createLiveTarget({ file: join(dir, 'live-view.json'), env: {} });
   const fake = join(import.meta.dir, 'feed-fake-tool.ts');
   feeds = {
+    liveTarget,
     statcrew: createFeedSupervisor({
       inputs: ['file', 'game'],
       command: ({ file, game }) => [process.execPath, fake, 'run', file, game],
@@ -54,7 +55,7 @@ beforeEach(async () => {
     liveview: createFeedSupervisor({
       inputs: ['game'],
       command: ({ game }) => [process.execPath, fake, 'run', game],
-      validate: ({ game }) => (!feedDrives(store.world(), 'liveview', game) ? 'no-game' : livePushConfigured(pushEnv) ? null : 'not-configured'),
+      validate: ({ game }) => (!feedDrives(store.world(), 'liveview', game) ? 'no-game' : liveTarget.env() ? null : 'not-configured'),
     }),
     ports: () => ['/dev/cu.fake'],
   };
@@ -128,7 +129,7 @@ test('the AllSport feed starts on a wrestling dual and StatCrew refuses it', asy
   await api.tools.allsport.stop();
 });
 
-test('the live view feed starts and stops over the socket, and refuses a wrestling dual, a missing game or an unset URL or token', async () => {
+test('the live view feed starts and stops over the socket, and refuses a wrestling dual, a missing game or no saved URL and key', async () => {
   const { api } = client;
   const game = GameId.parse('2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb');
 
@@ -136,10 +137,12 @@ test('the live view feed starts and stops over the socket, and refuses a wrestli
   for (const other of ['2026-27/2026-12-05/lehigh-wr.at.drexel-wr', '2026-27/2026-11-08/nobody.at.nowhere']) {
     await expect(api.tools.liveview.start({ game: GameId.parse(other) })).rejects.toMatchObject({ code: 'NO_GAME' });
   }
-  pushEnv = { ...pushEnv, LIVE_PUSH_TOKEN: undefined };
-  await expect(api.tools.liveview.start({ game })).rejects.toMatchObject({ code: 'NOT_CONFIGURED', message: expect.stringContaining('LIVE_PUSH_TOKEN') });
+  await expect(api.tools.liveview.start({ game })).rejects.toMatchObject({ code: 'NOT_CONFIGURED' });
+  await expect(api.tools.liveview.setTarget({ url: 'live.dev', key: 'secret' })).rejects.toMatchObject({ code: 'INVALID', data: { detail: expect.stringContaining('https://') } });
 
-  pushEnv = { ...pushEnv, LIVE_PUSH_TOKEN: 'secret' };
+  const target = { url: 'http://localhost:1/api/push', hasKey: true, saved: true };
+  expect(await api.tools.liveview.setTarget({ url: 'http://localhost:1', key: 'secret' })).toEqual(target);
+  expect(await api.tools.liveview.target()).toEqual(target);
   expect(await api.tools.liveview.start({ game })).toMatchObject({ state: 'running', game });
   expect(await first((signal) => api.tools.liveview.watch(undefined, { signal }))).toMatchObject({ state: 'running', game });
   expect(await api.tools.liveview.stop()).toMatchObject({ state: 'stopped', game });

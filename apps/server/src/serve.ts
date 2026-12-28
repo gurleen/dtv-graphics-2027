@@ -11,7 +11,7 @@
  *   /headshots/...      <espnId>/<program>/<jersey>.png, cached from the R2 bucket
  *
  * `DTV_HEADSHOT_ORIGIN` overrides the bucket's public URL.
- * `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN` are where the live view feed pushes a game; without both it does not start.
+ * `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN` are where the live view feed pushes until an operator saves that on the Tools page.
  */
 
 import { existsSync, mkdirSync } from 'node:fs';
@@ -25,7 +25,8 @@ import { type AppControl, createAppService } from './app';
 import { rpcWebSocket } from './router';
 import { headshotHandler } from './headshots';
 import { createFeedSupervisor } from './feed-supervisor';
-import { type Feeds, feedDrives, livePushConfigured, portExists, serialPorts } from './feeds';
+import { type Feeds, feedDrives, portExists, serialPorts } from './feeds';
+import { createLiveTarget } from './live-target';
 import { createStore, systemClock } from './store';
 
 const HEADSHOT_ORIGIN = 'https://pub-64b137d0bba74538ba1be1f9a07df1ce.r2.dev';
@@ -43,6 +44,8 @@ export interface ServeOptions {
   readonly assets: string;
   readonly riv: string;
   readonly headshotCache: string;
+  /** The file that keeps where the live view feed pushes, with its key. */
+  readonly liveTarget: string;
   /** Seeds the database from this folder before serving. */
   readonly seed?: string;
   /** The argv that runs a feed tool with `args`. */
@@ -111,7 +114,19 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
   const drives = (feed: Parameters<typeof feedDrives>[1], id: GameId) => feedDrives(store.world(), feed, id);
   const serverUrl = `--server=ws://localhost:${options.port}/rpc`;
 
+  const liveTarget = createLiveTarget({
+    file: options.liveTarget,
+    env: process.env,
+    changed: async () => {
+      const { state, game } = feeds.liveview.feed();
+      if (state !== 'running' || !game) return;
+      await feeds.liveview.stop();
+      await feeds.liveview.start({ game });
+    },
+  });
+
   const feeds: Feeds = {
+    liveTarget,
     statcrew: createFeedSupervisor({
       inputs: ['file', 'game'],
       command: ({ file, game }) => options.feedCommand('statcrew', [`--file=${file}`, `--game=${game}`, serverUrl]),
@@ -131,9 +146,10 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
     liveview: createFeedSupervisor({
       inputs: ['game'],
       command: ({ game }) => options.feedCommand('view', [`--game=${game}`, '--supervised', serverUrl]),
+      env: () => liveTarget.env() ?? {},
       validate: ({ game }) => {
         if (!drives('liveview', game)) return 'no-game';
-        return livePushConfigured(process.env) ? null : 'not-configured';
+        return liveTarget.env() ? null : 'not-configured';
       },
     }),
     ports: serialPorts,

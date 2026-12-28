@@ -86,6 +86,15 @@
   flex: 1;
 }
 
+.tool-key {
+  width: 260px;
+}
+
+.tool-target {
+  display: grid;
+  gap: var(--space-3);
+}
+
 .tool-game {
   width: 320px;
 }

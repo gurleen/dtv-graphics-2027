@@ -330,8 +330,11 @@ socket, so the handback lands. `tools.allsport.ports` lists the serial devices a
 Windows.
 
 The live view feed goes the other way: it reads `data.watch`, `game.watch` and `tools.statcrew.watch` and posts whole
-snapshots to the crew's live page, so it holds no field group. The child inherits `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN`
-from the server's environment, which keeps the token off argv, and `start` refuses with `NOT_CONFIGURED` without both.
+snapshots to the crew's live page, so it holds no field group. An operator saves the
+page's URL and key on the Live view tab. The server keeps them in `live-view.json` beside the database, not in it, because
+`db:push` uploads the database to a public bucket and a pull replaces it. It never sends the key to a client, and hands both to
+the child as `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN` in its environment, which keeps the key off argv. Until something is saved,
+those variables in the server's own environment serve, and `start` refuses with `NOT_CONFIGURED` without both.
 It ends when its stdin closes too, so a crashed server does not leave it pushing.
 
 `app.*` is the installed app, for the Tools page's App tab. The server owns the rules (`apps/server/src/app.ts`): one
@@ -475,7 +478,7 @@ The owner chose the controller's design on 2026-10-21, from four rounds of quest
   `apps/controller/src/tools/registry.ts` per tool, and each tab deep-links as `#/tools/<id>`. The StatCrew tab
   starts and stops the live-statcrew feed and shows its state and log. The AllSport tab does the same for the
   live-allsport feed, with a port field that lists the server's serial devices and a Score switch. The Live view tab has
-  only the game, and its log names the host the feed pushes to. AllSport's game list holds basketball
+  a form for the live page's URL and key, then the game, and its log names the host the feed pushes to. AllSport's game list holds basketball
   and wrestling games; the StatCrew and Live view tabs' hold basketball only (`FEED_SPORTS` in `@dtv/api`, which the server's `validate` also reads).
 - Keyboard first, with every action also on a click. Space takes, Up and Down
   select a rundown row and my preview follows it, Enter cues the selected row again, N is Next (it takes a one-step graphic off air), Esc clears my preview, Shift+Esc clears the program lower third, and 1 to 9 air the free panel.

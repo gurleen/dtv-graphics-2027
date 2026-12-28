@@ -95,6 +95,12 @@ export function createRouter(store: Store, feeds: Feeds, app: AppService) {
           throw { 'no-game': errors.NO_GAME, 'not-configured': errors.NOT_CONFIGURED }[result.reason]();
         }),
         stop: os.tools.liveview.stop.handler(() => feeds.liveview.stop()),
+        target: os.tools.liveview.target.handler(() => feeds.liveTarget.status()),
+        setTarget: os.tools.liveview.setTarget.handler(async ({ input, errors }) => {
+          const result = await feeds.liveTarget.save(input);
+          if (result.ok) return result.target;
+          throw errors.INVALID({ data: { detail: result.detail } });
+        }),
       },
     },
     app: {

@@ -66,6 +66,14 @@ export type AllsportFeed = Feed<{ port: string; game: GameId; score: boolean }>;
 
 export type LiveviewFeed = Feed<{ game: GameId }>;
 
+/** Where the live view feed pushes. The key itself is never sent to a client. */
+export interface LiveTarget {
+  readonly url: string | null;
+  readonly hasKey: boolean;
+  /** False while it comes from the server's environment. */
+  readonly saved: boolean;
+}
+
 /**
  * The installed app and its updates. Nothing here happens by itself: each step is an operator's click. A new version is
  * downloaded while the show runs and installed when nothing is on program and no feed runs.
@@ -182,10 +190,16 @@ export const contract = {
         .output(type<LiveviewFeed>())
         .errors({
           NO_GAME: { message: 'No such basketball game' },
-          NOT_CONFIGURED: { message: "LIVE_PUSH_URL and LIVE_PUSH_TOKEN must both be set in the server's environment. Set them and restart the server." },
+          NOT_CONFIGURED: { message: "Save the live page's URL and key first" },
         }),
       /** Stops pushing and waits for the feed to end. The live page keeps the last state it got. Idempotent. */
       stop: oc.output(type<LiveviewFeed>()),
+      target: oc.output(type<LiveTarget>()),
+      /** Saves where to push on the server's disk, and restarts a running feed on it. A blank `key` keeps the one in use, for the same site only. */
+      setTarget: oc
+        .input(z.object({ url: z.string(), key: z.string() }))
+        .output(type<LiveTarget>())
+        .errors({ INVALID: { message: 'The live page address cannot be used', data: detail } }),
     },
   },
   app: {

@@ -13,11 +13,11 @@ beforeEach(() => {
 });
 afterEach(() => server.stop(true));
 
-test('a refused snapshot carries its issues, and a wrong token names the variable to fix', async () => {
+test('a refused snapshot carries its issues, and a wrong key says so', async () => {
   const refused = await send(target(), INVALID, signal);
   expect(refused).toMatchObject({ ok: false, reason: expect.stringContaining('400') });
   expect(!refused.ok && refused.issues.some((issue) => issue.startsWith('sentAt: '))).toBe(true);
-  expect(await send(target('wrong'), INVALID, signal)).toMatchObject({ ok: false, reason: expect.stringMatching(/401.*LIVE_PUSH_TOKEN/) });
+  expect(await send(target('wrong'), INVALID, signal)).toMatchObject({ ok: false, reason: expect.stringMatching(/401.*check the key/) });
 });
 
 test('a page that answers 200 or redirects to a sign-in is not taken for a push that landed', async () => {
@@ -27,7 +27,7 @@ test('a page that answers 200 or redirects to a sign-in is not taken for a push 
   });
   const at = (path: string) => Target.parse({ LIVE_PUSH_URL: `http://localhost:${site.port}${path}`, LIVE_PUSH_TOKEN: 'x' });
   try {
-    expect(await send(at('/login'), INVALID, signal)).toMatchObject({ ok: false, reason: expect.stringContaining('LIVE_PUSH_URL') });
+    expect(await send(at('/login'), INVALID, signal)).toMatchObject({ ok: false, reason: expect.stringContaining('check the URL') });
     expect(await send(at('/api/push'), INVALID, signal)).toMatchObject({ ok: false, reason: '303' });
   } finally {
     await site.stop(true);

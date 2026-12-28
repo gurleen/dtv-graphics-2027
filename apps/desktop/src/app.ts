@@ -97,6 +97,7 @@ export async function runApp({ restarted }: { readonly restarted: boolean }) {
       assets: join(FILES, 'assets'),
       riv: join(FILES, 'riv'),
       headshotCache: join(DATA, 'headshots'),
+      liveTarget: join(DATA, 'live-view.json'),
       feedCommand,
       app: control,
     });

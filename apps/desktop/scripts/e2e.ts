@@ -137,6 +137,7 @@ try {
     return live.sport === 'basketball' ? live.authority.stats : null;
   };
 
+  await api.tools.liveview.setTarget({ url: 'http://localhost:9', key: 'e2e-key' });
   say(`serial ports: ${JSON.stringify(await api.tools.allsport.ports())}`);
   await command({ type: 'activate', game: GAME });
   await api.tools.statcrew.start({ file: join(ROOT, 'packages/live-statcrew/fixtures/bbgame.xml'), game: GAME });
@@ -183,6 +184,8 @@ try {
   check(true, `updated to 1.0.1, back after ${Math.round(performance.now() - applied)} ms`);
   check((await (await fetch(`http://localhost:${PORT}/assets/version.txt`)).text()) === '1.0.1', 'the new version serves its own files');
   check((await activeGame()) === GAME, 'the show is as it was');
+  const liveTarget = await api.tools.liveview.target();
+  check(liveTarget.saved && liveTarget.hasKey && liveTarget.url === 'http://localhost:9/api/push', 'the live page URL and key outlive the update');
   await until('/renderer to load the new code', async () => loads === 2);
   check(true, '/renderer reloaded itself with nothing on air');
   await button('Updated to 1.0.1: reload this page').click();

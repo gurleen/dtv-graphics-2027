@@ -18,8 +18,9 @@ bun run live:view --game=<GameId> [--server=ws://localhost:8975/rpc]
 | `LIVE_PUSH_URL` | The page's push endpoint, `https://cbb-live.gurleens1628.workers.dev/api/push` in production |
 | `LIVE_PUSH_TOKEN` | The bearer token the page expects |
 
-Set both in the show server's environment, then restart the server. The feed inherits them. Bun also reads them from a
-`.env` file at the repo root, which git ignores. The token never goes on the command line or in the log.
+The Live view tab saves both on the server, in `live-view.json` beside the database, and the server hands them to the feed.
+Until something is saved there, the server's own environment serves. To run the feed by hand, set them in the environment; Bun
+also reads a `.env` file at the repo root, which git ignores. The token never goes on the command line or in the log.
 
 Without either variable the tool exits 1 and the Tools page refuses to start it. It also exits 1 when the game is not in
 the server's data or is not basketball. Bad arguments print the usage and exit 2.

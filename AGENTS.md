@@ -79,7 +79,8 @@ registry entry, and a browser loads only a signed `.riv`. Read
    through `rive build`, which the allowance does not count. It takes the same
    flags.
    A show machine on the installed app gets new scenes in an app release
-   (`bun run release`, README "The installed app"); release only when asked.
+   (`bun run release`, which picks the version and publishes to the R2 bucket and
+   GitHub; README "The installed app"); release only when asked.
 6. `/renderer` on the server draws program for OBS from those files. `bun run
    site:build` builds the stakeholder site, which lists the graphic from its
    entry with no site code.

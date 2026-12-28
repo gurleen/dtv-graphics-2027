@@ -106,10 +106,12 @@ a line, and are read when the app starts:
 |---|---|
 | `PORT` | The server's port, 8975 unless set |
 | `DTV_DB` | Another database file, such as a checkout's `data/db/dtv.sqlite` |
-| `LIVE_PUSH_URL`, `LIVE_PUSH_TOKEN` | What the Live view feed needs |
 | `DTV_DB_ORIGIN` | Another place to pull the database from |
 | `DTV_NO_BROWSER` | `1` keeps the app from opening the browser |
 | `DTV_UPDATE_URL` | Another release feed |
+
+The live page's URL and key are not in there: enter them on the Live view tab, which keeps them in `live-view.json` in the
+same folder.
 
 **Update.** Tools, App, Check for updates, Download, Install. Nothing is checked or installed without a click.
 Downloading is safe during a show. Installing is refused while a graphic is on program or a feed runs, because the
@@ -130,11 +132,14 @@ install `DtvGraphics-<version>-osx-Setup.pkg`, from the same address.
 
 ```bash
 bun run release -- --dry-run   # check and pack this commit for both systems, and upload nothing
-bun run release                # the same, then upload it to the dtv-app R2 bucket
+bun run release                # the same, then upload it to the dtv-app R2 bucket and a GitHub release
+bun run release -- --notes="What changed"   # with this above the commit list on GitHub
 bun run app:e2e                # install, update, go back and quit a test copy of the app on this machine
 ```
 
-A version is `<year>.<month and day>.<n>`, such as `2026.1223.0`. Older versions stay in the bucket, which is public.
+The commit must be pushed, because the release tags it, and `gh` must be logged in. The version picks itself: `<year>.<month
+and day>.<n>`, such as `2026.1223.0`, one past the newest of the day. The GitHub release stays a draft until the bucket has
+everything, so after a failure fix the cause and run it again. Older versions stay in the bucket, which is public.
 Nothing builds on a push. To run `app:e2e` on Windows and macOS in GitHub Actions, start the Installed app workflow by
 hand: `gh workflow run installed-app.yml`. It tests the app and releases nothing.
 

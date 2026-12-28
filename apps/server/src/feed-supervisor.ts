@@ -31,6 +31,8 @@ export function createFeedSupervisor<I extends object, Reason extends string, E 
   readonly inputs: readonly (keyof I)[];
   /** The argv that runs the tool for `input`. */
   readonly command: (input: I) => string[];
+  /** Variables the tool gets on top of the server's own, read at each start. */
+  readonly env?: () => Readonly<Record<string, string>>;
   /** Why `input` cannot start, or null when it can. */
   readonly validate: (input: I) => Promise<Reason | null> | Reason | null;
   readonly now?: () => number;
@@ -111,7 +113,7 @@ export function createFeedSupervisor<I extends object, Reason extends string, E 
   }
 
   async function begin(input: I) {
-    const process = Bun.spawn(options.command(input), { stdin: 'pipe', stdout: 'pipe', stderr: 'pipe' });
+    const process = Bun.spawn(options.command(input), { stdin: 'pipe', stdout: 'pipe', stderr: 'pipe', ...(options.env ? { env: { ...Bun.env, ...options.env() } } : {}) });
     latest = process;
     const isLatest = () => latest === process;
     const finished = (async () => {

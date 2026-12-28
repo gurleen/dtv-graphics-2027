@@ -40,8 +40,8 @@ export async function send(target: Target, snapshot: LiveSnapshot, signal: Abort
     const { name, code, message } = error as { name?: string; code?: string | number; message?: string };
     return failed(name === 'TimeoutError' ? `no answer within ${ANSWER_WITHIN_MS / 1000} s` : typeof code === 'string' ? code : (message ?? String(error)));
   }
-  if (response.status === 200) return Accepted.safeParse(body).success ? { ok: true } : failed('200, but not an answer from the live page; check LIVE_PUSH_URL');
-  if (response.status === 401) return failed('401, the token is missing or wrong; check LIVE_PUSH_TOKEN');
+  if (response.status === 200) return Accepted.safeParse(body).success ? { ok: true } : failed('200, but not an answer from the live page; check the URL');
+  if (response.status === 401) return failed('401, the key is missing or wrong; check the key');
   const refused = Refused.safeParse(body);
   return refused.success ? failed(`${response.status} ${refused.data.error}`, refused.data.issues) : failed(String(response.status));
 }
