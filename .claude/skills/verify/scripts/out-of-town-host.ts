@@ -62,6 +62,8 @@ const server = Bun.serve({
   async fetch(request) {
     const { pathname, searchParams } = new URL(request.url);
     if (pathname.endsWith('/scoreboard')) {
+      // As ESPN does to Bun's own name.
+      if (/^Bun\b/.test(request.headers.get('user-agent') ?? '')) return new Response('Access Denied', { status: 403 });
       asked++;
       return Response.json(scoreboard());
     }

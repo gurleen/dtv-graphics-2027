@@ -47,8 +47,10 @@ const start = () => {
       },
     },
     publish: (game, games) => published.push({ game, games }),
-    fetch: async (url) => {
+    fetch: async (url, init) => {
       asked.push(url);
+      // As ESPN does: with no name of our own, `fetch` sends Bun's.
+      if (/^Bun\b/.test(new Headers(init.headers).get('user-agent') ?? 'Bun')) return new Response('Access Denied', { status: 403 });
       return answer();
     },
   });

@@ -17,6 +17,8 @@ import type { Clock } from './store';
 import { streamPath } from './stream-relay';
 
 const ESPN = 'https://site.api.espn.com';
+/** ESPN answers 403 to Bun's own name, which `fetch` sends unless told otherwise. */
+const USER_AGENT = 'scoreboard/1.0';
 /** ESPN's own scoreboard page asks about as often, and its answer is good for ten seconds. */
 const LIVE_MS = 10_000;
 /** While nothing is being played and nothing starts soon. */
@@ -156,7 +158,7 @@ export function createOutOfTown(options: {
     if (!ask) return;
     const mine = (asking = new AbortController());
     try {
-      const response = await get(`${origin}${ask.path}`, { headers: { accept: 'application/json' }, signal: AbortSignal.any([mine.signal, AbortSignal.timeout(TIMEOUT_MS)]) });
+      const response = await get(`${origin}${ask.path}`, { headers: { accept: 'application/json', 'user-agent': USER_AGENT }, signal: AbortSignal.any([mine.signal, AbortSignal.timeout(TIMEOUT_MS)]) });
       if (!response.ok) throw new Error(`ESPN answered ${response.status}`);
       const { games: all, skipped } = parseScoreboard(await response.json(), ask.program);
       if (mine.signal.aborted) return;
