@@ -2708,6 +2708,69 @@ export const SCENES = {
       "sponsorLogo": "asset:Starting Five Lower Third v2 Independence Blue Cross"
     }
   },
+  "stat_ranking": {
+    "file": "stat_ranking.rml",
+    "artboard": "Basketball Stat Ranking v2",
+    "stateMachine": "Stat Ranking",
+    "viewModel": "BasketballStatRankingV2",
+    "layers": [
+      "Display"
+    ],
+    "animations": {
+      "Intro": 1000,
+      "Hold": 17,
+      "Outro": 300,
+      "Hidden": 17
+    },
+    "props": {
+      "title": "string",
+      "subtitle": "string",
+      "source": "string",
+      "blockX": "number",
+      "isPlaying": "boolean",
+      "leadColor": "color"
+    },
+    "groups": {
+      "row": {
+        "count": 3,
+        "fields": {
+          "headline": "string",
+          "detail": "string",
+          "figure": "string",
+          "value": "number",
+          "color": "color",
+          "logo": "image"
+        }
+      }
+    },
+    "internal": {},
+    "defaults": {
+      "isPlaying": false,
+      "blockX": 1224,
+      "title": "ASSISTED SHOT RATE",
+      "subtitle": "SHARE OF MADE SHOTS THAT WERE ASSISTED",
+      "source": "HER HOOP STATS, THROUGH DEC. 31",
+      "leadColor": "#ffc600",
+      "row1Logo": "asset:Stat Ranking v2 Row 1 Logo",
+      "row1Color": "#07294d",
+      "row1Headline": "4TH IN THE NATION",
+      "row1Detail": "1ST IN CAA",
+      "row1Figure": "71.4%",
+      "row1Value": 71.4,
+      "row2Logo": "asset:Stat Ranking v2 Row 2 Logo",
+      "row2Color": "#103217",
+      "row2Headline": "WILLIAM & MARY",
+      "row2Detail": "70TH IN NATION, 2ND IN CAA",
+      "row2Figure": "60.8%",
+      "row2Value": 60.8,
+      "row3Logo": "asset:Stat Ranking v2 Row 3 Logo",
+      "row3Color": "#020303",
+      "row3Headline": "ELON",
+      "row3Detail": "270TH IN NATION, 8TH IN CAA",
+      "row3Figure": "51.3%",
+      "row3Value": 51.3
+    }
+  },
   "talent_lower_third_double": {
     "file": "talent_lower_third_double.rml",
     "artboard": "Basketball Talent Lower Third Double v2",

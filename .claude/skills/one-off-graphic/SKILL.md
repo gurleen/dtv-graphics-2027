@@ -15,6 +15,7 @@ values, and `AGENTS.md` the rules for the Rive CLI. Run every command from the r
 1. **Does a graphic already take this text?** Then it is a cue, not a scene, and nothing needs signing:
    - a question and its answer: `burning-question`
    - lines about one player: `player-to-watch`
+   - three teams ranked by one percentage: `stat-ranking`
    - the same layout as a comeback (a figure, a result and a detail, twice): `halftime-comeback`, whose text,
      team and side are all params
 
@@ -27,6 +28,8 @@ values, and `AGENTS.md` the rules for the Rive CLI. Run every command from the r
 4. **Can this machine finish?** `rive whoami` must name an account. Without the CLI you can write the
    generator, the entry and the tests, but cannot compile, look at or sign the scene. Say that up front, and
    do not call the graphic done.
+   On a Linux container the CLI installs with `curl -fsSL https://releases.rive.app/cli/install.sh | sh` and needs
+   `libegl1`, `libgl1`, `libgles2` and `rsync`. It then compiles and renders without a login; only signing needs one.
 
 ## 1. The scene
 
@@ -64,6 +67,8 @@ Look at the screenshot. Then repeat it with the longest text each line might get
 Run `bun run codegen`, then copy `graphics/halftime-comeback.ts` to `graphics/<name>.ts`. Change the id, the
 scene, the params with their defaults, the name and the label. `bind` returns every property of the scene.
 Write the param defaults in normal case, because the projector uppercases them.
+Take a number as text with a `regex` check, as `stat-ranking` does: the form shows a `z.number()` as fixed, so nobody
+could edit it.
 
 A new graphic also has to be listed in four places. `bun run check` catches a miss in the first three:
 

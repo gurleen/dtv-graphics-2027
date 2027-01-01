@@ -686,6 +686,25 @@ View model `BasketballHalftimeComebackV2`: `title`, `leadFigure`, `leadResult`, 
 The 27 is a halftime deficit. The Division I record from that game is the 34-point rally (53-19 down), so
 do not call the 27 the record.
 
+## Stat Ranking (`stat_ranking.rml`)
+
+A one-off slab for either lower corner: Drexel's women fourth in the country in assisted shot rate, over
+the next CAA team and that day's opponent, Elon (January 1, 2027). It is 600 x 444 with its foot on y 1022, from
+x 1224 on the right or x 96 on the left. On the left it covers the scorebug, so clear the bug first.
+
+- **Generated.** `generate_stat_ranking.ts` writes the `.rml`.
+- **Panels.** A title and what the figure measures; the first team on its colour with its figure in the
+  secondary; two more teams on dark glass; and the source. Each team has a bar out of 100.
+- **Intro and outro.** A 0.3 s fade each way. On the way in the bars run out by 1 s.
+
+View model `BasketballStatRankingV2`: `title`, `subtitle`, `source`, `leadColor`, `blockX`, and for each of
+`row1` to `row3`: `Logo`, `Color`, `Headline`, `Detail`, `Figure`, `Value`. The entry takes `side`, the text,
+and a team and percentage per row, and prints the figure from the percentage. It works for any percentage.
+
+The ranks move daily. The defaults are Her Hoop Stats through December 31, 2026, when Drexel's 237 assists on
+332 field goals were fourth behind Drake, Utah and Manhattan. Check the page again before a later game, and
+change `source` with the figures.
+
 ## Burning Question (`burning_question.rml`)
 
 A trivia question presented by Steamfitters Local 420, with an answer the operator
