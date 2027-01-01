@@ -26,9 +26,9 @@ const FIRST = 20;
 const STAGGER = 3;
 
 const scene = createScene({
-  namespace: 76,
+  namespace: 77,
   name: 'Out of Town Card',
-  artboardY: 57800,
+  artboardY: 59000,
   generator: 'generate_out_of_town_card.ts',
   about: "The conference's other games that day, a row to each, on a card in the middle of the frame.",
   introFrames: CARD_INTRO,

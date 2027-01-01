@@ -28,9 +28,9 @@ const TEAM_WIDTH = (BOX.width - CLOCK_WIDTH) / 2;
 const LOGO = 1024;
 
 const scene = createScene({
-  namespace: 75,
+  namespace: 76,
   name: 'Out of Town Board',
-  artboardY: 56600,
+  artboardY: 57800,
   generator: 'generate_out_of_town_board.ts',
   about: "The conference's other games that day, a box of video and a score bar to each.",
   introFrames: BOARD_INTRO,
