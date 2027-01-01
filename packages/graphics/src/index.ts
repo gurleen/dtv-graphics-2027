@@ -6,6 +6,9 @@ import { Cue } from '@dtv/domain';
 import { checkCue, type Overrides, type Registry } from '@dtv/playout';
 import type { z } from 'zod';
 
+/** A day of other games, for the previews that have no server to ask ESPN. */
+export { DEMO_OUT_OF_TOWN } from '@dtv/basketball-v2';
+
 export const GRAPHICS = { ...BASKETBALL_V2, ...WRESTLING_V2 } as const satisfies Registry;
 
 export type GraphicKey = keyof typeof GRAPHICS;

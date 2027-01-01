@@ -23,18 +23,18 @@ const draftOf = (cue: Cue): Draft => ({ params: cue.params, overrides: cue.overr
 
 /** The scene's text as the bind shows it without overrides, for each override's placeholder. */
 function useUnedited(entry: AnyGraphic | undefined, params: Record<string, unknown>, live: GameLive | null): Readonly<Record<string, unknown>> {
-  const { world, registry, show: view } = useController();
+  const { world, registry, show: view, outOfTown } = useController();
   return useMemo(() => {
     if (!entry || !world || !view?.game) return {};
     const check = checkCue(registry, { graphic: entry.id, params, overrides: {} });
     if (!check.ok) return {};
-    const context = showContext({ world, gameId: view.game.id, live: (game) => (live?.gameId === game ? live : undefined), now: Date.now() });
+    const context = showContext({ world, gameId: view.game.id, live: (game) => (live?.gameId === game ? live : undefined), now: Date.now(), outOfTown: outOfTown?.games });
     try {
       return bindValues(entry, { graphic: GraphicId.parse(entry.id), params: check.params, step: 0, overrides: {} }, context);
     } catch {
       return {};
     }
-  }, [entry, params, live, world, registry, view?.game]);
+  }, [entry, params, live, world, registry, view?.game, outOfTown]);
 }
 
 /** Params, overrides and note of one cue, as controls. */

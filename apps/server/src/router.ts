@@ -5,6 +5,7 @@ import { implement } from '@orpc/server';
 import { RPCHandler } from '@orpc/server/bun-ws';
 import type { AppService, StepResult } from './app';
 import type { Feeds } from './feeds';
+import type { OutOfTown } from './out-of-town';
 import type { Store } from './store';
 
 /** Who sent a call, from the socket's `?client=` label: a name for the journal, not authentication. */
@@ -24,7 +25,7 @@ async function step(result: Promise<StepResult>, errors: { UNAVAILABLE(options: 
   throw errors.UNAVAILABLE({ data: { detail: done.detail } });
 }
 
-export function createRouter(store: Store, feeds: Feeds, app: AppService) {
+export function createRouter(store: Store, feeds: Feeds, app: AppService, outOfTown: OutOfTown) {
   return os.router({
     data: {
       watch: os.data.watch.handler(({ signal }) => store.watchData(signal ?? NEVER)),
@@ -112,6 +113,24 @@ export function createRouter(store: Store, feeds: Feeds, app: AppService) {
       pullDatabase: os.app.pullDatabase.handler(({ errors }) => step(app.pullDatabase(), errors)),
       quit: os.app.quit.handler(({ errors }) => step(app.quit(), errors)),
     },
+    outOfTown: {
+      watch: os.outOfTown.watch.handler(({ signal }) => outOfTown.watch(signal ?? NEVER)),
+      setLink: os.outOfTown.setLink.handler(({ input, errors }) => {
+        const result = outOfTown.setLink(input.game, input.url);
+        if (result.ok) return outOfTown.board();
+        throw errors.INVALID({ data: { detail: result.detail } });
+      }),
+      setShown: os.outOfTown.setShown.handler(({ input, errors }) => {
+        const result = outOfTown.setShown(input.game, input.shown);
+        if (result.ok) return outOfTown.board();
+        throw errors.INVALID({ data: { detail: result.detail } });
+      }),
+      setFeatured: os.outOfTown.setFeatured.handler(({ input, errors }) => {
+        const result = outOfTown.setFeatured(input.game);
+        if (result.ok) return outOfTown.board();
+        throw errors.INVALID({ data: { detail: result.detail } });
+      }),
+    },
     output: {
       watch: os.output.watch.handler(({ input, signal }) => store.watchOutput(input.bus, signal ?? NEVER)),
     },
@@ -119,8 +138,8 @@ export function createRouter(store: Store, feeds: Feeds, app: AppService) {
 }
 
 /** `websocket` for `Bun.serve`, upgraded with `data: { client }`. */
-export function rpcWebSocket(store: Store, feeds: Feeds, app: AppService): Bun.WebSocketHandler<CallContext> {
-  const handler = new RPCHandler(createRouter(store, feeds, app));
+export function rpcWebSocket(store: Store, feeds: Feeds, app: AppService, outOfTown: OutOfTown): Bun.WebSocketHandler<CallContext> {
+  const handler = new RPCHandler(createRouter(store, feeds, app, outOfTown));
   return {
     data: {} as CallContext,
     // A World snapshot is about 430 KB of JSON and 34 KB compressed.

@@ -40,7 +40,7 @@ const shoot = async (page: Page, name: string) => {
 const GAME = GameId.parse('2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb');
 const dir = mkdtempSync(join(tmpdir(), 'dtv-data-proofs-'));
 const server = Bun.spawn(['bun', join(ROOT, 'apps/server/src/main.ts'), '--seed'], {
-  env: { ...process.env, PORT: String(SERVER_PORT), DTV_DB: join(dir, 'db.sqlite') },
+  env: { ...process.env, DTV_ESPN_ORIGIN: 'http://localhost:9', PORT: String(SERVER_PORT), DTV_DB: join(dir, 'db.sqlite') },
   stdout: 'pipe',
   stderr: 'inherit',
 });

@@ -223,6 +223,8 @@ themselves. The booth runs laptops, so 1440 x 900 is the design size; there are 
   middle, a 460px rail of monitors on the right, and a 56px score bar across the foot. 8px gutters between columns
   are draggable splitters that show a line on hover, focus or drag.
 - **Data page:** team list, a workspace, and a record panel.
+- **Out of Town page:** a row per game with its stream at 128 x 72, beside the same monitor rail. A hidden game's stream
+  dims and keeps playing. The featured game's button is amber, and its row stays where it is.
 - **Scorebug and wrestling pages:** controls on the left, the working area in the middle, the same 460px monitor rail
   on the right, with the free panel under program.
 - **Rhythm:** a 2-4-6-8-12-16 spacing scale. 8px is the default gap and panel padding; 12px separates groups; 16px

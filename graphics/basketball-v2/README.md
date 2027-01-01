@@ -1619,6 +1619,33 @@ colours, and the record line, `overallRecord` and `conferenceRecord` joined with
 `rive . --artboard="Basketball Coming Up Next v2" --data=isPlaying=true
 --advance=120 --screenshot=build/coming_up_next.png`.
 
+## Out of Town (`out_of_town_board.rml`, `out_of_town_card.rml`)
+
+The conference's other games that day, two ways. The full screen has a box per game, 16:9 video over a score bar. The
+card has a row per game, each side in its team colour. Both are on the `card` layer. Namespaces 75 and 76, artboard y
+56600 and 57800.
+
+- **Generated.** `generate_out_of_town_board.ts` and `generate_out_of_town_card.ts` write the `.rml` from
+  `out_of_town_kit.ts`. Edit those, then run both generators and `bun run codegen`.
+- **Places.** `out_of_town_layout.ts` says where each game stands for 1 to 12 games (`boardPlaces`, `cardPlaces`,
+  and `featuredPlaces` with a large first box). The
+  binds send those numbers, so a scene draws one box or row at a fixed size and never counts. Games keep the order they
+  start in until one is featured, and hiding one moves nothing. The renderer moves the boxes when the featured game
+  changes, so the scene has no animation for it.
+- **Video.** The scene draws no video. The board's entry has `videos`, and the renderer lays each stream over its box
+  once the game is shown and the stream has a picture. It tells the scene through the box's internal `_gameNVideo`.
+  Under the video, always, are both logos and the score, so a hidden game or a dead stream leaves a finished box. A
+  new length or stagger in `BOARD_BOXES` moves the videos too.
+- **Values.** `graphics/out-of-town.ts` reads `context.outOfTown`. A team takes its name, logo and colour from the
+  show's data when a school has the same `espnId`, and ESPN's otherwise. Before a game its teams' records stand where
+  the scores will. The side that is behind is at 60%.
+- **Intro and outro:** 98 and 30 frames on the board, 92 and 26 on the card.
+- **Logos.** ESPN's are 500 pixels. The bind asks its resizer for 1024, because an `Image` draws at its source's size.
+
+Each entry takes one param, `title` (default `Around the CAA`). With no games the bind fails and the cue says so. To
+review: `bun scripts/render_frames.ts graphics/basketball-v2/out_of_town_board.rml --frames=100-100:1
+--out=build/frames/out-of-town`.
+
 ## Test data
 
 When testing any graphic in this package, always use the **Drexel Dragons as

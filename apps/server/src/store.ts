@@ -14,12 +14,12 @@ import {
 } from '@dtv/db';
 import {
   applyLive, checkEdits, type EditBatch, type EpochMs, type GameApplyInput, type GameId, type GameLive, type HomeGames, indexWorld, nextLiveChange, parseRosterCsv, planRoster,
-  type PlayerId, playerOutsideGame, type ProgramCode, PROGRAMS, type Revision, type RosterError, type RosterPlan, sameJson, SchoolId, type SdvLoadReport,
+  type OutOfTownGame, type PlayerId, playerOutsideGame, type ProgramCode, PROGRAMS, type Revision, type RosterError, type RosterPlan, sameJson, SchoolId, type SdvLoadReport,
   type SeasonId, sportsdataverseEdits, type TeamId, VenueId, type World, type WorldSnapshot,
 } from '@dtv/domain';
 import { fetchSportsdataverse, type SdvFetcher } from '@dtv/sportsdataverse';
 import {
-  type BusRef, checkCue, CommandId, EMPTY_SHOW, entryOf, type OperatorId, type OutputFrame, previewOf, project, type Registry, reduceShow, type ShowCommand,
+  alwaysBus, type BusRef, checkCue, CommandId, EMPTY_SHOW, entryOf, type OperatorId, type OutputFrame, previewOf, project, type Registry, reduceShow, type ShowCommand,
   showContext, ShowState, type ShowView, SlotId, viewShow,
 } from '@dtv/playout';
 import { z } from 'zod';
@@ -39,7 +39,7 @@ export const systemClock: Clock = {
 };
 
 /** What can change. Each stream wakes only on the topics its value reads. */
-export type Topic = 'data' | 'live' | 'show' | 'clock' | 'presence';
+export type Topic = 'data' | 'live' | 'show' | 'clock' | 'presence' | 'outOfTown';
 
 type Refused = { readonly ok: false; readonly reason: 'conflict' | 'invalid-reference' | 'duplicate' | 'inconsistent'; readonly detail: string };
 
@@ -63,12 +63,15 @@ export type RosterResult = { readonly ok: true; readonly plan: RosterPlan } | { 
 
 export interface Store {
   world(): World;
+  activeGame(): GameId | null;
   applyEdits(actor: string, batch: EditBatch): DataResult;
   planRoster(input: { readonly team: TeamId; readonly season: SeasonId; readonly csv: string; readonly prune: boolean }): RosterResult;
   /** Downloads the program-season's sportsdataverse files and commits what they change as one import batch. */
   loadSportsdataverse(actor: string, input: { readonly program: ProgramCode; readonly season: SeasonId }): Promise<LoadResult>;
   applyGame(actor: string, input: GameApplyInput): GameResult;
   command(actor: string, input: { readonly id: CommandId; readonly command: ShowCommand }): CommandResult;
+  /** The other games of `game`'s conference that day. Kept in memory: the service that reads them asks again after a restart. */
+  setOutOfTown(game: GameId | null, games: readonly OutOfTownGame[]): void;
   watchData(signal: AbortSignal): AsyncGenerator<WorldSnapshot, void>;
   watchGame(game: GameId, signal: AbortSignal): AsyncGenerator<GameLive, void>;
   /** Lists `operator` as connected while the stream is open. */
@@ -112,6 +115,7 @@ export function createStore(options: {
     if (payload.success) remember(payload.data.id, { ok: true, revision: row.seq, changed: true });
   }
 
+  let outOfTown: { readonly game: GameId | null; readonly games: readonly OutOfTownGame[] } = { game: null, games: [] };
   const presence = new Map<OperatorId, number>();
   const listeners = new Set<{ readonly topics: ReadonlySet<Topic>; readonly wake: () => void }>();
   const notify = (...topics: Topic[]) => {
@@ -124,7 +128,7 @@ export function createStore(options: {
   };
 
   const max = (...revisions: Revision[]) => revisions.reduce((a, b) => (b > a ? b : a));
-  const context = () => showContext({ world, gameId: show.gameId, live: (game) => lives.get(game), now: clock.now() });
+  const context = () => showContext({ world, gameId: show.gameId, live: (game) => lives.get(game), now: clock.now(), outOfTown: outOfTown.game === show.gameId ? outOfTown.games : [] });
 
   let cancelTimer: (() => void) | null = null;
   /** Whether a graphic that shows the time of day is on program or in any preview. */
@@ -204,6 +208,7 @@ export function createStore(options: {
 
   return {
     world: () => world,
+    activeGame: () => show.gameId,
 
     applyEdits(actor, batch) {
       const result = commit(actor, batch);
@@ -273,6 +278,11 @@ export function createStore(options: {
       return answer;
     },
 
+    setOutOfTown(game, games) {
+      outOfTown = { game, games };
+      notify('outOfTown');
+    },
+
     watchData: (signal) => stream({ topics: ['data'], signal, read: () => world.snapshot, key: (snapshot) => snapshot.revision }),
 
     // A data commit reloads every live state as a new object, so identity would resend unchanged games.
@@ -284,7 +294,7 @@ export function createStore(options: {
       try {
         yield* stream({
           // A cue's label and error come from its bind, which may read the live game.
-          topics: ['data', 'live', 'show', 'presence'],
+          topics: ['data', 'live', 'show', 'presence', 'outOfTown'],
           signal,
           read: () =>
             viewShow({ registry, state: show, operator, operators: [...presence.keys()], revision: max(world.revision, showRevision), context: context() }),
@@ -300,18 +310,18 @@ export function createStore(options: {
 
     watchOutput: (bus, signal) =>
       stream({
-        topics: ['data', 'live', 'show', 'clock'],
+        topics: ['data', 'live', 'show', 'clock', 'outOfTown'],
         signal,
         read: () =>
           project({
             registry,
-            bus: bus.kind === 'program' ? show.program : previewOf(show, bus.operator),
+            bus: bus.kind === 'program' ? show.program : bus.kind === 'always' ? alwaysBus(registry, bus.graphic) : previewOf(show, bus.operator),
             ref: bus,
             revision: max(world.revision, showRevision, liveRevision),
             context: context(),
           }),
-        // The revision moves on changes this bus does not show, so only the layers decide.
-        key: (frame) => JSON.stringify(frame.layers),
+        // The revision moves on changes this bus does not show, so only what it draws and plays decides.
+        key: (frame) => JSON.stringify([frame.layers, frame.streams]),
       }),
 
     onChange,

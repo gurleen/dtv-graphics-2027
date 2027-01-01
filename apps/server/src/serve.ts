@@ -6,11 +6,13 @@
  *   /status             a plain status page
  *   /rpc                the oRPC WebSocket
  *   /renderer           the page OBS loads; it draws program
+ *   /renderer/out-of-town  the Out of Town full screen, always up, as an OBS source of its own
  *   /riv/<stem>.riv     the signed scenes (`bun run riv:build`)
  *   /assets/...         images and fonts
+ *   /streams/...        the out of town games' HLS streams, relayed
  *   /headshots/...      <espnId>/<program>/<jersey>.png, cached from the R2 bucket
  *
- * `DTV_HEADSHOT_ORIGIN` overrides the bucket's public URL.
+ * `DTV_HEADSHOT_ORIGIN` overrides the bucket's public URL, and `DTV_ESPN_ORIGIN` the host of the out of town scores.
  * `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN` are where the live view feed pushes until an operator saves that on the Tools page.
  */
 
@@ -27,7 +29,9 @@ import { headshotHandler } from './headshots';
 import { createFeedSupervisor } from './feed-supervisor';
 import { type Feeds, feedDrives, portExists, serialPorts } from './feeds';
 import { createLiveTarget } from './live-target';
+import { createOutOfTown } from './out-of-town';
 import { createStore, systemClock } from './store';
+import { streamRelay } from './stream-relay';
 
 const HEADSHOT_ORIGIN = 'https://pub-64b137d0bba74538ba1be1f9a07df1ce.r2.dev';
 
@@ -46,6 +50,8 @@ export interface ServeOptions {
   readonly headshotCache: string;
   /** The file that keeps where the live view feed pushes, with its key. */
   readonly liveTarget: string;
+  /** The file that keeps the out of town games' stream links. */
+  readonly outOfTown: string;
   /** Seeds the database from this folder before serving. */
   readonly seed?: string;
   /** The argv that runs a feed tool with `args`. */
@@ -157,6 +163,17 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
 
   const app = createAppService({ feeds, store, ...(options.app ? { control: options.app } : {}) });
 
+  const outOfTown = createOutOfTown({
+    file: options.outOfTown,
+    world: store.world,
+    activeGame: store.activeGame,
+    clock: systemClock,
+    publish: store.setOutOfTown,
+    ...(process.env.DTV_ESPN_ORIGIN ? { origin: process.env.DTV_ESPN_ORIGIN } : {}),
+  });
+  store.onChange(['data', 'show'], outOfTown.follow);
+  const relay = streamRelay({ key: outOfTown.relayKey, find: outOfTown.linkOf });
+
   const statusPage = () => {
     const status = store.status();
     const rows = [
@@ -180,8 +197,14 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
     routes: {
       '/': controllerPage,
       '/renderer': rendererPage,
+      '/renderer/out-of-town': rendererPage,
       '/riv/*': staticFiles('riv', options.riv),
       '/assets/*': staticFiles('assets', options.assets),
+      '/streams/*': (request, server) => {
+        // A slow host may take longer to start a segment than Bun lets a request sit idle.
+        server.timeout(request, 60);
+        return relay(request);
+      },
       '/headshots/*': headshotHandler({
         cacheDir: options.headshotCache,
         origin: process.env.DTV_HEADSHOT_ORIGIN ?? HEADSHOT_ORIGIN,
@@ -197,7 +220,7 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
       if (url.pathname === '/status') return statusPage();
       return new Response('Not found', { status: 404 });
     },
-    websocket: rpcWebSocket(store, feeds, app),
+    websocket: rpcWebSocket(store, feeds, app, outOfTown),
   });
   console.info(`dtv server on http://localhost:${server.port} with ${options.db.path}`);
 
@@ -205,6 +228,7 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
   const stop = async (reason: string) => {
     // A feed hands its field groups back over this server's socket, so the feeds stop first.
     await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop(), feeds.liveview.stop()]);
+    outOfTown.close();
     store.close();
     void server.stop(true);
     const saved = backup(db, options.db.backups, reason);

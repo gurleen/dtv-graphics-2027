@@ -1,6 +1,6 @@
 /**
  * The controller's frame: one connection per page, named for this browser's operator; the
- * World and the show view every page reads; the top bar; and the route, `#/show`, `#/scorebug`, `#/data` or `#/tools`.
+ * World and the show view every page reads; the top bar; and the route, `#/show`, `#/scorebug`, `#/out-of-town`, `#/data` or `#/tools`.
  */
 
 import { type Api, connect, first } from '@dtv/api';
@@ -9,6 +9,7 @@ import { GRAPHICS } from '@dtv/graphics';
 import { OperatorId } from '@dtv/playout';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DataPage } from '../data';
+import { OutOfTownPage } from '../out-of-town/page';
 import { ScorebugPage } from '../scorebug/page';
 import { ShowPage } from '../show/page';
 import { ToolsPage } from '../tools/page';
@@ -21,10 +22,10 @@ import { TopBar } from './topbar';
 
 const RPC = `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/rpc`;
 
-export type Route = 'show' | 'scorebug' | 'data' | 'tools';
+export type Route = 'show' | 'scorebug' | 'out-of-town' | 'data' | 'tools';
 
 const routeOf = (hash: string): Route =>
-  hash === '#/data' ? 'data' : hash === '#/scorebug' ? 'scorebug' : hash === '#/tools' || hash.startsWith('#/tools/') ? 'tools' : 'show';
+  hash === '#/data' ? 'data' : hash === '#/scorebug' ? 'scorebug' : hash === '#/out-of-town' ? 'out-of-town' : hash === '#/tools' || hash.startsWith('#/tools/') ? 'tools' : 'show';
 
 /** The page the hash names, and the hash itself, which the Tools page reads its tab from. */
 function useHash(): string {
@@ -75,6 +76,7 @@ function Pages(props: { readonly api: Api; readonly operator: OperatorId; readon
   const snapshot = useStream((signal) => api.data.watch(undefined, { signal }), [api]);
   const world = useMemo(() => (snapshot ? indexWorld(snapshot) : null), [snapshot]);
   const show = useStream((signal) => api.show.watch({ operator }, { signal }), [api, operator]);
+  const outOfTown = useStream((signal) => api.outOfTown.watch(undefined, { signal }), [api]);
   const app = useStream((signal) => api.app.watch(undefined, { signal }), [api]);
   const [loadedFrom, setLoadedFrom] = useState<string | null>(null);
   if (app?.version && !loadedFrom) setLoadedFrom(app.version);
@@ -89,13 +91,13 @@ function Pages(props: { readonly api: Api; readonly operator: OperatorId; readon
   }, [pulledAt]);
   const hash = useHash();
   const route = routeOf(hash);
-  const controller: Controller = { api, operator, world, revision: world?.revision ?? null, status: props.status, registry: GRAPHICS, show, app, outdated };
+  const controller: Controller = { api, operator, world, revision: world?.revision ?? null, status: props.status, registry: GRAPHICS, show, outOfTown, app, outdated };
   return (
     <ControllerContext.Provider value={controller}>
       <div className="app" data-route={route}>
         <TopBar route={route} />
         <main className="page">
-          {route === 'data' ? <DataPage /> : route === 'tools' ? <ToolsPage hash={hash} /> : route === 'scorebug' ? <ScorebugPage /> : <ShowPage />}
+          {route === 'data' ? <DataPage /> : route === 'tools' ? <ToolsPage hash={hash} /> : route === 'scorebug' ? <ScorebugPage /> : route === 'out-of-town' ? <OutOfTownPage /> : <ShowPage />}
         </main>
       </div>
     </ControllerContext.Provider>

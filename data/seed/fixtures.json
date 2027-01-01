@@ -234,7 +234,9 @@
           { "id": "series-history-carousel", "graphic": "basketball-v2/series-history-carousel", "params": {} },
           { "id": "big5-stakes", "graphic": "basketball-v2/big5-stakes", "params": {} },
           { "id": "big5-champions", "graphic": "basketball-v2/big5-champions", "params": {} },
-          { "id": "coming-up-next", "graphic": "basketball-v2/coming-up-next", "params": {} }
+          { "id": "coming-up-next", "graphic": "basketball-v2/coming-up-next", "params": {} },
+          { "id": "out-of-town-board", "graphic": "basketball-v2/out-of-town-board", "params": {} },
+          { "id": "out-of-town-card", "graphic": "basketball-v2/out-of-town-card", "params": {} }
         ]
       }
     ]

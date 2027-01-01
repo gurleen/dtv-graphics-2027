@@ -14,8 +14,11 @@ import { type AnyGraphic, flatten, LAYERS, type LayerFrame, type LayerId, type O
 import { type Effect, EMPTY, INTRO, type LayerEvent, type LayerRules, type LayerState, transition } from './layer';
 import { loadInstance, type SceneInstance } from './instance';
 import { motionMedia, type Overlay } from './overlays/motion-media';
+import { createStreamPool } from './overlays/streams';
+import { videoWall, type Wall } from './overlays/video-wall';
 
 export type { LayerState } from './layer';
+export { createStream, type Stream, type StreamState } from './overlays/streams';
 
 export interface RendererOptions {
   /** Laid out before the first render, 16:9: every layer fills it. */
@@ -27,6 +30,12 @@ export interface RendererOptions {
   readonly blankImage: string;
   /** Hold each intro until every other layer's outro has finished, for a preview that shows one cue at a time. */
   readonly sequential?: boolean;
+  /**
+   * `always`: every stream the frame names plays from the first frame on, hidden or off air, so a game is live the moment
+   * it is shown. `aired`: they start when the graphic that holds them airs, hidden games too, and stop when it leaves.
+   * `shown`, for a monitor: a stream plays, at its lowest quality, only while its box shows it.
+   */
+  readonly streams?: 'always' | 'aired' | 'shown';
   /** A layer's problem, such as a failed load, for a status line. */
   readonly onProblem?: (layer: LayerId, message: string) => void;
 }
@@ -44,7 +53,10 @@ interface LayerRun {
   state: LayerState;
   instance: SceneInstance | null;
   overlay: Overlay | null;
+  wall: Wall | null;
 }
+
+const without = <T>(values: Readonly<Record<string, T>>, names: ReadonlySet<string>) => Object.fromEntries(Object.entries(values).filter(([name]) => !names.has(name)));
 
 const NO_RULES: LayerRules = { frozenOnAir: new Set(), stepKeys: new Set(), transition: null };
 
@@ -75,9 +87,11 @@ export function createRenderer(options: RendererOptions): Renderer {
       element.dataset.layer = layer;
       element.style.cssText = 'position:absolute;inset:0;pointer-events:none';
       host.append(element);
-      return [layer, { element, state: EMPTY, instance: null, overlay: null }];
+      return [layer, { element, state: EMPTY, instance: null, overlay: null, wall: null }];
     }),
   );
+  const onAir = options.streams === 'always' || options.streams === 'aired';
+  const streams = createStreamPool(host, onAir ? 'fit' : 'lowest');
   let disposed = false;
   /** Layers loaded and entering whose intro waits on another layer's outro. */
   const held = new Set<LayerId>();
@@ -117,10 +131,13 @@ export function createRenderer(options: RendererOptions): Renderer {
       case 'load':
         return void load(layer, run, effect.frame);
       case 'write':
-        void run.instance?.write(effect.values);
+        void run.instance?.write(run.wall ? without(effect.values, run.wall.owns) : effect.values);
         return;
       case 'media':
         void run.overlay?.setMedia(effect.url);
+        return;
+      case 'videos':
+        run.wall?.setTiles(effect.tiles);
         return;
       case 'play':
         if (options.sequential && leaving()) return void held.add(layer);
@@ -132,6 +149,7 @@ export function createRenderer(options: RendererOptions): Renderer {
       case 'stop': {
         run.instance?.setPlaying(false);
         run.overlay?.setPlaying(false);
+        run.wall?.stop();
         const slot = frame!.slot;
         const outro = entry?.scene.animations.Outro ?? 0;
         if (!run.instance) return after(outro, () => dispatch(layer, { type: 'exited', slot }));
@@ -147,8 +165,10 @@ export function createRenderer(options: RendererOptions): Renderer {
       }
       case 'dispose':
         run.overlay?.dispose();
+        run.wall?.dispose();
         run.instance?.dispose();
         run.overlay = null;
+        run.wall = null;
         run.instance = null;
         return;
     }
@@ -158,6 +178,7 @@ export function createRenderer(options: RendererOptions): Renderer {
     const frame = frameOf(run)!;
     run.instance?.setPlaying(true);
     run.overlay?.setPlaying(true);
+    run.wall?.play();
     after(registry[frame.graphic]?.scene.animations[INTRO] ?? 0, () => dispatch(layer, { type: 'animated', slot: frame.slot }));
   }
 
@@ -179,6 +200,10 @@ export function createRenderer(options: RendererOptions): Renderer {
         run.overlay = motionMedia(spec, instance.stage, (opacity) => instance.setNumber(spec.stillOpacity, opacity));
         await run.overlay.setMedia(frame.media);
       }
+      if (entry.videos) {
+        run.wall = videoWall(entry.videos, streams, instance.setNumber, { playHidden: onAir });
+        run.wall.setTiles(frame.videos);
+      }
       dispatch(layer, { type: 'loaded', slot: frame.slot });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -189,6 +214,7 @@ export function createRenderer(options: RendererOptions): Renderer {
 
   return {
     render(frame) {
+      if (options.streams === 'always') streams.keep(frame.streams);
       for (const layer of LAYERS) dispatch(layer, { type: 'frame', frame: frame.layers.find((each) => each.layer === layer) ?? null });
     },
     layers: () => Object.fromEntries([...runs].map(([layer, run]) => [layer, run.state])) as Record<LayerId, LayerState>,
@@ -197,9 +223,11 @@ export function createRenderer(options: RendererOptions): Renderer {
       for (const timer of timers) clearTimeout(timer);
       for (const run of runs.values()) {
         run.overlay?.dispose();
+        run.wall?.dispose();
         run.instance?.dispose();
         run.element.remove();
       }
+      streams.dispose();
     },
   };
 }

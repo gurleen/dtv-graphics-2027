@@ -11,7 +11,7 @@ import { loadLive, loadSnapshot, migrate, openDb, seed } from '@dtv/db';
 import { basketball, Color, Game, GameId, GraphicId, indexWorld, PlayerId, Url } from '@dtv/domain';
 import { type AnyGraphic, bindValues, EMPTY_SHOW, OperatorId, showContext, viewShow } from '@dtv/playout';
 import { figureColors, scoreColor, WHITE } from './graphics/shared';
-import { BASKETBALL_V2, SCENES } from './index';
+import { BASKETBALL_V2, DEMO_OUT_OF_TOWN, SCENES } from './index';
 
 /** One reason for several properties of one graphic. */
 const drift = (graphic: string, properties: readonly string[], reason: string) => properties.map((name) => [`basketball-v2/${graphic} ${name}`, reason] as const);
@@ -53,7 +53,7 @@ async function seededContext() {
   const world = indexWorld(loadSnapshot(db));
   const lives = loadLive(db);
   db.sqlite.close();
-  return showContext({ world, gameId: GameId.parse('2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb'), live: (game) => lives.get(game), now: Date.parse('2026-11-08T21:00:00Z') });
+  return showContext({ world, gameId: GameId.parse('2026-27/2026-11-08/saint-josephs-mbb.at.drexel-mbb'), live: (game) => lives.get(game), now: Date.parse('2026-11-08T21:00:00Z'), outOfTown: DEMO_OUT_OF_TOWN });
 }
 
 describe('every entry binds its demo to the scene’s Default instance', async () => {

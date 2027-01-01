@@ -1,0 +1,123 @@
+/* The Out of Town page: the day's other games, a row each, beside the monitor rail. */
+
+.out-of-town-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail);
+  grid-template-areas: 'games rail';
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-4);
+}
+
+.out-of-town-page .games {
+  grid-area: games;
+  overflow: auto;
+}
+
+.out-of-town-page .freshness {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.out-of-town-page .freshness[data-problem] {
+  color: var(--warn);
+}
+
+.out-of-town-cues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.out-of-town-games {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.out-of-town-game {
+  display: grid;
+  grid-template-columns: 128px 180px 56px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+}
+
+.thumbnail {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--monitor);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.thumbnail video {
+  width: 126px;
+  height: 70px;
+  object-fit: cover;
+}
+
+/* Hidden on the graphic: still playing, so still here, but dimmed. */
+.out-of-town-game[data-hidden] .thumbnail video {
+  opacity: 0.35;
+}
+
+.game-score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.team-line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.team-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-clock {
+  display: flex;
+  flex-direction: column;
+  font: var(--text-sm) var(--mono);
+  color: var(--text-muted);
+}
+
+.game-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 92px 76px;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* Always a line tall, so a row keeps its height as the stream comes and goes. */
+.game-state {
+  grid-column: 1 / -1;
+  min-height: 17px;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-state[data-problem] {
+  color: var(--warn);
+}
+
+.show-video,
+.feature {
+  padding: 0;
+}

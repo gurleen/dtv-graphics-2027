@@ -4,6 +4,8 @@
  *
  *   /renderer                               program
  *   /renderer?bus=preview&operator=alex     alex's preview
+ *   /renderer/out-of-town                   the Out of Town full screen, always up and its streams always playing,
+ *                                           whatever program does: an OBS source of its own
  */
 
 import { connect, watch } from '@dtv/api';
@@ -12,17 +14,23 @@ import { createRenderer } from '@dtv/renderer';
 
 const query = new URLSearchParams(location.search);
 const operator = query.get('operator');
-const bus = query.get('bus') === 'preview' && operator ? ({ kind: 'preview', operator } as const) : ({ kind: 'program' } as const);
+const bus = location.pathname.endsWith('/out-of-town')
+  ? ({ kind: 'always', graphic: 'basketball-v2/out-of-town-board' } as const)
+  : query.get('bus') === 'preview' && operator
+    ? ({ kind: 'preview', operator } as const)
+    : ({ kind: 'program' } as const);
 
 const renderer = createRenderer({
   host: document.getElementById('program')!,
   registry: GRAPHICS,
   rivUrl: (scene) => `/riv/${scene.file.replace(/\.rml$/, '.riv')}`,
   blankImage: '/assets/images/blank.png',
+  // Program's streams start when the full screen airs: the page of its own is the one that keeps them running.
+  streams: bus.kind === 'always' ? 'always' : bus.kind === 'program' ? 'aired' : 'shown',
 });
 
 const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
-const { api } = connect({ url: `${scheme}://${location.host}/rpc`, client: bus.kind === 'program' ? 'renderer' : `renderer-${operator}` });
+const { api } = connect({ url: `${scheme}://${location.host}/rpc`, client: bus.kind === 'program' ? 'renderer' : bus.kind === 'always' ? 'renderer-out-of-town' : `renderer-${operator}` });
 
 void watch((signal) => api.output.watch({ bus }, { signal }), renderer.render, {
   onStatus: (status) => {
@@ -30,7 +38,8 @@ void watch((signal) => api.output.watch({ bus }, { signal }), renderer.render, {
   },
 });
 
-// An updated server may air a graphic this page's code does not have, so the page loads the new code once nothing is drawn.
+// An updated server may air a graphic this page's code does not have, so the page loads the new code once nothing is drawn. An
+// `always` page is never empty, and its streams stopped with the old server, so it loads at once.
 let loadedFrom: string | null = null;
 let outdated = false;
 void watch((signal) => api.app.watch(undefined, { signal }), ({ version }) => {
@@ -38,7 +47,7 @@ void watch((signal) => api.app.watch(undefined, { signal }), ({ version }) => {
   outdated = version !== loadedFrom;
 });
 setInterval(() => {
-  if (outdated && Object.values(renderer.layers()).every((layer) => layer.phase === 'empty')) location.reload();
+  if (outdated && (bus.kind === 'always' || Object.values(renderer.layers()).every((layer) => layer.phase === 'empty'))) location.reload();
 }, 500);
 
 // A driver or the console can read each layer's phase.

@@ -11,6 +11,7 @@ import { createAppService } from './app';
 import { createFeedSupervisor } from './feed-supervisor';
 import { type Feeds, feedDrives } from './feeds';
 import { createLiveTarget } from './live-target';
+import { createOutOfTown, type OutOfTown } from './out-of-town';
 import { rpcWebSocket } from './router';
 import { createStore, systemClock } from './store';
 
@@ -21,6 +22,7 @@ let db: Db;
 let server: ReturnType<typeof Bun.serve>;
 let client: Connection;
 let feeds: Feeds;
+let outOfTown: OutOfTown;
 
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), 'dtv-router-'));
@@ -59,16 +61,25 @@ beforeEach(async () => {
     }),
     ports: () => ['/dev/cu.fake'],
   };
+  outOfTown = createOutOfTown({
+    file: join(dir, 'out-of-town.json'),
+    world: store.world,
+    activeGame: () => null,
+    clock: systemClock,
+    publish: store.setOutOfTown,
+    fetch: async () => new Response('', { status: 503 }),
+  });
   server = Bun.serve({
     port: 0,
     fetch: (request, server) => (server.upgrade(request, { data: { client: 'test' } }) ? undefined : new Response('', { status: 426 })),
-    websocket: rpcWebSocket(store, feeds, createAppService({ feeds, store })),
+    websocket: rpcWebSocket(store, feeds, createAppService({ feeds, store }), outOfTown),
   });
   client = connect({ url: `ws://localhost:${server.port}/rpc` });
 });
 
 afterEach(async () => {
   await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop(), feeds.liveview.stop()]);
+  outOfTown.close();
   client.close();
   await server.stop(true);
   db.sqlite.close();

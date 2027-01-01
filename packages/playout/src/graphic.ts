@@ -5,7 +5,7 @@
  * per-graphic code.
  */
 
-import { type EpochMs, type GameLive, type GameView, GraphicId, PROGRAMS, type Show, type Sponsor, type Sport, type Talent, type Url, type World } from '@dtv/domain';
+import { type EpochMs, type GameLive, type GameView, GraphicId, type OutOfTownGame, PROGRAMS, type Show, type Sponsor, type Sport, type Talent, type Url, type World } from '@dtv/domain';
 import type { z } from 'zod';
 import type { AnimationName, Bound, FlatName, InternalNumberProp, SceneFacts } from './scene';
 
@@ -29,6 +29,8 @@ export interface BindContext {
   /** The sponsor presenting this graphic. */
   readonly sponsor: Sponsor | undefined;
   readonly now: EpochMs;
+  /** The other games of the active game's conference that day, in the order they start, with each one's video. */
+  readonly outOfTown: readonly OutOfTownGame[];
 }
 
 /** A BindContext before the projector adds each graphic's sponsor. */
@@ -52,6 +54,42 @@ export interface MotionMediaOverlay<Still extends string, P extends z.ZodType> {
   readonly stillOpacity: Still;
   /** The media to show, or null for the still. */
   source(params: z.output<P>, context: BindContext): Url | null;
+}
+
+/** One box of a video wall. */
+export interface VideoTile {
+  /** What the box holds, such as a game. A key that turns up in another box moves there, its video with it. */
+  readonly key: string;
+  /** The box's top left corner in artboard units of the 1920 x 1080 canvas, and its scale. */
+  readonly x: number;
+  readonly y: number;
+  readonly scale: number;
+  /** Where the server relays the stream, or null for a box without one. The renderer plays one video per URL, and keeps it playing while the tile is not `shown`. */
+  readonly url: Url | null;
+  readonly shown: boolean;
+}
+
+/**
+ * Live streams laid over the scene, always silent. The renderer draws each over its box, and the scene draws what
+ * the box shows without it, so a stream that is hidden, late or lost leaves a finished graphic.
+ *
+ * The renderer also owns where the boxes stand: it writes `place` every frame of a move, in step with the video, so a
+ * box and its stream travel as one. The scene draws the first box in front.
+ */
+export interface VideoWall<Showing extends string, P extends z.ZodType> {
+  /** [start, end] in 60 fps frames of the first tile opening after a take, and how much later each next one opens. */
+  readonly intro: readonly [start: number, end: number];
+  readonly stagger: number;
+  /** [start, end] in 60 fps frames of every tile closing in the outro. */
+  readonly outro: readonly [start: number, end: number];
+  /** A box at scale 1, its video across the top. */
+  readonly box: { readonly width: number; readonly height: number; readonly video: number };
+  /** One per box: the scene's number that follows its video, 0 without it and 1 with it. */
+  readonly showing: readonly Showing[];
+  /** One per box: the scene's numbers that place it, which the bind also returns. */
+  readonly place: readonly { readonly x: string; readonly y: string; readonly scale: string }[];
+  /** The boxes in use, in the scene's order. */
+  tiles(params: z.output<P>, context: BindContext): readonly VideoTile[];
 }
 
 export interface GraphicEntry<I extends string, F extends SceneFacts, P extends z.ZodType> {
@@ -92,6 +130,7 @@ export interface GraphicEntry<I extends string, F extends SceneFacts, P extends 
   /** A number the scene sets to 0 once its outro has really ended; the renderer waits for it. */
   readonly exitSignal?: InternalNumberProp<F>;
   readonly overlay?: MotionMediaOverlay<InternalNumberProp<F>, P>;
+  readonly videos?: VideoWall<InternalNumberProp<F>, P>;
   /** Set for a graphic that shows the time of day: while one is on air or in a preview, outputs re-project at every whole second. */
   readonly ticks?: 'second';
   /** Where the stakeholder site shows it. */

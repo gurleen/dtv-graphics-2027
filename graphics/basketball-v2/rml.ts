@@ -187,12 +187,14 @@ export interface SceneOptions {
   readonly steps?: { readonly changeFrames: number };
 }
 
-/** Local ids: 1 to 99 the artboard, timelines and states, then the named elements, then 900 fonts, 910 images, 1000 the view model. */
+/** Local ids: 1 to 99 the artboard, timelines and states, then the named elements, then 900 fonts, 910 images, 1000 the view model, 1100 converters. */
 const FIRST_REF = 100;
 const FONTS = 900;
 const MAX_REFS = FONTS - FIRST_REF;
 const IMAGES = 910;
 const VIEW_MODEL = 1000;
+/** Properties run from 1010 up to the converters at 1100, and on from 2000 in a scene with more. */
+const propertyId = (index: number) => (index < 90 ? VIEW_MODEL + 10 : 2000 - 90) + index;
 const ELEMENT = { string: 'String', number: 'Number', boolean: 'Boolean', color: 'Color', image: 'AssetImage' } as const;
 
 export function createScene(options: SceneOptions) {
@@ -212,7 +214,7 @@ export function createScene(options: SceneOptions) {
   const properties: Property[] = [];
   const property = <K extends PropertyKind>(kind: K, propertyName: string, preview: string): Property<K> => {
     if (properties.some((each) => each.name === propertyName)) throw new Error(`Two properties are named ${propertyName}`);
-    const made = { kind, name: propertyName, id: id(VIEW_MODEL + 10 + properties.length), preview };
+    const made = { kind, name: propertyName, id: id(propertyId(properties.length)), preview };
     properties.push(made);
     return made;
   };

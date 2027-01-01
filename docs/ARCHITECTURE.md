@@ -28,7 +28,7 @@ packages/live-statcrew  @dtv/live-statcrew: watches a StatCrew XML file and push
 packages/live-allsport  @dtv/live-allsport: reads a Daktronics AllSport 5000 serial stream and pushes the clock, score and more to a basketball or wrestling game
 packages/live-view      @dtv/live-view: pushes snapshots of a basketball game to the crew's live page over HTTPS; only reads from the server
 apps/server             Bun.serve: the store (the one writer), the oRPC router, static files
-apps/controller         React: the show, data and tools pages
+apps/controller         React: the show, scorebug, out of town, data and tools pages
 apps/desktop            the installed app: the server as one executable, packed and updated with Velopack
 apps/renderer           the /renderer page for OBS
 apps/site               the stakeholder site: build script and viewer
@@ -42,7 +42,7 @@ apps/site               the stakeholder site: build script and viewer
 | `@dtv/basketball-v2` | playout, domain, zod; its golden test may also import db |
 | `@dtv/wrestling-v2` | basketball-v2 (its Score to Break plays basketball's scene), playout, domain, zod; its golden test may also import db |
 | `@dtv/graphics` | basketball-v2, wrestling-v2, playout, domain, zod; its tests may also import db |
-| `@dtv/renderer` | playout, domain, `@rive-app/canvas-single` |
+| `@dtv/renderer` | playout, domain, `@rive-app/canvas-single`, hls.js |
 | `@dtv/api` | playout, domain, zod, `@orpc/*`, partysocket |
 | `@dtv/sportsdataverse` | domain, hyparquet, hyparquet-compressors |
 | `apps/server` | api, db, graphics, playout, domain, sportsdataverse, zod, `@orpc/server`, and the controller and `/renderer` pages as HTML imports |
@@ -309,6 +309,9 @@ SQLite.
 | `tools.liveview.watch` | none | stream of `LiveviewFeed` | none |
 | `tools.liveview.start` | game | `LiveviewFeed` | `NO_GAME`, `NOT_CONFIGURED` |
 | `tools.liveview.stop` | none | `LiveviewFeed` | none |
+| `outOfTown.watch` | none | stream of `OutOfTownBoard` | none |
+| `outOfTown.setLink` | game, url or null | `OutOfTownBoard` | `INVALID` |
+| `outOfTown.setShown` | game, shown | `OutOfTownBoard` | `INVALID` |
 | `app.watch` | none | stream of `AppStatus` | none |
 | `app.check`, `app.download`, `app.install`, `app.goBack`, `app.quit` | none | none | `UNAVAILABLE` |
 | `output.watch` | bus | stream of `OutputFrame` | none |
@@ -336,6 +339,20 @@ page's URL and key on the Live view tab. The server keeps them in `live-view.jso
 the child as `LIVE_PUSH_URL` and `LIVE_PUSH_TOKEN` in its environment, which keeps the key off argv. Until something is saved,
 those variables in the server's own environment serve, and `start` refuses with `NOT_CONFIGURED` without both.
 It ends when its stdin closes too, so a crashed server does not leave it pushing.
+
+`outOfTown.*` is the conference's other games on the active game's day (`apps/server/src/out-of-town.ts`). The server asks
+ESPN's scoreboard every 10 s while a game is on or near and every 60 s otherwise, joins it with each game's stream link,
+and hands the games to every bind as `context.outOfTown`. None of it is an entity or live state. The links, and ESPN's
+last answer so that a restart changes nothing on air, are in `out-of-town.json` beside the database, for the reason
+`live-view.json` is. When ESPN does not answer, the last scores stay up and the page says how old they are.
+`setFeatured` puts a game in the large box. Each game carries its `box` and `featured`, and the order is saved with the
+links, so a restart keeps it. Featuring over another featured game trades their two boxes and moves no other.
+`DTV_ESPN_ORIGIN` points the server at a stand-in; the proof suites use one that nothing answers.
+
+A browser may not read a stream from a host that sends no CORS headers, so the server relays them at
+`/streams/<ESPN game id>/<hash of the link>/index.m3u8`. It rewrites every URL in a playlist to come back through itself,
+signed, so the relay fetches only what a playlist an operator linked to names. A new link is a new URL, which is how
+a renderer knows to start again.
 
 `app.*` is the installed app, for the Tools page's App tab. The server owns the rules (`apps/server/src/app.ts`): one
 step at a time, and no install, going back or database pull while a graphic is on program or a feed runs. `apps/desktop` supplies the
@@ -421,6 +438,10 @@ taker's preview and nobody else's, so one operator can never put another operato
 operator still sees every preview. There is no shared preview bus: a multiviewer or a second screen follows one operator with
 `/renderer?bus=preview&operator=<id>` (the owner's answer of 2026-10-21).
 
+`/renderer/out-of-town` draws a third kind of bus, `{ kind: 'always', graphic }`: one graphic with its default params, up
+for as long as the page is. `alwaysBus` makes it from the registry on every projection, so it is not in the show's state and
+no take or clear reaches it.
+
 A slot is a cue on a bus, frozen when it was cued. It holds the graphic, the params, the overrides, the ref it
 came from, and its step. It does not hold a `Cue`, because a free-panel graphic has no cue id. Binds still read
 the live World and live game, so a corrected name or a new score shows at once. An edited rundown cue reaches air only through `refresh`. A new slot id on a
@@ -474,6 +495,8 @@ The owner chose the controller's design on 2026-10-21, from four rounds of quest
   the middle, and the selected record on the right. Its Games list shows each game with its crew and rundown; a
   selected game shows its fields, its crew editor and Make active. Each locked field shows who locked it and when, and unlocks
   with a click. A roster import shows a diff table before it applies. A refused edit shows theirs beside yours.
+- The Out of Town page (`#/out-of-town`) has a row per game: its stream small and silent, the score, the HLS link,
+  Hide or Show video, and Feature. Cue rows for both graphics are above and the scorebug page's monitor rail is on the right.
 - The tools page (`#/tools`) has a tab list down the left side, one row of a table in
   `apps/controller/src/tools/registry.ts` per tool, and each tab deep-links as `#/tools/<id>`. The StatCrew tab
   starts and stops the live-statcrew feed and shows its state and log. The AllSport tab does the same for the
@@ -611,6 +634,27 @@ fetched once and shared. Images go through one cache that counts users and calls
 go. The runtime is `@rive-app/canvas-single`, which inlines its wasm, because `@rive-app/canvas` fetches its wasm
 from a CDN that a venue network may block.
 
+### Video over a scene
+
+A Rive scene cannot draw a live stream. An entry's `videos` says which of its boxes hold one: `tiles` gives each box's
+stream, place and whether it is shown, in stage pixels, and `intro`, `stagger` and `outro` are the scene's frames at
+which a box may open and close. `overlays/video-wall.ts` lays a `<video>` over each and writes how far it is open to
+the scene's own number (`showing`), so the score bar changes over with it.
+
+`place` names the scene's numbers for where each box stands. The wall alone writes them (`owns`), because a box's video
+and score bar must move as one. When a tile turns up in another box, the two boxes trade contents and places in one
+frame, which shows nothing, and then travel for 44 frames (`overlays/place.ts`). The canvas draws the numbers written
+the frame before, so each video is styled one frame after them. Videos stand over the whole canvas, so one that passes
+behind another box is clipped to what that box leaves uncovered. The `<video>` is never replaced or moved in the document.
+
+The players belong to the renderer, not to the graphic (`overlays/streams.ts`). `OutputFrame.streams` names every
+stream there is, and `/renderer/out-of-town` (`streams: 'always'`) plays them all from the first frame, hidden or not, so
+a game is live the moment it is shown. Program (`'aired'`) starts them when the full screen airs and stops them when it
+leaves, because the owner airs it from the other page and two copies of every stream would be waste. A monitor (`'shown'`, the default) plays one only while its box
+shows it, at the lowest quality. A box shows a stream only while its clock moves: one frozen for 4 s goes back to the
+score, and one lost for 15 s starts again. Every player is muted at volume 0, and is muted again if anything changes
+that.
+
 ### The site
 
 The site build seeds an in-memory database and writes `world.json` with the snapshot and one demo game per sport,
@@ -644,6 +688,7 @@ npm `velopack` package and the `vpk` tool in `.config/dotnet-tools.json` must be
   database, takes its graphics off air, asks again whether the server may stop, then swaps the file and serves it. If that
   fails it serves the `pre-pull` backup. `pull.ts` in `@dtv/db` has the steps, which `db:pull` shares.
 - **`/renderer` reloads itself** after a version change, once nothing is on air, because its code came from the old one.
+  `/renderer/out-of-town` always has its graphic up, so it reloads at once.
 - **The feed is a static folder** in the public `dtv-app` R2 bucket. `scripts/release.ts` uploads the packages before
   the feed files, `releases.win.json` and `releases.osx.json`, so an install never sees a version that is not all there.
 

@@ -98,6 +98,7 @@ export async function runApp({ restarted }: { readonly restarted: boolean }) {
       riv: join(FILES, 'riv'),
       headshotCache: join(DATA, 'headshots'),
       liveTarget: join(DATA, 'live-view.json'),
+      outOfTown: join(DATA, 'out-of-town.json'),
       feedCommand,
       app: control,
     });

@@ -8,6 +8,7 @@
   "dependencies": {
     "@dtv/domain": "workspace:*",
     "@dtv/playout": "workspace:*",
-    "@rive-app/canvas-single": "^2.42.2"
+    "@rive-app/canvas-single": "^2.42.2",
+    "hls.js": "1.7.5"
   }
 }

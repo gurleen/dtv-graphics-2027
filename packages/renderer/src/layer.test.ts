@@ -14,7 +14,7 @@ const rulesOf = (frame: LayerFrame) => RULES[frame.graphic]!;
 const frame = (
   slot: string,
   values: Record<string, WireValue> = { title: 'A' },
-  extra: { readonly graphic?: string } & Partial<Pick<LayerFrame, 'step' | 'media' | 'error'>> = {},
+  extra: { readonly graphic?: string } & Partial<Pick<LayerFrame, 'step' | 'media' | 'videos' | 'error'>> = {},
 ): LayerFrame => ({
   layer: 'lower',
   slot: SlotId.parse(slot),
@@ -22,6 +22,7 @@ const frame = (
   step: extra.step ?? 0,
   values,
   media: extra.media ?? null,
+  videos: extra.videos ?? [],
   error: extra.error ?? null,
 });
 
@@ -104,7 +105,7 @@ describe('the section 5 table', () => {
 
   test('entering, intro done: on', () => {
     expect(run(entering(frame('a')), animated('a'))).toEqual({
-      state: { phase: 'on', frame: frame('a'), written: { values: { title: 'A' }, step: 0, media: null } },
+      state: { phase: 'on', frame: frame('a'), written: { values: { title: 'A' }, step: 0, media: null, videos: [] } },
       effects: [],
     });
   });

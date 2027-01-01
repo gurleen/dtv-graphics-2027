@@ -22,6 +22,8 @@ import { matchupLocator } from './graphics/matchup-locator';
 import { matchupLocatorLowerThird } from './graphics/matchup-locator-lower-third';
 import { playerLowerThird } from './graphics/player-lower-third';
 import { scorebug } from './graphics/scorebug';
+import { outOfTownBoard } from './graphics/out-of-town-board';
+import { outOfTownCard } from './graphics/out-of-town-card';
 import { pressConference } from './graphics/press-conference';
 import { playerOfTheGame } from './graphics/player-of-the-game';
 import { playerToWatch } from './graphics/player-to-watch';
@@ -42,7 +44,7 @@ import { talentLowerThirdSingle } from './graphics/talent-lower-third-single';
 import { talentLowerThirdTriple } from './graphics/talent-lower-third-triple';
 import { teamLowerThird } from './graphics/team-lower-third';
 
-const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, scorebugTeamStats, scorebugPlayer, scorebugOnFloor, scorebugTeamFive, scorebugStartingFive, scorebugHeadToHead, scorebugGameFlow, burningQuestion, startingFive, startingFiveFullWidth, halftimeAdjustments, halftimeComeback, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext] as const;
+const ENTRIES = [scorebug, playerLowerThird, staffLowerThird, teamLowerThird, matchupLocator, matchupLocatorLowerThird, talentLowerThirdSingle, talentLowerThirdDouble, talentLowerThirdTriple, scoreToBreak, scorebugSlider, scorebugTeamStats, scorebugPlayer, scorebugOnFloor, scorebugTeamFive, scorebugStartingFive, scorebugHeadToHead, scorebugGameFlow, burningQuestion, startingFive, startingFiveFullWidth, halftimeAdjustments, halftimeComeback, halftimeStatistics, playerToWatch, playerOfTheGame, conferenceStandings, pressConference, halftimeSlate, barsSlate, big5Format, big5PodSchedule, seriesHistory, seriesHistoryCarousel, big5Stakes, big5Champions, comingUpNext, outOfTownBoard, outOfTownCard] as const;
 
 type Entry = (typeof ENTRIES)[number];
 
@@ -52,4 +54,5 @@ export const BASKETBALL_V2 = Object.fromEntries(ENTRIES.map((entry) => [entry.id
 if (Object.keys(BASKETBALL_V2).length !== ENTRIES.length) throw new Error('Two basketball-v2 graphics share an id');
 BASKETBALL_V2 satisfies Registry;
 
+export { DEMO_OUT_OF_TOWN } from './graphics/out-of-town';
 export { SCENES, type SceneKey } from './scenes.gen';

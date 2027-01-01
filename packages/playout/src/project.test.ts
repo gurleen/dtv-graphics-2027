@@ -34,9 +34,11 @@ describe('project', () => {
           step: 0,
           values: { name: 'ROB BROOKS', role: 'PLAY-BY-PLAY', color: '#07294d', headshot: FALLBACK_IMAGES.blank, live: true },
           media: null,
+          videos: [],
           error: null,
         },
       ],
+      streams: [],
     });
   });
 

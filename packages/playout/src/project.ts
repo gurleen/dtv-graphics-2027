@@ -3,15 +3,17 @@
  * here, so every output shows the same text and a renderer needs no data, rules or clock.
  */
 
-import { type GraphicId, type Revision, Url } from '@dtv/domain';
+import { GraphicId, type Revision, Url } from '@dtv/domain';
 import { z } from 'zod';
-import { type AnyGraphic, type BindContext, entryOf, LAYERS, type LayerId, type Registry, type ShowContext, sponsorOf } from './graphic';
+import { type AnyGraphic, type BindContext, entryOf, LAYERS, type LayerId, type Registry, type ShowContext, sponsorOf, type VideoTile } from './graphic';
 import { boundProps, groupPropName, type PropKind, type SceneFacts, type WireValue } from './scene';
-import { type Bus, OperatorId, type Overrides, type SlotId } from './show';
+import { type Bus, OperatorId, type Overrides, SlotId } from './show';
 
 export const BusRef = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('program') }),
   z.object({ kind: z.literal('preview'), operator: OperatorId }),
+  /** One graphic, up for as long as anyone watches, whatever program does. */
+  z.object({ kind: z.literal('always'), graphic: GraphicId }),
 ]);
 export type BusRef = z.infer<typeof BusRef>;
 
@@ -24,6 +26,8 @@ export interface LayerFrame {
   readonly values: Readonly<Record<string, WireValue>>;
   /** The entry's overlay media, or null. */
   readonly media: Url | null;
+  /** The entry's video wall, box by box; empty for a graphic without one. */
+  readonly videos: readonly VideoTile[];
   /** Set when the bind failed, as when a row it reads was deleted. The renderer keeps what it shows. */
   readonly error: string | null;
 }
@@ -33,6 +37,14 @@ export interface OutputFrame {
   readonly bus: BusRef;
   readonly revision: Revision;
   readonly layers: readonly LayerFrame[];
+  /** Every stream a graphic could show. An output for air keeps them all playing, so one is live the moment it is shown. */
+  readonly streams: readonly Url[];
+}
+
+/** The bus of an `always` output. Its slot never changes, so the graphic plays in once and stays. */
+export function alwaysBus(registry: Registry, graphic: GraphicId): Bus {
+  const layer = entryOf(registry, graphic)?.layer ?? 'card';
+  return { [layer]: { id: SlotId.parse('always'), origin: { kind: 'direct', graphic, params: {} }, graphic, params: {}, overrides: {}, step: 0, by: OperatorId.parse('always') } };
 }
 
 /** What an image property binds when the data has no image, so a scene's embedded test image never reaches air. */
@@ -53,17 +65,17 @@ export function project(input: {
     if (!slot) return [];
     const base = { layer, slot: slot.id, graphic: slot.graphic, step: slot.step };
     const entry = entryOf(input.registry, slot.graphic);
-    if (!entry) return [{ ...base, values: {}, media: null, error: `No graphic ${slot.graphic}` }];
+    if (!entry) return [{ ...base, values: {}, media: null, videos: [], error: `No graphic ${slot.graphic}` }];
     try {
       const params = entry.params.parse(slot.params);
       const values = bindValues(entry, { graphic: slot.graphic, params, step: slot.step, overrides: slot.overrides }, input.context);
-      const media = entry.overlay ? entry.overlay.source(params, { ...input.context, sponsor: undefined }) : null;
-      return [{ ...base, values, media, error: null }];
+      const context = { ...input.context, sponsor: undefined };
+      return [{ ...base, values, media: entry.overlay?.source(params, context) ?? null, videos: entry.videos?.tiles(params, context) ?? [], error: null }];
     } catch (error) {
-      return [{ ...base, values: {}, media: null, error: error instanceof Error ? error.message : String(error) }];
+      return [{ ...base, values: {}, media: null, videos: [], error: error instanceof Error ? error.message : String(error) }];
     }
   });
-  return { bus: input.ref, revision: input.revision, layers };
+  return { bus: input.ref, revision: input.revision, layers, streams: input.context.outOfTown.flatMap((game) => game.video?.url ?? []) };
 }
 
 /** One graphic's scene values. Throws what its bind throws. */

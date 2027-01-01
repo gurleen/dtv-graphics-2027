@@ -16,7 +16,7 @@
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve } from 'node:path';
 import { GraphicId } from '@dtv/domain';
-import { GRAPHICS } from '@dtv/graphics';
+import { DEMO_OUT_OF_TOWN, GRAPHICS } from '@dtv/graphics';
 import { boundProps, createLocalShow, FALLBACK_IMAGES } from '@dtv/playout';
 import { siteSportOf } from '../world';
 import { demoWorld } from './demo_world';
@@ -32,7 +32,7 @@ const { snapshot, games, now } = world;
 
 const imageUrls = new Set<string>([FALLBACK_IMAGES.blank, FALLBACK_IMAGES.headshot]);
 for (const entry of Object.values(GRAPHICS)) {
-  const local = createLocalShow({ registry: GRAPHICS, snapshot, ...games[siteSportOf(entry)], now });
+  const local = createLocalShow({ registry: GRAPHICS, snapshot, ...games[siteSportOf(entry)], outOfTown: DEMO_OUT_OF_TOWN, now });
   const cue = local.show().rundown.find((candidate) => candidate.graphic === GraphicId.parse(entry.id))!;
   local.command({ type: 'air', operator: local.operator, ref: { kind: 'rundown', cue: cue.id } });
   const [layer] = local.frame().layers;

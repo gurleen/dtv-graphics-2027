@@ -22,6 +22,7 @@ const server = await serve({
   riv: join(ROOT, 'build/riv'),
   headshotCache: join(ROOT, 'data/cache/headshots'),
   liveTarget: join(dirname(db.path), 'live-view.json'),
+  outOfTown: join(dirname(db.path), 'out-of-town.json'),
   ...(process.argv.includes('--seed') ? { seed: join(ROOT, 'data/seed') } : {}),
   feedCommand: (tool, args) => [process.execPath, join(ROOT, `packages/live-${tool}/src/main.ts`), ...args],
 });

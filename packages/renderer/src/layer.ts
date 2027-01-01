@@ -10,13 +10,14 @@
  */
 
 import type { Url } from '@dtv/domain';
-import type { LayerFrame, SlotId, WireValue } from '@dtv/playout';
+import type { LayerFrame, SlotId, VideoTile, WireValue } from '@dtv/playout';
 
 /** What the layer has written into the instance on screen. */
 export interface Written {
   readonly values: Readonly<Record<string, WireValue>>;
   readonly step: number;
   readonly media: Url | null;
+  readonly videos: LayerFrame['videos'];
 }
 
 /** A change waiting for an animation to land: another slot, or null to go empty. */
@@ -45,6 +46,7 @@ export type Effect =
   | { readonly type: 'load'; readonly frame: LayerFrame }
   | { readonly type: 'write'; readonly values: Readonly<Record<string, WireValue>> }
   | { readonly type: 'media'; readonly url: Url | null }
+  | { readonly type: 'videos'; readonly tiles: LayerFrame['videos'] }
   /** Set `isPlaying`; after the Intro's length, `animated`. */
   | { readonly type: 'play' }
   /** After the named timeline's length, `animated`. The scene plays it on its own when the step values change. */
@@ -73,7 +75,11 @@ export interface Transition {
 
 const stay = (state: LayerState): Transition => ({ state, effects: [] });
 
-const writtenBy = (frame: LayerFrame): Written => ({ values: frame.values, step: frame.step, media: frame.media });
+const sameTile = (a: VideoTile, b: VideoTile | undefined) =>
+  !!b && a.key === b.key && a.url === b.url && a.shown === b.shown && a.x === b.x && a.y === b.y && a.scale === b.scale;
+const sameTiles = (a: LayerFrame['videos'], b: LayerFrame['videos']) => a.length === b.length && a.every((tile, index) => sameTile(tile, b[index]));
+
+const writtenBy = (frame: LayerFrame): Written => ({ values: frame.values, step: frame.step, media: frame.media, videos: frame.videos });
 
 /**
  * The writes that bring the instance from `written` to `frame`. Before the intro every
@@ -92,10 +98,12 @@ function catchUp(written: Written, frame: LayerFrame, rules: LayerRules, options
   const effects: Effect[] = [];
   if (Object.keys(values).length) effects.push({ type: 'write', values });
   if (frame.media !== written.media) effects.push({ type: 'media', url: frame.media });
+  if (!sameTiles(frame.videos, written.videos)) effects.push({ type: 'videos', tiles: frame.videos });
   const next: Written = {
     values: { ...written.values, ...values },
     step: playStep || !options.onAir ? frame.step : written.step,
     media: frame.media,
+    videos: frame.videos,
   };
   return { effects, written: next, playedStep: playStep };
 }

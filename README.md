@@ -35,8 +35,9 @@ contract in `@dtv/api` over one WebSocket at `/rpc`.
 
 | Page | What it is |
 |---|---|
-| `/` | The operator controller. The first visit asks for your name. `#/show` is the console, `#/data` the data page |
+| `/` | The operator controller. The first visit asks for your name. `#/show` is the console, `#/out-of-town` the other games and their streams, `#/data` the data page |
 | `/renderer` | The transparent 1920 x 1080 page OBS loads. It draws program |
+| `/renderer/out-of-town` | The Out of Town full screen, always up, with every stream running. A second OBS source |
 | `/renderer?bus=preview&operator=<name>` | One operator's preview, for a monitor |
 | `/status` | The revision, the active game and the connected operators |
 
@@ -47,6 +48,21 @@ previews, and the score bar, which shows the live game and sets only its period
 (a live data feed drives the rest). Cue a graphic to your preview, then Take puts it on
 program for every controller and for `/renderer`. Next steps a multi-step
 graphic on, and takes a one-step graphic off.
+
+**The Out of Town page** lists the other games of Drexel's conference on the day of the active basketball game, with
+scores from ESPN every ten seconds. Paste a game's HLS link (`.m3u8`) and its stream starts. `Hide video` puts the
+logos and score back in the game's box on the full-screen graphic while the stream plays on; `Show video` brings it
+back at once. `Feature` moves a game to the large box while the others close up around it; featuring another game trades
+the two, and pressing the lit button makes the boxes even again. All of it works on air, and no stream restarts. Every
+stream is silent. The page also airs both graphics, the full screen and the card.
+
+To keep the full screen up as its own OBS scene, add `/renderer/out-of-town` as a browser source, and leave
+"Shutdown source when not visible" off. It follows the Out of Town page whatever is on program, and Take, Off air and
+Clear all do not touch it. The links are in
+`out-of-town.json` beside the database, never in it, because a link may carry an account's token and `db:push` uploads
+the database to a public bucket. They last three days. The server relays every stream, and
+`/renderer/out-of-town` and each open controller pull their own copies through it. `/renderer` pulls them only while the
+full screen is on program, so there its videos take a few seconds to come up.
 
 **The data page** edits teams, rosters, staff, talent, sponsors, venues and
 games. A manual edit locks the field so an import will not overwrite it; the
@@ -111,7 +127,7 @@ a line, and are read when the app starts:
 | `DTV_UPDATE_URL` | Another release feed |
 
 The live page's URL and key are not in there: enter them on the Live view tab, which keeps them in `live-view.json` in the
-same folder.
+same folder. The stream links from the Out of Town page are in `out-of-town.json` there.
 
 **Update.** Tools, App, Check for updates, Download, Install. Nothing is checked or installed without a click.
 Downloading is safe during a show. Installing is refused while a graphic is on program or a feed runs, because the
@@ -233,6 +249,7 @@ The basketball v2 set, each a scene in `graphics/basketball-v2/` with a registry
 - Conference standings
 - Burning question
 - Score to Break
+- Out of Town full screen and card
 
 Every graphic follows one design language: tinted glass panels, Zuume type and
 short ease-out motion. The values are in

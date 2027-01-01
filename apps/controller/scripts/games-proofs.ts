@@ -47,7 +47,7 @@ let server: ReturnType<typeof Bun.spawn> | null = null;
 
 async function startServer(seed: boolean) {
   const child = Bun.spawn(['bun', MAIN, ...(seed ? ['--seed'] : [])], {
-    env: { ...process.env, PORT: String(PORT), DTV_DB: join(dir, 'db.sqlite') },
+    env: { ...process.env, DTV_ESPN_ORIGIN: 'http://localhost:9', PORT: String(PORT), DTV_DB: join(dir, 'db.sqlite') },
     stdout: 'pipe',
     stderr: 'inherit',
   });

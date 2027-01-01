@@ -1,5 +1,5 @@
 /**
- * The whole API: twenty-five procedures. Every caller depends on this package and never on the
+ * The whole API: twenty-eight procedures. Every caller depends on this package and never on the
  * server, so no client's typecheck pulls in SQLite. Inputs are validated with the domain's
  * zod schemas; outputs are the server's own values, typed and not re-validated.
  *
@@ -8,7 +8,7 @@
  */
 
 import {
-  EditBatch, type EntityKind, GameApplyInput, GameId, type GameLive, ProgramCode, type Revision, type RosterError, type RosterPlan, type SdvLoadReport,
+  EditBatch, type EntityKind, type EpochMs, EspnGameId, GameApplyInput, GameId, type GameLive, type OutOfTownGame, ProgramCode, type Revision, type RosterError, type RosterPlan, type SdvLoadReport,
   SeasonId, type Side, type Sides, type Sport, TeamId, type WorldSnapshot,
 } from '@dtv/domain';
 import { BusRef, CommandId, type OutputFrame, OperatorId, ShowCommand, type ShowView } from '@dtv/playout';
@@ -100,6 +100,19 @@ export interface AppStatus {
   readonly pulledAt: number | null;
   /** What must stop before `install`, `goBack` or `pullDatabase`, such as `StatCrew is running`. */
   readonly busy: readonly string[];
+}
+
+/** The other games of the active game's conference that day, as the Out of Town page sets them up. */
+export interface OutOfTownBoard {
+  /** The active game they go with, and its day in New York. */
+  readonly game: GameId | null;
+  readonly day: string | null;
+  /** In the order they start. `link` is the HLS link as it was given; `video.url` is where this server relays it. */
+  readonly games: readonly (OutOfTownGame & { readonly link: string | null })[];
+  /** When ESPN last answered. */
+  readonly checkedAt: EpochMs | null;
+  /** Why there are no games, or why the scores are not fresh. */
+  readonly problem: string | null;
 }
 
 /** Why an app step is refused. */
@@ -219,6 +232,24 @@ export const contract = {
     pullDatabase: oc.output(type<AppStatus>()).errors(appRefusals),
     /** Answers, then stops the feeds and the server, and ends the app. */
     quit: oc.output(type<AppStatus>()).errors(appRefusals),
+  },
+  outOfTown: {
+    watch: oc.output(eventIterator(type<OutOfTownBoard>())),
+    /** The HLS link of a game's stream, or null to take it away. Its video then plays wherever the full screen graphic can show it. */
+    setLink: oc
+      .input(z.object({ game: EspnGameId, url: z.string().max(4000).nullable() }))
+      .output(type<OutOfTownBoard>())
+      .errors({ INVALID: { message: 'The link cannot be used', data: detail } }),
+    /** Shows or hides a game's video. It plays on while it is hidden. */
+    setShown: oc
+      .input(z.object({ game: EspnGameId, shown: z.boolean() }))
+      .output(type<OutOfTownBoard>())
+      .errors({ INVALID: { message: 'The game has no video to show', data: detail } }),
+    /** Gives a game the full screen's large box, or null to make every box even. On air the boxes move there. */
+    setFeatured: oc
+      .input(z.object({ game: EspnGameId.nullable() }))
+      .output(type<OutOfTownBoard>())
+      .errors({ INVALID: { message: 'The game cannot be featured', data: detail } }),
   },
   output: {
     watch: oc.input(z.object({ bus: BusRef })).output(eventIterator(type<OutputFrame>())),

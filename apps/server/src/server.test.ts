@@ -22,7 +22,7 @@ const bob = OperatorId.parse('bob');
 /** Starts main.ts and resolves once it serves; port 0 lets the system pick one. */
 async function startServer(options: { readonly port: number; readonly db: string; readonly seed: boolean }) {
   const child = Bun.spawn(['bun', MAIN, ...(options.seed ? ['--seed'] : [])], {
-    env: { ...process.env, PORT: String(options.port), DTV_DB: options.db },
+    env: { ...process.env, PORT: String(options.port), DTV_DB: options.db, DTV_ESPN_ORIGIN: 'http://localhost:9' },
     stdout: 'pipe',
     stderr: 'inherit',
   });

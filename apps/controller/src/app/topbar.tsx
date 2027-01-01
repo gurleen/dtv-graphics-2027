@@ -1,4 +1,4 @@
-/** The active game, who is connected, the Reconnecting badge, Clear All, and Show | Scorebug | Data | Tools. */
+/** The active game, who is connected, the Reconnecting badge, Clear All, and Show | Scorebug | Out of Town | Data | Tools. */
 
 import { useState } from 'react';
 import { Button, Link } from 'react-aria-components';
@@ -17,16 +17,19 @@ export function TopBar(props: { readonly route: Route }) {
       <span className="brand">DTV Controller</span>
       <span className="show-name">{show?.game ? show.game.label : 'No active game'}</span>
       <nav className="nav" aria-label="Pages">
-        <Link href="#/show" className="nav-link" data-current={props.route === 'show' || undefined}>
+        <Link href="#/show" className="nav-link" aria-current={props.route === 'show' ? 'page' : undefined}>
           Show
         </Link>
-        <Link href="#/scorebug" className="nav-link" data-current={props.route === 'scorebug' || undefined}>
+        <Link href="#/scorebug" className="nav-link" aria-current={props.route === 'scorebug' ? 'page' : undefined}>
           Scorebug
         </Link>
-        <Link href="#/data" className="nav-link" data-current={props.route === 'data' || undefined}>
+        <Link href="#/out-of-town" className="nav-link" aria-current={props.route === 'out-of-town' ? 'page' : undefined}>
+          Out of Town
+        </Link>
+        <Link href="#/data" className="nav-link" aria-current={props.route === 'data' ? 'page' : undefined}>
           Data
         </Link>
-        <Link href="#/tools" className="nav-link" data-current={props.route === 'tools' || undefined}>
+        <Link href="#/tools" className="nav-link" aria-current={props.route === 'tools' ? 'page' : undefined}>
           Tools
         </Link>
       </nav>

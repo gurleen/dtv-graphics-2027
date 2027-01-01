@@ -25,7 +25,7 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   'graphics/wrestling-v2': ['@dtv/basketball-v2', '@dtv/playout', '@dtv/domain', 'zod'],
   'graphics/wrestling-v2/generate_': ['node:path'],
   'packages/graphics': ['@dtv/basketball-v2', '@dtv/wrestling-v2', '@dtv/playout', '@dtv/domain', 'zod'],
-  'packages/renderer': ['@dtv/playout', '@dtv/domain', '@rive-app/canvas-single'],
+  'packages/renderer': ['@dtv/playout', '@dtv/domain', '@rive-app/canvas-single', 'hls.js'],
   'packages/sportsdataverse': ['@dtv/domain', 'hyparquet', 'hyparquet-compressors'],
   'packages/api': ['@dtv/playout', '@dtv/domain', '@orpc/*', 'partysocket', 'zod'],
   'packages/live-': ['@dtv/api', '@dtv/domain'],
@@ -33,7 +33,7 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
   'packages/live-allsport': ['@dtv/api', '@dtv/domain', 'zod', 'node:*', 'bun:ffi'],
   'packages/live-statcrew': ['@dtv/api', '@dtv/domain', 'fast-xml-parser', 'zod', 'node:*'],
   'packages/live-view': ['@dtv/api', '@dtv/domain', 'zod', 'node:*'],
-  'apps/server': ['@dtv/api', '@dtv/db', '@dtv/controller', '@dtv/graphics', '@dtv/playout', '@dtv/domain', '@dtv/renderer-page', '@dtv/sportsdataverse', '@orpc/server', 'zod', 'node:fs', 'node:path'],
+  'apps/server': ['@dtv/api', '@dtv/db', '@dtv/controller', '@dtv/graphics', '@dtv/playout', '@dtv/domain', '@dtv/renderer-page', '@dtv/sportsdataverse', '@orpc/server', 'zod', 'node:crypto', 'node:fs', 'node:path'],
   // The installed app: the server, and Velopack to install and update it.
   'apps/desktop': ['@dtv/db', '@dtv/server', 'velopack', 'node:*'],
   // Its end-to-end test installs a build and drives it over the API and in a real Chromium.

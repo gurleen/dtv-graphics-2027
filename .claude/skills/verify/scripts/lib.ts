@@ -20,7 +20,7 @@ export const ROOT = resolve(import.meta.dir, '../../../..');
 // This folder has no node_modules of its own; the controller's proofs resolve the same packages.
 const FROM = join(ROOT, 'apps/controller/scripts');
 const { chromium } = (await import(Bun.resolveSync('playwright', FROM))) as typeof Playwright;
-const { connect, first } = (await import(Bun.resolveSync('@dtv/api', FROM))) as typeof DtvApi;
+export const { connect, first } = (await import(Bun.resolveSync('@dtv/api', FROM))) as typeof DtvApi;
 
 export type Layer = 'bug' | 'lower' | 'card';
 /** A layer as a renderer holds it: `phase` is empty, loading, entering, on or leaving. */
@@ -73,9 +73,9 @@ export async function session(journey: string) {
     return context;
   };
 
-  /** Polls `read` until `test` passes or 15 s go by; records one check either way. */
-  const until = async <T>(what: string, read: () => Promise<T>, test: (value: T) => boolean): Promise<boolean> => {
-    const deadline = Date.now() + 15_000;
+  /** Polls `read` until `test` passes or `within` ms go by; records one check either way. */
+  const until = async <T>(what: string, read: () => Promise<T>, test: (value: T) => boolean, within = 15_000): Promise<boolean> => {
+    const deadline = Date.now() + within;
     let last: T | undefined;
     while (Date.now() < deadline) {
       last = await read();
@@ -104,8 +104,8 @@ export async function session(journey: string) {
     log,
     until,
 
-    /** A controller page as `operator` (stored under localStorage `dtv.operator`), on `#/show`, `#/scorebug` or `#/data`. */
-    async operator(operator: string, route: 'show' | 'scorebug' | 'data' = 'show') {
+    /** A controller page as `operator` (stored under localStorage `dtv.operator`), on the page `route` names. */
+    async operator(operator: string, route: 'show' | 'scorebug' | 'out-of-town' | 'data' = 'show') {
       const context = await newContext({ width: 1440, height: 900 }, operator);
       await context.addInitScript((name) => localStorage.setItem('dtv.operator', name), operator);
       const page = await context.newPage();

@@ -20,9 +20,9 @@ export type Bound = { readonly ok: true; readonly values: Readonly<Record<string
 
 /** What a cue would put on air right now, or why it cannot air. */
 export function useBound(ref: CueRef, live: GameLive | null): Bound {
-  const { world, registry, show: view } = useController();
+  const { world, registry, show: view, outOfTown } = useController();
   if (!world || !view?.game) return { ok: false, error: 'No active game' };
-  const context = showContext({ world, gameId: view.game.id, live: (game) => (live?.gameId === game ? live : undefined), now: Date.now() });
+  const context = showContext({ world, gameId: view.game.id, live: (game) => (live?.gameId === game ? live : undefined), now: Date.now(), outOfTown: outOfTown?.games });
   const cue = resolveCue(registry, ref, context);
   if (!cue.ok) return cue;
   try {
@@ -84,11 +84,12 @@ export function CueRow(props: {
   );
 }
 
-export function Rail(props: { readonly view: ShowView }) {
+/** `clears` is the layer the page's own graphics are on, for the rail's Clear. */
+export function Rail(props: { readonly view: ShowView; readonly clears?: LayerId }) {
   const { operator } = useController();
   const { problem, dismiss, pending } = useCommands();
   const actions = useShowActions(undefined)!;
-  const { view } = props;
+  const { view, clears = 'lower' } = props;
   const previewEmpty = Object.keys(view.preview).length === 0;
   useFreeKeys((index) => {
     const cue = view.free[index];
@@ -107,8 +108,8 @@ export function Rail(props: { readonly view: ShowView }) {
         <Button className="button" isDisabled={previewEmpty} onPress={actions.clearPreview}>
           Clear PVW
         </Button>
-        <Button className="button danger" isDisabled={!view.program.lower} onPress={() => actions.clearLayer('lower')}>
-          Clear lower
+        <Button className="button danger" isDisabled={!view.program[clears]} onPress={() => actions.clearLayer(clears)}>
+          Clear {clears}
         </Button>
       </div>
       <div className="problem-slot">

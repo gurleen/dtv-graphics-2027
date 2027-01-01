@@ -143,6 +143,14 @@ const orWhite = (color: Color, behind: number): Color => {
   return (Math.max(behind, own) + 0.05) / (Math.min(behind, own) + 0.05) >= MIN_CONTRAST ? color : WHITE;
 };
 
+/** A team's colour on a row whose figures are always white: its own, darkened where white would not read on it (Towson's gold). */
+export const underWhite = (color: Color): Color => {
+  let shade = 1;
+  while (1.05 / (luminance(color, ROW_SHADE * shade) + 0.05) < MIN_CONTRAST) shade -= 0.02;
+  const channel = (at: number) => Math.round(parseInt(color.slice(at, at + 2), 16) * shade).toString(16).padStart(2, '0');
+  return shade === 1 ? color : Color.parse(`#${channel(1)}${channel(3)}${channel(5)}`);
+};
+
 /** A figure's colour on its team's row: the team's secondary, or white where the secondary would not read. */
 export const scoreColor = ({ primaryColor, secondaryColor }: TeamColors): Color => orWhite(secondaryColor, luminance(primaryColor, ROW_SHADE));
 

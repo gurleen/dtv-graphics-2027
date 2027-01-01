@@ -6,7 +6,7 @@
  * every frame. gif.html replaces the page's clock before this module loads.
  */
 
-import { GRAPHICS } from '@dtv/graphics';
+import { DEMO_OUT_OF_TOWN, GRAPHICS } from '@dtv/graphics';
 import { createLocalShow, entryOf, type OutputFrame } from '@dtv/playout';
 import { createRenderer } from '@dtv/renderer';
 import type { GifJob } from './gif_job';
@@ -71,7 +71,7 @@ const sameOrigin = (frame: OutputFrame): OutputFrame => ({
 /** One whole take, calling `capture` for every frame of the result. */
 async function play(capture: () => Promise<void> | void): Promise<void> {
   const problems: string[] = [];
-  const show = createLocalShow({ registry: GRAPHICS, snapshot: job.world.snapshot, ...job.world.games[siteSportOf(entry)], now: job.world.now });
+  const show = createLocalShow({ registry: GRAPHICS, snapshot: job.world.snapshot, ...job.world.games[siteSportOf(entry)], outOfTown: DEMO_OUT_OF_TOWN, now: job.world.now });
   const renderer = createRenderer({
     host: stage,
     registry: GRAPHICS,

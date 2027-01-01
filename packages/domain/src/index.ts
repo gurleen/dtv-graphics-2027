@@ -13,5 +13,6 @@ export * from './imports/rundown';
 export * from './imports/sportsdataverse';
 export * from './imports/standings';
 export * from './imports/fixtures';
+export * from './out-of-town';
 export { applyLive, basketball, GameApplyInput, GameLive, initialLive, nextLiveChange, playersNamed, SPORT_MODULES, wrestling } from './sports';
 export { type ApplyResult, Clock, OPERATOR, remainingAt } from './sports/shared';

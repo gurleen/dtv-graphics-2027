@@ -7,7 +7,7 @@
  */
 
 import { indexWorld, type Sponsor } from '@dtv/domain';
-import { GRAPHICS } from '@dtv/graphics';
+import { DEMO_OUT_OF_TOWN, GRAPHICS } from '@dtv/graphics';
 import { type AnyGraphic, createLocalShow, type LocalShow, sponsorOf } from '@dtv/playout';
 import { createRenderer } from '@dtv/renderer';
 import { mountForm } from './form';
@@ -142,7 +142,7 @@ const air = (show: LocalShow, entry: AnyGraphic) => show.command({ type: 'air', 
 
 const select = (entry: AnyGraphic) => {
   selection?.dispose();
-  const show = createLocalShow({ registry: GRAPHICS, snapshot: world.snapshot, ...gameOf(entry), now: world.now });
+  const show = createLocalShow({ registry: GRAPHICS, snapshot: world.snapshot, ...gameOf(entry), outOfTown: DEMO_OUT_OF_TOWN, now: world.now });
   const renderer = createRenderer({
     host: stage,
     registry: GRAPHICS,
