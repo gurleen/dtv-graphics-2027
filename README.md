@@ -64,6 +64,10 @@ the database to a public bucket. They last three days. The server relays every s
 `/renderer/out-of-town` and each open controller pull their own copies through it. `/renderer` pulls them only while the
 full screen is on program, so there its videos take a few seconds to come up.
 
+A link only has to work when you paste it. The server opens the stream then, remembers where it plays from and keeps it
+open with nobody watching, so leaving the page, a reload or a restart brings the video back after the link has run out. If a
+school's host ends the stream itself, the row says so and the game needs a new link.
+
 **The data page** edits teams, rosters, staff, talent, sponsors, venues and
 games. A manual edit locks the field so an import will not overwrite it; the
 lock icon says who and when, and a click unlocks it. A roster CSV import shows

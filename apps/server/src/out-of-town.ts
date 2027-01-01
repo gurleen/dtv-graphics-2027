@@ -14,7 +14,7 @@ import {
 } from '@dtv/domain';
 import { z } from 'zod';
 import type { Clock } from './store';
-import { streamPath } from './stream-relay';
+import { type Opened, streamPath } from './stream-relay';
 
 const ESPN = 'https://site.api.espn.com';
 /** ESPN answers 403 to Bun's own name, which `fetch` sends unless told otherwise. */
@@ -34,7 +34,11 @@ const OURS = SchoolId.parse('drexel');
 const Saved = z.object({
   /** Signs the relay's URLs; see stream-relay.ts. */
   key: z.string().min(16),
-  links: z.record(z.string(), z.object({ url: z.string(), shown: z.boolean(), at: z.number() })),
+  links: z.record(z.string(), z.object({
+    url: z.string(), shown: z.boolean(), at: z.number(),
+    /** What the link opened, which may play on after the link has run out. See stream-relay.ts. */
+    opened: z.object({ url: z.string(), text: z.string().nullable() }).optional(),
+  })),
   /** ESPN's last answer and what was asked, so a restart while a graphic is on air changes nothing on screen. */
   /** Which game is in which box of the full screen, and the featured one. Null until a game is featured. */
   board: z.object({ path: z.string(), order: z.array(z.string()), featured: z.string() }).nullable().default(null),
@@ -53,6 +57,11 @@ export interface OutOfTown {
   setFeatured(game: EspnGameId | null): LinkResult;
   /** The stream's own URL by its game, for the relay. */
   linkOf(game: string): string | null;
+  /** The links of the games on the board, by game. */
+  links(): ReadonlyMap<string, string>;
+  openedOf(game: string): Opened | null;
+  /** Ignored when the game has another link by now. */
+  keepOpened(game: string, link: string, opened: Opened): void;
   readonly relayKey: string;
   /** The board now and after every change, newest only. */
   watch(signal: AbortSignal): AsyncGenerator<OutOfTownBoard, void>;
@@ -194,7 +203,8 @@ export function createOutOfTown(options: {
       } else {
         const typed = URL.parse(url.trim());
         if (!typed || !/^https?:$/.test(typed.protocol)) return { ok: false, detail: 'The link must start with https:// or http://' };
-        save({ links: { ...others, [game]: { url: typed.href, shown: before?.shown ?? true, at: clock.now() } } });
+        const opened = before?.url === typed.href ? before.opened : undefined;
+        save({ links: { ...others, [game]: { url: typed.href, shown: before?.shown ?? true, at: clock.now(), ...(opened ? { opened } : {}) } } });
       }
       changed();
       return { ok: true };
@@ -225,6 +235,13 @@ export function createOutOfTown(options: {
       return { ok: true };
     },
     linkOf: (game) => (Object.hasOwn(saved.links, game) ? saved.links[game]!.url : null),
+    links: () => new Map(games.flatMap(({ id }) => (saved.links[id] ? [[id, saved.links[id].url] as const] : []))),
+    openedOf: (game) => (Object.hasOwn(saved.links, game) ? (saved.links[game]!.opened ?? null) : null),
+    keepOpened(game, url, opened) {
+      const link = Object.hasOwn(saved.links, game) ? saved.links[game]! : null;
+      if (link?.url !== url || (link.opened?.url === opened.url && link.opened.text === opened.text)) return;
+      save({ links: { ...saved.links, [game]: { ...link, opened } } });
+    },
     relayKey: saved.key,
     async *watch(signal) {
       let dirty = true;

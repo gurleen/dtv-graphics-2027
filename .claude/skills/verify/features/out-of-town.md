@@ -11,6 +11,7 @@ When the active game is basketball, the Out of Town nav item lists the other gam
 - `silent` keeps every player muted at volume 0, on this page and on `/renderer`.
 - `air` previews and airs both graphics on the `card` layer.
 - `dead-stream` gives a box back to the logos and score about four seconds after its stream stops, and brings the video back by itself.
+- `brief-link` keeps a stream startable after its link has run out, with nobody watching in between. Game two's link in the journey is one of these.
 - `kept` keeps links what is hidden and the box order through a reload and a server restart, in `out-of-town.json` beside the database.
 
 ## How to get to it (user POV)
@@ -25,7 +26,7 @@ When the active game is basketball, the Out of Town nav item lists the other gam
 Preconditions: ffmpeg, both ports free, and the signed `out_of_town_board` and `out_of_town_card` for everything after the links.
 
 - **Run.** Start `.claude/skills/verify/scripts/out-of-town-host.ts --port=8999`, which stands in for ESPN and for two stream hosts. Then `DTV_ESPN_ORIGIN=http://localhost:8999 .claude/skills/verify/scripts/dtv.sh up --port=8998`, and `.claude/skills/verify/journeys/out-of-town.ts --port=8998`.
-- **Without the signed scenes.** Add `--links-only`. It exits 0 with 17 checks passed in under a minute. The full run is 42 checks in about a minute.
+- **Without the signed scenes.** Add `--links-only`. It exits 0 with 19 checks passed in under a minute. The full run is 44 checks in about a minute and a half.
 
 ## Gotchas
 

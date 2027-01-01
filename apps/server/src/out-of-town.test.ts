@@ -175,3 +175,21 @@ test('it follows the active game: another sport has no games and asks nothing', 
   service.follow();
   expect(service.board()).toMatchObject({ game: null, day: null, problem: null });
 });
+
+test('what a link opened is kept with it through a restart and a repeated paste, and goes with it', async () => {
+  const service = start();
+  await settle();
+  const opened = { url: LINK, text: '#EXTM3U' };
+  service.setLink(id('2'), LINK);
+  service.keepOpened('2', LINK, opened);
+  service.setLink(id('2'), LINK);
+  service.close();
+  const after = start();
+  expect(after.openedOf('2')).toEqual(opened);
+  expect([...after.links()]).toEqual([['2', LINK]]);
+  const next = 'https://cdn.example.com/b.m3u8';
+  after.setLink(id('2'), next);
+  // One that was still being opened when the link was replaced.
+  after.keepOpened('2', LINK, opened);
+  expect(after.openedOf('2')).toBeNull();
+});

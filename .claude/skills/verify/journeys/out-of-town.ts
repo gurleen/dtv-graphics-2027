@@ -13,6 +13,8 @@
 import { first, session } from '../scripts/lib';
 
 const HOST = 'http://localhost:8999';
+/** Runs out eight seconds after its first use. Every check of game two after that is of a stream whose link is dead. */
+const BRIEF = `${HOST}/brief/${Date.now()}/master.m3u8`;
 const BOARD = 'basketball-v2/out-of-town-board';
 const CARD = 'basketball-v2/out-of-town-card';
 const s = await session('out-of-town');
@@ -59,7 +61,7 @@ await s.run(async () => {
   await alex.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await paste(one, `${HOST}/one/master.m3u8`);
   await s.until('pasting a link sets it, and the row says it plays', () => one.locator('.game-state').innerText(), (text) => text === 'Playing, on the full screen');
-  await two.getByRole('textbox').fill(`${HOST}/two/master.m3u8`);
+  await two.getByRole('textbox').fill(BRIEF);
   await two.getByRole('button', { name: 'Set', exact: true }).click();
   await s.until('a typed link sets with the button', () => two.locator('.game-state').innerText(), (text) => text === 'Playing, on the full screen');
   await row('Hampton at N.C. A&T').getByRole('textbox').fill(`${HOST}/page`);
@@ -74,6 +76,13 @@ await s.run(async () => {
   s.check((await videos(alex, '.thumbnail')).every((video) => video.silent), 'every thumbnail is muted at no volume');
   await s.shoot(alex, 'links');
 
+  // Nobody watches meanwhile: the program page loads no stream, and the page that does is not open yet.
+  await alex.getByRole('link', { name: 'Show', exact: true }).click();
+  await Bun.sleep(16_000);
+  s.check((await fetch(BRIEF)).status === 403, 'the second link has run out');
+  await alex.getByRole('link', { name: 'Out of Town' }).click();
+  await s.until('back on the page, its stream starts again all the same', () => two.locator('.game-state').innerText(), (text) => text === 'Playing, on the full screen');
+
   const always = await s.renderer('/renderer/out-of-town');
   await s.until('the page of its own plays both streams with nothing on program', () => videos(always, '[data-streams]'), (all) => all.filter((video) => video.time > 0 && video.silent).length === 2);
   s.check((await videos(program, '[data-streams]')).length === 0, 'and the program page loads none of them');
@@ -83,7 +92,7 @@ await s.run(async () => {
   s.check((await moving(always, '[data-streams]')).filter(Boolean).length === 2, 'the hidden stream plays on in the page of its own');
   await alex.reload();
   await two.waitFor();
-  s.check((await two.getByRole('textbox').inputValue()) === `${HOST}/two/master.m3u8`, 'a reload keeps the links');
+  s.check((await two.getByRole('textbox').inputValue()) === BRIEF, 'a reload keeps the links');
   s.check(await two.getByRole('button', { name: /^Show the video/ }).isVisible(), 'and what is hidden');
 
   const feature = (game: typeof one) => game.getByRole('button', { name: /^Feature / });

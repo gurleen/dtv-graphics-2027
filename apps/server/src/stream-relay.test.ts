@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { rewritePlaylist, streamPath, streamRelay } from './stream-relay';
+import { type Opened, rewritePlaylist, streamPath, streamRelay } from './stream-relay';
 
 const LINK = 'https://cdn.example.com/live/game.m3u8?token=abc';
 const PLAYLIST = `#EXTM3U
@@ -10,11 +10,14 @@ low/index.m3u8
 https://other.example.com/high.m3u8`;
 
 /** A stream host that answers from `replies`, and the requests it got. */
-const host = (replies: Readonly<Record<string, () => Response>>) => {
+const host = (replies: Record<string, () => Response>) => {
   const asked: { url: string; headers: Headers }[] = [];
+  let opened: Opened | null = null;
   const relay = streamRelay({
     key: 'a-key-for-the-test',
     find: (name) => (name === '401' ? LINK : null),
+    opened: () => opened,
+    keep: (_name, _link, next) => void (opened = next),
     fetch: async (url, init) => {
       asked.push({ url, headers: new Headers(init.headers) });
       const reply = replies[url];
@@ -22,7 +25,7 @@ const host = (replies: Readonly<Record<string, () => Response>>) => {
       return reply();
     },
   });
-  return { asked, ask: (path: string, headers: Record<string, string> = {}) => relay(new Request(`http://localhost${path}`, { headers })) };
+  return { asked, ask: (path: string, headers: Record<string, string> = {}) => relay.respond(new Request(`http://localhost${path}`, { headers })) };
 };
 const playlist = (text: string) => () => new Response(text, { headers: { 'content-type': 'application/vnd.apple.mpegurl' } });
 
@@ -64,4 +67,34 @@ test('it relays nothing it did not hand out', async () => {
 test('a host that is down is a 502, and its own refusal passes through', async () => {
   expect((await host({}).ask(streamPath('401', LINK))).status).toBe(502);
   expect((await host({ [LINK]: () => new Response('no', { status: 403 }) }).ask(streamPath('401', LINK))).status).toBe(403);
+});
+
+/** A reply that came from `url` after a redirect. */
+const from = (url: string, reply: Response) => Object.defineProperty(reply, 'url', { value: url });
+
+test('a link that has run out still gives a new player what it opened before', async () => {
+  const replies: Record<string, () => Response> = { [LINK]: playlist('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nlow.m3u8?session=1') };
+  const { ask, asked } = host(replies);
+  const first = await (await ask(streamPath('401', LINK))).text();
+  for (const gone of [() => new Response('no', { status: 403 }), () => new Response('<html>Expired</html>', { headers: { 'content-type': 'text/html' } }), undefined]) {
+    if (gone) replies[LINK] = gone;
+    else delete replies[LINK];
+    const again = await ask(streamPath('401', LINK));
+    expect([again.status, await again.text()]).toEqual([200, first]);
+  }
+  // While the link works it is asked first, for its newest addresses.
+  replies[LINK] = playlist('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nlow.m3u8?session=2');
+  expect(await (await ask(streamPath('401', LINK))).text()).not.toBe(first);
+  expect(asked.every(({ url }) => url === LINK)).toBe(true);
+});
+
+test('a link that redirects to a lone playlist is asked there from then on', async () => {
+  const there = 'https://edge.example.com/session-9/live.m3u8';
+  const replies: Record<string, () => Response> = { [LINK]: () => from(there, playlist('#EXTM3U\n1.ts')()) };
+  const { ask, asked } = host(replies);
+  await ask(streamPath('401', LINK));
+  replies[LINK] = () => new Response('no', { status: 403 });
+  replies[there] = playlist('#EXTM3U\n2.ts');
+  expect((await ask(streamPath('401', LINK))).status).toBe(200);
+  expect(asked.map(({ url }) => url)).toEqual([LINK, there]);
 });

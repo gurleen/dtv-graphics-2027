@@ -354,6 +354,13 @@ A browser may not read a stream from a host that sends no CORS headers, so the s
 signed, so the relay fetches only what a playlist an operator linked to names. A new link is a new URL, which is how
 a renderer knows to start again.
 
+A link is often good for minutes, while the stream it opened plays on from addresses of its own. So the server keeps what
+each link last opened, beside the link: its master playlist, or the address it redirected to. A player that starts asks
+the link first, for the newest addresses, and gets the kept ones when the link no longer answers with a playlist.
+`stream-hold.ts` opens each link the moment it is pasted and then asks for its lightest playlist at a player's pace, so a
+host that closes idle streams keeps this one. It downloads no video. A host that checks the link's own expiry on every
+request still ends the stream for everyone, and only a new link brings it back.
+
 `app.*` is the installed app, for the Tools page's App tab. The server owns the rules (`apps/server/src/app.ts`): one
 step at a time, and no install, going back or database pull while a graphic is on program or a feed runs. `apps/desktop` supplies the
 steps as an `AppControl`. A server run from a checkout has none, so its status has no version and every step is refused.

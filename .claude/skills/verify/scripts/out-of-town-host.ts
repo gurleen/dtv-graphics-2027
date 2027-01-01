@@ -6,7 +6,8 @@
  *   .claude/skills/verify/scripts/out-of-town-host.ts --port=8999
  *
  * `/one/master.m3u8` and `/two/master.m3u8` play. `/page` is a web page and `/locked.m3u8` answers 403. `/stall?on=1`
- * makes every request of stream one fail until `/stall?on=0`.
+ * makes every request of stream one fail until `/stall?on=0`. `/brief/<name>/master.m3u8` is stream two by a link that
+ * answers for eight seconds from its first use, and a stream opened by it closes once nobody has asked for it in ten.
  */
 
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -38,6 +39,9 @@ const team = (homeAway: string, id: string, name: string, abbreviation: string, 
 });
 const started = Date.now();
 let stalled = false;
+/** When each brief link was first used, and when each of their sessions was last asked for. */
+const used = new Map<string, number>();
+const sessions = new Map<string, number>();
 let asked = 0;
 
 function scoreboard() {
@@ -75,6 +79,23 @@ const server = Bun.serve({
     if (pathname === '/page') return new Response('<!doctype html><title>Watch live</title>', { headers: { 'content-type': 'text/html' } });
     if (pathname === '/locked.m3u8') return new Response('Forbidden', { status: 403 });
     if (stalled && pathname.startsWith('/one/')) return new Response('Gone', { status: 503 });
+    if (pathname.startsWith('/brief/')) {
+      const name = pathname.split('/').at(-1)!;
+      const source = Bun.file(join(dir, 'two', name));
+      if (name === 'master.m3u8') {
+        if (!used.has(pathname)) used.set(pathname, Date.now());
+        if (Date.now() - used.get(pathname)! > 8000) return new Response('Expired', { status: 403 });
+        const session = crypto.randomUUID();
+        sessions.set(session, Date.now());
+        return new Response((await source.text()).replace(/^.+\.m3u8$/gm, `$&?session=${session}`), { headers: { 'content-type': 'application/vnd.apple.mpegurl' } });
+      }
+      const session = searchParams.get('session');
+      if (session !== null) {
+        if (Date.now() - (sessions.get(session) ?? 0) > 10_000) return new Response('Session closed', { status: 403 });
+        sessions.set(session, Date.now());
+      }
+      return new Response(source, { headers: { 'content-type': name.endsWith('.m3u8') ? 'application/vnd.apple.mpegurl' : 'video/mp2t' } });
+    }
     const file = Bun.file(join(dir, pathname));
     return (await file.exists()) ? new Response(file, { headers: { 'content-type': pathname.endsWith('.m3u8') ? 'application/vnd.apple.mpegurl' : 'video/mp2t' } }) : new Response('Not found', { status: 404 });
   },

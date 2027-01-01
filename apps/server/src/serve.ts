@@ -31,6 +31,7 @@ import { type Feeds, feedDrives, portExists, serialPorts } from './feeds';
 import { createLiveTarget } from './live-target';
 import { createOutOfTown } from './out-of-town';
 import { createStore, systemClock } from './store';
+import { holdStreams } from './stream-hold';
 import { streamRelay } from './stream-relay';
 
 const HEADSHOT_ORIGIN = 'https://pub-64b137d0bba74538ba1be1f9a07df1ce.r2.dev';
@@ -172,7 +173,11 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
     ...(process.env.DTV_ESPN_ORIGIN ? { origin: process.env.DTV_ESPN_ORIGIN } : {}),
   });
   store.onChange(['data', 'show'], outOfTown.follow);
-  const relay = streamRelay({ key: outOfTown.relayKey, find: outOfTown.linkOf });
+  const relay = streamRelay({ key: outOfTown.relayKey, find: outOfTown.linkOf, opened: outOfTown.openedOf, keep: outOfTown.keepOpened });
+  const held = holdStreams(relay, outOfTown.openedOf);
+  const holdLinks = () => held.follow(outOfTown.links());
+  store.onChange(['outOfTown'], holdLinks);
+  holdLinks();
 
   const statusPage = () => {
     const status = store.status();
@@ -203,7 +208,7 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
       '/streams/*': (request, server) => {
         // A slow host may take longer to start a segment than Bun lets a request sit idle.
         server.timeout(request, 60);
-        return relay(request);
+        return relay.respond(request);
       },
       '/headshots/*': headshotHandler({
         cacheDir: options.headshotCache,
@@ -228,6 +233,7 @@ async function serveDb(db: Db, options: ServeOptions): Promise<RunningServer> {
   const stop = async (reason: string) => {
     // A feed hands its field groups back over this server's socket, so the feeds stop first.
     await Promise.all([feeds.statcrew.stop(), feeds.allsport.stop(), feeds.liveview.stop()]);
+    held.close();
     outOfTown.close();
     store.close();
     void server.stop(true);
