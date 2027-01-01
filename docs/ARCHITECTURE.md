@@ -698,6 +698,7 @@ npm `velopack` package and the `vpk` tool in `.config/dotnet-tools.json` must be
   `/renderer/out-of-town` always has its graphic up, so it reloads at once.
 - **The feed is a static folder** in the public `dtv-app` R2 bucket. `scripts/release.ts` uploads the packages before
   the feed files, `releases.win.json` and `releases.osx.json`, so an install never sees a version that is not all there.
+  Each transfer is tried up to six times (`retry.ts`), and a release that gives up first lets its other uploads end.
 
 `scripts/e2e.ts` proves all of this against an installed copy, on Windows and macOS in GitHub Actions.
 

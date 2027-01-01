@@ -159,7 +159,8 @@ bun run app:e2e                # install, update, go back and quit a test copy o
 
 The commit must be pushed, because the release tags it, and `gh` must be logged in. The version picks itself: `<year>.<month
 and day>.<n>`, such as `2026.1223.0`, one past the newest of the day. The GitHub release stays a draft until the bucket has
-everything, so after a failure fix the cause and run it again. Older versions stay in the bucket, which is public.
+everything. An upload or download that fails is tried again for a couple of minutes, and the release says so. If it
+still stops, fix the cause and run it again: an install sees a version only once all of its files are up. Older versions stay in the bucket, which is public.
 Nothing builds on a push. To run `app:e2e` on Windows and macOS in GitHub Actions, start the Installed app workflow by
 hand: `gh workflow run installed-app.yml`. It tests the app and releases nothing.
 

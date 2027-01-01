@@ -8,8 +8,8 @@
  *
  * The version is `<year>.<month and day>.<n>`, such as 2026.1223.0, and n counts the day's releases. Both
  * systems get the same version. Needs a Mac with Apple silicon, a clean checkout with every scene signed (`bun run riv:build`), the .NET SDK, and wrangler and gh logged in. The
- * commit must be on GitHub, because the release tags it there. A release that fails partway leaves a GitHub draft and no
- * change any install can see; run it again.
+ * commit must be on GitHub, because the release tags it there. A transfer that fails is tried up to six times. After a
+ * release that still fails, run it again: an install sees a version only once all of its files are up.
  *
  * Every version stays in the feed: a machine several versions behind takes its own package from there to go back to.
  */
@@ -19,6 +19,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { build } from './build';
 import { mergeFeeds, nextVersion, releaseNotes, type Feed } from './feed';
+import { reasonOf, retrying, settled } from './retry';
 
 const ROOT = resolve(import.meta.dir, '../../..');
 const BUCKET = process.env.DTV_RELEASE_BUCKET ?? 'dtv-app';
@@ -53,14 +54,15 @@ if (!dryRun && !run('looking for the commit on GitHub', ['git', 'branch', '--rem
 run('checking the signed scenes', ['bun', 'scripts/riv_status.ts']);
 run('running bun run check', ['bun', 'run', 'check']);
 
+const give = (error: unknown): never => stop(reasonOf(error));
 /** A feed as uploaded, past any cache; empty before the first release. */
 async function readFeed(name: string): Promise<Feed> {
   const response = await fetch(`${ORIGIN}/${name}?at=${Date.now()}`, { cache: 'no-store' });
   if (response.status === 404) return { Assets: [] };
-  if (!response.ok) return stop(`${ORIGIN}/${name} answered ${response.status}`);
+  if (!response.ok) throw new Error(`${ORIGIN}/${name} answered ${response.status}`);
   return (await response.json()) as Feed;
 }
-const live = await Promise.all(TARGETS.map(async (target) => ({ target, feed: await readFeed(target.feed) })));
+const live = await settled(TARGETS.map(async (target) => ({ target, feed: await retrying(`reading ${target.feed}`, () => readFeed(target.feed)) }))).catch(give);
 const github = JSON.parse(run('reading the GitHub releases', ['gh', 'release', 'list', '--limit', '100', '--json', 'tagName,isDraft'])) as { tagName: string; isDraft: boolean }[];
 const published = github.filter((release) => !release.isDraft).map((release) => release.tagName.replace(/^v/, ''));
 const version = nextVersion([...live.flatMap(({ feed }) => feed.Assets.map((asset) => asset.Version)), ...published], new Date());
@@ -78,9 +80,12 @@ const releases = await Promise.all(
     // The newest release goes in first: the pack makes a delta from it.
     const newest = feed.Assets.find((asset) => asset.Type === 'Full');
     if (newest) {
-      const response = await fetch(`${ORIGIN}/${newest.FileName}`);
-      if (!response.ok) stop(`${newest.FileName} answered ${response.status}`);
-      await Bun.write(join(dir, newest.FileName), response);
+      const body = await retrying(`downloading ${newest.FileName}`, async () => {
+        const response = await fetch(`${ORIGIN}/${newest.FileName}`);
+        if (!response.ok) throw new Error(`it answered ${response.status}`);
+        return response.arrayBuffer();
+      }).catch(give);
+      await Bun.write(join(dir, newest.FileName), body);
       await Bun.write(join(dir, target.feed), JSON.stringify({ Assets: [newest] }));
     }
     await build({ version, os: target.os, id: ID, title: 'DTV Graphics', out: dir });
@@ -99,33 +104,45 @@ if (dryRun) {
   process.exit(0);
 }
 
+/** Runs a command, and throws what it printed, without its banners and blank lines, when it fails. */
+async function attempt(command: string[]) {
+  const child = Bun.spawn(command, { cwd: ROOT, stdout: 'pipe', stderr: 'pipe' });
+  const [out, err, code] = await Promise.all([child.stdout.text(), child.stderr.text(), child.exited]);
+  if (code === 0) return out;
+  const lines = Bun.stripANSI(`${out}\n${err}`).split('\n').map((line) => line.trim()).filter(Boolean);
+  throw new Error(lines.find((line) => /error/i.test(line)) ?? lines.at(-1) ?? `${command[0]} exited ${code}`);
+}
 async function upload(dir: string, name: string, cache: string) {
-  const put = Bun.spawn(['bunx', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${name}`, '--file', join(dir, name), '--cache-control', cache, '--remote'], { cwd: ROOT, stdout: 'pipe', stderr: 'pipe' });
-  const [out, err, code] = await Promise.all([put.stdout.text(), put.stderr.text(), put.exited]);
-  if (code !== 0) stop(`uploading ${name} failed\n${out}${err}`);
+  await retrying(`uploading ${name}`, () => attempt(['bunx', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${name}`, '--file', join(dir, name), '--cache-control', cache, '--remote']));
   console.log(`uploaded ${name}`);
 }
 const forever = 'public, max-age=31536000, immutable';
 /** A draft until the feeds are up: nobody sees it, and its tag does not exist yet. */
 async function draft() {
-  if (github.some((release) => release.isDraft && release.tagName === tag)) run('deleting the draft a failed release left', ['gh', 'release', 'delete', tag, '--yes']);
   const files = releases.map(({ target, dir }) => join(dir, target.setup));
-  const create = Bun.spawn(['gh', 'release', 'create', tag, ...files, '--draft', '--target', head, '--title', version, '--notes', notes], { cwd: ROOT, stdout: 'pipe', stderr: 'pipe' });
-  const [err, code] = await Promise.all([create.stderr.text(), create.exited]);
-  if (code !== 0) stop(`drafting the GitHub release failed\n${err}`);
+  await retrying('drafting the GitHub release', async () => {
+    // One that a failed try or a failed release left. A published release never has this version: see `nextVersion`.
+    const drafts = JSON.parse(await attempt(['gh', 'release', 'list', '--limit', '100', '--json', 'tagName,isDraft'])) as typeof github;
+    if (drafts.some((release) => release.isDraft && release.tagName === tag)) await attempt(['gh', 'release', 'delete', tag, '--yes']);
+    await attempt(['gh', 'release', 'create', tag, ...files, '--draft', '--target', head, '--title', version, '--notes', notes]);
+  });
   console.log('drafted the GitHub release');
 }
-const drafted = draft();
-await Promise.all(releases.flatMap(({ target, dir, added }) => [...added.map((asset) => asset.FileName), target.versioned(version)].map((name) => upload(dir, name, forever))));
-await Promise.all(releases.map(({ target, dir }) => upload(dir, target.setup, 'no-cache')));
-await drafted;
+const packages = releases.flatMap(({ target, dir, added }) => [...added.map((asset) => asset.FileName), target.versioned(version)].map((name) => upload(dir, name, forever)));
+await settled([draft(), ...packages]).catch(give);
+await settled(releases.map(({ target, dir }) => upload(dir, target.setup, 'no-cache'))).catch(give);
 // Last: an install sees the version only once all of it is up.
-await Promise.all(releases.map(({ target, dir }) => upload(dir, target.feed, 'no-cache')));
+await settled(releases.map(({ target, dir }) => upload(dir, target.feed, 'no-cache'))).catch(give);
 
-for (const { target } of releases) {
-  if (!(await readFeed(target.feed)).Assets.some((asset) => asset.Version === version)) stop(`${ORIGIN}/${target.feed} does not list ${version} yet; check it before the show`);
-}
-run('publishing the GitHub release', ['gh', 'release', 'edit', tag, '--draft=false', '--latest']);
+await settled(
+  TARGETS.map((target) =>
+    retrying(`checking ${target.feed}`, async () => {
+      if (!(await readFeed(target.feed)).Assets.some((asset) => asset.Version === version)) throw new Error(`${ORIGIN}/${target.feed} does not list ${version} yet; check it before the show`);
+    }),
+  ),
+).catch(give);
+console.log('publishing the GitHub release');
+await retrying('publishing the GitHub release', () => attempt(['gh', 'release', 'edit', tag, '--draft=false', '--latest'])).catch(give);
 const { url } = JSON.parse(run('checking the GitHub release', ['gh', 'release', 'view', tag, '--json', 'url'])) as { url: string };
 console.log(`released ${version} (${commit}): ${url}`);
 for (const { target } of releases) console.log(`First install on ${target.name}: ${ORIGIN}/${target.setup}`);
