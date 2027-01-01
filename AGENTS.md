@@ -10,6 +10,9 @@ Dragons as home team), and existing team data/logo references. To build a new
 graphic, read `graphics/basketball-v2/DESIGN_SYSTEM.md`: the tokens, grid,
 motion recipe, id namespace registry and a scene-to-package checklist.
 
+For a one-off graphic for a single moment or game, follow the `one-off-graphic` skill
+(`.claude/skills/one-off-graphic/SKILL.md`).
+
 To review motion frame by frame, `bun scripts/render_frames.ts <scene.rml>
 --frames=0-72:6 --out=build/frames/<name>/intro --sheet=5` renders frames and a
 contact sheet; `--outro` renders the exit.

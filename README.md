@@ -296,6 +296,7 @@ bun run site:deploy          # publish to Cloudflare Workers
 | `scripts/render_frames.ts` | Renders frames and contact sheets for reviewing motion |
 | `scripts/baseline.ts` | Captures every scene's on-air frame and compares two captures, to prove a change left the pixels alone |
 | `.claude/skills/verify/` | Scripts and recipes that drive the running app for a quick proof |
+| `.claude/skills/one-off-graphic/` | The steps for a one-off graphic, from its text to a signed scene and a cue |
 | `docs/` | The architecture and the porting tracker |
 | `assets/` | Fonts and logos |
 
